@@ -129,12 +129,6 @@ export function AvailabilityRequestView({ request, loading, error, saving, onPat
             <SummaryStrip items={request.items} subtotal={arSubtotal(request.items)} activeStatuses={statusFilter} collapseOnMobile
             onToggleStatus={(value) => setStatusFilter((cur) => toggleStatus(cur, value))} />
 
-            {editable && request.items.some((item) => item.unitPrice != null) && request.status === 'new' && (
-              <p className="m-0 text-[13px] text-muted-foreground">
-                Prices we already have on file are filled in — please correct any that have changed.
-              </p>
-            )}
-
             <ARLineTable
               items={statusFilter.length ? request.items.filter((item) => statusFilter.includes(arShownStatus(item) ?? '')) : request.items}
               editable={editable && !saving}

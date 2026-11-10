@@ -3,6 +3,7 @@ import test, { afterEach, beforeEach } from 'node:test'
 import React from 'react'
 import { JSDOM } from 'jsdom'
 import { cleanup, fireEvent, render, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { ARLineTable } from '../components/workspace/availability'
 import { AvailabilityRequestView } from '../components/workspace/availability-request-view'
 import type { ARDetail, ARItem } from './availability'
@@ -202,6 +203,54 @@ test('button alone is centered, decoration is inert and existing submission/note
   fireEvent.click(view.getByRole('button', { name: 'Re-Submit availability' }))
   fireEvent.click(view.getByRole('button', { name: 'Submit anyway' }))
   await waitFor(() => assert.ok(view.getByText('Update received')))
+})
+
+test('New priced requests omit the reminder but preserve prices, notes, editing and pending-submit confirmation', async () => {
+  const patches: Array<[number, Record<string, string>]> = []
+  const submissions: string[] = []
+  const fixture = request()
+  const user = userEvent.setup({ document })
+  const view = render(<AvailabilityRequestView request={fixture} loading={false} error="" saving={false}
+    onPatch={async (id, changes) => { patches.push([id, changes]) }}
+    onSubmit={async (note) => { submissions.push(note); return false }} />)
+  assert.equal(view.queryByText(/Prices we already have on file/), null)
+  assert.equal(fixture.items[0].unitPrice, 12)
+  const price = view.getByRole('textbox', { name: 'Line 1 price per unit' }) as HTMLInputElement
+  assert.equal(price.value, '$12.00')
+  assert.ok(within(view.container).getByText(item.noteForSupplier!))
+  const note = view.getByRole('textbox', { name: 'Note for this request' }) as HTMLTextAreaElement
+  assert.equal(note.value, 'Synthetic whole-request note')
+  assert.deepEqual(patches, [])
+  assert.deepEqual(submissions, [])
+
+  await user.click(price)
+  await user.clear(price)
+  await user.type(price, '14.75')
+  await user.tab()
+  assert.deepEqual(patches, [[1, { unit_price: '14.75' }]])
+  // A callback alone does not mutate the supplied request or clear its price.
+  assert.equal(fixture.items[0].unitPrice, 12)
+  await user.clear(note)
+  await user.type(note, 'Synthetic supplier response')
+  await user.click(view.getByRole('button', { name: 'Submit availability' }))
+  assert.deepEqual(submissions, [])
+  assert.ok(view.getByRole('status').textContent?.includes('1 line still has no answer'))
+  await user.click(view.getByRole('button', { name: 'Submit anyway' }))
+  await waitFor(() => assert.deepEqual(submissions, ['Synthetic supplier response']))
+  assert.deepEqual(patches, [[1, { unit_price: '14.75' }]])
+})
+
+test('unpriced and saving shared requests keep their existing controls without the price reminder', () => {
+  const props = { loading: false, error: '', saving: false, onPatch: async () => {}, onSubmit: async () => false }
+  const fixture = request({ items: [{ ...item, unitPrice: null }] })
+  const view = render(<AvailabilityRequestView {...props} request={fixture} />)
+  assert.equal(view.queryByText(/Prices we already have on file/), null)
+  assert.equal((view.getByRole('textbox', { name: 'Line 1 price per unit' }) as HTMLInputElement).value, '')
+  assert.ok(view.getByRole('button', { name: 'Submit availability' }))
+  view.rerender(<AvailabilityRequestView {...props} request={request()} saving />)
+  assert.equal(view.queryByText(/Prices we already have on file/), null)
+  assert.equal((view.getByRole('button', { name: 'Submitting…' }) as HTMLButtonElement).disabled, true)
+  assert.equal((view.getByRole('textbox', { name: 'Note for this request' }) as HTMLTextAreaElement).disabled, true)
 })
 
 test('closed, loading and error views keep the existing submit gates and accessible content', () => {
