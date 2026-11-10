@@ -15,10 +15,11 @@ export async function GET(req: Request) {
     if (denied) return denied
     const url = new URL(req.url)
     const jobId = Number(url.searchParams.get('job'))
-    const supplierId = Number(url.searchParams.get('supplier'))
-    if (!positiveId(jobId) && !positiveId(supplierId)) return NextResponse.json({ error: 'job or supplier is required' }, { status: 400 })
+    // `?supplier=1,2,3`: a supplier page covers every location of the company.
+    const supplierIds = (url.searchParams.get('supplier') ?? '').split(',').map(Number).filter(positiveId)
+    if (!positiveId(jobId) && !supplierIds.length) return NextResponse.json({ error: 'job or supplier is required' }, { status: 400 })
     const [orders, lines, additionalDetails] = await Promise.all([
-      listOrders({ jobRequestId: positiveId(jobId) ? jobId : undefined, supplierId: positiveId(supplierId) ? supplierId : undefined }),
+      listOrders({ jobRequestId: positiveId(jobId) ? jobId : undefined, supplierIds: supplierIds.length ? supplierIds : undefined }),
       positiveId(jobId) ? orderLineChoices(jobId) : Promise.resolve([]),
       positiveId(jobId) ? newOrderDetails(jobId) : Promise.resolve(null),
     ])

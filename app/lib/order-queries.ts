@@ -41,11 +41,13 @@ async function all<T>(query: { range: (from: number, to: number) => PromiseLike<
  * Each order belongs to one job and one supplier (0146). Portal responses
  * include the job name and fulfillment contacts, omitting the internal job ID.
  */
-export async function listOrders(scope: { jobRequestId?: number; supplierId?: number; orderId?: number; forSupplier?: boolean; includeSharing?: boolean }): Promise<Order[]> {
+export async function listOrders(scope: { jobRequestId?: number; supplierId?: number; supplierIds?: number[]; orderId?: number; forSupplier?: boolean; includeSharing?: boolean }): Promise<Order[]> {
   let query = supabase.from('orders').select(ORDER_COLUMNS).eq('is_active', true).order('created_at', { ascending: false }).order('id')
   if (scope.jobRequestId != null) query = query.eq('job_request_id', scope.jobRequestId)
   if (scope.orderId != null) query = query.eq('id', scope.orderId)
   if (scope.supplierId != null) query = query.eq('supplier_id', scope.supplierId)
+  // A supplier page lists every location of the company at once.
+  if (scope.supplierIds?.length) query = query.in('supplier_id', scope.supplierIds)
   const records = await all<OrderRecord>(query)
   if (!records.length) return []
   const jobIds = unique(records.map((order) => order.job_request_id))

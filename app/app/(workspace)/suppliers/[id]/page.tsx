@@ -13,6 +13,7 @@ import {
   ChevronDown, ChevronLeft, ChevronRight, FileIcon, GlobeIcon, MailIcon,
   MapPinIcon, PencilIcon, PhoneIcon, TrashIcon, UploadIcon,
 } from '@/components/workspace/icons'
+import { OrderCard } from '@/components/workspace/orders'
 import { PartnerAccessPanel } from '@/components/workspace/partner-access'
 import { PlantHeaderRow, PlantRowLine, plantsWidth } from '@/components/workspace/plant-table'
 import { PLANT_SEARCH_LABELS, SearchOverlay } from '@/components/workspace/search-loader'
@@ -26,6 +27,7 @@ import {
   plantEditPatch, websiteHref, type ColumnDef,
 } from '@/lib/columns'
 import { requestRef } from '@/lib/job-requests'
+import type { Order } from '@/lib/orders'
 import { PLANT_FILTERS, filterQuery } from '@/lib/server-filters'
 import { PLANT_SORTS, clientOnlySort, sortQuery } from '@/lib/server-sort'
 import { formatDate, formatWeekdayMonthDay, money, num } from '@/lib/format'
@@ -41,7 +43,7 @@ import { confirmDialog } from '@/components/workspace/confirm-dialog'
 
 type Tab =
   | 'notes' | 'contacts' | 'inventory' | 'files' | 'farms'
-  | 'requests' | 'access'
+  | 'requests' | 'orders' | 'access'
 const DIMENSION_FILTERS = [
   { key: 'h', label: 'Height (ft)' },
   { key: 'w', label: 'Width (in)' },
@@ -539,6 +541,8 @@ export default function SupplierProfilePage() {
   /** The availability request open in the Requests tab; null = the list. */
   const [openArId, setOpenArId] = useState<number | null>(null)
   const [openAr, setOpenAr] = useState<ARDetail | null>(null)
+  /** Orders placed with the company's locations (0146: one per job and supplier). */
+  const [orders, setOrders] = useState<Order[]>([])
 
   const [noteDrafts, setNoteDrafts] = useState<Record<number, string>>({})
   const [savingNote, setSavingNote] = useState<number | null>(null)
@@ -566,7 +570,7 @@ export default function SupplierProfilePage() {
     if (
       requested === 'notes' || requested === 'contacts' ||
       requested === 'inventory' || requested === 'files' || requested === 'farms' ||
-      requested === 'requests' || requested === 'access'
+      requested === 'requests' || requested === 'orders' || requested === 'access'
     ) {
       setTab(requested)
     }
@@ -575,11 +579,15 @@ export default function SupplierProfilePage() {
     if (Number.isInteger(ar)) setOpenArId(ar)
   }, [])
 
-  /** The request list, refetched after every write to it. */
+  /** The request and order lists, refetched after every write to them. */
   const loadEngagement = useCallback(async () => {
     if (!scopeKey) return
-    const arRes = await fetch(`/api/availability-requests?supplier=${scopeKey}`)
+    const [arRes, orderRes] = await Promise.all([
+      fetch(`/api/availability-requests?supplier=${scopeKey}`),
+      fetch(`/api/orders?supplier=${scopeKey}`, { cache: 'no-store' }),
+    ])
     if (arRes.ok) setArs(((await arRes.json()) as { requests: ARSummary[] }).requests)
+    if (orderRes.ok) setOrders(((await orderRes.json()) as { orders: Order[] }).orders)
   }, [scopeKey])
 
   useEffect(() => {
@@ -1108,6 +1116,7 @@ export default function SupplierProfilePage() {
     ['contacts', `Contacts (${contactCount})`],
     ...(multi ? ([['farms', `Farms (${locations.length})`]] as [Tab, string][]) : []),
     ['requests', `Availability requests (${ars.length})`],
+    ['orders', `Orders (${orders.length})`],
     ['notes', 'Notes'],
     ['files', `Files (${fileCount})`],
     ['access', 'Portal access'],
@@ -1735,6 +1744,22 @@ export default function SupplierProfilePage() {
                     the app (the transcript table was dropped 2026-08-23). */}
               </>
             )}
+          </div>
+        )}
+
+        {activeTab === 'orders' && (
+          <div className="flex max-w-[980px] flex-col gap-2.5 p-4">
+            <p className="text-[12px] text-muted-foreground">
+              Orders placed with {multi ? 'this company' : 'this supplier'} — they confirm them in their
+              portal. Create one from a job&apos;s Orders tab.
+            </p>
+            {orders.length === 0 && <EmptyState art="seed" title="No orders yet." />}
+            {orders.map((order) => (
+              <div key={order.id} className="flex flex-col gap-1">
+                {multi && <div className="flex"><LocationTag name={order.supplierName} head={false} /></div>}
+                <OrderCard order={order} canEdit onChanged={loadEngagement} />
+              </div>
+            ))}
           </div>
         )}
 

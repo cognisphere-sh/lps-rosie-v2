@@ -17,6 +17,7 @@ here).
 
 ## 2026-11-06
 
+- **Orders tab on the supplier page.** `/suppliers/:id?tab=orders` lists every order placed with the company's locations, after Availability requests, using the job page's order cards (expand, edit, status). `GET /api/orders?supplier=` now accepts a comma-separated list of ids.
 - **App domain moved to `plantsupply.app`.** The Rosie, Daisy and Nova artifacts plugins now publish links under `https://plantsupply.app/a/<agent>`; docs, the nginx upload-limit test fixture and Lily's saved preview links use the new host. Deploy `config`, `app/.env.local` and nginx were already switched to the new domain.
 
 ## 2026-11-05
