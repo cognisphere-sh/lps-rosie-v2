@@ -30,6 +30,69 @@ export function requestFilterActiveCount(chips: Chip[], statusBaseline: string[]
   }, 0)
 }
 
+const QUICK_STATUSES = [
+  { label: 'Quote', text: 'Quote' },
+  { label: 'Availability', text: 'Avail' },
+  { label: 'Committed', text: 'Committed' },
+  { label: 'Won', text: 'Won' },
+] as const
+
+/** Only effective hidden groups count; quick statuses are not secondary filters. */
+export function requestAdvancedFilterSummaries(chips: Chip[], mobile: boolean): string[] {
+  return chips.flatMap((chip) => {
+    if (chip.label === 'Status') return chip.values.includes('Lost') ? ['Lost'] : []
+    if (chip.label === 'Item status') {
+      if (mobile || sameSet(chip.values, chip.options)) return []
+      return [`Item status: ${chip.values.length ? chip.values.join(', ') : 'none'}`]
+    }
+    return chip.values.length ? [`${chip.label}: ${chip.values.join(', ')}`] : []
+  })
+}
+
+function QuickStatuses({ chip }: { chip: Chip | undefined }) {
+  if (!chip) return null
+  return (
+    <div className="flex min-w-0 flex-col gap-1">
+      <div role="group" aria-label="Sales status" className="flex min-w-0 flex-wrap gap-1.5">
+        {QUICK_STATUSES.map(({ label, text }) => {
+          const picked = chip.values.includes(label)
+          return (
+            <button key={label} type="button" aria-label={label} aria-pressed={picked}
+              onClick={() => chip.onChange(picked ? chip.values.filter((value) => value !== label) : [...chip.values, label])}
+              className={cn('inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                picked ? 'border-primary bg-secondary text-primary' : 'border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground')}>
+              <span aria-hidden="true" className="inline-flex size-4 flex-none items-center justify-center rounded border border-current text-[12px]">{picked ? '✓' : ''}</span>
+              {text}
+            </button>
+          )
+        })}
+      </div>
+      {(!chip.values.length || chip.values.includes('Lost')) && (
+        <span className="px-1 text-[12px] text-muted-foreground">{chip.values.length ? 'Lost included · Advanced filters' : 'No statuses selected'}</span>
+      )}
+    </div>
+  )
+}
+
+function AdvancedSalesStatus({ chip }: { chip: Chip }) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className="mb-1 text-[13px] font-bold">Sales statuses</legend>
+      <p className="mb-1 text-[12px] text-muted-foreground">{chip.values.length ? `Selected: ${chip.values.join(', ')}` : 'No statuses selected'}</p>
+      <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 text-[13px] hover:bg-muted">
+        <input type="checkbox" checked={chip.values.includes('Lost')}
+          onChange={() => chip.onChange(chip.values.includes('Lost') ? chip.values.filter((value) => value !== 'Lost') : [...chip.values, 'Lost'])}
+          className="size-4 flex-none accent-[var(--primary)]" />
+        Lost
+      </label>
+      <div className="flex min-w-0 flex-wrap gap-x-2">
+        <button type="button" onClick={() => chip.onChange([...chip.options])} className="min-h-11 px-2 text-[12px] font-semibold text-muted-foreground underline">Select all five Sales statuses</button>
+        <button type="button" onClick={() => chip.onChange([])} className="min-h-11 px-2 text-[12px] font-semibold text-muted-foreground underline">Deselect all five Sales statuses</button>
+      </div>
+    </fieldset>
+  )
+}
+
 /** Neutral on SSR/hydration; only a resolved viewport may own interactive toolbar controls. */
 export function useResolvedRequestsMobile() {
   const [mobile, setMobile] = useState<boolean | null>(null)
@@ -130,22 +193,31 @@ export function RequestFilters({
   statusBaseline,
   onClear,
   onOpenChange,
+  salesStatusFilters = false,
+  mobile = true,
 }: {
   chips: Chip[]
   statusBaseline: string[]
   onClear: () => void
   onOpenChange?: (open: boolean) => void
+  salesStatusFilters?: boolean
+  mobile?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const [portalNode, setPortalNode] = useState<HTMLElement | null>(null)
-  const visibleChips = useMemo(() => mobileRequestFilterChips(chips), [chips])
+  const visibleChips = useMemo(() => {
+    const effective = mobile ? mobileRequestFilterChips(chips) : chips
+    return salesStatusFilters ? effective.filter((chip) => chip.label !== 'Status') : effective
+  }, [chips, mobile, salesStatusFilters])
+  const sales = salesStatusFilters ? chips.find((chip) => chip.label === 'Status') : undefined
+  const advancedSummaries = requestAdvancedFilterSummaries(chips, mobile)
   const trigger = useRef<HTMLButtonElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const surface = useRef<HTMLDivElement>(null)
   const restoreFrame = useRef<number | null>(null)
   const activeCount = useMemo(
-    () => requestFilterActiveCount(visibleChips, statusBaseline),
-    [visibleChips, statusBaseline],
+    () => salesStatusFilters ? advancedSummaries.length : requestFilterActiveCount(visibleChips, statusBaseline),
+    [salesStatusFilters, advancedSummaries.length, visibleChips, statusBaseline],
   )
 
   const dismiss = useCallback((restoreFocus = true) => {
@@ -234,7 +306,10 @@ export function RequestFilters({
     if (restoreFrame.current != null) cancelAnimationFrame(restoreFrame.current)
   }, [])
 
-  const accessibleName = activeCount ? `Filters, ${activeCount} active` : 'Filters'
+  const title = salesStatusFilters ? 'Advanced filters' : 'Filters'
+  const accessibleName = salesStatusFilters
+    ? `${title}${activeCount ? `, ${activeCount} active: ${advancedSummaries.join('; ')}` : ''}`
+    : activeCount ? `Filters, ${activeCount} active` : 'Filters'
   const controlsId = 'request-filter-surface'
 
   return (
@@ -242,7 +317,7 @@ export function RequestFilters({
       <button
         ref={trigger}
         type="button"
-        title="Filters"
+        title={accessibleName}
         aria-haspopup="dialog"
         aria-label={accessibleName}
         aria-expanded={open}
@@ -287,12 +362,12 @@ export function RequestFilters({
           >
             <div className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-popover pb-2">
               <h2 id="request-filter-title" className="text-[16px] font-bold text-foreground">
-                Filters
+                {title}
               </h2>
               <button
                 ref={closeButton}
                 type="button"
-                aria-label="Close filters"
+                aria-label={`Close ${title.toLowerCase()}`}
                 onClick={() => dismiss()}
                 className="flex size-11 cursor-pointer items-center justify-center rounded-lg border-none bg-transparent text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
@@ -300,6 +375,7 @@ export function RequestFilters({
               </button>
             </div>
             <div className="flex min-w-0 flex-col gap-4">
+              {sales && <AdvancedSalesStatus chip={sales} />}
               {visibleChips.map((chip) => <FilterGroup key={chip.label} chip={chip} />)}
             </div>
             <div className="mt-4 flex justify-end border-t border-border pt-3">
@@ -323,6 +399,7 @@ export function RequestFilters({
 export function RequestsToolbar({
   placeholder,
   shortPlaceholder = 'Search jobs…',
+  salesStatusFilters = false,
   query,
   onQuery,
   chips,
@@ -338,6 +415,8 @@ export function RequestsToolbar({
   placeholder: string
   /** The field's visible hint; `placeholder` stays its accessible name. */
   shortPlaceholder?: string
+  /** All jobs opts in; sibling Orders/Availability toolbars keep their own chips. */
+  salesStatusFilters?: boolean
   query: string
   onQuery: (value: string) => void
   chips: Chip[]
@@ -427,11 +506,14 @@ export function RequestsToolbar({
             statusBaseline={statusBaseline}
             onClear={onClear}
             onOpenChange={handleMobileFiltersOpenChange}
+            salesStatusFilters={salesStatusFilters}
           />
         </div>
+        {salesStatusFilters && <QuickStatuses chip={chips.find((chip) => chip.label === 'Status')} />}
         {summary && <div className="text-[11px] text-muted-foreground">{summary}</div>}
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           {controls}
+          {salesStatusFilters && hasFilters && <button type="button" onClick={onClear} className="min-h-11 px-2 text-[12px] font-semibold text-muted-foreground underline">Clear all</button>}
           {pagination && pagination.pageCount > 1 && <PageControls {...pagination} />}
         </div>
       </div>
@@ -449,12 +531,19 @@ export function RequestsToolbar({
         searchLabel={placeholder}
         query={query}
         onQuery={onQuery}
-        chips={chips}
+        chips={salesStatusFilters ? [] : chips}
         hasFilters={hasFilters}
         onClear={onClear}
         summary={summary}
         pagination={pagination}
-        controls={controls}
+        controls={salesStatusFilters ? <>
+          <QuickStatuses chip={chips.find((chip) => chip.label === 'Status')} />
+          <div className="flex flex-none items-center">
+            <RequestFilters key="desktop" chips={chips} statusBaseline={statusBaseline} onClear={onClear}
+              salesStatusFilters mobile={false} onOpenChange={handleMobileFiltersOpenChange} />
+          </div>
+          <div className="flex flex-none items-center [&>button]:min-h-11">{controls}</div>
+        </> : controls}
       />
     </div>
   )

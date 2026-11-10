@@ -708,6 +708,7 @@ export default function RequestsPage() {
       toolbar={(rightActions) => (<>
         <div className="bg-card px-3 pt-2.5 md:px-4"><JobsViewTabs selected="jobs" /></div>
         <RequestsToolbar
+          salesStatusFilters
           rightActions={rightActions}
           placeholder="Search plants, customers, JR-…"
           query={query}
