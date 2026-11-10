@@ -11,7 +11,7 @@ import { ARJobSchedules } from '@/components/workspace/ar-job-schedules'
 import { ARLineTable, ARStatusPill } from '@/components/workspace/availability'
 import {
   ChevronDown, ChevronLeft, ChevronRight, FileIcon, GlobeIcon, MailIcon,
-  MapPinIcon, PencilIcon, PhoneIcon, TrashIcon, UploadIcon,
+  MapPinIcon, PencilIcon, PhoneIcon, SuppliersIcon, TrashIcon, UploadIcon,
 } from '@/components/workspace/icons'
 import { OrderCard } from '@/components/workspace/orders'
 import { PartnerAccessPanel } from '@/components/workspace/partner-access'
@@ -1091,6 +1091,9 @@ export default function SupplierProfilePage() {
   // location row — so they are named after the company however the page was
   // opened.
   const companyName = profile?.company.name ?? String(values.name ?? 'this supplier')
+  // The partner's portal from Chris's side (Account → Supplier view): one per
+  // company, so a farm page opens its company's.
+  const supplierViewHref = values.is_lps_partner ? `/partner/${profile?.company.id ?? id}` : null
   const agentThreads = supplierAgentThreads(values)
 
   // Read from the location rows, not the search row's primary_contact_* values:
@@ -1297,6 +1300,18 @@ export default function SupplierProfilePage() {
                     <MailIcon size={15} />
                   </a>
                 )}
+                {supplierViewHref && (
+                  <a
+                    href={supplierViewHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Open Supplier view"
+                    title="Open Supplier view"
+                    className={MOBILE_QUICK_ACTION_CLASS}
+                  >
+                    <SuppliersIcon size={15} />
+                  </a>
+                )}
                 {values.website && (
                   <a
                     href={websiteHref(String(values.website))}
@@ -1361,6 +1376,11 @@ export default function SupplierProfilePage() {
                       <span>No coordinates</span>
                     )}
                   </Button>
+                  {supplierViewHref && (
+                    <Button variant="outline" size="sm" asChild className="w-full">
+                      <a href={supplierViewHref} target="_blank" rel="noreferrer">Supplier view</a>
+                    </Button>
+                  )}
                 </div>
               )}
             </div>

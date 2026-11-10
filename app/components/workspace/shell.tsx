@@ -239,7 +239,7 @@ export function AccountRailActions({
           {supplierOpen && (
             <div id={supplierId} className="ml-2 border-l border-lps-hair pl-1">
               <div className="border-b border-lps-hair px-2.5 pb-1.5 pt-1 text-[11px] text-muted-foreground">
-                See the portal as a supplier — a stand-in until supplier sign-in exists.
+                A partner’s portal from your side — chat messages go to the supplier as LPS.
               </div>
               {supplierList(
                 'flex min-h-11 w-full items-center rounded-lg px-2.5 text-[13px] font-semibold text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary',

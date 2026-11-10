@@ -13,7 +13,7 @@ import { PartnerRequestCardLayout } from './partner-request-card-layout'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Bell, Leaf, MessagesSquare, X } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   Composer, SizePill, Transcript, useComposer,
@@ -66,6 +66,10 @@ const CHAT_ACCEPT =
 const PARTNER_INTRO =
   'Anything at all — availability, substitutes, timing or delivery. Your message goes straight to Chris.'
 
+/** The admin's Supplier view: the same conversation, from Chris's side. */
+const LPS_INTRO = (supplier: string) =>
+  `Your conversation with ${supplier}, as their portal shows it. What you send here goes to their portal as LPS — Rosie hears of it silently.`
+
 const PARTNER_SUGGESTIONS = [
   'I have an update on availability',
   'Can we change a delivery date?',
@@ -82,7 +86,7 @@ const PARTNER_SUGGESTIONS = [
  * same components the operator's agent panel draws (`chat-kit.tsx`), so both
  * chats gain a feature at once.
  */
-export function usePartnerChat(supplierId: number) {
+export function usePartnerChat(supplierId: number, lps = false) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [unavailable, setUnavailable] = useState(false)
   const [error, setError] = useState('')
@@ -126,9 +130,9 @@ export function usePartnerChat(supplierId: number) {
       if (first) setHasMore(body.hasMore)
       setError('')
     } catch {
-      setError('Can’t reach Chris right now.')
+      setError(lps ? 'Can’t reach the chat right now.' : 'Can’t reach Chris right now.')
     }
-  }, [supplierId])
+  }, [supplierId, lps])
 
   const loadMore = useCallback(async () => {
     if (!oldest.current) return
@@ -167,7 +171,9 @@ export function usePartnerChat(supplierId: number) {
     async (text: string, files: ChatFile[]) => {
       // Optimistic: the poll picks up the canonical row, but the supplier
       // should see their own message land now rather than seconds later.
-      const optimistic: ChatMessage = { id: -Date.now(), at: Date.now(), role: 'user', text, files }
+      const optimistic: ChatMessage = {
+        id: -Date.now(), at: Date.now(), role: 'user', text, files, ...(lps ? { senderKind: 'lps' as const } : {}),
+      }
       setMessages((prev) => [...prev, optimistic])
       try {
         const res = await fetch(`/api/partner/${supplierId}/chat`, {
@@ -191,7 +197,7 @@ export function usePartnerChat(supplierId: number) {
         return false
       }
     },
-    [supplierId, poll],
+    [supplierId, poll, lps],
   )
 
   return { messages, unavailable, error, hasMore, loadingMore, send, loadMore, refresh: poll }
@@ -204,9 +210,8 @@ const REF_KIND = { order: 'Order', ar: 'AR', job: 'Job' } as const
  * on the right; everything from LPS — Chris or Rosie alike — on the left as
  * Chris, with the job each message is about (2026-10-19).
  */
-function partnerIdentity(m: ChatMessage): MessageIdentity {
-  const mine = m.senderKind ? m.senderKind === 'supplier' : m.role === 'user'
-  const tag = m.ref && (
+function partnerRefTag(m: ChatMessage) {
+  return m.ref && (
     <span>
       Ref {REF_KIND[m.ref.kind]}:{' '}
       {m.ref.href
@@ -214,21 +219,47 @@ function partnerIdentity(m: ChatMessage): MessageIdentity {
         : <span className="font-semibold text-foreground">{m.ref.name}</span>}
     </span>
   )
+}
+
+function partnerIdentity(m: ChatMessage): MessageIdentity {
+  const mine = m.senderKind ? m.senderKind === 'supplier' : m.role === 'user'
+  const tag = partnerRefTag(m)
   return mine
     ? { mine, name: m.senderName?.replace(/\s*\(portal\)$/, '') || 'You', tag }
     : { mine, name: 'Chris', avatar: <Leaf className="size-4 text-accent-foreground" aria-hidden="true" />, tag }
+}
+
+/**
+ * The mirror image, for the admin's Supplier view: LPS — Chris, the team and
+ * Rosie — on the right, the supplier on the left, with the same job refs.
+ */
+function lpsIdentity(supplierName: string) {
+  return (m: ChatMessage): MessageIdentity => {
+    const tag = partnerRefTag(m)
+    if (m.senderKind === 'supplier') {
+      return { mine: false, name: m.senderName?.replace(/\s*\(portal\)$/, '') || supplierName, tag }
+    }
+    return { mine: true, name: m.role === 'agent' ? 'Rosie' : m.senderName || 'You', tag }
+  }
 }
 
 function PartnerChat({
   supplierId,
   mobile = false,
   wallpaper,
+  lps = false,
+  supplierName,
 }: {
   supplierId: number
   mobile?: boolean
   wallpaper: ChatWallpaperId
+  /** The admin's Supplier view: Chris's side, sending to the supplier. */
+  lps?: boolean
+  supplierName: string | null
 }) {
-  const chat = usePartnerChat(supplierId)
+  const chat = usePartnerChat(supplierId, lps)
+  const supplierLabel = supplierName ?? 'this supplier'
+  const identify = useMemo(() => (lps ? lpsIdentity(supplierLabel) : partnerIdentity), [lps, supplierLabel])
   const [draft, setDraft] = useState('')
 
   const uploadOne = useCallback(
@@ -277,7 +308,7 @@ function PartnerChat({
 
   return (
     <>
-      <Transcript onQuestionnaireSubmit={(text) => chat.send(text, [])}
+      <Transcript onQuestionnaireSubmit={lps ? undefined : (text) => chat.send(text, [])}
         messages={chat.messages}
         // No "working" indicator for suppliers: a message is first routed to
         // the job it belongs to, and that job's work is LPS's, not theirs.
@@ -291,18 +322,18 @@ function PartnerChat({
             <span className="mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-accent">
               <Leaf className="size-6 text-accent-foreground" />
             </span>
-            {PARTNER_INTRO}
+            {lps ? LPS_INTRO(supplierLabel) : PARTNER_INTRO}
           </>
         }
         pendingLabel="Chris is working…"
-        suggestions={PARTNER_SUGGESTIONS}
+        suggestions={lps ? undefined : PARTNER_SUGGESTIONS}
         onSuggest={setDraft}
         onRefresh={chat.refresh}
         onLoadMore={chat.loadMore}
         mobile={mobile}
         wallpaper={wallpaper}
         displayText={redactPartnerRequestRefs}
-        identify={partnerIdentity}
+        identify={identify}
       />
       <Composer
         composer={composer}
@@ -311,7 +342,7 @@ function PartnerChat({
         setDraft={setDraft}
         // Short on purpose: the panel narrows to 280px, and Chrome wraps a
         // long placeholder onto a second line the one-row composer clips.
-        placeholder="Message Chris…"
+        placeholder={lps ? 'Message supplier…' : 'Message Chris…'}
         accept={CHAT_ACCEPT}
         big={mobile}
       />
@@ -567,6 +598,10 @@ export function PartnerFrame({
   const chatHydrated = useRef(false)
   const [chatAppearance, setChatAppearance] = useState<ChatAppearance>(DEFAULT_CHAT_APPEARANCE)
   const [chatAlert, setChatAlert] = useState<{ at: number; text: string } | null>(null)
+  // An admin here is Chris in the Supplier view (the chat route says so): the
+  // chat is his side of it, talking to the supplier.
+  const [lpsView, setLpsView] = useState(false)
+  const chatWith = lpsView ? supplierName ?? 'supplier' : 'Chris'
   // The newest agent reply the peek poll below has seen, so it can tell a
   // fresh one from last time's. Null until the first tick, which only
   // records — the reply already on screen at load is not news.
@@ -610,8 +645,11 @@ export function PartnerFrame({
         const body = (await res.json()) as {
           messages: { id: number; at: number; role: string; text: string }[]
           readId: number
+          viewer?: 'lps' | 'supplier'
         }
         if (!alive) return
+        const lps = body.viewer === 'lps'
+        setLpsView(lps)
         const last = body.messages[body.messages.length - 1]
         if (last?.role === 'agent') {
           if (lastAgentId.current != null && last.id > lastAgentId.current) onAgentReplyRef.current?.()
@@ -619,8 +657,9 @@ export function PartnerFrame({
         } else if (lastAgentId.current == null) {
           lastAgentId.current = 0
         }
+        // The unread marker is the supplier's; it is not news to Chris.
         setChatAlert(
-          last && last.role === 'agent' && last.id > (body.readId ?? 0)
+          !lps && last && last.role === 'agent' && last.id > (body.readId ?? 0)
             ? { at: last.at, text: redactPartnerRequestRefs(last.text) }
             : null,
         )
@@ -709,10 +748,10 @@ export function PartnerFrame({
       </span>
       <span className="min-w-0 flex-1">
         <span className={cn('block truncate font-bold leading-tight text-foreground', floating ? 'text-[14px]' : 'text-[13px]')}>
-          Chris
+          {chatWith}
         </span>
         <span className="inline-flex items-center gap-1.5 text-[11px] leading-tight text-muted-foreground">
-          <span>Availability chat</span>
+          <span>{lpsView ? 'Supplier view · you are LPS' : 'Availability chat'}</span>
           <span className="text-lps-dim">·</span>
           <span className="size-1.5 rounded-full bg-[var(--lps-tone-green-dot)]" />
           <span>Online</span>
@@ -836,7 +875,7 @@ export function PartnerFrame({
             else openChatPanel()
             closeMoreMenu()
           }}
-          aria-label={chatAlert ? 'Chat with Chris — unread messages' : 'Chat with Chris'}
+          aria-label={chatAlert ? `Chat with ${chatWith} — unread messages` : `Chat with ${chatWith}`}
           aria-expanded={chatOpen}
           className={cn(
             'flex w-[52px] flex-none cursor-pointer flex-col items-center gap-1 rounded-[10px] border-none bg-transparent px-0.5 py-1.5 transition-colors duration-150 ease-lps hover:bg-muted',
@@ -864,7 +903,7 @@ export function PartnerFrame({
           }}
         >
           {chatHeader(true)}
-          <PartnerChat supplierId={supplierId} mobile wallpaper={chatWallpaperForAgent(chatAppearance, 'rosie')} />
+          <PartnerChat supplierId={supplierId} mobile wallpaper={chatWallpaperForAgent(chatAppearance, 'rosie')} lps={lpsView} supplierName={supplierName} />
         </div>
       )}
       // The chat with Chris, docked on the right in the admin
@@ -903,15 +942,15 @@ export function PartnerFrame({
             </button>
           </div>
 
-          <PartnerChat supplierId={supplierId} wallpaper={chatWallpaperForAgent(chatAppearance, 'rosie')} />
+          <PartnerChat supplierId={supplierId} wallpaper={chatWallpaperForAgent(chatAppearance, 'rosie')} lps={lpsView} supplierName={supplierName} />
         </aside>
       ) : (
         <div className="flex w-[46px] flex-none flex-col items-center border-l border-border bg-card py-3.5">
           <button
             type="button"
             onClick={openChatPanel}
-            aria-label={chatAlert ? 'Chat with Chris — unread messages' : 'Chat with Chris'}
-            title="Chat with Chris"
+            aria-label={chatAlert ? `Chat with ${chatWith} — unread messages` : `Chat with ${chatWith}`}
+            title={`Chat with ${chatWith}`}
             className="flex cursor-pointer flex-col items-center gap-2.5 border-none bg-transparent p-0 text-muted-foreground transition-colors duration-150 hover:text-foreground"
           >
             <span className="relative flex size-[26px] flex-none items-center justify-center rounded-full bg-accent">
@@ -921,7 +960,7 @@ export function PartnerFrame({
               )}
             </span>
             <span className="text-[11px] font-bold uppercase tracking-[.08em] [writing-mode:vertical-rl]">
-              Chris
+              {lpsView ? 'Supplier' : 'Chris'}
             </span>
           </button>
         </div>

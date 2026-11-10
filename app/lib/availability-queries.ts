@@ -198,17 +198,20 @@ async function summarize(records: ARRecord[]): Promise<ARSummary[]> {
   const jobs = await jobNames([...new Set([...linkedJobs.values()].flat())])
 
   // Counts over every request at once — a list of forty must not be forty queries.
-  const { data, error } = await supabase
+  // Paged: the All availability requests list can exceed the API row cap.
+  const data = await availabilityLinks<Pick<ARItemRecord, 'id' | 'availability_request_id' | 'status' | 'available_quantity' | 'unit_price' | 'note_from_supplier' | 'offered_candidate_id'>>(supabase
     .from('candidates')
     .select('id, availability_request_id, status, available_quantity, unit_price, note_from_supplier, offered_candidate_id')
     .in('availability_request_id', records.map((r) => r.id))
     .eq('is_active', true)
-  if (error) throw new Error(`candidates: ${error.message}`)
-  const counts = new Map<number, { items: number; answered: number }>()
-  for (const row of withoutSubstituteRows(withSubstituteAnswers((data ?? []) as Pick<ARItemRecord, 'id' | 'availability_request_id' | 'status' | 'available_quantity' | 'unit_price' | 'note_from_supplier' | 'offered_candidate_id'>[]))) {
-    const c = counts.get(row.availability_request_id) ?? { items: 0, answered: 0 }
+    .order('id'))
+  const counts = new Map<number, { items: number; answered: number; total: number | null }>()
+  for (const row of withoutSubstituteRows(withSubstituteAnswers(data))) {
+    const c = counts.get(row.availability_request_id) ?? { items: 0, answered: 0, total: null }
     c.items += 1
     if (row.status != null) c.answered += 1
+    // `arSubtotal` over these rows: only lines with both a quantity and a price count.
+    if (row.available_quantity != null && row.unit_price != null) c.total = (c.total ?? 0) + Number(row.available_quantity) * Number(row.unit_price)
     counts.set(row.availability_request_id, c)
   }
 
@@ -227,16 +230,18 @@ async function summarize(records: ARRecord[]): Promise<ARSummary[]> {
     createdAt: r.created_at,
     itemCount: counts.get(r.id)?.items ?? 0,
     answeredCount: counts.get(r.id)?.answered ?? 0,
+    subtotal: counts.get(r.id)?.total ?? null,
     noteForSupplier: r.note_for_supplier,
   }))
 }
 
-/** Availability requests for a set of supplier locations or one job, newest first. */
+/** Availability requests for a set of supplier locations, one job, or `all`, newest first. */
 export async function listAvailabilityRequests(scope: {
   supplierIds?: number[]
   jobRequestId?: number
+  all?: boolean
 }): Promise<ARSummary[]> {
-  if (!scope.supplierIds?.length && scope.jobRequestId == null) return []
+  if (!scope.all && !scope.supplierIds?.length && scope.jobRequestId == null) return []
   let q = supabase
     .from('availability_requests')
     .select(AR_COLUMNS)
@@ -246,7 +251,19 @@ export async function listAvailabilityRequests(scope: {
   if (scope.jobRequestId != null) q = q.eq('job_request_id', scope.jobRequestId)
   const { data, error } = await q
   if (error) throw new Error(`availability_requests: ${error.message}`)
-  return summarize((data ?? []) as ARRecord[])
+  const summaries = await summarize((data ?? []) as ARRecord[])
+  // Each job's date and pickup/delivery for the AR cards, and its status for the Job status filter.
+  const jobIds = [...new Set(summaries.flatMap((summary) => summary.jobRequestIds ?? []))]
+  const [schedules, statuses] = await Promise.all([
+    jobSchedules(jobIds, true),
+    jobIds.length ? availabilityLinks<{ id: number; status: string }>(supabase.from('job_requests').select('id, status').in('id', jobIds).order('id')) : Promise.resolve([]),
+  ])
+  const statusOf = new Map(statuses.map((job) => [job.id, job.status]))
+  return summaries.map((summary) => ({
+    ...summary,
+    jobStatus: summary.jobRequestId != null ? statusOf.get(summary.jobRequestId) ?? null : null,
+    jobSchedules: (summary.jobRequestIds ?? []).flatMap((id) => schedules.has(id) ? [schedules.get(id)!] : []),
+  }))
 }
 
 /**

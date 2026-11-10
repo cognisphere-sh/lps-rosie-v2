@@ -86,7 +86,7 @@ test('rendered desktop Account disclosure exposes state, actions, nesting and la
   assert.equal(agents.getAttribute('href'), '/agents')
 
   await user.click(within(popover).getByRole('button', { name: 'Supplier view' }))
-  assert.match(popover.textContent ?? '', /stand-in until supplier sign-in exists/)
+  assert.match(popover.textContent ?? '', /chat messages go to the supplier as LPS/)
   const partner = within(popover).getByRole('link', { name: 'Oak Hill' })
   assert.equal(partner.getAttribute('href'), '/partner/7')
   assert.equal(partner.getAttribute('target'), '_blank')

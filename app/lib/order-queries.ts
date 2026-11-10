@@ -90,7 +90,7 @@ export async function listOrders(scope: { jobRequestId?: number; supplierId?: nu
     return {
       recordName: order.record_name ?? null,
       ...(!scope.forSupplier || scope.includeSharing ? { publicToken: order.public_token ?? null } : {}),
-      ...(!scope.forSupplier ? { jobRequestId: order.job_request_id } : {}),
+      ...(!scope.forSupplier ? { jobRequestId: order.job_request_id, jobStatus: job?.status ?? null } : {}),
       jobNames: job?.name ? [job.name] : [],
       ...(scope.forSupplier ? { customerDetails: shareJob ? [{ jobName: shareJob.jobName, customer: shareJob.customer, address: shareJob.shippingAddress }] : [] } : {}),
       id: order.id, supplierId: order.supplier_id, supplierName: supplierNames.get(order.supplier_id) ?? `Supplier ${order.supplier_id}`,

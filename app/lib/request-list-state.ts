@@ -10,6 +10,9 @@ export const REQUEST_DATE_RANGES = [
   { label: 'Last 30 days', days: 30 },
 ] as const
 
+/** All jobs' default Status pick — all current stages; the All availability requests and All orders Job status chips share it. */
+export const DEFAULT_REQUEST_STATUSES = ['Availability', 'Committed']
+
 const valuesOf = (labels: string[], options: readonly RequestFilterOption[]) =>
   labels.map((label) => options.find((option) => option.label === label)?.value).filter(Boolean) as string[]
 

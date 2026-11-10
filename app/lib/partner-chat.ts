@@ -84,8 +84,11 @@ interface PluginMessage {
  * job's order with this company when one is placed, else its availability
  * request; a message not about a job carries none. Draft ARs are LPS-only, so
  * they never become a link.
+ *
+ * `lpsView`: the admin's Supplier view (Chris's side of the same transcript)
+ * keeps who on the team wrote each LPS message.
  */
-export async function partnerChatMessages(supplierId: number, messages: PluginMessage[]) {
+export async function partnerChatMessages(supplierId: number, messages: PluginMessage[], lpsView = false) {
   const jobs = [...new Set(messages.map((m) => m.jobRequestId).filter((id): id is number => Number.isSafeInteger(id)))]
   const refs = new Map<number, PartnerMessageRef>()
   if (jobs.length) {
@@ -116,7 +119,7 @@ export async function partnerChatMessages(supplierId: number, messages: PluginMe
     const ref = jobRequestId != null ? refs.get(jobRequestId) : undefined
     return {
       ...m,
-      ...(m.senderKind === 'supplier' && senderName ? { senderName } : {}),
+      ...((lpsView || m.senderKind === 'supplier') && senderName ? { senderName } : {}),
       ...(ref ? { ref } : {}),
     }
   })

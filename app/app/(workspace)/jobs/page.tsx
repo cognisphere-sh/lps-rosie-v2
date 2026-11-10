@@ -8,6 +8,7 @@ import { RefreshCw } from 'lucide-react'
 import { FocusedJobRecord } from '@/components/workspace/focused-job-record'
 import { focusConnectedJobNameTrigger } from '@/components/workspace/request-list-card'
 import { FocusedJobsRailLayout, FocusedJobsRailRow, FocusedJobsRailSearch } from '@/components/workspace/focused-jobs-rail'
+import { JobsViewTabs } from '@/components/workspace/jobs-view-tabs'
 import { JobsTopActions, Shell } from '@/components/workspace/shell'
 import { withAvailabilityRequestStatus } from '@/lib/availability'
 import { onAvailabilityRequestStatusChanged, openChat } from '@/lib/chat-bus'
@@ -419,7 +420,7 @@ function JobsWorkspace() {
         </>}
       >
         <main ref={workRef} tabIndex={-1} aria-label="Selected job" className="min-w-0 flex-1 overflow-y-auto bg-background outline-none">
-          {focusedDesktop && <div className="sticky top-0 z-10 flex h-11 items-center justify-end border-b border-border bg-card px-3"><JobsTopActions><div ref={setJobActionsTarget} className="contents" /></JobsTopActions></div>}
+          {focusedDesktop && <div className="sticky top-0 z-10 flex h-11 items-center justify-between gap-2 border-b border-border bg-card px-3"><JobsViewTabs selected="jobs" /><JobsTopActions><div ref={setJobActionsTarget} className="contents" /></JobsTopActions></div>}
           {/* The record's own frame, so a JR reference flying in from a list
               lands where it will stay (lib/view-transitions.ts). */}
           {membership === 'loading' && selection.kind === 'valid' && <div role="status" className="m-3 rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-sm">

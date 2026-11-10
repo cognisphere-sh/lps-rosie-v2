@@ -17,7 +17,9 @@ export async function GET(req: Request) {
     const jobId = Number(url.searchParams.get('job'))
     // `?supplier=1,2,3`: a supplier page covers every location of the company.
     const supplierIds = (url.searchParams.get('supplier') ?? '').split(',').map(Number).filter(positiveId)
-    if (!positiveId(jobId) && !supplierIds.length) return NextResponse.json({ error: 'job or supplier is required' }, { status: 400 })
+    // `?all=1`: the All orders list — every active order, unscoped.
+    const all = url.searchParams.get('all') === '1'
+    if (!all && !positiveId(jobId) && !supplierIds.length) return NextResponse.json({ error: 'job, supplier or all is required' }, { status: 400 })
     const [orders, lines, additionalDetails] = await Promise.all([
       listOrders({ jobRequestId: positiveId(jobId) ? jobId : undefined, supplierIds: supplierIds.length ? supplierIds : undefined }),
       positiveId(jobId) ? orderLineChoices(jobId) : Promise.resolve([]),

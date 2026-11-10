@@ -102,6 +102,8 @@ export interface Order {
   id: number
   /** Admin only: the one job this order belongs to (0146). */
   jobRequestId?: number
+  /** Admin only: that job's `job_requests.status`, for the All orders Job status filter. */
+  jobStatus?: string | null
   supplierId: number
   supplierName: string
   status: OrderStatus

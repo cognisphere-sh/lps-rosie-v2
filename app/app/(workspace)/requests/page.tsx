@@ -9,6 +9,7 @@ import {
 } from '@/lib/chat-bus'
 import { patchRow } from '@/components/workspace/editable'
 import { DeleteRequestDialog, deleteRequestFromApi } from '@/components/workspace/request-delete'
+import { JobsViewTabs } from '@/components/workspace/jobs-view-tabs'
 import { RequestCard } from '@/components/workspace/request-list-card'
 import { Shell, useToast } from '@/components/workspace/shell'
 import { useOutsideClose } from '@/components/workspace/table-parts'
@@ -26,6 +27,7 @@ import {
   toneDot,
 } from '@/lib/job-requests'
 import {
+  DEFAULT_REQUEST_STATUSES,
   REQUEST_DATE_RANGES,
   buildRequestFilterQuery,
   buildRequestListUrl,
@@ -45,7 +47,7 @@ const EMPTY_FACETS: JobRequestFacets = { size: [], customer: [] }
 const REQUESTS_VISIT_STORE = 'lps.requests.visit.v1'
 
 /** All current stages. Clearing the filter includes legacy archived jobs. */
-const DEFAULT_STATUSES = ['Availability', 'Committed']
+const DEFAULT_STATUSES = DEFAULT_REQUEST_STATUSES
 const DEFAULT_ITEM_STATUSES = ITEM_STATUS_OPTIONS.map((option) => option.label)
 const sameSet = (a: string[], b: string[]) =>
   a.length === b.length && a.every((v) => b.includes(v))
@@ -703,7 +705,8 @@ export default function RequestsPage() {
       title="All jobs"
       hideHeaderOnMobile
       hideHeaderOnDesktop
-      toolbar={(rightActions) => (
+      toolbar={(rightActions) => (<>
+        <div className="bg-card px-3 pt-2.5 md:px-4"><JobsViewTabs selected="jobs" /></div>
         <RequestsToolbar
           rightActions={rightActions}
           placeholder="Search plants, customers, JR-…"
@@ -728,7 +731,7 @@ export default function RequestsPage() {
             </button>
           ) : undefined}
         />
-      )}
+      </>)}
     >
       {/* The Shell hands its children a fixed, overflow-hidden box, so this is
           the scroll container. Without `min-h-0 flex-1 overflow-auto` the cards

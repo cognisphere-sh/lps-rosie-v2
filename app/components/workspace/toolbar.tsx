@@ -24,6 +24,8 @@ export interface Chip {
    */
   single?: boolean
   selectAllActions?: boolean
+  /** The chip's default pick, when not "all": differing from it counts as a narrowed filter. */
+  baseline?: string[]
 }
 
 function ChipMenu({ chip }: { chip: Chip }) {

@@ -15,6 +15,12 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-11-10
+
+- **Closed two ARs left open on ordered jobs.** AR-108 (JR-146, order O-71) and AR-109 (JR-147, order O-70), both APS, were still Submitted because their orders predate or overlap 0156, which had no backfill. They were set to Closed with their public links revoked, as `create_order` does. No code change, and no open AR now remains for a job and supplier with an active order.
+- **All availability requests and All orders views.** `/requests` (All jobs) and the desktop `/jobs` top bar gain a **Jobs · Availability requests · Orders** tab nav (`JobsViewTabs`). The two new pages, `/requests/availability` and `/requests/orders`, list every AR and every active order across jobs and suppliers, as AR cards (the portal's request card: status, job, EDD, pickup/delivery, items, subtotal) and order cards, filtered like All jobs — **Job status** (with All jobs' default, Availability + Committed), **Status, Supplier, Pickup/Delivery, Created** chips plus search, in the same toolbar and phone Filters sheet; an AR card opens the AR drawer and an order card is editable as on the supplier page. `GET /api/availability-requests` and `GET /api/orders` accept `all=1`, and AR summaries now carry job schedules and a subtotal, and page their answer counts so a long list is not cut at the row cap.
+- **Supplier view is Chris's side of the portal.** An admin opening `/partner/:id` (Account → Supplier view) now gets the portal with its chat mirrored: LPS on the right, the supplier on the left, and messages go to the supplier's portal as LPS (rosie's `api/send`, like a supplier tab in the agent panel) instead of posting as the supplier. The admin's polls no longer mark the supplier's messages read. A partner's supplier page card gains a **Supplier view** link.
+
 ## 2026-11-06
 
 - **Orders tab on the supplier page.** `/suppliers/:id?tab=orders` lists every order placed with the company's locations, after Availability requests, using the job page's order cards (expand, edit, status). `GET /api/orders?supplier=` now accepts a comma-separated list of ids.

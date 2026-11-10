@@ -10,23 +10,25 @@ const idsOf = (raw: string | null): number[] =>
     .filter((n) => Number.isInteger(n))
 
 /**
- * The availability requests of a supplier (all its locations at once) or of
- * one job request — the two lists the admin app draws.
+ * The availability requests of a supplier (all its locations at once), of
+ * one job request, or `?all=1` for the All availability requests list.
  */
 export async function GET(req: Request) {
   const url = new URL(req.url)
   const supplierIds = idsOf(url.searchParams.get('supplier'))
   const jobRaw = url.searchParams.get('job')
   const jobRequestId = jobRaw ? Number.parseInt(jobRaw, 10) : null
+  const all = url.searchParams.get('all') === '1'
 
-  if (!supplierIds.length && !Number.isInteger(jobRequestId)) {
-    return NextResponse.json({ error: 'supplier or job is required' }, { status: 400 })
+  if (!all && !supplierIds.length && !Number.isInteger(jobRequestId)) {
+    return NextResponse.json({ error: 'supplier, job or all is required' }, { status: 400 })
   }
 
   try {
     const requests = await listAvailabilityRequests({
       supplierIds: supplierIds.length ? supplierIds : undefined,
       jobRequestId: Number.isInteger(jobRequestId) ? (jobRequestId as number) : undefined,
+      all,
     })
     return NextResponse.json({ requests })
   } catch (e) {

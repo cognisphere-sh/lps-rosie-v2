@@ -208,6 +208,12 @@ export interface ARSummary {
   createdAt: string
   itemCount: number
   answeredCount: number
+  /** `arSubtotal` of its lines; null = no line has both quantity and price. */
+  subtotal?: number | null
+  /** One schedule per linked job (lists and the whole request). */
+  jobSchedules?: ARJobSchedule[]
+  /** Admin lists only: `job_requests.status` of its job; null once the job is deleted. */
+  jobStatus?: string | null
   /** Shared request-wide sourcing requirements and actual supplier responses. */
   noteForSupplier: string | null
 }

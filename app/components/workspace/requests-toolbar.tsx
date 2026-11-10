@@ -24,9 +24,8 @@ export const mobileRequestFilterChips = (chips: Chip[]): Chip[] =>
 
 export function requestFilterActiveCount(chips: Chip[], statusBaseline: string[]) {
   return chips.reduce((count, chip) => {
-    const active = chip.label === 'Status'
-      ? !sameSet(chip.values, statusBaseline)
-      : chip.values.length > 0
+    const baseline = chip.baseline ?? (chip.label === 'Status' ? statusBaseline : null)
+    const active = baseline ? !sameSet(chip.values, baseline) : chip.values.length > 0
     return count + Number(active)
   }, 0)
 }
@@ -323,6 +322,7 @@ export function RequestFilters({
 /** Exactly one resolved branch owns controls; unresolved hydration stays neutral. */
 export function RequestsToolbar({
   placeholder,
+  shortPlaceholder = 'Search jobs…',
   query,
   onQuery,
   chips,
@@ -336,6 +336,8 @@ export function RequestsToolbar({
   resolvedMobile,
 }: {
   placeholder: string
+  /** The field's visible hint; `placeholder` stays its accessible name. */
+  shortPlaceholder?: string
   query: string
   onQuery: (value: string) => void
   chips: Chip[]
@@ -415,7 +417,7 @@ export function RequestsToolbar({
             <Input
               value={query}
               onChange={(event) => onQuery(event.target.value)}
-              placeholder="Search jobs…"
+              placeholder={shortPlaceholder}
               aria-label={placeholder}
               className="h-11"
             />
@@ -443,7 +445,7 @@ export function RequestsToolbar({
         rightActions={rightActions}
         // The full hint is the field's name; the narrow desktop field shows
         // the same short form mobile does instead of clipping it.
-        placeholder="Search jobs…"
+        placeholder={shortPlaceholder}
         searchLabel={placeholder}
         query={query}
         onQuery={onQuery}
