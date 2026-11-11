@@ -1,9 +1,9 @@
 ---
 name: visual-ui-release-qa
-description: Visual check before deploying a UI change — preview the committed primary checkout, screenshot affected states at 320/390/480/1440 in a real browser, and have one fresh task thread review the PNGs against Chris's reference and record PASS/FAIL. Covers the primary dev preview, login/capture helpers, browser-only synthetic states, the review template and what blocks a deploy. Use for any app change that can affect what is rendered; skip for non-UI changes. (v2.1.0)
+description: Visual check before deploying a UI change — preview the committed primary checkout, screenshot affected states at 320/390/480/1440 in a real browser, and have one fresh task thread review the PNGs against Chris's reference and record PASS/FAIL. Covers the primary dev preview, login/capture helpers, browser-only synthetic states, the review template, deployment blockers, and CLI/geometry/theme/input evidence troubleshooting. Use for any app change that can affect what is rendered; skip for non-UI changes. (v2.1.1)
 metadata:
   author: nova
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Visual UI release QA
@@ -89,3 +89,50 @@ or tests.
   the same reviewer thread. Escalate to the human after a second FAIL.
 - A preview that won't build or start is a FAIL. Fix the build; don't skip
   the check.
+
+## Troubleshooting and evidence fidelity
+
+These are capture clarifications, not extra gates, mandatory matrices, or
+permission for a different preview/auth mode. The four-width, one-reviewer
+workflow above is unchanged.
+
+- **CLI lookup and error payloads:** use native CSS, supported semantic
+  locators or current snapshot `@refs` as documented by the CLI actually running. Do not assume a
+  Playwright-style extension is accepted by that CLI: in one All jobs capture,
+  `:has-text(...)` returned "Element not found" despite an existing button.
+  That observation is not a universal selector/version claim. Preserve full
+  stdout/stderr/JSON on failure, with the selector and safe synthetic target
+  context; a wrapper's exception/exit code alone may omit the actual error.
+  Do not log credentials, cookies, environment dumps or private business data.
+  A default visible-selector wait is not readiness proof for a hidden
+  diagnostic output; use an appropriate documented wait or a visible anchor.
+- **Native action versus readiness:** settle animations/geometry and scope to
+  the visible surface. Check that the actual target is unobscured before a
+  native pointer action, and check the real selection/query/postcondition
+  afterward; a CLI `success:true` click is not an application-state change.
+  Legitimate user-equivalent scrolling can expose an offscreen pointer target.
+  Separately exercise keyboard focus without manual scrolling to rescue it:
+  an obscured focused control is a UI defect, not something to hide with a
+  fixture scroll or forced click/state assignment. One capture's pointer hit
+  trace identified a sticky header instead of its intended button; the
+  independent keyboard-only check established which correction belonged in UI.
+- **Rendering context:** an isolated actual-component fixture is evidence only
+  when already owner-authorized and adequate for the changed surface; this
+  addendum grants no auth/backend/business-flow permission or replacement
+  release procedure. Use the actual component, genuine current CSS/fonts and
+  source-coupled ancestor styles, not fake app environment values or Next
+  component replacements. Descendant Frame accent mixes and a body portal's
+  root tokens can differ. Measure the actual inherited/composited colours,
+  rather than passing root-token estimates as full-context contrast. Desktop
+  media viewport is not necessarily available content width: model the
+  relevant current frame-column deductions/offsets without switching a narrow
+  desktop host to a mobile viewport. Bound coverage to the task; do not turn
+  these examples into fixed column sizes or a new all-theme/layout gate.
+- **Hover capability:** a native `:hover` match alone does not prove that
+  `@media (hover: hover)` styles are active. Record actual media/pointer
+  capabilities and computed colours for the affected states. Ordinary existing
+  browser input emulation may exercise a reachable hover rule without
+  certifying a named physical device; retain that limitation. For example,
+  primary-hover capability was enabled in one capture while `any-hover` and
+  fine-pointer capability remained false. Neither a requested device name nor
+  a selector match substitutes for observing the rule actually applied.

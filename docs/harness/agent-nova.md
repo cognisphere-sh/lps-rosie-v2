@@ -113,6 +113,10 @@ the four shared ones.
   PNGs against the reference and records PASS/FAIL under `files/visual-qa/`.
   A FAIL blocks `restart app`. The owned preview dev server and browser stop
   before deployment; the historical worktree preview helper is not used.
+  Troubleshooting notes cover current CLI selectors/full safe error payloads,
+  native target/postcondition versus keyboard-focus defects, faithful ancestor
+  colours/content width and observed hover capabilities. They do not authorize
+  alternate preview/auth modes or add release gates or mandatory matrices.
 - **app-video-tutorials** — creates or updates the app's narrated video
   tutorials (the partner onboarding series on `/partner-onboarding`) in the
   house style, using `video/partner-onboarding/`. Footage comes only from a

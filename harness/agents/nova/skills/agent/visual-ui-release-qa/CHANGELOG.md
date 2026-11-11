@@ -1,5 +1,10 @@
 # visual-ui-release-qa — changelog
 
+## 2.1.1
+
+- Clarify capture troubleshooting from observed CLI lookup/wait/error-payload, native hit-test/postcondition and keyboard-focus failures; distinguish readiness fixes from genuine UI defects.
+- Clarify evidence fidelity for already-authorized isolated components: actual ancestor versus root-portal colours, available desktop content width, genuine CSS/fonts and observed hover/input capabilities. No script changes, new preview/auth authorization, capture matrix or release gate; existing workflow unchanged.
+
 ## 2.1.0
 
 - Use the committed primary checkout's existing Next dev server for preview, matching Nova's no-worktrees rule. Remove temporary-worktree/offline-install preview commands from the current procedure; retain the old helper as unused history. Stop only the owned dev process before deployment.
