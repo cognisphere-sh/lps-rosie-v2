@@ -60,7 +60,7 @@ function QuickStatuses({ chip }: { chip: Chip | undefined }) {
             <button key={label} type="button" aria-label={label} aria-pressed={picked}
               onClick={() => chip.onChange(picked ? chip.values.filter((value) => value !== label) : [...chip.values, label])}
               className={cn('inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                picked ? 'border-primary bg-secondary text-primary' : 'border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground')}>
+                picked ? 'border-primary bg-secondary text-secondary-foreground' : 'border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground')}>
               <span aria-hidden="true" className="inline-flex size-4 flex-none items-center justify-center rounded border border-current text-[12px]">{picked ? '✓' : ''}</span>
               {text}
             </button>

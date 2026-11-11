@@ -184,6 +184,21 @@ test('opted-in breakpoint crossings never steal focus from the real whole-reques
   }
 })
 
+test('selected All jobs quick labels use paired secondary foreground, not low-contrast primary ink', () => {
+  const view = render(<Harness />)
+  for (const label of defaults) {
+    const button = view.getByRole('button', { name: label })
+    assert.equal(button.getAttribute('aria-pressed'), 'true')
+    assert.ok(button.classList.contains('bg-secondary'))
+    assert.ok(button.classList.contains('text-secondary-foreground'))
+    assert.equal(button.classList.contains('text-primary'), false)
+    assert.match(button.textContent!, /✓/)
+  }
+  const off = view.getByRole('button', { name: 'Quote' })
+  assert.ok(off.classList.contains('text-muted-foreground'))
+  assert.equal(off.getAttribute('aria-pressed'), 'false')
+})
+
 test('All jobs Advanced scrolls only choices, keeping header and reset outside the keyboard-focus scrollport', async () => {
   const user = userEvent.setup({ document })
   render(<Harness mobile saved={['Lost', 'Won']} />)
