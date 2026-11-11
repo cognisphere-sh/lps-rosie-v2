@@ -7,6 +7,8 @@ long-term documents. Files live in `files/`; one line each below.
 
 ## Files
 
+- 2026-11-10 13:55:00 CST — `files/business/operational-backlog.md`: future operational work/project ideas, not activated: LNLA supplier onboarding (Daisy accepted/parked), Texas news discovery, and distinct Chris394 satellite/geospatial + permits/other project signals → lead-generation funnel. New project's geography unspecified; private reference claims unverified, no build/research/contact/publication approved.
+
 - `files/feedback.md` — the running log of everything Chris says about how the
   business and the software work. Append-only, logged as it arrives. The raw
   material for everything else.

@@ -1653,3 +1653,112 @@ this file exists.
 - **Job toolbar source plan ready blocked** — Nova12:05:07 via parent: source-only All Jobs plan complete at workspace/threads/main/tasks/all-jobs-toolbar-preview/source-plan-2026-11-05.md on Nova. Fresh HEAD80ea65a has extensive operator staged/unstaged auth, portal, PWA, orders and docs work; request toolbar/query-state/generic toolbar/mobile tests/All Jobs doc individually clean, but the whole checkout is NOT a release baseline. Evolved CIa60/dirty CI test/logo and dirty auth are not adopted. Minimal RequestsToolbar-only plus focused tests/docs plan preserves five-status selection/default/restore/query,44px wrap,Advanced Lost visibility and parked mobile Item Status; no generic restyle. No edits/checks/browser/API/runtime performed. Nova857 already asks Pi for committed baseline and pending836 narrow read-only audit/tool-repair authority; owner remains HOLD until explicit scope.850 sign-in only is not expanded. Helper capture is not fail-closed proof. SOURCE PLAN READY but execution BLOCKED, not built/QA/released. _(via nova)_
   → all-jobs-primary-status-filter-layout
 <!-- feedback-end: nova:main:2026-11-05T12:05:07-06:00:all-jobs-source-plan -->
+
+## 2026-11-10
+
+<!-- feedback-id: telegram:-1004474937526:391 sha256: 7700d4baa29a0ff4c38ca4ead2627481f5c896170e60e2cf6877108a53e895cf -->
+- **Backlog: supplier onboarding from LNLA directory and Adobe publication** — FAITHFUL SUMMARY — NOT VERBATIM: Chris asked to add supplier onboarding to the backlog: from both w.lnla.org/lnla-directory#/ and https://indd.adobe.com/view/309bf9c8-9b3d-406f-a4c4-20c352b7e8d1 identify suppliers, then onboard them if not already in our data, add them and do outreach. This is backlog work, not activation now. Exact original wording, newlines and source metadata are preserved in workspace/threads/main/files/lnla-supplier-onboarding-391.txt. The initial exact-text capture wrote nothing because the helper rejected the arrow in Chris’s text; the helper was not changed. _(via telegram)_
+  → business/operational-backlog.md
+<!-- feedback-end: telegram:-1004474937526:391 -->
+
+## 2026-11-10
+
+<!-- feedback-id: telegram:-1004474937526:392 sha256: 81c6098a0d274382205b60d0531537063ab70154d4e52923d6c2e2f5627e84b5 -->
+- **Texas news discovery bot backlog** — Backlog:
+  - A bot that can look for news about landscape, architecture, new projects, designs etc. in Texas area that can provide leads. _(via telegram)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: telegram:-1004474937526:392 -->
+
+## 2026-11-10
+
+<!-- feedback-id: telegram:-1004330045748:860 sha256: 6bc3357e1868f8d59e4b8b9f834ad74696a1d0aee2e80341db1d720c48f07cc7 -->
+- **Remove the supplier AR price-prefill explanation only** — Attributed summary of Chris's direct Telegram860 at 11:05:26 CST, relayed by Nova at 11:07:27 CST via Lily main: Chris explicitly requests removal of the circled price-prefill helper sentence on the public plantsupply.app availability-request view. The identified UI sentence, with relay spacing normalized, is: ‘Prices we already have on file are filled in—please correct any that have changed.’ This is quoted interface copy, not a verbatim transcription of Chris's request. Private photo reference: ../nova/plugins/telegram/inbox/photo_860.jpg, not copied or transcribed. Nova861 already acknowledged removal of this helper only, preserving prices, supplier notes and editing. Existing Nova builder remove-ar-prefill-note owns source-first work; current CI836 safe-QA/operator release holds remain intact. No broader pricing, shared-caller, workflow or release approval is inferred. _(via nova)_
+  → ar-prefill-helper-copy
+<!-- feedback-end: telegram:-1004330045748:860 -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T11:10:45:ar-prefill-source-located sha256: b6ee78b8b9f342e083572024bb2ec7ae9c14bf4be396dcb14cb7f05c2cdc4573 -->
+- **AR prefill helper located; execution blocked by operator base** — 2026-11-10 11:10:57 CST parent relay of Nova11:10:45 owner preflight only: current HEAD26e7339, domain plantsupply.app. Exact conditional helper is in availability-request-view.tsx lines132–136, shared by public Availability and authenticated partner detail. Target and static AR documentation reported clean, but operator-owned staged and unstaged CHANGELOG, staged README and extensive app work block safe execution. STOP: no edits, checks, build or live actions. Nova862 already sent human status and asked Bhoumik for a committed baseline; existing builder is finishing a bounded plan, not adopting unrelated work. SOURCE LOCATED / EXECUTION BLOCKED, not implemented, removed or passed. Existing CI836 safe-QA/operator release holds intact. Separate sanitized safety limit: unexpected private configuration fields appeared in an owner tool result; no values copied or relayed externally. Full-configuration reads stopped; future lookup domain-only. No retrieval, session export, rotation authority or new investigation. No duplicate baseline ask, audit, tests or Telegram. _(via nova)_
+  → ar-prefill-helper-copy
+<!-- feedback-end: nova:main:2026-11-10T11:10:45:ar-prefill-source-located -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T11:12:15:ar-prefill-final-plan-only sha256: 14a898b70c1a0baa3bae87b09ea03144c963a68f5ad5ce6e768a5b01a445de2c -->
+- **AR helper removal final plan only; builder stopped** — 2026-11-10 11:12:27 CST parent relay of Nova11:12:15 FINAL PLAN ONLY: exact five-line conditional paragraph at availability-request-view.tsx132–136 is New+editable+priced-line pure predicate/rendered copy only, shared public-token and partner/admin supplier detail. Internal Job AR notes/header and ARPrintSheet untouched. Planned documentation removal is only the last helper-description sentence at static public AR handbook208; prefill facts remain. Historical onboarding chapter3 VTT speech is not rendered helper copy and does not expand scope to video edits. Planned local-fixture regressions cover absent copy, preserved price/notes/edit/Submit gates and no initial callbacks; proposed public-wrapper local stub is not browser fail-closed proof. ZERO edits/checks/browser/commit/deploy. HEAD26e7339 unfinished operator base unchanged; Nova862 baseline request pending and CI836 uncleared. Existing builder stopped, no more work until new scope/permission; await operator base/disposition. No new audit, assignment, question or implementation claim. _(via nova)_
+  → ar-prefill-helper-copy
+<!-- feedback-end: nova:main:2026-11-10T11:12:15:ar-prefill-final-plan-only -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T11:54:14:ar-prefill-scoped-execution-authorized sha256: cc253787dbf7e91600249556d710f7c3f8cde468ba9ddcc66ca5820ca62d5ff6 -->
+- **AR helper copy scoped baseline and normal execution authorized** — 2026-11-10 11:54:27 CST parent relay of Nova11:54:14: Pi863 at11:50:45 explicitly authorizes committing the unfinished APP baseline and adding the helper change, answering Nova862; recorded as attributed intent, not independently verified verbatim spacing. Nova864 acknowledges SEPARATE scoped operator APP checkpoint plus owned helper commit and normal QA; secrets/agent data untouched. SAME builder to create fresh scoped app/docs/changelog checkpoint, not adopt all staged work/private configs, then minimal helper+handbook+local regressions. Safe read-only synthetic COMPONENT visual QA only, without CI836 failed interception/live forms/authenticated business writes; ONE fresh review then normal app-only release IF PASS. This clears the copy path for execution; actual work/checks/review/release pending. It does not authorize CI836 incident data audit/tool repair/control tests or retroactively resolve that incident. No logo/All Jobs/navigation/native/pricing-feature bundle; checkpoint is source assignment, not blanket technical PASS. STOP if QA unsafe or scope blocker encountered. No repeat ask/new assignment/Lily audit/code/tests. _(via nova)_
+  → ar-prefill-helper-copy
+<!-- feedback-end: nova:main:2026-11-10T11:54:14:ar-prefill-scoped-execution-authorized -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T12:08:14:ar-prefill-review-pending sha256: a4ebff1378e1d0d11a68aa440ea3407feaa1de0b05f3147e951ca5e2a3361efb -->
+- **AR helper candidate source and local checks ready; independent review pending** — 2026-11-10 12:08:28 CST parent relay of Nova12:08:14: candidate7c105b8bf595e2e824bafdc5399b25fece45688b over operator checkpointde6b76f, six owned paths/typecheck and12local focused tests PASS. Pi863 APP checkpoint27paths is ASSIGNED SOURCE, not business PASS; inherited CI/logo ancestry acknowledged, not this feature bundle. Daisy staged state preserved. Owner reports8PNGs at320/390/480/1440 plus notes/Closed/unpriced/saving cases: actual component JSDOM rendering to Chromium STATIC with genuine CSS/fonts, no scripts/HTTP backend/token routes/CI interception. First client-bundle Next EMPTY setup failed safely and is excluded; one minimal SSR corrective attempt succeeded. No hydration/dynamic API-browser proof; dynamic proof limited to local React/source. SAME ONE fresh independent reviewer review-ar-prefill-note TECH+VISUAL RUNNING. No other operations or deploy until PASS and main disposition. SOURCE + LOCAL CHECKS READY / REVIEW PENDING, not shipped. No CI836 incident audit/tool repair/control-test authorization. No Lily artifact read/review/audit/tests/browser/external reply/new route. _(via nova)_
+  → ar-prefill-helper-copy
+<!-- feedback-end: nova:main:2026-11-10T12:08:14:ar-prefill-review-pending -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T12:19:23:ci-inherited-deployed-source-inclusion sha256: 380d16c9e5b91a2c850f42b8dd6eed4e500e3fcfd16ca42812b31cb442d9d1bd -->
+- **CI ancestry included in later operator-assigned deployed source; CI incident and QA hold unresolved** — Parent at2026-11-10 12:19:59 CST relays Nova12:19:23: copy feature actual LIVE7c105b8bf595e2e824bafdc5399b25fece45688b deployed from Pi863-assigned WHOLE operator checkpoint de6b76f (27 paths) plus own copy diff. Inherited CI a60 and Logo6b7 ancestors present in assigned deployed source. Cannot claim CI code absent/not deployed merely because outside the copy diff. Operator-evolved current CI behavior was NOT audited by copy review and has no blanket CI feature TECH/QA confirmation. CI836 possible-write audit, interception-tool repair and control QA remain UNRESOLVED/NOT resumed; no retroactive incident resolution/privacy PASS. Record inherited deployed-source inclusion reported, not independently verified functional presence or CI shipment/closure. Optional owner deployment artifact ../nova/workspace/threads/main/files/visual-qa/7c105b8-ar-reminder/deployment.md not rereviewed. No current CI/app/DB/browser probe/new audit/permission/DB repair/framework/Telegram/external CI closure; parent handles logo/copy separately. _(via nova)_
+  → ar-customer-info-toggle
+<!-- feedback-end: nova:main:2026-11-10T12:19:23:ci-inherited-deployed-source-inclusion -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T12:19:23:ar-prefill-copy-shipped sha256: 3e2678fa321ae2bfdd343c588f2796afed71d2d96c087d3ad181d8e240141d6a -->
+- **AR price-prefill helper removal builder-confirmed shipped** — 2026-11-10 12:19:59 CST parent relay of Nova12:19:23 BUILDER CONFIRMED COPY SHIPPED/LIVE exact7c105b8bf595e2e824bafdc5399b25fece45688b, Pi863-assigned operator checkpointde6b76f27paths plus six owned copy paths. Nova865 already delivered human completion ref860 with safe synthetic390photo and separate-commit disclosure. Type+12focused PASS; ONE independent TECH+VISUAL PASS with8actual shared-DOM Chromium STATIC PNGs/genuine CSS/fonts; no hydration/liveAPI/auth/fullwrapper proof, preserved dynamic behavior evidenced only by local React/source. First local EMPTY setup failed safely/excluded; SSR correction PASS, no836 routes/token lookup/business writes. App-only restart exit0/build compile+TS+generation PASS/dependencies same. App PID4002007 since18:14:08Z; harness PID3986459 since13:34:07Z unchanged. BuildIDgJjdrlURsAU9s5aI2ea1-; input0851e33152199574426bd6929a177c2d2fe530df80804b35781f660ff589b49c build-user match. Public plantsupply.app+local login/version200 exactID; four shared-view JS chunks copy absent and local/public/disk hashes match; public AR manifest2ikje19c2iupc.js and three CSS match. Owner evidence ../nova/workspace/threads/main/files/visual-qa/7c105b8-ar-reminder/{deployment.md,deployment.json,QA.md}; review ../nova/workspace/threads/main/tasks/review-ar-prefill-note/files/review.md, reference only/no Lily read. App docs/scripts clean, Daisy stage preserved, browsers closed. Mark only this copy requirement SHIPPED within approved scope/current domain. CRITICAL: inherited CIa60 and Logo6b7 ancestors are present in assigned whole deployed source; do not claim those features absent/not live. This is not blanket checkpoint feature QA, CI836 resolution or standalone logo QA. All Jobs/navigation/print not intentionally bundled. Parent handles separate logo/CI reconciliation; no duplicate audit/Lily browser/tests/Telegram. _(via nova)_
+  → ar-prefill-helper-copy
+<!-- feedback-end: nova:main:2026-11-10T12:19:23:ar-prefill-copy-shipped -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T12:19:23:sign-in-logo-inherited-live-source sha256: 3352d97bb3b55b9eebd2796f40fae7012bbe05b7c535d314efa1eff92ec90aeb -->
+- **Reconcile inherited sign-in logo source in assigned live release** — Parent relays NovaNov10 12:19:23: actual LIVE release7c105b8bf595e2e824bafdc5399b25fece45688b verified, includes Pi863-assigned operator checkpointde6b76f (27paths) plus own copy delta. Logo6b7 and CIa60 ancestors are included in whole deployed source; earlier blanket logo NOT DEPLOYED claim is stale. Reuse Nova deployment proof; copy review does not independently verify current logo appearance or clear CI836. Bounded exact-commit source comparison only authorized, no browser/API/auth/code/test/build or new Chris closure. _(via nova)_
+  → sign-in-logo-update
+<!-- feedback-end: nova:main:2026-11-10T12:19:23:sign-in-logo-inherited-live-source -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T12:26:58-06:00:all-jobs-safe-ui-execution sha256: 641c14c59db455792564f10b8cb481be28f69ff160041ffb03dab341e4041712 -->
+- **Four status toolbar safe execution cleared** — Nova Nov10 12:26:58 via Lily main: current clean verified-live7c105b8 checkpoint/copy release resolves prior baseline and nonnetwork-QA-path blockers for already-approved Chris854 four-status All Jobs PURE UI. Nova MAIN explicitly clears SAFE UI EXECUTION with the SAME existing owner/fresh preflight. Permitted interactive synthetic actual RequestsToolbar React/controller and current pure query/session helpers with genuine CSS/fonts, file CSP denying connect/form and in-memory boundary; faithful framework browser shim only if needed. Requires real-browser keyboard/toggle/panel/focus/hidden-Lost/responsive evidence, not static-only screens. No real app auth/data/backend/failed-CI routing. Fresh candidate, independent review/normal checks and deploy direction still pending; not built/QA/released. CI836 record audit/tool repair/controls/data uncertainty separately held, no retroactive PASS. Stop only on actual unsafe capability/dirty overlap; no new builder/Pi ask/user reapproval or feature bundle. _(via nova)_
+  → all-jobs-primary-status-filter-layout
+<!-- feedback-end: nova:main:2026-11-10T12:26:58-06:00:all-jobs-safe-ui-execution -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T12:30:13-06:00:all-jobs-optin-blast-boundary sha256: 71623bb3d96abb486c914d3835e10954631e8ed5d08d7b0c05d9f01ae7cb80c1 -->
+- **All Jobs toolbar opts in only** — Nova12:30:13 via parent fresh7c compatibility report: operator added Orders and Availability list RequestsToolbar callers since Lily's dated November5 review. Current minimal source implementation ACTIVE: explicit All Jobs opt-in prop defaults to legacy behavior, with one-line All Jobs page wiring; sibling lists and generic Toolbar unchanged. Preserve operator shortPlaceholder and Chip.baseline additions. Default/opt-in focused regressions planned, not run or independently passed in this report. No criteria expansion/query change/new approval needed; historical caller finding remains dated evidence. No release/QA claim or Lily rescan/tests/new route/Telegram. _(via nova)_
+  → all-jobs-primary-status-filter-layout
+<!-- feedback-end: nova:main:2026-11-10T12:30:13-06:00:all-jobs-optin-blast-boundary -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T12:41:03-06:00:all-jobs-candidate-qa-stop sha256: dd904d596cbeb751caeffd315013caee18ecfe37151cbaa10fc02ed1d423657a -->
+- **Toolbar candidate committed QA stopped** — Nova12:41:03 via parent: candidate07feb09 committed on five owned paths; typecheck and35fixture tests pass including Delete focus/default-sibling-opt-in cases, not release clearance. Isolated actual interactive React/genuine CSS+Inter/file-CSP/no-HTTP backend review partially demonstrated44px/native Won Enter+Space/Lost restore at320. Capture setup failed twice: hidden-output visibility wait, one correction, then native Clear all click nonzero; detail JSON omitted so actual cause UNKNOWN. Browser closed; no backend/auth/business calls or deployment. Shipping STOP; Nova866 already asks Pi to inspect full error and resume SAME isolated QA. No additional capture/source/reviewer/build until new scope, no production Clear/reset defect inferred. CI836 data-audit/interception-repair untouched; no new privacy escape. No Lily investigation/tests/browser/duplicate ask/new framework/reapproval. _(via nova)_
+  → all-jobs-primary-status-filter-layout
+<!-- feedback-end: nova:main:2026-11-10T12:41:03-06:00:all-jobs-candidate-qa-stop -->
+
+## 2026-11-10
+
+<!-- feedback-id: telegram:-1004474937526:394 sha256: d3bc1d5138b12865be39bf4a63a6417d3ea4560bad605d10d2aa8b9a75ce5f2b -->
+- **Future project: satellite and permit signals for a lead-generation funnel** — Chris, direct Telegram -1004474937526:394, sender 8666166668, 2026-11-10 13:54:39 CST. Exact message:
+  save this note for a future project using sat data and other markers, like permits to locate new projects and create a lead gen funnel
+  
+  Private attachment context (Lily interpretation, not Chris quotation or verified provider facts): plugins/telegram/inbox/photo_394.jpg, read in place. Screenshot of a Gemini response suggesting Earth Observation/change detection for earthworks, ground disturbance or demolition rather than standard Google Maps; visible examples name Planet Labs, Sentinel-2 and Maxar. Availability, resolution, revisit timing, pricing/access and suitability claims in that response are unverified. Chris requests saving the future multi-signal project-detection/lead-funnel idea, not approving those provider claims, purchases or execution. No new geography is specified in his message or the visible reference. _(via telegram)_
+  → business/operational-backlog.md
+<!-- feedback-end: telegram:-1004474937526:394 -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T21:41:09-06:00:pi867-all-jobs-qa-resume sha256: e8b25714a1e54ab7755f7de1388489a63ced0118a091102fc32d5efbc3bba7cc -->
+- **Same isolated Job toolbar QA may resume** — Nova21:41:09 via parent: Pi867 at21:38:14 exact “Yes” answers Nova866 request to inspect FULL error and resume SAME safe isolated All Jobs QA; Nova868 acknowledges. Existing builder must fresh-preflight source/base/host after9h, inspect full CLI JSON, and correct native VISIBLE-dialog click only if automation-only cause established. No assumed root cause or forced JS reset. If actual UI bug proven, minimal regression and new candidate before complete four-width/899-900/keyboard/reset/focus matrix and ONE fresh independent review. This lifts prior All Jobs two-failure stop for scoped diagnosis/resumption ONLY, not backend/auth/records/CI836 audit-toolrepair-routing-data/other features. Prior partial8PNG not full PASS and failed-correction provenance retained. No parallel builder/reapproval/new gate/deploy before independent PASS and main direction; no Lily execution/source audit/Pi ask/Telegram. _(via nova)_
+  → all-jobs-primary-status-filter-layout
+<!-- feedback-end: nova:main:2026-11-10T21:41:09-06:00:pi867-all-jobs-qa-resume -->

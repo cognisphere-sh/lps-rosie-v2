@@ -1,9 +1,9 @@
 # Put four routine Job-status buttons above Advanced filters
 
-- Status: routed · SOURCE PLAN READY, execution BLOCKED; operator baseline/836 authority pending, not built/QA/released
+- Status: routed · Pi867 scoped full-error diagnosis/SAME isolated QA resumption authorized; fresh preflight pending, no full PASS/release
 - Route: nova (existing owner only)
 - Raised: 2026-10-22 by Chris (Nova relay, Telegram809/photo809)
-- Updated: 2026-11-05
+- Updated: 2026-11-10
 - Superseding authority: Chris Telegram854; placement reference855; Nova delivered acknowledgement856
 - Related: `all-jobs-compact-filter-selectors`, `mobile-all-jobs-toolbar` — older queue/history only; no old patch or delivery inference
 
@@ -50,7 +50,7 @@ Keep current Select all/Deselect all for the ENTIRE five-stage Sales selection r
 - Keep the existing debounced Search matching and query encoding, API behavior, server order/paging limits and page-one-on-effective-change behavior. No new browser URL state or search behavior.
 - Query/filter/page restoration remains tab-scoped `lps.requests.visit.v1`, with its current normalizer, explicit item-selection handling and saved-page validation. Preserve restored Won-only, Lost-only, mixed, all and none selections, including during 899/900 mode crossing. The screenshot’s Won-only state must remain Won-only when rendered in the new layout.
 - Existing global Clear resets Search/customer/dates and Sales to Availability+Committed; desktop resets Item Status to all seven, mobile does not erase parked desktop Item Status. No storage migration is implied.
-- Current RequestsToolbar is owned by All Jobs, with the shared generic Toolbar used elsewhere. Isolate the visual change to this request: do not alter global shared-toolbar callers or unrelated status pickers.
+- November5 source review found only All Jobs as the production RequestsToolbar caller; that dated finding is historical. Nova’s fresh November10 12:30:13 compatibility report finds operator-added Orders and Availability list callers. Use an explicit All Jobs opt-in (default legacy) with one-line All Jobs page wiring so the four-primary design does not affect sibling lists or generic Toolbar. Preserve operator `shortPlaceholder` and `Chip.baseline` additions; cover both default and opt-in branches with focused regressions.
 - Docs opening baseline matches current source; other historical comments/mobile-doc text about all-stage defaults or empty including Archived are stale, not authoritative for this UI.
 
 ## Acceptance criteria
@@ -64,13 +64,29 @@ Keep current Select all/Deselect all for the ENTIRE five-stage Sales selection r
 - Quick buttons, filter trigger and interactive choices have minimum44px targets, visible focus and adequate selected/unselected contrast; keyboard Enter/Space toggles independently. Advanced supports touch/keyboard opening, Escape/close/outside dismissal and return focus; reuse accessible sheet/popover patterns, not stacked modals or an Apply workflow.
 - Search, paging, New job/notification/navigation, Clear and existing utility actions remain logically available with unchanged meaning. No new Search-clear action is inferred from855. Expand all remains a desktop utility, not a filter.
 - Saved-session restore, current defaults/all/none/reset/query/storage/API behavior and 899/900 responsive switching remain unchanged apart from placement. Protect unrelated shared-toolbar surfaces.
-- Before execution the existing owner supplies fresh protected B0/current-source/operator compatibility evidence and explicitly clears actual execution holds. Before release, independent exact-candidate technical and rendered QA covers320/390/480+desktop, focus/contrast, hidden Lost and saved states. No source/mock-only pass is a shipped claim.
+- Nova cleared safe pure-UI execution on the current clean verified-live7c105b8 checkpoint; the existing owner still performs fresh source/operator preflight and stops on actual dirty overlap or unsafe capability. Independent exact-candidate review/normal checks and interactive real-browser evidence cover320/390/480+desktop, keyboard/toggles/panel/focus, hidden Lost and saved states. Static-only screens are insufficient. Deployment direction/evidence follows the actual candidate; clearance is not a built/QA/released claim.
+
+## Current scoped QA resumption (2026-11-10 21:41:22 CST)
+
+Pi867 at21:38:14 explicitly answers “Yes” to Nova866 full-error inspection/resumption request; Nova868 acknowledges. The SAME builder may diagnose/resume the SAME safe isolated All Jobs QA after fresh source/base/host preflight following the nine-hour gap. This supersedes the continued All Jobs two-failure stop for that path only, not backend/auth/real-record access, CI836 routing/data-audit/tool-repair or other features.
+
+Inspect the FULL CLI JSON before assigning cause. A native VISIBLE-dialog-click correction is allowed only if the cause is established as automation-only; no forced JavaScript reset or assumed root cause. If an actual UI bug is proved, minimally regress/fix it, create a NEW candidate, then complete the four-width and899/900 keyboard/reset/focus matrix and ONE fresh independent review. Prior partial8PNG are not full visual PASS; preserve failed-correction provenance. No duplicate builder/layout reapproval/new gate or deployment before independent PASS and main direction. Current action is scoped authorization/preflight, not proof diagnosis/QA/review completed.
+
+### Prior failed run (historical evidence, 2026-11-10 12:41:14 CST)
+
+Nova reports candidate `07feb09` committed on five owned paths with typecheck and35fixture tests passing (including Delete focus/default-sibling-opt-in). This is source/fixture evidence only, not release clearance. Isolated actual interactive React/genuineCSS+Inter/file-CSP/no-HTTP-backend evidence partially demonstrates44px/native Won Enter+Space/Lost restore at320; it is not the full responsive/visual acceptance matrix.
+
+Capture setup failed twice: hidden-output visibility wait, then after one correction a native Clear all click returned nonzero with detail JSON omitted. Actual cause UNKNOWN; no production Clear/reset defect is established. Browser closed, no backend/auth/business calls or deployment. The run triggered a SHIPPING STOP and Nova866 asked Pi for full-error inspection/SAME-QA resumption. Pi867 later grants that narrow scope as above; this does not retroactively pass the failed run or remove the independent release gate. No Lily error investigation/tests/browser/duplicate ask, framework or UI reapproval. CI836 data-audit/interception-repair remains separate and untouched; no new privacy escape is claimed.
 
 ## Authorization and delivery gates
 
 Chris854 explicitly approves this narrow UI direction; no repeat layout-approval question is needed. Route the full corrected scope to Nova MAIN’s SAME owner (reuse its existing All Jobs preview/implementation task if appropriate), never start parallel builders or apply a historical patch.
 
-This approval does NOT clear the CI836 two-failure incident, operator-baseline/runtime/safe-QA/release holds or authorize adopting unreviewed CI controls. Until Nova explicitly clears actual execution against fresh B0, work remains source-only planning/owner preflight, not an in-progress build or release. No logo/native Android/navigation385 fallback/AR-print/price UI/CI-control bundle, DB/schema/workflow or unrelated authority.
+2026-11-10 12:27:12 CST — Nova MAIN explicitly clears SAFE UI EXECUTION on the current clean verified-live7c105b8 checkpoint/copy release, resolving the November5 baseline and nonnetwork-QA-path blockers for this approved pure-UI scope. Same existing owner/fresh preflight, no repeat user approval or parallel builder. Candidate/source work and checks are pending; clearance is not proof they ran.
+
+Permitted review path: synthetic ACTUAL RequestsToolbar React/controller plus current pure query/session helpers, genuine CSS/fonts, file CSP denying connect/form and an in-memory boundary. Use a faithful framework browser shim only if needed, never fake production ENV or a new framework. Require real-browser interactive keyboard/toggle/panel/focus/hidden-Lost/responsive evidence, not static-only screenshots. No real-app auth/data/backend or failed-CI routing authority. Stop on specific actual unsafe capability/dirty operator overlap, not a newly invented gate.
+
+CI836 actual record-audit/tool-repair/controls/data uncertainty remains separately HELD; no retroactive PASS or adoption of unreviewed CI controls. One fresh review/normal-check and later deploy direction require the actual candidate. No approved-release/deploy proof yet, and no logo/native Android/navigation385 fallback/AR-print/price UI/copy-feature/CI-control bundle or DB/schema/workflow authority.
 
 ## Out of scope
 
@@ -79,6 +95,14 @@ This approval does NOT clear the CI836 two-failure incident, operator-baseline/r
 - Lily implementation, testing, browser/API/DB work, SOP changes or external Telegram. Builder ownership and independent release gates stay with Nova.
 
 ## Handoff log
+
+- 2026-11-10 21:41:22 CST — Parent relays Nova21:41:09, Pi867 exact “Yes” at21:38:14 to866 and Nova868 acknowledgment. SAME builder authorized fresh nine-hour-gap preflight/full CLI JSON diagnosis and SAME safe isolated QA resumption, with conditional automation-only native dialog-click correction or proved-bug minimal regression/new candidate. Full matrix/one new review pending; no backend/auth/records/CI836/other-feature authority or release proof. Previous two-failure stop historical for this path, prior evidence retained.
+
+- 2026-11-10 12:41:14 CST — Parent relays Nova12:41:03 candidate07feb09/typecheck35fixture evidence, partial320 interactive proof and two capture-setup failures; actual second-error cause unknown. Browser closed, shipping STOP, Nova866 already requests full-error inspection/resumption authority from Pi. No further source/capture/reviewer/build until new scope; not visual PASS/released and no production reset defect inferred.
+
+- 2026-11-10 12:30:24 CST — Parent relays Nova12:30:13: fresh7c caller review identifies new Orders/Availability sibling callers. Source implementation ACTIVE with All Jobs opt-in prop defaulting to legacy plus one-line page wiring; preserve generic/sibling behavior and operator shortPlaceholder/Chip.baseline. Default/opt-in regressions planned, not a passed-check/review/release report. No new criteria/query scope, approval ask, Lily rescan/test or routing.
+
+- 2026-11-10 12:27:12 CST — Parent relays Nova12:26:58 explicit same-owner SAFE UI EXECUTION clearance on current clean verified-live7c105b8 checkpoint/copy release. November5 baseline/nonnetwork-QA blockers resolved for this pure UI only. Fresh preflight/candidate and real-browser synthetic actual-controller/pure-helper evidence pending, no real auth/data/backend or failed-CI routing. CI836 separate holds remain; not built/tested/released, no duplicate builder/operator ask/Lily execution.
 
 - 2026-11-05 12:05:20 CST — Parent relays Nova12:05:07 SOURCE PLAN ONLY complete: `../nova/workspace/threads/main/tasks/all-jobs-toolbar-preview/source-plan-2026-11-05.md`. Fresh HEAD80ea65a has extensive staged/unstaged operator auth/portal/PWA/orders/docs work; individually clean toolbar/query/test/doc paths do not establish a release baseline. Plan limits layout to RequestsToolbar plus focused tests/docs, preserving current selection/default/restore/query,44px responsive layout, Advanced Lost visibility and mobile parking; no generic Toolbar restyle. No edits/checks/browser/API/runtime performed. Nova857 already requests committed baseline and pending836 narrow read-only audit/tool-repair authority from Pi; owner HOLD until explicit scope. Dirty CI/auth/logo controls not adopted;850 stays sign-in only. Helper capture receipt is not fail-closed proof. No Lily audit, builder, new ask or execution/shipped claim.
 

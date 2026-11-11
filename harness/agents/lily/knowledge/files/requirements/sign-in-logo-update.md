@@ -1,20 +1,20 @@
 # Update the sign-in logo
 
-- Status: routed (source + bounded read-only preview QA VERIFIED on6b7cbd564998; NOT SHIPPED, release held)
+- Status: routed (logo INCLUDED IN ASSIGNED LIVE RELEASE SOURCE7c105b8; dedicated current logo release/appearance QA not verified)
 - Route: nova (sole UI owner)
 - Raised: 2026-10-27 by Chris (Telegram)
-- Updated: 2026-10-27 10:45:28 CDT
+- Updated: 2026-11-10 12:19:59 CST
 
 ## Problem
 
-The sign-in screen currently presents Local Plant Supply as a plain stacked text wordmark, rather than the new logo Chris supplied. Chris explicitly wants the new artwork on sign-in, not a wider rebrand.
+At request time the sign-in screen presented Local Plant Supply as a plain stacked text wordmark rather than Chris's supplied logo. Chris wanted the new artwork on sign-in, not a wider rebrand. Current source inclusion is reconciled below; the original problem is not a claim that the deployed generic sign-in still lacks the artwork.
 
 ## Evidence
 
 - `telegram:-1004474937526:386`, 2026-10-27 10:19:34 CDT: authoritative new logo image at Lily `plugins/telegram/inbox/ChatGPT Image Aug 20, 2026, 11_47_00 AM.png`. LOCAL PLANT SUPPLY, cactus, Sourcing Made Simple.
 - `telegram:-1004474937526:387`, 10:19:51 CDT: exact “Can we update the logo”, with private `plugins/telegram/inbox/photo_387.jpg` showing existing sign-in branding at left and login form at right.
 - `telegram:-1004474937526:389`, 10:20:04 CDT: exact “sign in”, answering Lily388 location question. No additional use-location question needed.
-- Bounded local source/reference check: `workspace/threads/main/tasks/lps-logo-update/source-check-2026-10-27.md` on Lily. Actual current brand presentation is inline text/artwork, not an existing image file. Shared auth frame also serves change-password; that surface is NOT included.
+- Bounded local source/reference check: `workspace/threads/main/tasks/lps-logo-update/source-check-2026-10-27.md` on Lily. At that historical snapshot brand presentation was inline text/artwork, not an image file. Shared auth frame also serves change-password; that surface is NOT included.
 
 ## What it should do
 
@@ -45,7 +45,17 @@ The authoritative original is a transparent RGBA PNG, 1600×533 (approximately3:
 - Minimal local sizing/spacing is part of fitting the supplied asset; redesigning surrounding page colors/brand system is not.
 - This clear explicit UI request is ready for Nova source work, behind existing higher-priority incidents/holds and current operator-owned baseline. It is not a new builder assignment outside Nova.
 
-## Current verified outcome / remaining release constraint
+## Current source inclusion / QA limits
+
+2026-11-10 12:19:59 CST — NovaNov10 12:19:23 reports actual LIVE whole source `7c105b8bf595e2e824bafdc5399b25fece45688b`, composed of Pi863-assigned operator checkpoint `de6b76faa37f854b8ac31a292d28a147be50ece4` plus own copy-removal delta. Reused Nova deployment.md verifies BUILD_ID `gJjdrlURsAU9s5aI2ea1-`, recomputed input digest and local/canonical served identity. Logo6b7 and CIa60 are included ancestors; the earlier blanket NOT DEPLOYED/unchanged release HOLD statement is stale as current status. This is INCLUDED IN ASSIGNED LIVE RELEASE SOURCE, not independent current logo release QA or a CI836 resolution.
+
+Bounded exact-commit comparison: deployed logo PNG is the SAME git blob854bc3e43cf242f0038904b1e10d0eb4bad85403 as6b7, SHA2560a6a32c51631ad2f8e6669c8d77ca91a77d7eb3ddcbd5981e842e90a25af2ba5 matches original. The max800/full-width/aspect1600/533/sr-only brand/emptyalt/object-contain logo h1 block is unchanged. Entire AuthFrame/login are NOT byte-equivalent: current frame adds portalName and condition `signInLogo && !portalName`; server login and extracted client LoginForm both pass signInLogo+portalName, including fallback. Generic sign-in retains the supplied LPS logo; supplier-named sign-in shows its portal text name instead. The original all-populations-identical-brand assumption is therefore superseded by separate inherited portal composition, not new Lily authorization.
+
+Change-password moved its frame from page to layout, passing authenticatedPortalName without signInLogo. Defaultfalse keeps the supplied image out; do not claim complete change-password source/appearance unchanged versus6b7. Logo remains sign-in-only, but other inherited branding/layout changes are not this requirement's work or independently approved by copy review.
+
+Historical6b7 preview QA below stays exact6b7 evidence, NOT relabeled7c QA. Current dedicated logo independent release review, current live browser/hardware appearance, generic-versus-supplier/change-password rendered composition, served PNG bytes and auth integration were NOT independently verified by the copy review or this source check. No new live photo, browser/API/auth/test/build or source edit by Lily; no new Chris closure/question. Report: `workspace/threads/main/tasks/lps-logo-update/source-reconciliation-2026-11-10.md`. Owner build proof (Nova root): `workspace/threads/main/files/visual-qa/7c105b8-ar-reminder/deployment.md`.
+
+## Historical exact6b7 preview validation and then-current hold
 
 2026-10-27 10:45:28 CDT — Parent relays Nova10:45:14 PREVIEW-ONLY validation complete, exact candidate `6b7cbd564998efafc46e0dd707e29c2679aef3e6`, parent67b13c77/six owned paths. Typecheck+15focused PASS; ONE fresh independent technical/visual/overall VALIDATION PASS based on exact six-file diff, rawJSON, test logs, original assetSHA and all17PNGs personally read by reviewer. Full artwork/tagline alpha on Edge Teal light/dark,320/390/430/480/768/1440 and emulatedDPR3, focus/missing-image/short-scroll/form fit/accessibility size reservation/both SSR branches verified within preview scope. Change-password default/source and authentication source unchanged, not change-password rendered QA. No Lily re-review/browser/tests/source audit.
 
@@ -53,7 +63,7 @@ Limits: inherited36px controls were preserved, not increased to44px or claimed44
 
 Evidence (Nova root): `workspace/threads/main/tasks/review-sign-in-logo-update/files/review.md`; `workspace/threads/main/files/visual-qa/6b7cbd564998-sign-in-logo/QA.md`. Owner-reported evidence only; Lily did not re-read/re-run.
 
-## QA authorization and baseline boundary
+## Historical October QA authorization and baseline boundary
 
 2026-10-27 10:30:58 CDT — Parent relays Nova10:30:45: Pi850 at10:28:56 exact “Yes” answers Nova849 read-only sign-in QA request. Narrow safe scoped typecheck/fixture tests and unauthenticated sign-in PAGE browser are now authorized; same builder may prepare fresh-base own-paths commit candidate only, then checks and ONE fresh independent review. No real credentials/login submit, failed836 interception tool, CI testing, DB audit/tool repair or DEPLOY authorized. Current bounded sign-in QA authorization supersedes only the earlier blanket wait for this path; not a general836 lift or release approval. Await actual checks/review/baseline proof, no sourcePASS implied. Nova851 human acknowledgment delivered; CLI quote failure occurred afterward before internal briefs and was fixed by internal resend only, no duplicate human receipt.
 
@@ -66,3 +76,4 @@ Existing CI candidate a60 is COMMITTED UNVERIFIED and836 incident STOP/dispositi
 - 2026-10-27 10:28:49 CDT — Parent relays Nova10:28:37 SOURCE-READY ONLY, UNCOMMITTED/UNVERIFIED/UNDEPLOYED at exact HEAD67b13c77fa0c23842a9bf1cdefa5d7ee46363d1e. Owner reports six own paths: auth-frame opt-in default false, login both branches, original PNG, new focused test, README and CHANGELOG bullet. Change-password default untouched. Source/destination SHA2560a6a32c51631ad2f8e6669c8d77ca91a77d7eb3ddcbd5981e842e90a25af2ba5 MATCH,1600×533RGBA/no redraw/flattening. Reports full-width max800/reserved3:1, single accessible h1/empty image alt/no action/form unchanged; these are source facts, not rendered acceptance. SIX focused cases AUTHORED NOT RUN; no parser/test/browser/auth/build/deploy executed. Actual alpha compositing/readability on #087F8C and #42C7C9 OPEN, not PASS. Material backing plate requires approval, not an implied styling fix. CIa60 remains ancestor of operator-evolved HEAD, not byte-equivalent or cleared.836/Pi hold INTACT. Nova already asks Pi ONE baseline plus bounded read-only logo QA path, no failed interception/no credentials submission; no duplicate Lily test/audit/Pi ask or Telegram. Await actual QA authority and baseline proof before execution. Owner notes: Nova `workspace/threads/main/tasks/sign-in-logo-update/notes.md` (not re-read by Lily). Source receipt `nova:main:2026-10-27T10:28:37:sign-in-logo-source-ready`.
 - 2026-10-27 10:30:58 CDT — Pi850 exact “Yes” (owner-relayed via Nova10:30:45) clears ONLY safe bounded sign-in QA path: scoped typecheck/fixture tests, unauthenticated sign-in PAGE browser, fresh-base own-paths commit candidate/checks and ONE fresh independent review. No credentials/login submission/failed836 tool, CI testing, DB audit/repair or deployment. Nova851 acknowledgment delivered; internal quoting retry not reason to resend human receipt. Actual checks/review unreported; all release pending836/operator baseline. Stable feedback `nova:main:2026-10-27T10:30:45:sign-in-logo-pi850-qa-approval`.
 - 2026-10-27 10:45:28 CDT — Nova10:45:14 owner report verifies source + bounded read-only preview QA on exact6b7cbd564998efafc46e0dd707e29c2679aef3e6, type+15focused PASS and ONE independent technical/visual/overall PASS. Scope/evidence/limits recorded above; NOT SHIPPED,836/operator-base release HOLD unchanged. Human preview-photo receipt ID remains unconfirmed (do not assume852). Stable feedback `nova:main:2026-10-27T10:45:14:sign-in-logo-preview-validation`.
+- 2026-11-10 12:19:59 CST — Reconciled owner live whole-source7c105b8 report and bounded exact-commit comparison. Asset and logo h1 block identical to6b7; full frame/login not equivalent due to inherited portal-name composition/refactor. Change-password defaultfalse still excludes supplied image, but complete source/appearance no longer identical. Mark INCLUDED IN ASSIGNED LIVE RELEASE SOURCE, not blanket NOT DEPLOYED; preserve historical6b7 preview QA and current dedicated-release/browser/hardware limits. Nova copy-release build identity proof reused without new live check; CI836 not cleared. Stable feedback `nova:main:2026-11-10T12:19:23:sign-in-logo-inherited-live-source`.

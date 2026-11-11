@@ -1,9 +1,19 @@
-# Curate weekday news for morning briefs and the inspiration page
+# News discovery, briefs and the inspiration page
 
-- Status: staged — Bhoumik notified of baseline via Telegram 324; morning-delivery option added, approval pending
+- Status: staged — BACKLOG ONLY: Texas news/project/design discovery for leads; no activation
 - Route: bhoumik
-- Raised: 2026-09-12 by Chris (via Telegram 315, 317–319, 322, 325)
-- Updated: 2026-09-12T11:59:25-05:00
+- Raised: 2026-09-12 by Chris (via Telegram 315, 317–319, 322, 325); backlog refinement 2026-11-10 via Pi, Telegram -1004474937526:392
+- Updated: 2026-11-10T10:06:28-06:00
+
+## Current backlog scope — 2026-11-10 10:06:28 CST
+
+Pi’s direct request adds **Texas-focused automated discovery of landscape, architecture, new projects and designs that can provide leads**, as backlog only. It refines this existing news initiative; it is not a duplicate bot feature or an instruction to create a standalone agent. Architecture is deferred until prioritization. Canonical operational pointer: `../business/operational-backlog.md`, Texas news discovery entry.
+
+Future business intent: find authentic, sourced, timely and relevant Texas projects/design developments that could represent LPS opportunities. Any eventual result should distinguish the reported project/design facts from an inferred lead possibility, retain its original source/date and explain Texas relevance. A news mention is not a qualified customer, verified contact, buying intent or outreach permission. No current results or delivery cadence are promised.
+
+**Checkable future outcomes, not execution authorization:** Chris can trace a relevant Texas discovery to its source, understand why it may be a lead, and distinguish evidence from inference. Ownership, source access, timing/delivery and lead qualification remain future decisions, with Bhoumik owning workflow choices if needed.
+
+The September morning/Mon–Fri/Telegram-or-app/shared-public-content ideas below are retained context, **not newly approved or activated** by this backlog addition. The September 12 private static sample is not a live operational bot. No research/crawl, new agent, schedule, contacts/CRM, outreach, publication or Nova implementation handoff is authorized. Public launch/contact decisions remain held separately.
 
 ## Problem
 
@@ -14,9 +24,15 @@ Chris wants a daily brief followed by interesting articles, updated Monday–Fri
 - Feedback **Weekday plant news page**, **Inspiring design comes first**, **Public and team audience**, **News serves lead generation** (2026-09-12; Telegram 315, 317–319): “Updated daily mon-fri”; “Inspiring landscape design is priority”; “Both”; “Lead gen and content.”
 - Feedback **Daily brief and market discovery** (Telegram 322, 2026-09-12T11:08:44-05:00): “And daily brief and then interesting articles.” / “Good for me to discover what's happening in a market and who the relevant players with the best projects are.”
 - Feedback **Morning brief delivery option** (Telegram 325, 2026-09-12T11:58:42-05:00): “Perhaps a sub agent that handles this sends me morning briefs and article links in telegram or on app?”
+- Pi, Telegram `-1004474937526:392`, 2026-11-10 10:05:40 CST, exact:
+  ```text
+  Backlog:
+  - A bot that can look for news about landscape, architecture, new projects, designs etc. in Texas area that can provide leads.
+  ```
+  Captured retry-safely under `telegram:-1004474937526:392`; originating sender `7640518829` (Pi). This is a backlog refinement only.
 - App/public-boundary audit: `workspace/threads/main/tasks/weekday-plant-news-page/notes.md`. Existing public artifact hosting is a possible boundary, not an approved news or lead-intake process.
 
-## What it should do
+## Earlier proposed behavior — conditional, not an activated cadence
 
 - Under an approved owner/process, curate one shared set of source-backed news Monday–Friday, selecting inspiring landscape design first with plant and nursery news supporting it. Reuse that curation for the proposed personal brief and, separately when approved, the app/public page rather than requiring duplicate research feeds.
 - If the morning-delivery option is approved, send Chris the concise market/design brief and worthwhile original article links in the chosen channel (Telegram or app) at the agreed weekday morning time. A lightweight research task is Lily’s recommendation; Chris has not selected it, a channel or a time, and a new standalone agent is not a prerequisite.
@@ -26,7 +42,7 @@ Chris wants a daily brief followed by interesting articles, updated Monday–Fri
 - Preserve the real successful edition/update date. If a refresh fails or no suitable material is ready, keep the prior edition honestly dated rather than relabelling it or publishing unverified filler.
 - Reuse a verified existing public contact destination for the lead-generation invitation if suitable. Any genuinely new inquiry/data or public-access contract needs Bhoumik’s approval; no lead handling is created by this requirement.
 
-## Acceptance criteria
+## Earlier proposed acceptance criteria — require future prioritization/approval
 
 - An approved owner/process can provide the weekday daily brief, design-led interesting articles, categories and source details. The brief/articles help Chris discover what is happening and relevant players/projects, where source evidence supports that context; they are not marketing-only copy.
 - If approved for personal delivery, Chris receives the brief and original article links in the selected channel at the agreed weekday morning time. Delivery expectations reflect actual source/update dates, not a claim that archived prototype samples are current.
@@ -45,18 +61,20 @@ Chris wants a daily brief followed by interesting articles, updated Monday–Fri
 
 ## Assumptions
 
-- Monday–Friday remains the requested cadence, not breaking-news ingestion. “Morning” is the proposed personal delivery window, not a chosen clock time. Timezone/holiday handling, geography/market boundary and story volume are unspecified.
+- September’s Monday–Friday/morning ideas remain prior proposals, not an activated or newly approved cadence. November 10 specifies Texas for the discovery backlog; timing, delivery, story volume and lead qualification remain future choices.
 - Lily recommends a lightweight weekday research task sending to this Telegram conversation first, with the same curated content reusable by the app/page. This is a recommendation only; Chris has not chosen Telegram over app or approved an agent/schedule.
 - The public page remains one shared edition for visitors and staff. Personal morning delivery may precede that launch without requiring a second research feed. Lead generation remains useful public content plus an invitation to contact LPS, not a new lead-management product.
 
 ## Open questions
 
+- 2026-11-10 10:06:28 CST — Revisit prioritization first; if activated later, settle ownership, legitimate source access, timing/delivery and what qualifies a useful lead. No new question to Chris or owner execution request is being sent now. A standalone agent is not a prerequisite.
 - Bhoumik: approve lightweight weekday research/delivery ownership and legitimate sources, and choose Telegram or app initially plus the morning time. No new standalone agent or architecture decision is demanded.
 - Separately, Bhoumik: approve public publication ownership/control and whether existing public hosting/contact paths suffice before launch. Any genuinely new public-access/inquiry contract stays staged; private delivery does not settle it.
 - 2026-09-12T11:31:15-05:00 — Nova’s private static prototype does not settle publication control: standard signed-in artifact readers can manually change visibility. Point-in-time private verification is not policy approval or a durable release gate; legitimate contact destination and public launch remain unresolved.
 
 ## Handoff log
 
+- 2026-11-10 10:06:28 CST — Captured direct Pi Telegram 392 and reconciled Texas discovery/lead outcome into this existing backlog, linked from operational backlog. No duplicate feature, builder handoff, research or activation; parent to confirm backlog addition. September prototype remains static sample only.
 - 2026-09-12T11:09:14-05:00 — Staged internally with daily-brief/market-discovery refinement; no workflow implementation, source choice, outreach, public release or schedule performed.
 - 2026-09-12T11:14:18-05:00 — Parent confirmed Bhoumik notified in Telegram 324: Nova’s private labelled-sample preview is separate from staged weekday sourcing/editorial/publishing. Prefer existing hosting; publication ownership/control and a legitimate LPS contact destination are required before public launch. Await approval; no automation or release enabled.
 - 2026-09-12T11:31:15-05:00 — Parent relayed Nova’s completed private static prototype, sample content and QA report. Workflow status remains staged; no source/updater/schedule/lead-data or public-release changes reported. Preview evidence/attribution is in the separate UI requirement.
