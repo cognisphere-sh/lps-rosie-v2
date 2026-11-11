@@ -358,9 +358,10 @@ export function RequestFilters({
             role="dialog"
             aria-modal="true"
             aria-labelledby="request-filter-title"
-            className="lps-pop lps-pop-dialog max-h-[calc(100dvh-1rem)] w-full max-w-lg overflow-y-auto overflow-x-hidden rounded-2xl border border-border bg-popover p-3 shadow-[var(--lps-shadow)]"
+            className={cn('lps-pop lps-pop-dialog max-h-[calc(100dvh-1rem)] w-full max-w-lg overflow-x-hidden rounded-2xl border border-border bg-popover p-3 shadow-[var(--lps-shadow)]',
+              salesStatusFilters ? 'flex flex-col overflow-y-hidden' : 'overflow-y-auto')}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-popover pb-2">
+            <div className={cn('top-0 z-10 flex flex-none items-center justify-between gap-2 bg-popover pb-2', !salesStatusFilters && 'sticky')}>
               <h2 id="request-filter-title" className="text-[16px] font-bold text-foreground">
                 {title}
               </h2>
@@ -374,11 +375,11 @@ export function RequestFilters({
                 <CloseIcon size={16} />
               </button>
             </div>
-            <div className="flex min-w-0 flex-col gap-4">
+            <div className={cn('flex min-w-0 flex-col gap-4', salesStatusFilters && 'min-h-0 overflow-y-auto overscroll-contain')}>
               {sales && <AdvancedSalesStatus chip={sales} />}
               {visibleChips.map((chip) => <FilterGroup key={chip.label} chip={chip} />)}
             </div>
-            <div className="mt-4 flex justify-end border-t border-border pt-3">
+            <div className="mt-4 flex flex-none justify-end border-t border-border pt-3">
               <button
                 type="button"
                 onClick={onClear}

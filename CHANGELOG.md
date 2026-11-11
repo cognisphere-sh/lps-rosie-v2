@@ -17,7 +17,7 @@ here).
 
 ## 2026-11-10
 
-- **All jobs quick status filters.** Quote, Avail (Availability), Committed and Won are independent visible toggles; Lost and the other filters move into one Advanced surface, with a truthful hidden-filter badge and Lost summary. Defaults, all/none, session restoration, query/paging, mobile Item-status parking and desktop utilities are unchanged. The sibling Orders/Availability lists retain their existing toolbar presentation.
+- **All jobs quick status filters.** Quote, Avail (Availability), Committed and Won are independent visible toggles; Lost and the other filters move into one Advanced surface, with a truthful hidden-filter badge and Lost summary. Defaults, all/none, session restoration, query/paging, mobile Item-status parking and desktop utilities are unchanged. The sibling Orders/Availability lists retain their existing toolbar presentation. Advanced keeps its header and reset outside the scrollable choices so keyboard-focused controls cannot be obscured.
 
 - **Removed the supplier AR price reminder.** Public availability links and signed-in supplier request details no longer show the explanatory prefilled-price paragraph. Existing prices, price editing, request and line notes, submission, customer disclosure and access rules are unchanged.
 

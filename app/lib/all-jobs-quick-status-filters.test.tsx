@@ -184,6 +184,29 @@ test('opted-in breakpoint crossings never steal focus from the real whole-reques
   }
 })
 
+test('All jobs Advanced scrolls only choices, keeping header and reset outside the keyboard-focus scrollport', async () => {
+  const user = userEvent.setup({ document })
+  render(<Harness mobile saved={['Lost', 'Won']} />)
+  const dialog = await open(user)
+  const header = dialog.firstElementChild as HTMLElement
+  const body = dialog.children[1] as HTMLElement
+  const footer = dialog.lastElementChild as HTMLElement
+  assert.match(dialog.className, /flex flex-col overflow-y-hidden/)
+  assert.doesNotMatch(header.className, /\bsticky\b/)
+  assert.match(header.className, /flex-none/)
+  assert.match(body.className, /min-h-0 overflow-y-auto overscroll-contain/)
+  assert.match(footer.className, /flex-none/)
+  assert.ok(footer.contains(within(dialog).getByRole('button', { name: 'Clear all filters' })))
+  assert.equal(body.contains(within(dialog).getByRole('button', { name: 'Close advanced filters' })), false)
+  await user.tab({ shift: true })
+  assert.equal(document.activeElement, within(dialog).getByRole('button', { name: 'Clear all filters' }))
+  await user.tab()
+  await user.tab()
+  assert.equal(document.activeElement, within(dialog).getByRole('checkbox', { name: 'Lost' }))
+  await user.tab()
+  assert.equal(document.activeElement, within(dialog).getByRole('button', { name: 'Select all five Sales statuses' }))
+})
+
 test('Advanced all-seven Item baseline ignores explicit primary differences and honors every nested group', () => {
   const noop = () => {}
   const chips: Chip[] = [
