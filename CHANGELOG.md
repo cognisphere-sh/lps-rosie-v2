@@ -15,6 +15,10 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-11-12
+
+- **Supplier Order plant-status picker.** The authenticated supplier order detail page explicitly opts into a portal-themed trigger and opened choice surface, including its phone Status & note disclosure. The seven answers, current selection, existing status/note dialog, staging and separate Save stay unchanged. Internal/public/grouped callers, read-only and closed rows, header lifecycle controls and pinned actions are untouched.
+
 ## 2026-11-10
 
 - **Nova visual-QA procedural memory.** Added bounded troubleshooting/evidence-fidelity notes to `visual-ui-release-qa`: CLI lookup/error payloads, native action/readiness versus keyboard defects, genuine rendering context and observed hover capabilities. No app change, helper overhaul, preview/auth authorization or release-gate change.

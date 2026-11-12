@@ -156,7 +156,23 @@ event. On phones (below 900px), supplier portal order lines use aligned columns:
 name that wraps in the remaining width (2026-11-03). Each line's **Status & note**
 button expands or collapses its status, LPS note and supplier reply, starting
 collapsed. The supplier can still edit status and reply when expanded. The
-desktop table keeps its layout. Public order links and the job page's Orders
+desktop table keeps its layout. On the authenticated supplier order detail route,
+editable plant statuses explicitly opt into `OrderPlantStatusSelect`: a themed
+44px trigger and body-portalled, viewport-bounded listbox using the current
+portal surface, typography, semantic dots and focus tokens. The seven Order
+answers and their ordering are unchanged. The select-only combobox keeps focus
+on its trigger while arrows/Home/End/typeahead navigate; Enter/Space chooses,
+Escape dismisses and Tab moves on without choosing. A check marks the current
+answer independently of the outlined active option. Reselecting the current
+answer does nothing. Choosing another answer opens the existing status/note
+dialog; cancellation, staging, separate Save, retry and notification are unchanged.
+The explicit `supplierStatusPicker` opt-in defaults off on `OrderCard` and its
+shared row helpers: supplier identity alone does not opt in or grant editing.
+Read-only/closed rows retain their existing text/pill rendering; internal,
+public and grouped callers retain their existing controls. Existing editable
+callbacks and busy guards are unchanged (the current line callback is
+editable-only; in-flight writes and dialog Save/Cancel remain busy-guarded).
+Public order links and the job page's Orders
 tab keep the shared `LineCard` the AR and job item cards use (2026-10-27):
 `Qty × Size Plant name`, LPS's note under it, then **Status · Price** (an order
 has no Avail, so the cells row has two columns; no line total since 2026-10-26),
