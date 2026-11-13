@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-12
 
+- **Durable digest guard accepted; timers resumed.** Daisy source-reviewed the actual agent-owned routing step0/helper and explicitly accepted READY for the current revision, with router/main contexts updated before actions. Resumed both approved Nova M/W/F7am-prep/8am-send timers and reverified exactly two active jobs, America/Chicago and next FriNov13 fires. Thirty-six current offline tests pass (16guard+20issue/relay); no real mail/test email, new API/auth calls, global mail changes or app/harness restart.
+
 - **Durable received-digest NO-OP guard.** Added step0 to Daisy's agent-owned supplier-email-routing skill before all existing labels/lookup/dispatch. A small local read-only classifier requires exact selected envelope/ASCII date subject/owned marker plus Nova's attempted-issue provider ID/body hash; other mail keeps the unchanged pipeline. Sixteen new fixtures pass, with the twenty issue/relay tests passing on the single rerun after transient disk-quota I/O failure. Timers paused pending owner acceptance of this durable revision; no mail, business-DB/API calls, global routing/polling/prompt or mail-state changes.
 
 - **Personal digest schedules activated.** After Daisy's actual sender/permission verification and explicit generated-digest NO-OP readiness acceptance, registered the existing Nova scheduler's `austin-landscape-prepare` (`0 7 * * 1,3,5`) and `austin-landscape-send` (`0 8 * * 1,3,5`). Actual active-list America/Chicago next fires are FriNov13 at7am/8am local, then MonNov16/WedNov18. No mail/test email yet; timer initiation is not confirmed receipt. No app/harness restart or mailbox route/settings change.
