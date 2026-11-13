@@ -29,8 +29,9 @@ link separately to setup and historical migration material. Audits:
 
 [Chris's personal Austin landscape digest](austin-landscape-digest.md) documents
 Nova's public-source brief and the explicitly selected Daisy mail relay
-(chris.r@ to Chris's chris@). Sender/send-as authorization is verified, but
-receive-routing safety blocks readiness; no digest schedules/mail are active.
+(chris.r@ to Chris's chris@). Sender/send-as authorization and Daisy's narrow
+received-digest NO-OP owner handling are verified; the digest page records
+schedule activation separately from first actual mail.
 
 | Agent | Role | Model | Thread strategy | Reachable via |
 |---|---|---|---|---|

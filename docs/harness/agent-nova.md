@@ -108,9 +108,10 @@ the four shared ones.
   Austin-local landscape/project news and public-business firm leads, with
   Nova preparing and Daisy executing the explicitly selected From chris.r@
   to Chris's chris@ recipient. Includes local issue journal/atomic claims,
-  fixed-envelope owner-only GWS relay and offline tests. **Dormant:** selected
-  Daisy sender/send-as authorization is verified, but receive routing may
-  ingest the digest as supplier mail; no ready owner acceptance/timers/email. See [scope, blocker and controls](austin-landscape-digest.md).
+  fixed-envelope owner-only GWS relay and offline tests. Daisy's selected
+  sender/send-as is verified and she accepted READY under narrowly identified
+  generated-digest NO-OP handling in actual router/main owner contexts;
+  existing polling/routes stay unchanged. Activation evidence is recorded below. See [scope, blocker and controls](austin-landscape-digest.md).
 - **visual-ui-release-qa** — Chris's pre-deploy visual gate for UI changes.
   The builder previews the committed primary checkout on `127.0.0.1:3100`
   using the app's existing dev command, with no worktree, dependency install

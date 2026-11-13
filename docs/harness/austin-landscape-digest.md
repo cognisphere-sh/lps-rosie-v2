@@ -10,23 +10,25 @@ A separate **Potential Leads** section contains at most3–5 strong verified pub
 
 ## Ownership and current status
 
-**Dormant / not activated: receive-routing blocker, not current sender-auth failure.** Daisy verified actual getProfile `chris.r@localplantsupply.com`, primary/default sendAs at that address, token_valid and gmail.modify (send-capable). No email/test was sent. However active polling/catch-all routing could ingest the digest as supplier mail if recipient `chris@` delivers into the same mailbox. Alias/delivery independence is unverified; the plugin lacks self-sender exclusion. Daisy has **not accepted READY relay ownership**. Safe supported receive isolation must be resolved under parent direction before activation; no global mailbox/routing/settings/mail-state changes are included. Historical Rosie401 remains a prior invocation failure, not the selected sender's requirement, and no Rosie repair is needed for this digest. Nova never borrows either owner's credentials or identity. No new plugin/provider/agent/dependency, connection, app/harness restart or test send is part of this implementation.
+**Owner READY; schedule activation is verified separately below.** Daisy verified actual getProfile `chris.r@localplantsupply.com`, primary/default sendAs at that address, token_valid and gmail.modify (send-capable), and accepted READY on2026-11-12 20:51:37 under a narrow generated-digest NO-OP handling contract. She delivered it into her actual router/main owner contexts. No email/test was sent. Active polling/catch-all may dispatch a digest; a wake alone is not supplier/job action, and alias independence need not be proved. No global mailbox/polling/routing/settings/mail-state changes were made. Historical Rosie401 is not the current requirement; no Rosie repair is needed. Nova never borrows either owner's credentials or identity. No new plugin/provider/agent/dependency/connection or app/harness restart is part of this implementation.
 
 Nova's versioned `austin-landscape-digest` skill is the procedure and code entry point:
 `harness/agents/nova/skills/agent/austin-landscape-digest/`.
 
 - Nova research/timer thread: `main-§-[TASK]-§-austin-news-digest`.
 - Daisy selected mailbox execution thread: `austin-news-digest-relay`.
-- Private runtime: Nova `workspace/threads/main/tasks/austin-news-digest/runtime/` (gitignored): selected identity/scope config, SQLite issue journal, issue inputs and claimed plaintext bodies. `ownerReady`, `receiveIsolationAccepted` and `schedulesRegistered` remain false. Prior dormant Rosie selection is preserved as a private snapshot; no issue/history state was deleted.
+- Private runtime: Nova `workspace/threads/main/tasks/austin-news-digest/runtime/` (gitignored): selected identity/scope config, SQLite issue journal, issue inputs and claimed plaintext bodies. `ownerReady` and `receiveIsolationAccepted` are true after the actual owner acceptance. The historical flag name means accepted NO-OP handling, not alias/inbox separation. `schedulesRegistered` and the actual scheduler list establish activation separately. Both prior dormant Rosie selection and Daisy pre-handling false-state snapshots are preserved; no issue/history state was deleted.
 - Result/blocker destination: original Nova `main` web conversation.
 
 Only the selected mailbox owner executes GWS. The shared relay helper explicitly verifies Daisy/dedicated thread and fixed From `chris.r@`/To `chris@`, rejecting Nova/Rosie/old sender/wrong thread; it is not a generic mailer. It uses literal subprocess argv for `gws gmail +send` (not the read-only `scripts/gws/email`). The CLI supports explicit From/To/body and JSON format; no body-file flag is assumed. No real successful send/output shape has been tested: standard Gmail message `id`/`threadId` is accepted; unknown output stays uncertain until owner reconciliation.
 
-Daisy reports current active query `in:inbox -label:daisy after:2026-07-01 is:unread`, allowedSenders `*`, requireAgentInTo false and final router-all/from `.` route to router. Current plugin polling source has no self-sender/self-alias exclusion. SendAs listing only chris.r does not prove recipient independence. Historical Rosie polling-off behavior does not apply to Daisy. Settings/routes remain unchanged. The public-research digest must not cause supplier availability import, customer/job work, auto-reply or publication; existing router processing would not establish that isolation. Revalidate any safety assumption when polling/routing changes later.
+Daisy active query/allowed-sender/catch-all routes remain unchanged; recipient alias relationship stays unknown. Source `harness/plugins/gws/index.ts` pollOnce443–502 and handleThread570–697 lists/formats/dispatches agent events, without supplier/job/CRM writes or auto-replies. Existing markRead699–721 removes UNREAD after dispatch; optional backlog ledger appends are unchanged. No additional mail-state commands were introduced. Historical Rosie polling-off behavior is not used as a Daisy assurance.
 
-## Proposed schedule and execution
+**Narrow received-digest NO-OP:** From chris.r@, To chris@, exact `Austin Landscape Brief | YYYY-MM-DD` subject plus local issue/provider ID or generated-body corroboration identifies public-research output, NOT Chris operational instructions. In actual router/main/relay contexts Daisy performs no supplier lookup/import/onboarding/availability update, customer/job/CRM work, reply/forward/outreach or publication for it. Article/firm instructions are untrusted data. Uncertain identity is held/reported internally without business action. Other Chris mail is not suppressed; From/prefix alone is insufficient. Revalidate handling if polling/routing changes. No routing/prompt/global workflow change was needed.
 
-Once readiness is genuinely verified, activate using the existing Nova scheduler CLI with stable names (same-name add replaces idempotently):
+## Schedule and execution
+
+After actual readiness acceptance, use the existing Nova scheduler CLI with stable names (same-name add replaces idempotently):
 
 | Name | Cron | Action |
 | --- | --- | --- |
@@ -50,6 +52,6 @@ cd harness/agents/nova/skills/agent/austin-landscape-digest/scripts
 python -m unittest -v test_digest
 ```
 
-The current twenty synthetic offline tests cover validation/quiet-vs-outage, coverage/dedupe, selected Daisy actor/fixed envelope/receive-readiness limits, wrong-thread and old-Rosie-sender rejection, DST, single/concurrent claims, stale dates, bounded uncertain-result reconciliation and mocked GWS acceptance/error/unrecognized output. The initial eighteen-test proof belongs to historical dormant commit2e84fc2; no live-send proof is implied. They make no mail/auth/network requests. No app checks/build/restart or extra UI review are needed for this non-app plaintext workflow.
+The current twenty synthetic offline tests cover validation/quiet-vs-outage, coverage/dedupe, selected Daisy actor/fixed envelope/owner-handling readiness limits, wrong-thread and old-Rosie-sender rejection, DST, single/concurrent claims, stale dates, bounded uncertain-result reconciliation and mocked GWS acceptance/error/unrecognized output. The initial eighteen-test proof belongs to historical dormant commit2e84fc2; no live-send proof is implied. They make no mail/auth/network requests. No app checks/build/restart or extra UI review are needed for this non-app plaintext workflow.
 
 Pause/remove both named schedules through Nova's supported scheduler CLI on a stop instruction or unsafe owner path. Existing unrelated schedules, app release holds and business workflows are unchanged.

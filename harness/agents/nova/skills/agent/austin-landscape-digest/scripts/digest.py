@@ -56,7 +56,8 @@ class Digest:
         require(self.config.get('timezone') == 'America/Chicago', 'timezone mismatch')
         require(self.config.get('weekdays') == [0, 2, 4], 'approved Monday/Wednesday/Friday only')
         require(self.config.get('owner') == OWNER and self.config.get('ownerReady') is True, 'Daisy owner readiness required')
-        require(self.config.get('receiveIsolationAccepted') is True, 'selected mailbox receive isolation not accepted')
+        # Historical flag name: accepted narrow NO-OP handling, not inbox/alias separation.
+        require(self.config.get('receiveIsolationAccepted') is True, 'selected owner generated-digest NO-OP handling not accepted')
         self.db = sqlite3.connect(self.root / 'issues.sqlite3', timeout=10)
         self.db.row_factory = sqlite3.Row
         self.db.execute('''CREATE TABLE IF NOT EXISTS issues (
