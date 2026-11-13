@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-13",
+  "coverageStart": "2026-11-06",
+  "researchStatus": "complete",
+  "searchedSources": ["SYNTHETIC EXAMPLE — replace with actual source check", "SYNTHETIC EXAMPLE — replace with actual discovery query"],
+  "researchNote": "SCHEMA EXAMPLE ONLY. Never stage or send this synthetic example as real news.",
+  "quietNote": "Example contains one synthetic article; a real issue should explain actual fewer-than-ten coverage honestly.",
+  "articles": [
+    {
+      "title": "SYNTHETIC ARTICLE — not actual news",
+      "source": "Synthetic source",
+      "url": "https://example.com/synthetic-project",
+      "publishedDate": "2026-11-10",
+      "dateLabel": "Dated catch-up",
+      "verifiedDate": "2026-11-13",
+      "projectKey": "synthetic-project-one",
+      "location": "Austin",
+      "county": "Travis",
+      "stage": "Not stated",
+      "summary": "Replace with a short source-verified summary in your own words.",
+      "landscapePotential": "Replace with clearly labeled landscape-relevance inference; never a buying-intent claim."
+    }
+  ],
+  "leads": [
+    {
+      "firm": "SYNTHETIC FIRM — not a real lead",
+      "firmKey": "synthetic-studio",
+      "relationship": "Austin-fit prospect — no verified project tie",
+      "fit": "Replace with source-supported Austin/design fit, not an invented project relationship.",
+      "email": "office@example.com",
+      "officialSourceUrl": "https://example.com/contact",
+      "verifiedDate": "2026-11-13"
+    }
+  ]
+}

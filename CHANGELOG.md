@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-12
 
+- **Personal Austin landscape digest — dormant setup.** Added Nova's versioned public-source news/verified business-firm-leads procedure and plaintext issue helpers for Chris's approved Monday/Wednesday/Friday8am America/Chicago self-email (`chris@localplantsupply.com`). Local issue validation/dedupe/atomic claims and a Rosie-only GWS relay include synthetic offline failure/duplicate/DST tests. Activation is blocked by the chosen existing mailbox's missing authorization; no email, schedule registration, new connector, app change or restart was performed.
+
 - **Supplier Order plant-status picker.** The authenticated supplier order detail page explicitly opts into a portal-themed trigger and opened choice surface, including its phone Status & note disclosure. The seven answers, current selection, existing status/note dialog, staging and separate Save stay unchanged. Internal/public/grouped callers, read-only and closed rows, header lifecycle controls and pinned actions are untouched.
 
 ## 2026-11-10

@@ -27,6 +27,10 @@ link separately to setup and historical migration material. Audits:
 [Daisy 2026-09-29](daisy-audit-2026-09-29.md),
 [Nova sessions 2026-10-05](nova-session-review-2026-10-05.md).
 
+[Chris's personal Austin landscape digest](austin-landscape-digest.md) documents
+Nova's public-source brief and the Rosie self-mail relay. It is dormant pending
+chosen-mailbox authorization repair; no digest schedules/mail are active.
+
 | Agent | Role | Model | Thread strategy | Reachable via |
 |---|---|---|---|---|
 | [`daisy`](agent-daisy.md) | Supplier management & availability ingestion into Supabase | `openai-codex` / `gpt-5.6-terra` | `plugin_channel` | Telegram main thread + Gmail + the app's chat panel |
