@@ -1,5 +1,9 @@
 # austin-landscape-digest — changelog
 
+## 1.3.1
+
+- Corrected pre-send copyright accounting: all pages on one website share a250-word aggregate budget across headlines/facts/summaries/paraphrases, with a220-word target and conservative complete-rendered-block audit. Different URLs or own-word paraphrasing do not reset the budget. Shorten and restage before claim; separate official firm sites are accounted independently. This is content-policy compliance, not a new approval or release gate.
+
 ## 1.3.0
 
 - Made received-digest NO-OP handling durable in the actual Daisy agent-owned supplier-email-routing skill before all labels/lookup/dispatch, using a narrowly scoped local read-only classifier. Corroborates exact generated envelope/ASCII date subject/owned marker plus private attempted-issue provider ID/body hash; nonmatches retain original behavior and in-flight previews request full plaintext first.

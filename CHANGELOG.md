@@ -15,6 +15,10 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-11-13
+
+- **Digest aggregate-source copyright accounting.** Clarified the existing pre-send content check: one website shares a250-word total across its derived article content (target220 with metadata headroom), regardless of URL count or paraphrasing. Preserve attribution/stage/date/ranking when shortening and restage before claim; no new approval gate, mail, app or timer change.
+
 ## 2026-11-12
 
 - **Durable digest guard accepted; timers resumed.** Daisy source-reviewed the actual agent-owned routing step0/helper and explicitly accepted READY for the current revision, with router/main contexts updated before actions. Resumed both approved Nova M/W/F7am-prep/8am-send timers and reverified exactly two active jobs, America/Chicago and next FriNov13 fires. Thirty-six current offline tests pass (16guard+20issue/relay); no real mail/test email, new API/auth calls, global mail changes or app/harness restart.
