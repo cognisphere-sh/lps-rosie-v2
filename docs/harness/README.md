@@ -28,8 +28,9 @@ link separately to setup and historical migration material. Audits:
 [Nova sessions 2026-10-05](nova-session-review-2026-10-05.md).
 
 [Chris's personal Austin landscape digest](austin-landscape-digest.md) documents
-Nova's public-source brief and the Rosie self-mail relay. It is dormant pending
-chosen-mailbox authorization repair; no digest schedules/mail are active.
+Nova's public-source brief and the explicitly selected Daisy mail relay
+(chris.r@ to Chris's chris@). Sender/send-as authorization is verified, but
+receive-routing safety blocks readiness; no digest schedules/mail are active.
 
 | Agent | Role | Model | Thread strategy | Reachable via |
 |---|---|---|---|---|

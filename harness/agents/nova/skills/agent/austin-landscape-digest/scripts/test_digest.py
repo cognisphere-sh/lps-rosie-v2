@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from digest import Digest, MAIL, TZ
+from digest import Digest, SENDER, RECIPIENT, TZ
 import relay
 
 
@@ -18,8 +18,9 @@ class DigestTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        self.config = {'from': MAIL, 'to': MAIL, 'timezone': 'America/Chicago',
-                       'weekdays': [0, 2, 4], 'owner': 'rosie', 'ownerReady': True}
+        self.config = {'from': SENDER, 'to': RECIPIENT, 'timezone': 'America/Chicago',
+                       'weekdays': [0, 2, 4], 'owner': 'daisy', 'ownerReady': True,
+                       'receiveIsolationAccepted': True}
         self.write_config()
         self.now = datetime(2026, 11, 13, 8, 0, tzinfo=TZ)
         self.d = Digest(self.root, self.now)
@@ -48,9 +49,10 @@ class DigestTests(unittest.TestCase):
         self.d.db.close()
         self.tmp.cleanup()
 
-    def test_self_identity_owner_and_weekdays_fixed(self):
+    def test_selected_identity_owner_and_weekdays_fixed(self):
         for key, bad in [('to', 'someone@example.com'), ('from', 'other@example.com'),
-                         ('ownerReady', False), ('owner', 'nova'), ('weekdays', list(range(7)))]:
+                         ('ownerReady', False), ('receiveIsolationAccepted', False),
+                         ('owner', 'nova'), ('weekdays', list(range(7)))]:
             config = copy.deepcopy(self.config)
             config[key] = bad
             (self.root / 'config.json').write_text(json.dumps(config))
@@ -219,18 +221,32 @@ class DigestTests(unittest.TestCase):
 
     def run_relay(self, result):
         self.d.stage(self.issue)
-        with patch.dict(os.environ, PI_AGENT_ID='rosie', PI_THREAD_ID=relay.OWNER_THREAD), \
+        with patch.dict(os.environ, PI_AGENT_ID='daisy', PI_THREAD_ID=relay.OWNER_THREAD), \
              patch('relay.Digest', return_value=self.d), \
              patch('relay.subprocess.run', return_value=result) as runner:
             response = relay.send(self.issue['date'], self.root)
             return response, runner.call_args
 
     def test_owner_only_network_execution(self):
-        with patch.dict(os.environ, PI_AGENT_ID='nova', PI_THREAD_ID=relay.OWNER_THREAD), \
+        for actor in ['nova', 'rosie']:
+            with patch.dict(os.environ, PI_AGENT_ID=actor, PI_THREAD_ID=relay.OWNER_THREAD), \
+                 patch('relay.subprocess.run') as runner:
+                with self.assertRaisesRegex(ValueError, 'only Daisy'):
+                    relay.send(self.issue['date'], self.root)
+                runner.assert_not_called()
+
+    def test_wrong_daisy_thread_cannot_send(self):
+        with patch.dict(os.environ, PI_AGENT_ID='daisy', PI_THREAD_ID='main'), \
              patch('relay.subprocess.run') as runner:
-            with self.assertRaisesRegex(ValueError, 'only Rosie'):
+            with self.assertRaisesRegex(ValueError, 'dedicated Daisy'):
                 relay.send(self.issue['date'], self.root)
             runner.assert_not_called()
+
+    def test_previous_rosie_sender_is_rejected(self):
+        self.config['from'] = RECIPIENT
+        self.write_config()
+        with self.assertRaisesRegex(ValueError, 'From/To mismatch'):
+            Digest(self.root, self.now)
 
     def test_provider_acceptance_and_literal_argv(self):
         self.issue['articles'][0]['summary'] = 'Literal $100 and apostrophe\'s text.'
@@ -238,8 +254,8 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(result['status'], 'accepted')
         argv = args.args[0]
         self.assertEqual(argv[:3], ['gws', 'gmail', '+send'])
-        self.assertEqual(argv[argv.index('--to') + 1], MAIL)
-        self.assertEqual(argv[argv.index('--from') + 1], MAIL)
+        self.assertEqual(argv[argv.index('--to') + 1], RECIPIENT)
+        self.assertEqual(argv[argv.index('--from') + 1], SENDER)
         self.assertIn('Literal $100', argv[argv.index('--body') + 1])
         self.assertNotIn('--cc', argv)
         self.assertNotIn('shell', args.kwargs)

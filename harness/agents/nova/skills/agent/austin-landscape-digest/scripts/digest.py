@@ -12,7 +12,9 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo('America/Chicago')
-MAIL = 'chris@localplantsupply.com'
+SENDER = 'chris.r@localplantsupply.com'
+RECIPIENT = 'chris@localplantsupply.com'
+OWNER = 'daisy'
 DEFAULT_ROOT = Path(__file__).resolve().parents[4] / 'workspace/threads/main/tasks/austin-news-digest/runtime'
 COUNTIES = {'Travis', 'Williamson', 'Hays', 'Bastrop', 'Caldwell'}
 
@@ -50,10 +52,11 @@ class Digest:
         self.root = Path(root)
         self.now = (now or datetime.now(TZ)).astimezone(TZ)
         self.config = json.loads((self.root / 'config.json').read_text())
-        require(self.config.get('from') == self.config.get('to') == MAIL, 'self-only approved From/To mismatch')
+        require(self.config.get('from') == SENDER and self.config.get('to') == RECIPIENT, 'approved personal-digest From/To mismatch')
         require(self.config.get('timezone') == 'America/Chicago', 'timezone mismatch')
         require(self.config.get('weekdays') == [0, 2, 4], 'approved Monday/Wednesday/Friday only')
-        require(self.config.get('owner') == 'rosie' and self.config.get('ownerReady') is True, 'Rosie owner readiness required')
+        require(self.config.get('owner') == OWNER and self.config.get('ownerReady') is True, 'Daisy owner readiness required')
+        require(self.config.get('receiveIsolationAccepted') is True, 'selected mailbox receive isolation not accepted')
         self.db = sqlite3.connect(self.root / 'issues.sqlite3', timeout=10)
         self.db.row_factory = sqlite3.Row
         self.db.execute('''CREATE TABLE IF NOT EXISTS issues (
@@ -182,7 +185,7 @@ class Digest:
         row = self.db.execute('SELECT * FROM issues WHERE date=?', (date,)).fetchone()
         require(row is not None and row['status'] == 'staged', 'no ready issue; do not send stale, attempted or incomplete content')
         self.validate(json.loads(row['payload']))
-        return {'date': date, 'status': row['status'], 'to': MAIL, 'from': MAIL, 'owner': 'rosie'}
+        return {'date': date, 'status': row['status'], 'to': RECIPIENT, 'from': SENDER, 'owner': OWNER}
 
     def claim(self, date):
         self.db.execute('BEGIN IMMEDIATE')
@@ -201,7 +204,7 @@ class Digest:
         except Exception:
             self.db.rollback()
             raise
-        return {'date': date, 'status': 'claimed', 'from': MAIL, 'to': MAIL,
+        return {'date': date, 'status': 'claimed', 'from': SENDER, 'to': RECIPIENT,
                 'subject': f'Austin Landscape Brief | {date}', 'bodyFile': str(body_path.resolve()),
                 'bodyHash': row['body_hash'], 'cc': [], 'bcc': []}
 
@@ -221,7 +224,7 @@ class Digest:
 
     def verified_not_sent(self, date, evidence):
         self.due(date, sending=True)
-        text(evidence, 'Rosie Sent verification evidence; never retry on transport error alone')
+        text(evidence, 'Daisy Sent verification evidence; never retry on transport error alone')
         with self.db:
             row = self.db.execute('SELECT * FROM issues WHERE date=?', (date,)).fetchone()
             require(row is not None and row['status'] in ['claimed', 'uncertain'], 'requires an unresolved attempt')

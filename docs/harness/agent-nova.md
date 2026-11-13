@@ -106,10 +106,11 @@ the four shared ones.
   migrates a procedure out of a prompt file or `knowledge/` into one.
 - **austin-landscape-digest** — Chris's personal Monday/Wednesday/Friday
   Austin-local landscape/project news and public-business firm leads, with
-  Nova preparing and Rosie executing the approved self-only mail. Includes
-  a local issue journal/atomic claims, owner-only GWS relay and offline tests.
-  **Dormant:** chosen Rosie mailbox authorization is unavailable; no digest
-  timers or email are active. See [scope, blocker and controls](austin-landscape-digest.md).
+  Nova preparing and Daisy executing the explicitly selected From chris.r@
+  to Chris's chris@ recipient. Includes local issue journal/atomic claims,
+  fixed-envelope owner-only GWS relay and offline tests. **Dormant:** selected
+  Daisy sender/send-as authorization is verified, but receive routing may
+  ingest the digest as supplier mail; no ready owner acceptance/timers/email. See [scope, blocker and controls](austin-landscape-digest.md).
 - **visual-ui-release-qa** — Chris's pre-deploy visual gate for UI changes.
   The builder previews the committed primary checkout on `127.0.0.1:3100`
   using the app's existing dev command, with no worktree, dependency install

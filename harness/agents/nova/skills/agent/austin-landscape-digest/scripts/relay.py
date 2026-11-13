@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rosie-only GWS execution of an approved due self-digest. Never run as Nova."""
+"""Daisy-only GWS execution of the approved personal digest. Never run as Nova/Rosie."""
 import argparse
 import hashlib
 import json
@@ -14,8 +14,8 @@ OWNER_THREAD = 'austin-news-digest-relay'
 
 
 def send(date, root=DEFAULT_ROOT):
-    require(os.environ.get('PI_AGENT_ID') == 'rosie', 'only Rosie may execute her GWS mail path')
-    require(os.environ.get('PI_THREAD_ID') == OWNER_THREAD, 'use the accepted dedicated Rosie relay thread')
+    require(os.environ.get('PI_AGENT_ID') == 'daisy', 'only Daisy may execute the selected GWS mail path')
+    require(os.environ.get('PI_THREAD_ID') == OWNER_THREAD, 'use the accepted dedicated Daisy relay thread')
     digest = Digest(root)
     try:
         claim = digest.claim(date)  # Durable before any provider call; duplicate claims fail closed.

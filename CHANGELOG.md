@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-12
 
+- **Personal digest sender explicitly changed to Daisy.** Chris selected From `chris.r@localplantsupply.com`; recipient `chris@localplantsupply.com` and Monday/Wednesday/Friday8am Austin cadence are unchanged. The digest skill/relay now pin Daisy and that envelope, preserving historical dormant state and rejecting other actors/old sender. Twenty offline tests cover the revised candidate. Actual Daisy sender/send-as/send-capable authorization is verified, but active receive catch-all/unknown alias delivery blocks owner acceptance; no schedules, mail, global routing/settings change or restart.
+
 - **Personal Austin landscape digest — dormant setup.** Added Nova's versioned public-source news/verified business-firm-leads procedure and plaintext issue helpers for Chris's approved Monday/Wednesday/Friday8am America/Chicago self-email (`chris@localplantsupply.com`). Local issue validation/dedupe/atomic claims and a Rosie-only GWS relay include synthetic offline failure/duplicate/DST tests. Activation is blocked by the chosen existing mailbox's missing authorization; no email, schedule registration, new connector, app change or restart was performed.
 
 - **Supplier Order plant-status picker.** The authenticated supplier order detail page explicitly opts into a portal-themed trigger and opened choice surface, including its phone Status & note disclosure. The seven answers, current selection, existing status/note dialog, staging and separate Save stay unchanged. Internal/public/grouped callers, read-only and closed rows, header lifecycle controls and pinned actions are untouched.
