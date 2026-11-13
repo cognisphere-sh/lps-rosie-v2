@@ -76,8 +76,10 @@ Enabled (per `system_prompts/plugin-*.md`; dirs materialize on first state write
   shared with Daisy and the app (written by `scripts/app/secrets.sh`). Ships the
   plugin-owned `publish-artifact` skill and `scripts/artifacts/artifact`. See
   [`../app/README.md`](../app/README.md) § *Agent artifacts*.
-- **scheduler** — cron timers; `schedule_fire` events; `state/schedules.json`
-  empty. Managed via `scripts/scheduler/scheduler-cli`.
+- **scheduler** — cron timers; `schedule_fire` events. `state/schedules.json`
+  has the personal Austin digest preparation7am/send8am M/W/F timers in
+  America/Chicago, bound to its dedicated Nova task thread. Managed through
+  `scripts/scheduler/scheduler-cli`; no app/harness restart required.
 - **agent-messaging** — core plugin since harness 0.8.0 (auto-installed on
   every agent); other agents route code-change requests to nova through it,
   and task threads are spawned with it.
@@ -111,7 +113,9 @@ the four shared ones.
   fixed-envelope owner-only GWS relay and offline tests. Daisy's selected
   sender/send-as is verified and she accepted READY under narrowly identified
   generated-digest NO-OP handling in actual router/main owner contexts;
-  existing polling/routes stay unchanged. Activation evidence is recorded below. See [scope, blocker and controls](austin-landscape-digest.md).
+  existing polling/routes stay unchanged. Both approved M/W/F timers are active;
+  no first email/test send has occurred. The linked digest page records exact
+  owner scope and next fires separately from actual email delivery. See [scope, blocker and controls](austin-landscape-digest.md).
 - **visual-ui-release-qa** — Chris's pre-deploy visual gate for UI changes.
   The builder previews the committed primary checkout on `127.0.0.1:3100`
   using the app's existing dev command, with no worktree, dependency install

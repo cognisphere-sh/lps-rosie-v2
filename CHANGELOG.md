@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-12
 
+- **Personal digest schedules activated.** After Daisy's actual sender/permission verification and explicit generated-digest NO-OP readiness acceptance, registered the existing Nova scheduler's `austin-landscape-prepare` (`0 7 * * 1,3,5`) and `austin-landscape-send` (`0 8 * * 1,3,5`). Actual active-list America/Chicago next fires are FriNov13 at7am/8am local, then MonNov16/WedNov18. No mail/test email yet; timer initiation is not confirmed receipt. No app/harness restart or mailbox route/settings change.
+
 - **Digest owner handling accepted.** Daisy accepted READY after source review showed existing mail dispatch does not itself write supplier/job data or auto-reply. A narrowly identified generated-digest NO-OP contract is installed in her actual router/main owner contexts; unknown recipient aliasing/inbox dispatch is not an extra gate. The shared skill clarifies the guard's meaning; no global routing/polling/prompt/mail-state change or test email. Schedule activation is verified separately.
 
 - **Personal digest sender explicitly changed to Daisy.** Chris selected From `chris.r@localplantsupply.com`; recipient `chris@localplantsupply.com` and Monday/Wednesday/Friday8am Austin cadence are unchanged. The digest skill/relay now pin Daisy and that envelope, preserving historical dormant state and rejecting other actors/old sender. Twenty offline tests cover the revised candidate. Actual Daisy sender/send-as/send-capable authorization is verified, but active receive catch-all/unknown alias delivery blocks owner acceptance; no schedules, mail, global routing/settings change or restart.
