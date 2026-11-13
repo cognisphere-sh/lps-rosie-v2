@@ -1,5 +1,10 @@
 # austin-landscape-digest — changelog
 
+## 1.3.0
+
+- Made received-digest NO-OP handling durable in the actual Daisy agent-owned supplier-email-routing skill before all labels/lookup/dispatch, using a narrowly scoped local read-only classifier. Corroborates exact generated envelope/ASCII date subject/owned marker plus private attempted-issue provider ID/body hash; nonmatches retain original behavior and in-flight previews request full plaintext first.
+- Added sixteen pure guard fixtures and preserved the twenty issue/relay tests. No GWS/API/business-DB call or global routing/polling/prompt/mail-state change. Current guard revision requires Daisy's source-scope acceptance before timers are active; no real mail/test send.
+
 ## 1.2.0
 
 - Corrected the over-broad receive-isolation requirement: an existing inbox dispatch/wake alone is not a supplier/job action. Source entrypoints only dispatch plus existing mark-read/optional ledger behavior, without business writes/auto-replies. Alias separation is not required or claimed.

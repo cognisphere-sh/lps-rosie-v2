@@ -54,6 +54,18 @@ Paths relative to `harness/agents/daisy/`. Each has `--help`.
 
 Gmail labels are applied by name with `scripts/gws/email label`.
 
+Before any labels, supplier lookup or dispatch, the agent-owned
+`supplier-email-routing` skill runs its narrowly scoped generated Austin
+personal-digest classifier (`scripts/generated_digest.py` within that skill).
+Only exact selected From/To, ASCII date subject and owned marker corroborated
+by Nova's read-only private claimed/accepted/uncertain issue ID/body hash are
+NO-OP public research; ordinary/forged/mismatched mail retains the existing
+pipeline. In-flight previews need ordinary full plaintext corroboration before
+action. No supplier/job/CRM writes, reply or extra labels for owned output.
+Sixteen pure fixtures verify matching, nonmatching, read-only integrity and
+placement. No global polling/routes/prompt/mail-state behavior changes or real
+mail test. See [personal digest scope](austin-landscape-digest.md).
+
 ## Rules worth knowing
 
 - Supabase is authoritative; the newest list wins for what it states,

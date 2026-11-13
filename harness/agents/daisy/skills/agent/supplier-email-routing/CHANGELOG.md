@@ -1,5 +1,10 @@
 # supplier-email-routing — changelog
 
+## 3.1.0 — 2026-11-12
+
+- Added a very narrow generated Austin personal-digest NO-OP guard before labels, supplier lookup or dispatch. Exact selected envelope/ASCII date subject/owned marker must be corroborated by Nova's existing private claimed/accepted/uncertain issue plus provider message ID or generated-body hash. Public-research content never becomes supplier/customer/job/CRM instructions; other mail retains the original pipeline unchanged.
+- Helper reads only local owned digest state in SQLite read-only mode; no mail/API/credential/business-DB access or mutations. Preview-only in-flight receipts require normal plaintext corroboration before proceeding. Synthetic tests cover owned outcomes, ordinary/forged/mismatched mail, read-only integrity and procedural placement. No routing/poll/prompt/global mail-state changes or real-mail test.
+
 ## 3.0.0 — 2026-09-29
 
 Plain-language rewrite (Daisy audit). `labels.md` merged into `dispatch.md`;
