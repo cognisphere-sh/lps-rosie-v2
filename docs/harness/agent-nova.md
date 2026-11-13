@@ -117,8 +117,9 @@ the four shared ones.
   sender/send-as is verified and she accepted READY under narrowly identified
   generated-digest NO-OP handling in actual router/main owner contexts;
   existing polling/routes stay unchanged. Both approved M/W/F timers are active;
-  no first email/test send has occurred. The linked digest page records exact
-  owner scope and next fires separately from actual email delivery. See [scope, blocker and controls](austin-landscape-digest.md).
+  the first Nov13 edition was accepted once and Chris confirmed receipt. The
+  new format remains an offline preview, not a repeat email or live transport
+  change. See [scope, delivery and controls](austin-landscape-digest.md).
 - **visual-ui-release-qa** — Chris's pre-deploy visual gate for UI changes.
   The builder previews the committed primary checkout on `127.0.0.1:3100`
   using the app's existing dev command, with no worktree, dependency install
