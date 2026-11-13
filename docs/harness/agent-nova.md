@@ -110,7 +110,10 @@ the four shared ones.
   Austin-local landscape/project news and public-business firm leads, with
   Nova preparing and Daisy executing the explicitly selected From chris.r@
   to Chris's chris@ recipient. Includes local issue journal/atomic claims,
-  fixed-envelope owner-only GWS relay and offline tests. Daisy's selected
+  fixed-envelope owner-only GWS relay and offline tests. Also includes an
+  offline HTML-email/private-preview/MIME inspection formatter, canonical
+  plaintext/guard roundtrip checks and public design references; no live HTML
+  transport or unsolicited resend is activated by the preview. Daisy's selected
   sender/send-as is verified and she accepted READY under narrowly identified
   generated-digest NO-OP handling in actual router/main owner contexts;
   existing polling/routes stay unchanged. Both approved M/W/F timers are active;

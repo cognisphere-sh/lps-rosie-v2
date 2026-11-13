@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-13
 
+- **Austin digest email-format proposal.** Chris confirmed first receipt and requested better formatting. Added an offline, email-safe HTML/private-preview renderer with original table/inline-CSS typography, separate firm cards, exact canonical plaintext fallback and an unsent multipart inspection sample. Ten new tests include the actual local GWS decoder/unchanged Daisy guard roundtrip; browser phone/desktop layouts checked. Live relay, accepted issue, From/To/cadence and recurring jobs are unchanged; no repeat mail, auth probes, app/harness restart or transport activation.
+
 - **Digest aggregate-source copyright accounting.** Clarified the existing pre-send content check: one website shares a250-word total across its derived article content (target220 with metadata headroom), regardless of URL count or paraphrasing. Preserve attribution/stage/date/ranking when shortening and restage before claim; no new approval gate, mail, app or timer change.
 
 ## 2026-11-12

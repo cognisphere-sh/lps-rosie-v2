@@ -1,9 +1,9 @@
 ---
 name: austin-landscape-digest
-description: Prepare Chris's personal Austin-metro landscape/design/high-end-development email brief and verified public-business firm leads, with Daisy executing the explicitly selected sender path. Covers bounded public-source research, ranking/freshness/deduplication, aggregate website word budgets, plaintext issue schema, local journal/claim helpers, Monday/Wednesday/Friday preparation/send timers, fixed-envelope owner-only GWS relay, narrow received-digest no-op handling and uncertain-send reconciliation. Use for this digest's preparation, scheduled send handoffs, delivery results, missed issues or configuration review; not customer/supplier outreach, CRM lead creation or the old public-news bot. (v1.3.1)
+description: Prepare Chris's personal Austin-metro landscape/design/high-end-development email brief and verified public-business firm leads, with Daisy executing the explicitly selected sender path. Covers bounded public-source research, ranking/freshness/deduplication, aggregate website word budgets, offline HTML/plain email previews and MIME/guard checks, plaintext issue schema, local journal/claim helpers, Monday/Wednesday/Friday preparation/send timers, fixed-envelope owner-only GWS relay, narrow received-digest no-op handling and uncertain-send reconciliation. Use for this digest's preparation, scheduled send handoffs, delivery results, missed issues, formatting proposals or configuration review; not customer/supplier outreach, CRM lead creation or the old public-news bot. (v1.4.0)
 metadata:
   author: nova
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Austin landscape brief
@@ -23,6 +23,7 @@ Skill-relative helpers:
 - `scripts/relay.py`: canonical GWS send subprocess, **only executable as Daisy in `austin-news-digest-relay`**, fixed From chris.r@ and To chris@. Nova/Rosie cannot execute this with foreign credentials.
 - `scripts/test_digest.py`: synthetic offline tests (no real mail or auth).
 - `artifacts/issue-example.json`: synthetic schema example, never send it.
+- `scripts/render_email.py` / `scripts/test_render_email.py`: OFFLINE HTML/plain/private-preview/MIME sample generator and tests, not a live transport. Templates `artifacts/email-shell.html`, `email-preview.html`; reference/transport evidence `artifacts/email-design-notes.md`.
 
 Runtime (private/gitignored), relative to Nova agent directory:
 `workspace/threads/main/tasks/austin-news-digest/runtime/`
@@ -65,6 +66,20 @@ On `austin-landscape-send` (planned cron `0 8 * * 1,3,5`):
    Relay checks owner/thread, atomically claims date+fixed recipient before mail, verifies body hash and calls `gws gmail +send --from chris.r@localplantsupply.com --to chris@localplantsupply.com --subject … --body … --format json` with literal subprocess argv, no shell/CC/BCC. Body-file flag is not assumed. The single claim/journal prevents routine duplicate/overlap sends. Claimed status persists across process crashes. Only standard Gmail `id`+`threadId` yields accepted; unrecognized output/errors become uncertain. Actual successful result schema remains unverified until an approved live send succeeds; never perform an unrequested test mail.
 4. Daisy reports accepted IDs or uncertainty/blocker to this Nova thread. Check journal before recording/reporting. Accepted means provider accepted the send, **not confirmed receipt**. No exact-once or exact-arrival promise. Record/report once to Nova main/web as appropriate; no supplier/customer conversations or jobs.
 
+## Formatting proposals — offline, not an automatic resend
+
+Chris confirmed receipt of the first issue and requested better formatting in Telegram main884. That permits research and a private visual proposal, not another email or a transport change. Keep accepted issue/history/provider IDs immutable and recurring timers unchanged while reviewing a format.
+
+1. Review several accessible public newsletter web editions/archives (representative references and limits in `artifacts/email-design-notes.md`). Extract hierarchy, brevity, grouping and spacing principles—not branding/text/images/tracking. Do not claim popularity or actual email-client performance from a public web page. Source budgets and all original date/stage/inference/contact qualifications still apply.
+2. Render the already-accepted issue with its EXACT canonical plaintext file/hash into a separate proposal directory (never the live runtime inputs). Example from Nova cwd:
+   ```sh
+   python skills/agent/austin-landscape-digest/scripts/render_email.py --issue <accepted-issue.json> --canonical-plain <claimed-body.txt> --expected-plain-sha256 <journal-body-hash> --output-dir <separate-preview-dir>
+   ```
+   Outputs are email.html, byte-identical email.txt fallback, preview.html, offline email-preview.eml and manifest.json. No send/claim/auth/business-DB/network operation exists in this renderer. The short visual firm fit omits redundant boilerplate; explicit no-project-tie labels and office-inbox distinction remain, with complete text in fallback.
+3. Use one owned browser ONLY after coordinating any concurrent heavy preview/build work with Main. Check phone/desktop widths, readable type, tap targets and no sideways page scroll. Capture PNGs, close only that browser, and label the limits: browser layout is not a Gmail/Outlook test. Follow `publish-artifact` to publish the self-contained wrapper PRIVATE, then give Main one preview packet with the actual printed URL, screenshot paths, references and transport/guard findings. Main handles user review/delivery; no new reviewer or approval gate.
+4. `+send --html` is documented HTML-only convenience, without an independently specified canonical plain alternative. The supported future multipart plan uses existing generic Gmail Message.raw RFC2822/base64url and canonical text/plain first/HTML second. Do NOT activate it merely because the CLI contract exists. Reviewed formatting direction and exact supported plan/check acceptance must precede any relay/transport change; no new connector, credentials, plugin, global route/poll/prompt or unsolicited test mail.
+5. Offline checks must preserve canonical plain bytes/first-line marker/hash, fixed envelope and source budgets; verify MIME text/plain-first/HTML-second, actual local GWS plaintext decoder and existing read-only Daisy guard using disposable fixtures. Actual normal/forged mail predicates are unchanged. Browser/client limitations remain explicit, accepted editions are never restaged or resent for a visual preview, and claim-before-provider/Sent-uncertainty safeguards remain mandatory for any later authorized transport implementation.
+
 ## Failures, retries and controls
 
 - Research failure: no stage/send; distinguish it from a complete quiet-news search. Owner/auth failure: no activation/send, report required existing-mailbox repair to parent. Never invent success or fallback sender.
@@ -78,7 +93,7 @@ On `austin-landscape-send` (planned cron `0 8 * * 1,3,5`):
 
 ```sh
 cd skills/agent/austin-landscape-digest/scripts
-python -m unittest -v test_digest
+python -m unittest -v test_digest test_render_email
 ```
 
 Tests use disposable config/DB and synthetic stories/contacts, fake provider results (no network), duplicate/concurrent claim, failure/reconciliation, owner identity, date/freshness/geography and DST checks. No app checks/build/restart or new UI review required. Do not use synthetic data for a live issue.

@@ -1,5 +1,11 @@
 # austin-landscape-digest — changelog
 
+## 1.4.0
+
+- Added an OFFLINE HTML-email/private-browser-preview renderer, original inline/table/system-font templates, byte-identical plaintext fallback and RFC2822 multipart/alternative inspection sample. No live relay/provider/config/scheduler change or repeat email.
+- Recorded verified public newsletter design references and owner CLI/help transport evidence. Generic Gmail raw-MIME is a supported future plan, not activated; HTML-only convenience does not independently preserve canonical fallback.
+- Ten new pure tests cover escaping/links/source budgets/input immutability/MIME alternatives and roundtrip through the actual local GWS plaintext decoder plus existing durable Daisy guard, without mail/auth calls. Browser layout checks remain distinct from actual email-client validation; accepted issue history/hash stays immutable.
+
 ## 1.3.1
 
 - Corrected pre-send copyright accounting: all pages on one website share a250-word aggregate budget across headlines/facts/summaries/paraphrases, with a220-word target and conservative complete-rendered-block audit. Different URLs or own-word paraphrasing do not reset the budget. Shorten and restage before claim; separate official firm sites are accounted independently. This is content-policy compliance, not a new approval or release gate.
