@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-16
 
+- **First scheduled multipart digest accepted.** Daisy invoked the source-guarded relay once for the ordinary Nov16 edition; provider accepted at08:00:49CST, attempt1/message+thread `1a1e4a919abf5e58`. Read-back verified selected multipart, canonical406words/unchanged11fdae hash and immutable priorNov13 acceptance. No test/extra mail, fallback or retry. This confirms the generic raw route's standard provider response, not inbox receipt or email-client rendering.
+
 - **Normal Austin digest multipart formatting.** Implemented the reviewed existing Gmail raw-MIME route in the same Daisy-only relay: fixed self-envelope/ASCII subject, canonical plain first and HTML second, immutable claimed-source/hash checks, existing time/claim/dedupe/uncertainty safeguards. No automatic plaintext fallback after an attempt. Chris requested improved future-edition formatting; unanswered advisory preview feedback was not a required new approval. Full firm merger/general-inbox caveats, role/contact data and optional material/participation evidence remain visible. Fifty-four bounded tests pass (46prior+8new), including unchanged16 guard fixtures and actual staged Nov16 offline decoder/guard proof. No early/test/repeat email, timer or global mail changes, new credentials, app work or restart; actual provider/client proof comes only from normal scheduled results.
 
 ## 2026-11-13

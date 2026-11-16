@@ -1,9 +1,9 @@
 ---
 name: austin-landscape-digest
-description: Prepare Chris's personal Austin-metro landscape/design/high-end-development email brief and verified public-business firm leads, with Daisy executing the explicitly selected sender path. Covers bounded public-source research, ranking/freshness/deduplication, aggregate website word budgets, HTML/plain previews, guarded multipart transport and MIME/guard checks, canonical plaintext issue schema, local journal/claim helpers, Monday/Wednesday/Friday preparation/send timers, fixed-envelope owner-only GWS relay, narrow received-digest no-op handling and uncertain-send reconciliation. Use for this digest's preparation, scheduled send handoffs, delivery results, missed issues, formatting proposals or configuration review; not customer/supplier outreach, CRM lead creation or the old public-news bot. (v1.5.0)
+description: Prepare Chris's personal Austin-metro landscape/design/high-end-development email brief and verified public-business firm leads, with Daisy executing the explicitly selected sender path. Covers bounded public-source research, ranking/freshness/deduplication, aggregate website word budgets, HTML/plain previews, guarded multipart transport and MIME/guard checks, canonical plaintext issue schema, local journal/claim helpers, Monday/Wednesday/Friday preparation/send timers, fixed-envelope owner-only GWS relay, narrow received-digest no-op handling, quiet routine-result reporting and uncertain-send reconciliation. Use for this digest's preparation, scheduled send handoffs, delivery results, missed issues, formatting proposals or configuration review; not customer/supplier outreach, CRM lead creation or the old public-news bot. (v1.5.1)
 metadata:
   author: nova
-  version: "1.5.0"
+  version: "1.5.1"
 ---
 
 # Austin landscape brief
@@ -52,7 +52,7 @@ On `austin-landscape-prepare` (planned cron `0 7 * * 1,3,5`):
    ```sh
    python skills/agent/austin-landscape-digest/scripts/digest.py stage --input <runtime/today.json>
    ```
-   Helper rejects unapproved dates/identity, unsupported geography, outside-coverage dates, duplicate projects/firms, missing contact evidence, incomplete research and attempted-issue replacement. The canonical journal body remains EXACT plaintext, naturally wrapping with short paragraphs and no markdown tables/media. For multipart issues, derive HTML from this SAME staged payload/canonical text with the pure formatter; check complete fit/merger/role/contact qualifications, source links and aggregate HTML source budgets during preparation. Do not edit a staged canonical body just to activate formatting, and do not claim/send to preview it.
+   Helper rejects unapproved dates/identity, unsupported geography, outside-coverage dates, duplicate projects/firms, missing contact evidence, incomplete research and attempted-issue replacement. The canonical journal body remains EXACT plaintext, naturally wrapping with short paragraphs and no markdown tables/media. For multipart issues, derive HTML from this SAME staged payload/canonical text with the pure formatter; check complete fit/merger/role/contact qualifications, source links and aggregate HTML source budgets during preparation. Do not edit a staged canonical body just to activate formatting, and do not claim/send to preview it. Routine completed preparation updates own notes/daily and reaches Main as SILENT FYI, not another approval or per-edition human status.
 
 ## Send at 8am
 
@@ -65,7 +65,7 @@ On `austin-landscape-send` (planned cron `0 8 * * 1,3,5`):
    python /home/ubuntu/lps-rosie-v2/harness/agents/nova/skills/agent/austin-landscape-digest/scripts/relay.py --date YYYY-MM-DD
    ```
    Relay checks owner/thread, atomically claims date+fixed recipient BEFORE provider I/O, verifies the canonical body hash, and reads that same immutable claimed payload. In selected `multipart` mode it verifies payload/plain equality, renders HTML, composes fixed From/To/ASCII-subject RFC2822 multipart/alternative (canonical text/plain FIRST, HTML SECOND), base64url-encodes it, then uses literal argv `gws gmail users messages send --params '{"userId":"me"}' --json '{"raw":"…"}' --format json`. No CC/BCC/shell, borrowed credentials, caller-selected envelope, HTML-only convenience or unchecked manual bypass. `plain` mode retains the historical literal `+send --from … --to … --subject … --body … --format json`; a provider/render error never triggers a second plaintext send. The single claim/journal prevents routine duplicate/overlap sends; crash leaves claimed. Only standard Gmail `id`+`threadId` yields accepted; errors/unrecognized output remain uncertain. Plaintext transport has actual Nov13 acceptance/receipt proof; the multipart path must not claim provider/client proof until its first ordinary scheduled result. Never send a test/early/extra issue.
-4. Daisy reports accepted IDs or uncertainty/blocker to this Nova thread. Check journal before recording/reporting. Accepted means provider accepted the send, **not confirmed receipt**. No exact-once or exact-arrival promise. Record/report once to Nova main/web as appropriate; no supplier/customer conversations or jobs.
+4. Daisy reports accepted IDs or uncertainty/blocker to this Nova thread. Check journal before recording/reporting. Accepted means provider accepted the send, **not confirmed receipt**. No exact-once or exact-arrival promise. For a routine clear acceptance, update journal/own current notes/daily and send Main SILENT FYI (`agent-msg/send --silent`); do not trigger a Telegram status every edition. Unexpected failure/uncertainty or a quality decision needing action reaches Main non-silently. Main owns any human report/feedback; no fresh cadence/style approval or extra test, supplier/customer conversation or job.
 
 ## Formatting — normal multipart editions and offline previews
 

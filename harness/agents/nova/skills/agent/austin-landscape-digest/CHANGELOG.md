@@ -1,5 +1,9 @@
 # austin-landscape-digest — changelog
 
+## 1.5.1
+
+- Clarified parent's reporting instruction after the first normal multipart acceptance: routine preparation and clear accepted results update owned notes/journal/daily and reach Main as silent FYI, without an every-edition Telegram status or renewed style/cadence approval. Unexpected failures/uncertainty/actionable quality decisions remain non-silent. No mail/transport/guard or code change.
+
 ## 1.5.0
 
 - Integrated the reviewed generic Gmail raw-MIME route in the SAME Daisy-only relay, selected by local `transport: multipart`; canonical plaintext remains first, HTML second, with exact envelope/subject and claim-before-provider/date/hour/hash/uncertainty guards unchanged. Historical/plain mode remains safe but never auto-falls back after an attempt.
