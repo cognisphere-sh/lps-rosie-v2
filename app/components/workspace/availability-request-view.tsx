@@ -14,12 +14,12 @@ import { cn } from '@/lib/utils'
 /**
  * The request's header card: the name with its status, the schedules, then the
  * customer's contact and delivery address where the request shares them. The
- * supplier and public response pages draw the same card.
+ * supplier's page and the job page's AR tab draw the same card.
  */
 export function ARRequestHeader({ request, name, status, collapseDetailsOnMobile = false }: { request: ARDetail; name: string; status: ReactNode; collapseDetailsOnMobile?: boolean }) {
   return (
-    <PartnerDetailHeader name={name} status={status} collapseDetailsOnMobile={collapseDetailsOnMobile} desktopARSummary
-      schedule={<div aria-label="Job schedules" className="ar-summary-schedules flex flex-col gap-1.5">{(request.jobSchedules?.length ? request.jobSchedules : [{ fulfillmentMethod: null, expectedInstallDate: null }]).map((schedule, index) => <PartnerFulfillment desktopGrouped key={index} job={(request.jobSchedules?.length ?? 0) > 1 ? `Job ${index + 1}` : undefined} method={schedule.fulfillmentMethod} date={schedule.expectedInstallDate} />)}</div>}
+    <PartnerDetailHeader name={name} status={status} collapseDetailsOnMobile={collapseDetailsOnMobile}
+      schedule={<div aria-label="Job schedules" className="flex flex-col gap-1.5">{(request.jobSchedules?.length ? request.jobSchedules : [{ fulfillmentMethod: null, expectedInstallDate: null }]).map((schedule, index) => <PartnerFulfillment key={index} job={(request.jobSchedules?.length ?? 0) > 1 ? `Job ${index + 1}` : undefined} method={schedule.fulfillmentMethod} date={schedule.expectedInstallDate} />)}</div>}
       contacts={request.shareCustomerDetails && (request.customer || request.shipping?.address) ? [{ customer: request.customer ?? null, address: [request.shipping?.address, request.shipping?.city, request.shipping?.state, request.shipping?.zip].filter(Boolean).join(', ') || null }] : []}
     />
   )

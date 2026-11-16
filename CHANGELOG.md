@@ -17,8 +17,6 @@ here).
 
 ## 2026-11-16
 
-- **Desktop AR response summary.** Implemented Chris's reviewed three-zone layout: read-only status left, existing contractor/job display centered with shared contact below, mode and prominent existing date at right with shared delivery address underneath. Only the AR header opts in; constrained desktop columns wrap/stack readably, while the current phone layout/disclosure, generic helpers, Order controls, printing, date meaning, privacy predicates and all actions/workflows stay unchanged.
-
 - **Parked unreleased Order selector styling.** Removed the unreviewed supplier Order picker candidate from active app source before the approved AR-header work. Candidate `ccf9511` remains recoverable at `parked-order-status-ccf9511`; the existing Order control and behavior are restored, not retried or redesigned.
 
 - **First scheduled multipart digest accepted.** Daisy invoked the source-guarded relay once for the ordinary Nov16 edition; provider accepted at08:00:49CST, attempt1/message+thread `1a1e4a919abf5e58`. Read-back verified selected multipart, canonical406words/unchanged11fdae hash and immutable priorNov13 acceptance. No test/extra mail, fallback or retry. This confirms the generic raw route's standard provider response, not inbox receipt or email-client rendering.
