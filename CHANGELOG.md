@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-16
 
+- **Parked unreleased Order selector styling.** Removed the unreviewed supplier Order picker candidate from active app source before the approved AR-header work. Candidate `ccf9511` remains recoverable at `parked-order-status-ccf9511`; the existing Order control and behavior are restored, not retried or redesigned.
+
 - **First scheduled multipart digest accepted.** Daisy invoked the source-guarded relay once for the ordinary Nov16 edition; provider accepted at08:00:49CST, attempt1/message+thread `1a1e4a919abf5e58`. Read-back verified selected multipart, canonical406words/unchanged11fdae hash and immutable priorNov13 acceptance. No test/extra mail, fallback or retry. This confirms the generic raw route's standard provider response, not inbox receipt or email-client rendering.
 
 - **Normal Austin digest multipart formatting.** Implemented the reviewed existing Gmail raw-MIME route in the same Daisy-only relay: fixed self-envelope/ASCII subject, canonical plain first and HTML second, immutable claimed-source/hash checks, existing time/claim/dedupe/uncertainty safeguards. No automatic plaintext fallback after an attempt. Chris requested improved future-edition formatting; unanswered advisory preview feedback was not a required new approval. Full firm merger/general-inbox caveats, role/contact data and optional material/participation evidence remain visible. Fifty-four bounded tests pass (46prior+8new), including unchanged16 guard fixtures and actual staged Nov16 offline decoder/guard proof. No early/test/repeat email, timer or global mail changes, new credentials, app work or restart; actual provider/client proof comes only from normal scheduled results.
@@ -40,8 +42,6 @@ here).
 - **Personal digest sender explicitly changed to Daisy.** Chris selected From `chris.r@localplantsupply.com`; recipient `chris@localplantsupply.com` and Monday/Wednesday/Friday8am Austin cadence are unchanged. The digest skill/relay now pin Daisy and that envelope, preserving historical dormant state and rejecting other actors/old sender. Twenty offline tests cover the revised candidate. Actual Daisy sender/send-as/send-capable authorization is verified, but active receive catch-all/unknown alias delivery blocks owner acceptance; no schedules, mail, global routing/settings change or restart.
 
 - **Personal Austin landscape digest — dormant setup.** Added Nova's versioned public-source news/verified business-firm-leads procedure and plaintext issue helpers for Chris's approved Monday/Wednesday/Friday8am America/Chicago self-email (`chris@localplantsupply.com`). Local issue validation/dedupe/atomic claims and a Rosie-only GWS relay include synthetic offline failure/duplicate/DST tests. Activation is blocked by the chosen existing mailbox's missing authorization; no email, schedule registration, new connector, app change or restart was performed.
-
-- **Supplier Order plant-status picker.** The authenticated supplier order detail page explicitly opts into a portal-themed trigger and opened choice surface, including its phone Status & note disclosure. The seven answers, current selection, existing status/note dialog, staging and separate Save stay unchanged. Internal/public/grouped callers, read-only and closed rows, header lifecycle controls and pinned actions are untouched.
 
 ## 2026-11-10
 

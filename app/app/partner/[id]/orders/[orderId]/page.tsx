@@ -89,6 +89,6 @@ export default function PartnerOrderPage() {
     </div>}>
       {loading && <p className="py-16 text-center text-[13px] text-muted-foreground">Loading order…</p>}
       {error && <p role="alert" className="mx-3 rounded-xl border md:mx-4 border-destructive/40 bg-destructive/10 px-4 py-3 text-[13px] text-destructive">{error}{order && ' The last loaded order is still shown.'}</p>}
-      {order && <OrderCard key={order.id} order={order} supplierId={supplierId} canEdit={canEdit} supplierStatusPicker onChanged={load} />}
+      {order && <OrderCard key={order.id} order={order} supplierId={supplierId} canEdit={canEdit} onChanged={load} />}
   </PartnerFrame>
 }

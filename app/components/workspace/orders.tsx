@@ -6,7 +6,6 @@ import { Fragment, useCallback, useEffect, useId, useRef, useState, type CSSProp
 import { createPortal } from 'react-dom'
 
 import { SummaryStrip } from './partner-summary-strip'
-import { OrderPlantStatusSelect } from './order-plant-status-select'
 import { StatusFilterTile } from './status-filter-tile'
 import { AnswerCell } from './answer-cell'
 import { EditableText, EditableTextarea } from './editable'
@@ -230,8 +229,7 @@ const itemColors: Record<string, string> = {
   unavailable: 'text-[var(--lps-tone-red-fg)]', pending: 'text-muted-foreground',
 }
 
-function OrderItemStatus({ status, onChange, portal = false, pill = false, supplierStatusPicker = false, label = 'Update plant status' }: { status: string; onChange?: (status: string) => void; portal?: boolean; pill?: boolean; supplierStatusPicker?: boolean; label?: string }) {
-  if (supplierStatusPicker && onChange) return <OrderPlantStatusSelect value={status} onChange={onChange} label={label} />
+function OrderItemStatus({ status, onChange, portal = false, pill = false }: { status: string; onChange?: (status: string) => void; portal?: boolean; pill?: boolean }) {
   // `pill`: the line card's toned pill, a native select laid over it on a 44px target.
   if (pill) return <span className="relative inline-flex min-h-11 max-w-full min-w-0 items-center justify-center">
     <LineStatusPill tone={itemPill(status, null, null).tone} label={ORDER_ITEM_STATUS_LABELS[status] ?? status} chevron={!!onChange} />
@@ -248,8 +246,8 @@ function OrderItemStatus({ status, onChange, portal = false, pill = false, suppl
   return <span className={cn('inline-flex min-h-7 items-center rounded-full border border-current px-2.5 text-[12px] font-medium transition-colors duration-150 ease-lps', itemColors[status] ?? 'text-muted-foreground')}>{ORDER_ITEM_STATUS_LABELS[status] ?? status}</span>
 }
 
-function SupplierMobileOrderLine({ item, index, source, onStatusChange, onNoteChange, supplierStatusPicker = false }: {
-  item: OrderItem; index: number; source?: ReactNode; supplierStatusPicker?: boolean
+function SupplierMobileOrderLine({ item, index, source, onStatusChange, onNoteChange }: {
+  item: OrderItem; index: number; source?: ReactNode
   onStatusChange?: (item: OrderItem, status: string) => void
   onNoteChange?: (item: OrderItem, note: string) => void
 }) {
@@ -278,7 +276,7 @@ function SupplierMobileOrderLine({ item, index, source, onStatusChange, onNoteCh
     <div id={detailsId} hidden={!expanded} className="space-y-2 border-t border-border px-1 pt-2 pb-1">
       <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">Status</span>
-        <OrderItemStatus pill status={item.status} supplierStatusPicker={supplierStatusPicker} label={`Update plant status for ${lineName}`} onChange={onStatusChange ? status => onStatusChange(item, status) : undefined} />
+        <OrderItemStatus pill status={item.status} onChange={onStatusChange ? status => onStatusChange(item, status) : undefined} />
       </div>
       {item.noteForSupplier && <div className="min-w-0"><span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">Note for supplier</span><p className="m-0 whitespace-pre-wrap text-[13px] leading-5 text-foreground [overflow-wrap:anywhere]">{item.noteForSupplier}</p></div>}
       <div className="min-w-0">
@@ -291,7 +289,7 @@ function SupplierMobileOrderLine({ item, index, source, onStatusChange, onNoteCh
   </article>
 }
 
-function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDelete, onNoteChange, onEdit, supplierStatusPicker = false }: { onEdit?: OrderItemEditor; lines: OrderLine[]; supplierId?: number; showOrder?: boolean; onStatusChange?: (item: OrderItem, status: string) => void; onDelete?: (item: OrderItem) => void; onNoteChange?: (item: OrderItem, note: string) => void; supplierStatusPicker?: boolean }) {
+function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDelete, onNoteChange, onEdit }: { onEdit?: OrderItemEditor; lines: OrderLine[]; supplierId?: number; showOrder?: boolean; onStatusChange?: (item: OrderItem, status: string) => void; onDelete?: (item: OrderItem) => void; onNoteChange?: (item: OrderItem, note: string) => void }) {
   const toast = useToast()
   const [mobile, setMobile] = useState(false)
   useEffect(() => {
@@ -316,7 +314,7 @@ function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDe
   // price on the first row. Status and both notes expand independently per line.
   if (mobile && supplierId != null) return <div className="min-w-0 space-y-3" aria-label="Order plants" data-testid="order-mobile-lines">
     {lines.map(({ order, item }, index) => <SupplierMobileOrderLine key={`${order.id}:${item.id}`} item={item} index={index}
-      source={source(order)} onStatusChange={onStatusChange} onNoteChange={onNoteChange} supplierStatusPicker={supplierStatusPicker} />)}
+      source={source(order)} onStatusChange={onStatusChange} onNoteChange={onNoteChange} />)}
   </div>
 
   // Chris's and public phone cards use the shared line card
@@ -385,7 +383,7 @@ function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDe
         <td className="px-1 py-3.5 text-center font-semibold tabular-nums text-foreground">{num(item.quantity) || '—'}</td>
         <td className="px-1 py-3.5 text-[12px] text-muted-foreground [overflow-wrap:anywhere]">{item.size || '—'}</td>
         <td className="px-1 py-3.5 [overflow-wrap:anywhere]"><span className="block text-[13px] font-semibold text-foreground">{item.name}</span>{askNote(item)}</td>
-        <td className="px-1 py-3.5"><div className="flex justify-center"><OrderItemStatus portal status={item.status} supplierStatusPicker={supplierStatusPicker} label={`Update plant status for ${item.name}`} onChange={onStatusChange ? (status) => onStatusChange(item, status) : undefined} /></div></td>
+        <td className="px-1 py-3.5"><div className="flex justify-center"><OrderItemStatus portal status={item.status} onChange={onStatusChange ? (status) => onStatusChange(item, status) : undefined} /></div></td>
         <td className="px-1 py-3.5"><div className="flex min-w-0 flex-col">{supplierNote(item)}</div></td>
         <td className="px-1 py-3.5 text-right tabular-nums">{money(item.unitPrice) || '—'}</td>
         <td className="px-1 py-3.5 text-right font-semibold tabular-nums">{money(item.total) || '—'}</td>
@@ -561,7 +559,7 @@ const CELEBRATIONS = {
 }
 
 /** Admin and supplier views share the same guarded lifecycle controls. */
-export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged, supplierStatusPicker = false }: { order: Order; supplierId?: number; canEdit?: boolean; onChanged?: () => void | Promise<void>; supplierStatusPicker?: boolean }) {
+export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged }: { order: Order; supplierId?: number; canEdit?: boolean; onChanged?: () => void | Promise<void> }) {
   // Optimistic: in-flight writes are overlaid on the saved order and each is
   // dropped once its write (and the refetch after it) settles — success shows
   // the refetched value, failure the old one.
@@ -741,7 +739,7 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
       </section>
       <OrderPrintSheet order={order} />
       <OrderSummary order={order} />
-      <OrderLines lines={order.items.map((item) => ({ order, item: stagedStatuses[item.id] ? { ...item, status: stagedStatuses[item.id].status } : item }))} supplierId={supplierId} supplierStatusPicker={supplierStatusPicker} onStatusChange={editable ? requestItemStatus : undefined} onNoteChange={editable && !busy ? writeItemNote : undefined} />
+      <OrderLines lines={order.items.map((item) => ({ order, item: stagedStatuses[item.id] ? { ...item, status: stagedStatuses[item.id].status } : item }))} supplierId={supplierId} onStatusChange={editable ? requestItemStatus : undefined} onNoteChange={editable && !busy ? writeItemNote : undefined} />
       <OrderChangeLog order={order} />
       {closed && <p className="m-0 text-[12px] text-muted-foreground">This order is closed.</p>}
     </div>
