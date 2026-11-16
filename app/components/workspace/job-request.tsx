@@ -1139,7 +1139,7 @@ function ItemRow({
       // Colour lives on the wrapper so blank availability remains distinct from zero.
       case 'available_quantity': return <div key={key} className="px-0.5" style={{ color: coverColor(cover) }}><EditableText {...edit} column="available_quantity" value={item.availableQuantity} numeric align="center" render={(v) => num(v)} title="Avail — how many we can supply. Blank means not answered yet." tapToEdit={card} /></div>
       case 'size': return <div key={key} className="px-0.5"><EditableText {...sizeEdit} column="size" /></div>
-      case 'name': return <div key={key} className="flex min-w-0 flex-col gap-px px-0.5"><EditableText {...nameEdit} column="name" /><SelectedPlantIdentity item={candidateActions.item} updating={candidateActions.selectionUpdating} notice={candidateActions.selectionNotice} /></div>
+      case 'name': return <div key={key} className="flex min-w-0 flex-col gap-px px-0.5"><EditableText {...nameEdit} column="name" /></div>
       case 'selected': return <SelectedCandidateCell key={key} item={candidateActions.item} actions={candidateActions} onDragState={setDragging} menu={candidateMenu} />
       case 'candidates': return <CandidatesCell key={key} item={candidateActions.item} actions={candidateActions} dragging={dragging} onDragState={setDragging} showHidden={showHidden} menu={candidateMenu} />
       case 'status': return <div key={key} className="flex justify-center px-0.5"><StatusPill {...edit} column="status" value={item.status} label={pill.label} tone={pill.tone} options={ITEM_STATUS_OPTIONS} /></div>
@@ -1216,7 +1216,6 @@ function ItemRow({
         </div>
       )}
       {columns.map((column) => lineCell(column.key))}
-      {!columns.some((column) => column.key === 'name') && <div className="col-span-full px-2"><SelectedPlantIdentity item={candidateActions.item} updating={candidateActions.selectionUpdating} notice={candidateActions.selectionNotice} /></div>}
 
       {onDelete && (
         <div className="flex justify-center px-1">
@@ -1231,6 +1230,7 @@ function ItemRow({
           </button>
         </div>
       )}
+      <div className="sticky left-0 col-span-full min-w-0 px-2" style={{ maxWidth: '100cqw' }}><SelectedPlantIdentity item={candidateActions.item} updating={candidateActions.selectionUpdating} notice={candidateActions.selectionNotice} /></div>
     </div>
   )
 }
@@ -2399,7 +2399,7 @@ export function RequestBody({
         </div>
       ) : (
       /* Its own scroll area, so the header stays put while the lines scroll. */
-      <div data-request-line-table onKeyDown={navigateLineCells} className="max-h-[75vh] overflow-auto border-t border-border">
+      <div data-request-line-table onKeyDown={navigateLineCells} className="max-h-[75vh] overflow-auto border-t border-border" style={{ containerType: 'inline-size' }}>
         <div
           style={{ minWidth: lineMinWidth }}
         >
