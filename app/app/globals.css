@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './ar-summary.css';
 
 @custom-variant dark (&:is(.dark *, :root:has(#public-availability) *));
 
