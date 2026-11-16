@@ -225,6 +225,107 @@ test('removing a candidate from its menu takes a second, explicit click', async 
 
 const oakRow = (view: ReturnType<typeof render>) => view.container.querySelector<HTMLElement>('[data-line-row]')!
 
+for (const [label, own, asked, expected] of [
+  ['own size', '30 G', '15 G', '30 G'],
+  ['inherits only null', null, '15 G', '15 G · Size from request'],
+  ['empty is not null', '', '15 G', 'Size left blank'],
+  ['both null', null, null, 'Size not provided'],
+  ['inherited empty', null, '', 'Size left blank · Size from request'],
+] as const) test(`selected identity: ${label}, structured name/supplier not description`, () => {
+  const req = request()
+  req.items = [{ ...oak, size: asked, candidates: oak.candidates!.map((c) => c.id === 2
+    ? { ...c, name: 'Structured plant', size: own, description: 'Contradictory old description', supplierName: 'Fixture nursery' } : c) }]
+  const { view } = setup(req)
+  const identity = oakRow(view).querySelector('[data-selected-identity]')!
+  assert.match(identity.textContent!, /Selected plant\/offer/)
+  assert.match(identity.textContent!, /Structured plant/)
+  assert.match(identity.textContent!, /Fixture nursery/)
+  assert.ok(identity.textContent!.includes(expected))
+  assert.doesNotMatch(identity.textContent!, /Contradictory|Live Oak|Order uses|Chosen by you/)
+})
+
+test('a requested-size change changes only inherited effective size; no candidate write is made', () => {
+  const req = request()
+  const first = { ...oak, size: '15 G', candidates: oak.candidates!.map((c) => c.id === 2 ? { ...c, size: null } : c) }
+  const card = (item: JobRequestItem) => <RequestCard request={{ ...req, items: [item] }} expanded mobile={false} selected={new Set()} version={0}
+    onToggle={() => {}} onSelect={() => {}} onDelete={() => {}} onDeleteItem={() => {}} onSaved={() => {}} />
+  const view = render(card(first))
+  const text = () => view.container.querySelector('[data-selected-identity]')!.textContent!
+  assert.match(text(), /15 G · Size from request/)
+  view.rerender(card({ ...first, size: '24 inch' }))
+  assert.match(text(), /24 inch · Size from request/)
+  view.rerender(card({ ...first, size: '24 inch', candidates: first.candidates!.map((c) => c.id === 2 ? { ...c, size: '30 G' } : c) }))
+  assert.match(text(), /30 G/)
+  assert.doesNotMatch(text(), /Size from request|24 inch/)
+})
+
+test('failed selection returns to the current saved selection without candidate identity writes', async () => {
+  const { view, pill } = setup()
+  const calls: unknown[] = []
+  globalThis.fetch = (async (_url, init) => { calls.push(JSON.parse(String(init?.body))); return Response.json({ error: 'Fixture selection refused' }, { status: 400 }) }) as typeof fetch
+  fireEvent.click(pill(5)); fireEvent.click(view.getByRole('menuitem', { name: 'Select for this line' }))
+  await waitFor(() => assert.match(view.getByLabelText('Selected candidate for Live Oak').textContent!, /30 G Live Oak/))
+  assert.deepEqual(calls, [{ action: 'select' }])
+  assert.doesNotMatch(oakRow(view).querySelector('[data-selected-identity]')!.textContent!, /Selection update pending/)
+})
+
+test('selected identity is visible before phone More; missing data never invents a default or requested name', () => {
+  const req = request()
+  req.items = [{ ...elm, candidates: [candidate({ id: 6, name: '', supplierName: '', size: null, description: 'Not a structured name' })] }]
+  const view = render(<RequestBody request={req} version={0} detailsOpen={false} onToggleDetails={() => {}} onSaved={() => {}} mobile />)
+  const card = view.container.querySelector('[data-line-card]')!
+  const identity = card.querySelector('[data-selected-identity]')!
+  assert.match(identity.textContent!, /Name not provided/)
+  assert.match(identity.textContent!, /Supplier not provided/)
+  assert.match(identity.textContent!, /Default selection/)
+  assert.equal(card.querySelector('[data-line-card-more]'), null)
+  assert.doesNotMatch(identity.textContent!, /Cedar Elm|Not a structured name/)
+  cleanup()
+  req.items = [{ ...elm, selectedCandidateId: null }]
+  const missing = render(<RequestBody request={req} version={0} detailsOpen={false} onToggleDetails={() => {}} onSaved={() => {}} mobile />)
+  assert.match(missing.container.querySelector('[data-selected-identity]')!.textContent!, /No selection shown/)
+  assert.doesNotMatch(missing.container.querySelector('[data-selected-identity]')!.textContent!, /Cedar Elm|Default selection/)
+})
+
+test('selection pending survives an unrelated parent snapshot; confirmed read does not replace a newer parent', async () => {
+  const req = request()
+  const { view, pill } = setup(req)
+  let finishPost!: (response: Response) => void
+  let finishRead!: (response: Response) => void
+  globalThis.fetch = (async (_url, init) => init?.method === 'POST'
+    ? new Promise<Response>((resolve) => { finishPost = resolve })
+    : new Promise<Response>((resolve) => { finishRead = resolve })) as typeof fetch
+  const card = (r: JobRequestRow) => <RequestCard request={r} expanded mobile={false} selected={new Set()} version={0}
+    onToggle={() => {}} onSelect={() => {}} onDelete={() => {}} onDeleteItem={() => {}} onSaved={() => {}} />
+  fireEvent.click(pill(5)); fireEvent.click(view.getByRole('menuitem', { name: 'Select for this line' }))
+  const identity = () => oakRow(view).querySelector('[data-selected-identity]')!.textContent!
+  assert.match(identity(), /Selection update pending/)
+  view.rerender(card({ ...req, items: req.items.map((item) => ({ ...item })) }))
+  assert.match(view.getByLabelText('Selected candidate for Live Oak').textContent!, /65 G Live Oak/)
+  await React.act(async () => { finishPost(Response.json({ ok: true })); await Promise.resolve() })
+  await waitFor(() => assert.ok(finishRead))
+  // A newer accepted parent selected another candidate while our read ran.
+  const newer = { ...req, items: req.items.map((item) => item.id === oak.id ? { ...item, selectedCandidateId: 7 } : item) }
+  view.rerender(card(newer))
+  await React.act(async () => { finishRead(Response.json({ request: { ...req, items: req.items.map((item) => ({ ...item, selectedCandidateId: 5 })) } })) })
+  await waitFor(() => assert.match(view.getByLabelText('Selected candidate for Live Oak').textContent!, /45 G Live Oak/))
+  assert.match(identity(), /saved selection differs/)
+})
+
+test('failed requested-size save restores the saved ask and never writes selected identity', async () => {
+  const { view } = setup()
+  const calls: unknown[] = []
+  globalThis.fetch = (async (_url, init) => { calls.push(JSON.parse(String(init?.body))); return Response.json({ error: 'Fixture save refused' }, { status: 400 }) }) as typeof fetch
+  fireEvent.click(within(oakRow(view)).getByText('15 G'))
+  const input = within(oakRow(view)).getByRole('textbox')
+  const user = userEvent.setup({ document })
+  await user.clear(input); await user.type(input, 'New requested size{Enter}')
+  await waitFor(() => assert.equal(calls.length, 1))
+  await waitFor(() => assert.equal(within(oakRow(view)).queryByText('New requested size'), null))
+  assert.deepEqual(calls, [{ table: 'job_request_items', id: 51, column: 'size', value: 'New requested size' }])
+  assert.match(oakRow(view).querySelector('[data-selected-identity]')!.textContent!, /30 G/)
+})
+
 test('Size shows and edits the line\'s own ask; the customer note override can follow the supplier again', async () => {
   const req = request()
   req.items[0] = { ...oak, candidates: oak.candidates!.map((c) => c.id === 2 ? { ...c, noteFromSupplier: '30 G only' } : c) }

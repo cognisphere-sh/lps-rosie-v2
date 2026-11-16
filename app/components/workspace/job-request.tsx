@@ -10,7 +10,7 @@ import { LineCard } from '@/components/workspace/line-card'
 import { JobLinePrice } from '@/components/workspace/job-line-price'
 import { DemandSummary, toggleStatus } from '@/components/workspace/demand-summary'
 import { LeafBurst } from '@/components/workspace/leaf-burst'
-import { useEffect, useId, useLayoutEffect, useRef, useState, type Dispatch, type DragEvent, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode, type SetStateAction } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type Dispatch, type DragEvent, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode, type SetStateAction } from 'react'
 import { createPortal } from 'react-dom'
 import { CircleAlert, MessagesSquare } from 'lucide-react'
 
@@ -851,26 +851,71 @@ function CandidateDrop({
  * Candidates cells. Optimistic: `item` is the line with the action already
  * applied, until the refetch hands back a new line or the write fails.
  */
-function useCandidateActions(requestId: number, line: JobRequestItem, onSaved: () => void) {
+function useCandidateActions(requestId: number, line: JobRequestItem, onSaved: () => void,
+  onSelectionWrite?: (token: string, pending: boolean) => void) {
   const toast = useToast()
   const [busy, setBusy] = useState<number | null>(null)
   const [pending, setPending] = useState<Partial<JobRequestItem> | null>(null)
-  useEffect(() => setPending(null), [line])
+  const [selectionNotice, setSelectionNotice] = useState<string | null>(null)
+  const actionOwner = useId()
+  const currentLine = useRef(line)
+  const parentRevision = useRef(0)
+  if (currentLine.current !== line) { currentLine.current = line; parentRevision.current++ }
+  const alive = useRef(true)
+  const attempt = useRef(0)
+  const inFlight = useRef(false)
+  useEffect(() => { alive.current = true; return () => { alive.current = false; attempt.current++ } }, [requestId, line.id])
+  useEffect(() => {
+    if (!inFlight.current) { setPending(null); if (pending?.selectedCandidateId === line.selectedCandidateId) setSelectionNotice(null) }
+  }, [line])
   const item = pending ? { ...line, ...pending } : line
   const run = async (itemId: number, candidateId: number, init: RequestInit, optimistic: Partial<JobRequestItem>) => {
-    if (busy != null) return
+    if (inFlight.current) return
+    const mine = ++attempt.current
+    const current = () => alive.current && mine === attempt.current
+    const changesSelection = 'selectedCandidateId' in optimistic
+    const parentAtStart = parentRevision.current
+    const token = `${requestId}:${itemId}:${actionOwner}:${mine}`
+    inFlight.current = true
     setBusy(candidateId)
     setPending(optimistic)
+    setSelectionNotice(null)
+    if (changesSelection) onSelectionWrite?.(token, true)
+    let saved = false
     try {
       const res = await fetch(`/api/requests/${requestId}/items/${itemId}/candidates/${candidateId}`, init)
       const body = (await res.json().catch(() => ({}))) as { error?: string }
       if (!res.ok) throw new Error(body.error ?? 'Could not update the candidate')
+      saved = true
       onSaved()
+      // A POST acknowledgement is not a confirmed line projection. Settle only
+      // this selection using the existing read, without replacing a newer parent.
+      if (changesSelection && current()) {
+        const before = parentRevision.current
+        const response = await fetch(`/api/requests/${requestId}`, { cache: 'no-store' })
+        const refreshed = await response.json() as { request?: JobRequestRow; error?: string }
+        if (!current()) return
+        const found = refreshed.request?.id === requestId ? refreshed.request.items.find((row) => row.id === itemId) : undefined
+        if (!response.ok || !found) throw new Error(refreshed.error ?? 'Could not confirm updated selection')
+        const latest = before === parentRevision.current ? found : currentLine.current
+        setPending(before === parentRevision.current ? latest : null)
+        setSelectionNotice(latest.selectedCandidateId !== optimistic.selectedCandidateId
+          ? 'The saved selection differs from the attempted update; showing the latest saved selection.' : null)
+      }
     } catch (e) {
-      setPending(null)
-      toast(errorCopy(e, 'Could not update the candidate'), 'error')
+      if (current()) {
+        if (!saved) setPending(null)
+        else if (changesSelection && parentAtStart !== parentRevision.current) {
+          setPending(null)
+          setSelectionNotice(currentLine.current.selectedCandidateId === optimistic.selectedCandidateId ? null
+            : 'Selection saved; the latest saved line shows a different selection.')
+          return
+        } else if (changesSelection) setSelectionNotice('Selection saved, but its details could not be refreshed.')
+        toast(errorCopy(e, saved ? 'Could not confirm updated selection' : 'Could not update the candidate'), 'error')
+      }
     } finally {
-      setBusy(null)
+      if (changesSelection) onSelectionWrite?.(token, false)
+      if (current()) { inFlight.current = false; setBusy(null) }
     }
   }
   const post = (body: object) => ({
@@ -879,6 +924,9 @@ function useCandidateActions(requestId: number, line: JobRequestItem, onSaved: (
   return {
     busy,
     item,
+    selectionNotice,
+    selectionUpdating: (busy != null && pending != null && 'selectedCandidateId' in pending)
+      || (pending?.selectedCandidateId !== undefined && pending.selectedCandidateId !== line.selectedCandidateId),
     // Selecting a hidden candidate unhides it (0152).
     select: (itemId: number, id: number) => run(itemId, id, post({ action: 'select' }), {
       selectedCandidateId: id,
@@ -1013,6 +1061,23 @@ function CandidatesCell({
     : <div className={className}>{body}</div>
 }
 
+function SelectedPlantIdentity({ item, updating, notice }: { item: JobRequestItem; updating: boolean; notice: string | null }) {
+  const selected = item.candidates?.find((candidate) => candidate.id === item.selectedCandidateId)
+  const size = selected ? selected.size ?? item.size : null
+  const sizeText = size == null ? 'Size not provided' : size.trim() === '' ? 'Size left blank' : size
+  return <div data-selected-identity className="min-w-0 space-y-0.5 py-1 text-[12px] leading-4 [overflow-wrap:anywhere]">
+    <div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Selected plant/offer</div>
+    <div className="text-[11px] text-muted-foreground">{updating ? 'Selection update pending' : 'Saved details'}</div>
+    {selected ? <>
+      <div className="font-semibold text-foreground">{selected.name?.trim() ? selected.name : 'Name not provided'}</div>
+      <div className="text-muted-foreground">{sizeText}{selected.size == null && size != null && ' · Size from request'}</div>
+      <div className="text-muted-foreground">{selected.supplierName?.trim() ? selected.supplierName : 'Supplier not provided'}{selected.id === item.defaultCandidateId && ' · Default selection'}</div>
+    </> : <div className="text-muted-foreground">{item.selectedCandidateId == null ? 'No selection shown' : 'Selected details not available'}</div>}
+    {updating && <p role="status" className="m-0 text-muted-foreground">Selection updating. Price, status and availability still show saved line values.</p>}
+    {notice && <p role="status" className="m-0 text-muted-foreground">{notice}</p>}
+  </div>
+}
+
 function ItemRow({
   requestId,
   item,
@@ -1026,6 +1091,7 @@ function ItemRow({
   card = false,
   showHidden = false,
   supplierLinks = [],
+  onSelectionWrite,
 }: {
   requestId: number
   item: JobRequestItem
@@ -1044,10 +1110,11 @@ function ItemRow({
   showHidden?: boolean
   /** The job's suppliers and their ARs, for a candidate's "Ask on …" action. */
   supplierLinks?: JobRequestRow['supplierLinks']
+  onSelectionWrite?: (token: string, pending: boolean) => void
 }) {
   const pill = itemPill(item.status, item.quantity, item.availableQuantity)
   const cover = coverOf(item.quantity, item.availableQuantity)
-  const candidateActions = useCandidateActions(requestId, item, onSaved)
+  const candidateActions = useCandidateActions(requestId, item, onSaved, onSelectionWrite)
   const candidateMenu = { requestId, actions: candidateActions, supplierLinks }
   const [dragging, setDragging] = useState<number | null>(null)
   const [more, setMore] = useState(false)
@@ -1072,7 +1139,7 @@ function ItemRow({
       // Colour lives on the wrapper so blank availability remains distinct from zero.
       case 'available_quantity': return <div key={key} className="px-0.5" style={{ color: coverColor(cover) }}><EditableText {...edit} column="available_quantity" value={item.availableQuantity} numeric align="center" render={(v) => num(v)} title="Avail — how many we can supply. Blank means not answered yet." tapToEdit={card} /></div>
       case 'size': return <div key={key} className="px-0.5"><EditableText {...sizeEdit} column="size" /></div>
-      case 'name': return <div key={key} className="flex min-w-0 flex-col gap-px px-0.5"><EditableText {...nameEdit} column="name" /></div>
+      case 'name': return <div key={key} className="flex min-w-0 flex-col gap-px px-0.5"><EditableText {...nameEdit} column="name" /><SelectedPlantIdentity item={candidateActions.item} updating={candidateActions.selectionUpdating} notice={candidateActions.selectionNotice} /></div>
       case 'selected': return <SelectedCandidateCell key={key} item={candidateActions.item} actions={candidateActions} onDragState={setDragging} menu={candidateMenu} />
       case 'candidates': return <CandidatesCell key={key} item={candidateActions.item} actions={candidateActions} dragging={dragging} onDragState={setDragging} showHidden={showHidden} menu={candidateMenu} />
       case 'status': return <div key={key} className="flex justify-center px-0.5"><StatusPill {...edit} column="status" value={item.status} label={pill.label} tone={pill.tone} options={ITEM_STATUS_OPTIONS} /></div>
@@ -1102,7 +1169,7 @@ function ItemRow({
         leading={onSelect && <Check state={selected} onChange={onSelect} label={`Select ${item.name}`} />}
         qty={<EditableText {...edit} column="demanded_quantity" value={item.quantity} numeric align="center" render={(v) => num(v)} title="Demand — what the customer asked for" className={cn(cardText, 'whitespace-nowrap')} tapToEdit />}
         size={<EditableText {...sizeEdit} column="size" className={cn(cardText, 'whitespace-nowrap')} tapToEdit />}
-        name={<EditableText {...nameEdit} column="name" wrap className={cardText} tapToEdit />}
+        name={<div><div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Requested plant · size</div><EditableText {...nameEdit} column="name" wrap className={cardText} tapToEdit /></div>}
         trailing={onDelete && (
           <button type="button" onClick={onDelete} title={`Delete ${title || 'this line'} permanently`} aria-label={`Delete ${title || 'this line'}`}
             className="inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-lg border-none bg-transparent text-muted-foreground hover:bg-destructive/10 hover:text-destructive">
@@ -1112,8 +1179,9 @@ function ItemRow({
         cells={[['status', 'Status'], ['available_quantity', 'Avail'], ['unit_price', 'Price']]
           .map(([key, label]) => ({ key, label, node: lineCell(key) }))}
       >
-        {/* Notes and candidates fold behind one toggle, so a phone scrolls
-            through lines rather than notes. */}
+        <SelectedPlantIdentity item={candidateActions.item} updating={candidateActions.selectionUpdating} notice={candidateActions.selectionNotice} />
+        {/* Notes and candidate actions fold behind one toggle. Selected
+            structured identity remains visible without opening More. */}
         <button type="button" aria-expanded={more} onClick={() => setMore((open) => !open)}
           className="flex min-h-6 w-full cursor-pointer items-center justify-start gap-1 rounded-md px-1 border-none bg-transparent text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground transition-colors duration-150 hover:bg-card/70">
           <ChevronDown size={12} className={cn('transition-transform duration-150 ease-lps', !more && '-rotate-90')} />
@@ -1148,6 +1216,7 @@ function ItemRow({
         </div>
       )}
       {columns.map((column) => lineCell(column.key))}
+      {!columns.some((column) => column.key === 'name') && <div className="col-span-full px-2"><SelectedPlantIdentity item={candidateActions.item} updating={candidateActions.selectionUpdating} notice={candidateActions.selectionNotice} /></div>}
 
       {onDelete && (
         <div className="flex justify-center px-1">
@@ -2130,6 +2199,16 @@ export function RequestBody({
   const toast = useToast()
   // A number is the open supplier tab's AR id.
   const [tab, setTab] = useState<'items' | 'orders' | number>('items')
+  const selectionJob = useRef(request.id)
+  selectionJob.current = request.id
+  const [selectionWrites, setSelectionWrites] = useState<Set<string>>(new Set())
+  const [selectionVersion, setSelectionVersion] = useState(0)
+  const selectionWrite = useCallback((token: string, pending: boolean) => {
+    if (!token.startsWith(`${selectionJob.current}:`)) return
+    setSelectionWrites((current) => { const next = new Set(current); if (pending) next.add(token); else next.delete(token); return next })
+    if (!pending) setSelectionVersion((value) => value + 1)
+  }, [])
+  useEffect(() => { setSelectionWrites(new Set()); setSelectionVersion(0) }, [request.id])
   const arTabs = supplierTabs ? supplierARTabs(request) : []
   // The count cells the lines are narrowed to; each click toggles one, none shows all.
   const [statusFilter, setStatusFilter] = useState<string[]>([])
@@ -2215,7 +2294,7 @@ export function RequestBody({
       {/* One panel box, so a tab switch can slide it (lib/view-transitions.ts). */}
       <div data-vt-panel>
       {openAR ? <SupplierARPanel key={openAR.ar.id} arId={openAR.ar.id} />
-      : tab === 'orders' ? <JobOrders jobRequestId={request.id} onChanged={onSaved} version={version} /> : <>
+      : tab === 'orders' ? <JobOrders key={request.id} jobRequestId={request.id} onChanged={onSaved} version={version} selectionPending={selectionWrites.size > 0} selectionVersion={selectionVersion} /> : <>
       {(!compactJobDetails || !summaryInHeader) && <div className="flex flex-col gap-2 border-t border-border bg-lps-tint p-2.5 sm:p-3">
         {!compactJobDetails && <RequestOverview request={request} />}
         {!summaryInHeader && <DemandSummary
@@ -2293,6 +2372,7 @@ export function RequestBody({
         </div>
       )}
 
+      <p className="m-0 border-t border-border px-3 py-2 text-[12px] leading-5 text-muted-foreground">Requested details and selected plant details are separate. Editing the request does not overwrite the selected plant&apos;s own details. If its size is not set, the effective size comes from the request.</p>
       {/* The line table scrolls sideways rather than crushing resized columns. */}
       {mobile ? (
         <div data-request-line-cards className="flex flex-col gap-4 border-t border-border p-2.5 min-[640px]:grid min-[640px]:grid-cols-2 min-[640px]:items-start min-[640px]:gap-3">
@@ -2311,6 +2391,7 @@ export function RequestBody({
               touchTarget={touchTargets}
               showHidden={showHidden}
               supplierLinks={request.supplierLinks}
+              onSelectionWrite={selectionWrite}
             />
           )) : (
             <div className="px-4 py-6 text-center text-[13px] text-muted-foreground min-[640px]:col-span-2">{emptyItemsCopy}</div>
@@ -2333,7 +2414,7 @@ export function RequestBody({
             {lineColumns.map((column) => (
               <LineColumnHeader
                 key={column.key}
-                column={column}
+                column={column.key === 'name' || column.key === 'size' ? { ...column, label: column.key === 'name' ? 'Requested plant' : 'Requested size' } : column}
                 width={lineTable.widthOf(column)}
                 onMove={lineTable.moveColumn}
                 onResize={(width) => lineTable.resizeColumn(column.key, width)}
@@ -2359,6 +2440,7 @@ export function RequestBody({
                 touchTarget={touchTargets}
                 showHidden={showHidden}
                 supplierLinks={request.supplierLinks}
+                onSelectionWrite={selectionWrite}
               />
             ))
           ) : (

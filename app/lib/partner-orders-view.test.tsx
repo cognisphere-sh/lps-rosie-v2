@@ -391,6 +391,95 @@ test('partner order lifecycle and matching request layouts', async (t) => {
       assert.deepEqual(writes, [{ jobRequestId: 5, supplierId: 7, additionalDetails: [{ field: 'Customer', value: 'Gardens' }, { field: 'Payment method', value: 'Net 30' }], jobRequestItemIds: [51] }])
     })
 
+    await t.test('each Create order opening refreshes choices and retains mounted draft, ticks and missing supplier intent', async () => {
+      const lines = [
+        { jobRequestItemId: 51, supplierId: 7, supplierName: 'APS', name: 'Structured Oak', size: '30 G', status: 'pending', quantity: 2, unitPrice: 0 },
+        { jobRequestItemId: 52, supplierId: 7, supplierName: 'APS', name: 'Unpriced Sage', size: null, status: 'pending', quantity: 3, unitPrice: null },
+      ]
+      let currentLines = lines
+      let gets = 0
+      globalThis.fetch = (async () => { gets++; return json({ orders: [], additionalDetails: [{ field: 'Customer', value: 'Fixture Garden' }], lines: currentLines }) }) as typeof fetch
+      const view = render(<JobOrders jobRequestId={5} />)
+      await waitFor(() => assert.equal(gets, 1))
+      await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Create order' })) })
+      assert.equal(gets, 2)
+      const sage = await view.findByRole('checkbox', { name: 'Order Unpriced Sage' }) as HTMLInputElement
+      fireEvent.click(sage)
+      const customer = view.getByRole('textbox', { name: 'Customer value' })
+      fireEvent.change(customer, { target: { value: 'My newer draft' } })
+      assert.ok(view.getByText('$0.00'))
+      fireEvent.click(view.getByRole('button', { name: 'Cancel new order' }))
+      currentLines = []
+      await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Create order' })) })
+      assert.equal(gets, 3)
+      assert.ok(view.getByText('No current orderable lines for this supplier.'))
+      assert.equal((view.getByRole('combobox', { name: 'Supplier' }) as HTMLSelectElement).value, '7')
+      assert.equal((view.getByRole('textbox', { name: 'Customer value' }) as HTMLTextAreaElement).value, 'My newer draft')
+      fireEvent.click(view.getByRole('button', { name: 'Cancel new order' }))
+      currentLines = lines
+      await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Create order' })) })
+      assert.equal((view.getByRole('checkbox', { name: 'Order Unpriced Sage' }) as HTMLInputElement).checked, false)
+      assert.equal((view.getByRole('checkbox', { name: 'Order Structured Oak' }) as HTMLInputElement).checked, true)
+      assert.equal((view.getByRole('textbox', { name: 'Customer value' }) as HTMLTextAreaElement).value, 'My newer draft')
+    })
+
+    await t.test('late ignored-abort reads cannot erase newer refresh failure or newer user draft; job changes isolate state', async () => {
+      const payload = (name: string) => ({ orders: [], additionalDetails: [{ field: 'Customer', value: 'Initial' }], lines: [
+        { jobRequestItemId: 51, supplierId: 7, supplierName: 'APS', name, size: '5 G', status: 'pending', quantity: 2, unitPrice: 10 },
+      ] })
+      const reads: { url: string; resolve: (value: Response) => void; signal?: AbortSignal | null }[] = []
+      globalThis.fetch = (async (url, init) => new Promise<Response>((resolve) => reads.push({ url: String(url), resolve, signal: init?.signal }))) as typeof fetch
+      const view = render(<JobOrders jobRequestId={5} />)
+      await act(async () => { reads[0].resolve(json(payload('Saved old choice'))) })
+      fireEvent.click(view.getByRole('button', { name: 'Create order' }))
+      assert.match(view.getByRole('status').textContent!, /Previously loaded choices/)
+      fireEvent.change(view.getByRole('textbox', { name: 'Customer value' }), { target: { value: 'Draft typed during refresh' } })
+      fireEvent.click(view.getByRole('button', { name: 'Cancel new order' }))
+      fireEvent.click(view.getByRole('button', { name: 'Create order' }))
+      assert.equal(reads.length, 3)
+      assert.equal(reads[1].signal?.aborted, true)
+      await act(async () => { reads[2].resolve(json({ error: 'Newest fixture read failed' }, 503)) })
+      assert.match(view.getByRole('status').textContent!, /Could not refresh.*previously loaded/)
+      await act(async () => { reads[1].resolve(json(payload('Obsolete response'))) })
+      assert.ok(view.getByRole('checkbox', { name: 'Order Saved old choice' }))
+      assert.equal(view.queryByRole('checkbox', { name: 'Order Obsolete response' }), null)
+      assert.match(view.getByRole('status').textContent!, /Could not refresh/)
+      assert.equal((view.getByRole('textbox', { name: 'Customer value' }) as HTMLTextAreaElement).value, 'Draft typed during refresh')
+      fireEvent.click(view.getByRole('button', { name: 'Retry choices' }))
+      view.rerender(<JobOrders jobRequestId={6} />)
+      const newJob = reads.at(-1)!
+      assert.equal(newJob.url, '/api/orders?job=6')
+      await act(async () => { reads[3].resolve(json(payload('Late previous job'))); newJob.resolve(json(payload('New job choice'))) })
+      assert.equal(view.queryByRole('textbox', { name: 'Customer value' }), null, 'new job form starts closed')
+      fireEvent.click(view.getByRole('button', { name: 'Create order' }))
+      await act(async () => { reads.at(-1)!.resolve(json(payload('New job choice'))) })
+      assert.equal((view.getByRole('textbox', { name: 'Customer value' }) as HTMLTextAreaElement).value, 'Initial')
+      assert.ok(view.getByRole('checkbox', { name: 'Order New job choice' }))
+    })
+
+    await t.test('failed create retains draft and an overlapping GET cannot clear the create error', async () => {
+      const payload = { orders: [], additionalDetails: [{ field: 'Customer', value: 'Initial' }], lines: [
+        { jobRequestItemId: 51, supplierId: 7, supplierName: 'APS', name: 'Oak', size: '5 G', status: 'pending', quantity: 2, unitPrice: 10 },
+      ] }
+      let fail = true
+      globalThis.fetch = (async (_url, init) => init?.method === 'POST'
+        ? fail ? json({ error: 'Create fixture refused' }, 400) : json({ id: 91 }, 201)
+        : json(payload)) as typeof fetch
+      const view = render(<JobOrders jobRequestId={5} />)
+      await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Create order' })) })
+      fireEvent.change(view.getByRole('textbox', { name: 'Customer value' }), { target: { value: 'Keep failed draft' } })
+      await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Create order with 1 row' })) })
+      assert.match(view.getByRole('alert').textContent!, /Create fixture refused/)
+      view.rerender(<JobOrders jobRequestId={5} version={1} />)
+      await waitFor(() => assert.ok(view.getByText('Choices refreshed. Changes made afterward may not appear here.')))
+      assert.match(view.getByRole('alert').textContent!, /Create fixture refused/)
+      assert.equal((view.getByRole('textbox', { name: 'Customer value' }) as HTMLTextAreaElement).value, 'Keep failed draft')
+      fail = false
+      await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Create order with 1 row' })) })
+      assert.equal(view.queryByRole('textbox', { name: 'Customer value' }), null)
+      assert.ok(view.getByText(/Saved to O-91/))
+    })
+
     await t.test('supplier writes their note inline, reads the price, and reads contacts in the additional details', async () => {
       const current = order(11, { jobNames: ['Courtyard'], additionalDetails: [{ field: 'Customer', value: 'Sam' }, { field: 'Delivery contact', value: 'Sam, sam@example.com' }],
         customerDetails: [{ jobName: 'Courtyard', customer: { name: 'Sam', company: null, phone: '555-0100', email: 'sam@example.com' }, address: '12 Garden Lane' }], items: [{ ...plant(110, 'Rose'), noteForSupplier: "Keep shaded\n\nReserved" }] })

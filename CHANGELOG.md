@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-16
 
+- **Requested versus selected plant clarity.** Job rows now label requested identity separately and keep structured Selected plant/offer name, effective size and supplier visible on desktop and phone. NULL-only size inheritance and missing identity are explicit; descriptions do not stand in for selected names. Selection updates distinguish pending intent from saved line values. Each mounted Create order opening refreshes existing API choices while preserving drafts, supplier intent and unticked stable line IDs; retained stale/error states and late-response handling are explicit. No new candidate editor, synchronization, eligibility, commercial, snapshot or preview-submit-lock semantics. The unrelated unreleased AR-header candidate was parked separately as `3f02bb0` with recovery tag `parked-ar-desktop-1457154`, without resuming its stopped QA or shipping it.
+
 - **Parked unreleased Order selector styling.** Removed the unreviewed supplier Order picker candidate from active app source before the approved AR-header work. Candidate `ccf9511` remains recoverable at `parked-order-status-ccf9511`; the existing Order control and behavior are restored, not retried or redesigned.
 
 - **First scheduled multipart digest accepted.** Daisy invoked the source-guarded relay once for the ordinary Nov16 edition; provider accepted at08:00:49CST, attempt1/message+thread `1a1e4a919abf5e58`. Read-back verified selected multipart, canonical406words/unchanged11fdae hash and immutable priorNov13 acceptance. No test/extra mail, fallback or retry. This confirms the generic raw route's standard provider response, not inbox receipt or email-client rendering.
