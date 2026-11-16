@@ -15,6 +15,10 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-11-16
+
+- **Normal Austin digest multipart formatting.** Implemented the reviewed existing Gmail raw-MIME route in the same Daisy-only relay: fixed self-envelope/ASCII subject, canonical plain first and HTML second, immutable claimed-source/hash checks, existing time/claim/dedupe/uncertainty safeguards. No automatic plaintext fallback after an attempt. Chris requested improved future-edition formatting; unanswered advisory preview feedback was not a required new approval. Full firm merger/general-inbox caveats, role/contact data and optional material/participation evidence remain visible. Fifty-four bounded tests pass (46prior+8new), including unchanged16 guard fixtures and actual staged Nov16 offline decoder/guard proof. No early/test/repeat email, timer or global mail changes, new credentials, app work or restart; actual provider/client proof comes only from normal scheduled results.
+
 ## 2026-11-13
 
 - **Austin digest email-format proposal.** Chris confirmed first receipt and requested better formatting. Added an offline, email-safe HTML/private-preview renderer with original table/inline-CSS typography, separate firm cards, exact canonical plaintext fallback and an unsent multipart inspection sample. Ten new tests include the actual local GWS decoder/unchanged Daisy guard roundtrip; browser phone/desktop layouts checked. Live relay, accepted issue, From/To/cadence and recurring jobs are unchanged; no repeat mail, auth probes, app/harness restart or transport activation.

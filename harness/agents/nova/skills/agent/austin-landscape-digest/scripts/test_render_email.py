@@ -81,7 +81,8 @@ class EmailFormatTests(unittest.TestCase):
         self.assertIn('no verified project tie', email)
         self.assertIn('inference', email)
         self.assertIn('not a bid or buying signal', email)
-        self.assertIn('Published office inbox', email)
+        self.assertIn('Published business email', email)
+        self.assertIn('not assumed decision-maker', email)
         self.assertNotIn('provider_id', email)
 
     def test_untrusted_text_escaped_and_unsafe_link_rejected(self):
@@ -115,16 +116,43 @@ class EmailFormatTests(unittest.TestCase):
         _, _, budgets = renderer.render(self.issue, self.plain())
         self.assertEqual(len(budgets), 2)
 
-    def test_short_fit_keeps_st_john_name_and_shared_qualification(self):
-        self.issue['leads'][0]['fit'] = 'Works include St. John Commons. No project role is verified.'
+    def test_full_fit_keeps_names_merger_and_office_qualifications(self):
+        self.issue['leads'][0]['fit'] = ('Works include St. John Commons. No project role is verified. '
+            'The site carries a merger notice. This is a general office inbox. '
+            'Role source: https://example.org/about .')
         email, _, _ = renderer.render(self.issue, self.plain())
         self.assertIn('St. John Commons.', email)
+        self.assertIn('No project role is verified.', email)
+        self.assertIn('merger notice', email)
+        self.assertIn('general office inbox', email)
+        self.assertIn('Supporting firm detail', email)
+        parsed = Tags(); parsed.feed(email)
+        self.assertIn('https://example.org/about', parsed.links)
         self.assertIn('no verified project tie', email)
+
+    def test_optional_updates_project_evidence_and_phone_only_contact(self):
+        self.issue['articles'][0]['materialUpdate'] = 'A synthetic new-stage update.'
+        lead = self.issue['leads'][0]
+        del lead['email']
+        lead.update(relationship='Project participant', projectEvidence='Synthetic named participation.',
+                    projectEvidenceUrl='https://example.org/participant', materialUpdate='New synthetic project tie.')
+        email, _, _ = renderer.render(self.issue, self.plain())
+        self.assertIn('Travis County', email)
+        for value in ['A synthetic new-stage update.', 'Synthetic named participation.',
+                      'https://example.org/participant', 'New synthetic project tie.', '000-000-0000']:
+            self.assertIn(value, email)
+        self.assertNotIn('Published business email', email)
+
+    def test_changed_optional_contact_or_update_rejected(self):
+        plain = self.plain()
+        self.issue['leads'][0]['contactFormUrl'] = 'https://example.org/unowned-form'
+        with self.assertRaises(ValueError):
+            renderer.render(self.issue, plain)
 
     def test_multipart_has_plain_first_html_second_and_fixed_envelope(self):
         plain = self.plain()
         email, _, _ = renderer.render(self.issue, plain)
-        msg = BytesParser(policy=policy.default).parsebytes(renderer.mime_preview(self.issue, plain, email))
+        msg = BytesParser(policy=policy.default).parsebytes(renderer.compose_mime(self.issue, plain, email))
         self.assertEqual(msg.get_content_type(), 'multipart/alternative')
         self.assertEqual([p.get_content_type() for p in msg.iter_parts()], ['text/plain', 'text/html'])
         self.assertEqual(msg['From'], renderer.SENDER)
@@ -138,7 +166,7 @@ class EmailFormatTests(unittest.TestCase):
     def test_actual_gws_decoder_and_durable_guard_roundtrip_offline(self):
         plain = self.plain()
         email, _, _ = renderer.render(self.issue, plain)
-        msg = BytesParser(policy=policy.default).parsebytes(renderer.mime_preview(self.issue, plain, email))
+        msg = BytesParser(policy=policy.default).parsebytes(renderer.compose_mime(self.issue, plain, email))
         payload = {'mimeType': 'multipart/alternative', 'parts': [
             {'mimeType': part.get_content_type(), 'body': {'data': base64.urlsafe_b64encode(part.get_payload(decode=True)).decode()}}
             for part in msg.iter_parts()
@@ -146,9 +174,10 @@ class EmailFormatTests(unittest.TestCase):
         agent = Path(__file__).resolve().parents[4]
         decoder = agent.parents[1] / 'plugins/gws/seed/scripts/gws/format-email-lib.mjs'
         code = f'import {{pickTextBody}} from {json.dumps(decoder.as_uri())}; let s="";for await(const c of process.stdin)s+=c;process.stdout.write(pickTextBody(JSON.parse(s)));'
-        decoded = subprocess.run(['node', '--input-type=module', '-e', code], input=json.dumps(payload), text=True,
-                                 capture_output=True, check=True).stdout.replace('\r\n', '\n')
-        self.assertEqual(decoded, plain)
+        decoded = subprocess.run(['node', '--input-type=module', '-e', code], input=json.dumps(payload).encode(),
+                                 capture_output=True, check=True).stdout.decode()
+        self.assertIn('\r\n', decoded)  # Feed actual SMTP line endings to the unchanged guard.
+        self.assertEqual(decoded.replace('\r\n', '\n'), plain)
         guard_path = agent.parent / 'daisy/skills/agent/supplier-email-routing/scripts'
         sys.path.insert(0, str(guard_path))
         try:

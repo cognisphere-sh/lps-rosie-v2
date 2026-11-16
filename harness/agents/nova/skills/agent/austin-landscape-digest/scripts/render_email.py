@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OFFLINE email/preview formatter. Never sends, claims, reads credentials or changes a journal."""
+"""Pure email/preview formatter and MIME composer. Never sends, claims or reads credentials."""
 import argparse
 import hashlib
 import html
@@ -56,8 +56,9 @@ def article_row(article, number):
     return f'''<tr><td style="padding:0 26px 26px;{FONT}">
 <p style="margin:0 0 9px;font-size:14px;line-height:20px;font-weight:700;color:#52745c;">{number:02d}</p>
 <h2 style="margin:0 0 10px;font-size:22px;line-height:28px;color:#173f32;">{esc(article['title'])}</h2>
-<p style="margin:0 0 10px;font-size:14px;line-height:22px;color:#53665a;">{esc(article['location'])}<br><strong>{esc(article['stage'])}</strong></p>
+<p style="margin:0 0 10px;font-size:14px;line-height:22px;color:#53665a;">{esc(article['location'])}{(', ' + esc(article['county']) + ' County') if article.get('county') else ''}<br><strong>{esc(article['stage'])}</strong></p>
 <p style="margin:0 0 14px;font-size:16px;line-height:25px;color:#20362c;">{esc(article['summary'])}</p>
+{('<p style="margin:0 0 14px;font-size:15px;line-height:23px;color:#3d5747;"><strong>New since prior coverage:</strong> ' + esc(article['materialUpdate']) + '</p>') if article.get('materialUpdate') else ''}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background-color:#f0f5ef;"><tr><td style="padding:12px 14px;border-left:3px solid #7e9e81;font-size:15px;line-height:23px;color:#3d5747;{FONT}"><strong>Why watch · inference</strong><br>{esc(article['landscapePotential'])}</td></tr></table>
 <p style="margin:14px 0 0;font-size:14px;line-height:22px;color:#53665a;">{esc(article['source'])} · {esc(short_date(article['publishedDate']))}{(' · ' + esc(article['dateLabel'])) if article.get('dateLabel') else ''}</p>
 <a href="{link(article['url'])}" style="display:inline-block;padding:12px 0;font-size:15px;line-height:20px;font-weight:600;color:#245d45;text-decoration:underline;">Read source →</a>
@@ -65,26 +66,37 @@ def article_row(article, number):
 
 
 def lead_row(lead):
-    # A short fit sentence plus explicit project-tie label; full qualifications stay in canonical plain.
-    fit = re.split(r'(?<!St)\.\s+(?=[A-Z])', lead['fit'], maxsplit=1)[0]
-    if not fit.endswith(('.', '!', '?')):
-        fit += '.'
+    # Preserve ALL verified fit/caveat sentences, including merger and office-inbox context.
+    fit = ''
+    for part in re.split(r'(https://[^\s<>\"\x27]+)', lead['fit']):
+        if part.startswith('https://'):
+            url = part.rstrip('.,;)')
+            fit += (f'<a href="{link(url)}" style="color:#245d45;text-decoration:underline;">'
+                    'Supporting firm detail →</a>' + esc(part[len(url):]))
+        else:
+            fit += esc(part)
     contact = ''
     if lead.get('name') and lead.get('role'):
-        contact += f'<p style="margin:12px 0 0;font-size:14px;line-height:22px;color:#53665a;">Listed role: <strong>{esc(lead["name"])}</strong><br>{esc(lead["role"])}</p>'
+        contact += f'<p style="margin:12px 0 0;font-size:14px;line-height:22px;color:#53665a;">Listed role · not assumed decision-maker: <strong>{esc(lead["name"])}</strong><br>{esc(lead["role"])}</p>'
     if lead.get('email'):
         email = lead['email']
         if not re.fullmatch(r'[^\s@<>\"\x27]+@[^\s@<>\"\x27]+\.[^\s@<>\"\x27]+', email):
             raise ValueError('invalid public business email')
-        contact += f'<p style="margin:10px 0 0;font-size:14px;line-height:20px;color:#53665a;">Published office inbox</p><a href="mailto:{esc(email)}" style="display:block;padding:10px 0;font-size:15px;line-height:24px;color:#245d45;text-decoration:underline;overflow-wrap:anywhere;">{esc(email)}</a>'
+        contact += f'<p style="margin:10px 0 0;font-size:14px;line-height:20px;color:#53665a;">Published business email</p><a href="mailto:{esc(email)}" style="display:block;padding:10px 0;font-size:15px;line-height:24px;color:#245d45;text-decoration:underline;overflow-wrap:anywhere;">{esc(email)}</a>'
     if lead.get('phone'):
         contact += f'<p style="margin:0 0 8px;font-size:15px;line-height:23px;color:#20362c;">{esc(lead["phone"])}</p>'
     if lead.get('contactFormUrl'):
         contact += f'<a href="{link(lead["contactFormUrl"])}" style="display:inline-block;padding:12px 0;font-size:15px;line-height:20px;color:#245d45;">Business contact form →</a>'
+    if lead.get('projectEvidenceUrl'):
+        contact += (f'<p style="margin:8px 0;font-size:14px;line-height:22px;color:#53665a;">'
+                    f'{esc(lead["projectEvidence"])}<br><a href="{link(lead["projectEvidenceUrl"])}" '
+                    'style="color:#245d45;text-decoration:underline;">Project participation source →</a></p>')
+    if lead.get('materialUpdate'):
+        contact += f'<p style="font-size:14px;line-height:22px;color:#53665a;">New since prior coverage: {esc(lead["materialUpdate"])}</p>'
     return f'''<tr><td style="padding:24px 26px;border-top:1px solid #dce5dd;{FONT}">
 <h3 style="margin:0 0 7px;font-size:21px;line-height:27px;color:#173f32;">{esc(lead['firm'])}</h3>
 <p style="margin:0 0 12px;font-size:14px;line-height:22px;font-weight:600;color:#52745c;">{esc(lead['relationship'])}</p>
-<p style="margin:0;font-size:15px;line-height:23px;color:#3d5747;">{esc(fit)}</p>
+<p style="margin:0;font-size:15px;line-height:23px;color:#3d5747;">{fit}</p>
 {contact}<a href="{link(lead['officialSourceUrl'])}" style="display:inline-block;padding:12px 0;font-size:14px;line-height:20px;color:#245d45;text-decoration:underline;">Official firm page →</a>
 <p style="margin:0;font-size:14px;line-height:21px;color:#53665a;">Contact checked {esc(short_date(lead['verifiedDate']))}</p>
 </td></tr>'''
@@ -97,11 +109,11 @@ def render(issue, canonical_plain):
     if issue['coverageStart'] not in canonical_plain:
         raise ValueError('coverage dates diverge from canonical plaintext')
     for article in issue['articles']:
-        for field in ['title', 'source', 'location', 'publishedDate', 'summary', 'stage', 'landscapePotential', 'url']:
-            if article[field] not in canonical_plain:
+        for field in ['title', 'source', 'location', 'publishedDate', 'summary', 'stage', 'landscapePotential', 'url', 'county', 'materialUpdate', 'dateLabel']:
+            if article.get(field) and article[field] not in canonical_plain:
                 raise ValueError(f'HTML input diverges from canonical plaintext: {field}')
     for lead in issue['leads']:
-        for field in ['firm', 'relationship', 'fit', 'name', 'role', 'officialSourceUrl', 'email', 'phone', 'verifiedDate']:
+        for field in ['firm', 'relationship', 'fit', 'name', 'role', 'officialSourceUrl', 'email', 'phone', 'verifiedDate', 'contactFormUrl', 'projectEvidenceUrl', 'projectEvidence', 'materialUpdate']:
             if lead.get(field) and lead[field] not in canonical_plain:
                 raise ValueError(f'firm data diverges from canonical plaintext: {field}')
     article_rows = []
@@ -136,8 +148,8 @@ def render(issue, canonical_plain):
     return email, preview, dict(budgets)
 
 
-def mime_preview(issue, canonical_plain, email_html):
-    # Offline RFC2822 example ONLY. No GWS/subprocess/network code exists in this module.
+def compose_mime(issue, canonical_plain, email_html):
+    # Pure fixed-envelope RFC2822 composition; only the Daisy relay can claim/send it.
     message = EmailMessage(policy=policy.SMTP)
     message['From'] = SENDER
     message['To'] = RECIPIENT
@@ -159,7 +171,7 @@ def write_preview(issue_path, plain_path, output_dir, expected_hash):
     plain = raw.decode('utf-8')
     email, preview, budgets = render(issue, plain)
     outputs = {'email.html': email.encode(), 'preview.html': preview.encode(), 'email.txt': raw,
-               'email-preview.eml': mime_preview(issue, plain, email)}
+               'email-preview.eml': compose_mime(issue, plain, email)}
     for filename in outputs:
         if (output_dir / filename).resolve() in {issue_path.resolve(), plain_path.resolve()}:
             raise ValueError('never overwrite immutable accepted inputs')

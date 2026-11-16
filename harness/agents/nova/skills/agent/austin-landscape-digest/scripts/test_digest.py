@@ -1,4 +1,6 @@
+import base64
 import copy
+import hashlib
 import json
 import os
 import subprocess
@@ -6,6 +8,8 @@ import tempfile
 import threading
 import unittest
 from datetime import datetime
+from email import policy
+from email.parser import BytesParser
 from pathlib import Path
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
@@ -225,6 +229,7 @@ class DigestTests(unittest.TestCase):
              patch('relay.Digest', return_value=self.d), \
              patch('relay.subprocess.run', return_value=result) as runner:
             response = relay.send(self.issue['date'], self.root)
+            self.assertEqual(runner.call_count, 1)  # Never auto-fallback/resend on a provider result.
             return response, runner.call_args
 
     def test_owner_only_network_execution(self):
@@ -259,6 +264,84 @@ class DigestTests(unittest.TestCase):
         self.assertIn('Literal $100', argv[argv.index('--body') + 1])
         self.assertNotIn('--cc', argv)
         self.assertNotIn('shell', args.kwargs)
+
+    def test_multipart_fixed_raw_route_after_claim_and_canonical_plain_hash(self):
+        self.d.config['transport'] = 'multipart'
+        self.d.stage(self.issue)
+        canonical = self.d.render(self.issue)
+        def provider(argv, **kwargs):
+            row = self.d.history()[0]
+            self.assertEqual((row['status'], row['attempts']), ('claimed', 1))
+            self.assertEqual(argv[:5], ['gws', 'gmail', 'users', 'messages', 'send'])
+            self.assertEqual(json.loads(argv[argv.index('--params') + 1]), {'userId': 'me'})
+            request = json.loads(argv[argv.index('--json') + 1])
+            self.assertEqual(set(request), {'raw'})
+            raw = request['raw']
+            msg = BytesParser(policy=policy.default).parsebytes(base64.urlsafe_b64decode(raw + '=' * (-len(raw) % 4)))
+            self.assertEqual((msg['From'], msg['To'], str(msg['Subject'])),
+                             (SENDER, RECIPIENT, 'Austin Landscape Brief | 2026-11-13'))
+            self.assertIsNone(msg['Cc']); self.assertIsNone(msg['Bcc'])
+            self.assertEqual(msg.get_content_type(), 'multipart/alternative')
+            self.assertEqual([p.get_content_type() for p in msg.iter_parts()], ['text/plain', 'text/html'])
+            plain = msg.get_body(preferencelist=('plain',)).get_content().replace('\r\n', '\n')
+            self.assertEqual(plain, canonical)
+            self.assertEqual(hashlib.sha256(plain.encode()).hexdigest(), row['body_hash'])
+            self.assertIn(self.issue['articles'][0]['summary'], msg.get_body(preferencelist=('html',)).get_content())
+            self.assertNotIn('shell', kwargs)
+            self.assertNotIn('+send', argv)
+            return subprocess.CompletedProcess([], 0, '{"id":"mime-id","threadId":"mime-thread"}', '')
+        with patch.dict(os.environ, PI_AGENT_ID='daisy', PI_THREAD_ID=relay.OWNER_THREAD), \
+             patch('relay.Digest', return_value=self.d), \
+             patch('relay.subprocess.run', side_effect=provider) as runner:
+            result = relay.send(self.issue['date'], self.root)
+            self.assertEqual((result['status'], result['transport']), ('accepted', 'multipart'))
+            self.assertEqual(runner.call_count, 1)
+
+    def test_multipart_provider_error_has_no_plaintext_fallback(self):
+        self.d.config['transport'] = 'multipart'
+        result, args = self.run_relay(subprocess.CompletedProcess([], 1, '', 'PRIVATE AUTH ERROR'))
+        self.assertEqual((result['status'], result['transport']), ('uncertain', 'multipart'))
+        self.assertEqual(args.args[0][:5], ['gws', 'gmail', 'users', 'messages', 'send'])
+
+    def test_multipart_unknown_response_is_uncertain(self):
+        self.d.config['transport'] = 'multipart'
+        result, _ = self.run_relay(subprocess.CompletedProcess([], 0, '{"success":true}', ''))
+        self.assertEqual(result['status'], 'uncertain')
+
+    def test_multipart_render_failure_calls_no_provider_or_fallback(self):
+        self.d.config['transport'] = 'multipart'
+        self.d.stage(self.issue)
+        with patch.dict(os.environ, PI_AGENT_ID='daisy', PI_THREAD_ID=relay.OWNER_THREAD), \
+             patch('relay.Digest', return_value=self.d), \
+             patch('relay.render', side_effect=ValueError('synthetic invalid HTML input')), \
+             patch('relay.subprocess.run') as runner:
+            result = relay.send(self.issue['date'], self.root)
+            self.assertEqual(result['status'], 'uncertain')
+            runner.assert_not_called()
+
+    def test_multipart_cannot_claim_before_eight(self):
+        self.d.config['transport'] = 'multipart'
+        self.d.now = self.now.replace(hour=7)
+        self.d.stage(self.issue)
+        with patch.dict(os.environ, PI_AGENT_ID='daisy', PI_THREAD_ID=relay.OWNER_THREAD), \
+             patch('relay.Digest', return_value=self.d), patch('relay.subprocess.run') as runner:
+            with self.assertRaisesRegex(ValueError, '08:00'):
+                relay.send(self.issue['date'], self.root)
+            runner.assert_not_called()
+
+    def test_unknown_transport_blocks_before_claim(self):
+        self.d.config['transport'] = 'html-only'
+        self.d.stage(self.issue)
+        with patch.dict(os.environ, PI_AGENT_ID='daisy', PI_THREAD_ID=relay.OWNER_THREAD), \
+             patch('relay.Digest', return_value=self.d), patch('relay.subprocess.run') as runner:
+            with self.assertRaisesRegex(ValueError, 'unsupported digest transport'):
+                relay.send(self.issue['date'], self.root)
+            runner.assert_not_called()
+        d = Digest(self.root, self.now)
+        try:
+            self.assertEqual((d.history()[0]['status'], d.history()[0]['attempts']), ('staged', 0))
+        finally:
+            d.db.close()
 
     def test_provider_error_uncertain_never_auto_retries(self):
         result, _ = self.run_relay(subprocess.CompletedProcess([], 1, '', 'PRIVATE AUTH ERROR MUST NOT BE JOURNALED'))

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Daisy-only GWS execution of the approved personal digest. Never run as Nova/Rosie."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -9,6 +10,7 @@ import sys
 from pathlib import Path
 
 from digest import DEFAULT_ROOT, Digest, require
+from render_email import compose_mime, render
 
 OWNER_THREAD = 'austin-news-digest-relay'
 
@@ -18,14 +20,25 @@ def send(date, root=DEFAULT_ROOT):
     require(os.environ.get('PI_THREAD_ID') == OWNER_THREAD, 'use the accepted dedicated Daisy relay thread')
     digest = Digest(root)
     try:
+        transport = digest.config.get('transport', 'plain')
+        require(transport in {'plain', 'multipart'}, 'unsupported digest transport')
         claim = digest.claim(date)  # Durable before any provider call; duplicate claims fail closed.
         try:
             body = Path(claim['bodyFile']).read_text()
             require(hashlib.sha256(body.encode()).hexdigest() == claim['bodyHash'], 'claimed body changed')
-            result = subprocess.run([
-                'gws', 'gmail', '+send', '--from', claim['from'], '--to', claim['to'],
-                '--subject', claim['subject'], '--body', body, '--format', 'json',
-            ], text=True, capture_output=True, timeout=120, check=False)
+            if transport == 'multipart':
+                row = digest.db.execute('SELECT payload FROM issues WHERE date=?', (date,)).fetchone()
+                issue = json.loads(row['payload'])
+                require(digest.render(issue) == body, 'claimed structured issue differs from canonical plaintext')
+                email_html, _, _ = render(issue, body)
+                raw = base64.urlsafe_b64encode(compose_mime(issue, body, email_html)).decode('ascii').rstrip('=')
+                argv = ['gws', 'gmail', 'users', 'messages', 'send',
+                        '--params', json.dumps({'userId': 'me'}),
+                        '--json', json.dumps({'raw': raw}), '--format', 'json']
+            else:
+                argv = ['gws', 'gmail', '+send', '--from', claim['from'], '--to', claim['to'],
+                        '--subject', claim['subject'], '--body', body, '--format', 'json']
+            result = subprocess.run(argv, text=True, capture_output=True, timeout=120, check=False)
             require(result.returncode == 0, f'GWS send exited {result.returncode}; outcome unconfirmed, inspect Sent before retry')
             payload = json.loads(result.stdout)
             require(isinstance(payload, dict), 'unrecognized send response; inspect Sent')
@@ -36,8 +49,9 @@ def send(date, root=DEFAULT_ROOT):
         except Exception as e:
             # No provider stdout/stderr or credentials in the journal. A crash before this record leaves claimed.
             note = f'{type(e).__name__}: {e}' if isinstance(e, ValueError) else f'{type(e).__name__}: send result unconfirmed; inspect Sent'
-            return digest.record(date, 'uncertain', note=note)
-        return digest.record(date, 'accepted', message_id, thread_id)
+            return {**digest.record(date, 'uncertain', note=note), 'transport': transport}
+        return {**digest.record(date, 'accepted', message_id, thread_id,
+                                note=f'GWS transport: {transport}'), 'transport': transport}
     finally:
         digest.db.close()
 

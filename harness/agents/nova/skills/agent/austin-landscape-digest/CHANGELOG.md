@@ -1,5 +1,12 @@
 # austin-landscape-digest — changelog
 
+## 1.5.0
+
+- Integrated the reviewed generic Gmail raw-MIME route in the SAME Daisy-only relay, selected by local `transport: multipart`; canonical plaintext remains first, HTML second, with exact envelope/subject and claim-before-provider/date/hour/hash/uncertainty guards unchanged. Historical/plain mode remains safe but never auto-falls back after an attempt.
+- Corrected our invented style-approval hold: Chris requested better formatting; the private preview's unanswered advisory feedback does not block normal future editions. No early/test/repeat email, timer changes, new credentials or receiver/global workflow changes.
+- Preserve full firm fit/merger/general-inbox qualifications in HTML, readable supporting links, county, material updates and participation evidence; optional contact/update fields must occur in the canonical body.
+- Eight additional bounded tests (six relay, two formatter) bring the existing46 to54 including the unchanged16 guard fixtures. Current staged Nov16 also passes an offline MIME/actual GWS decoder/unchanged guard roundtrip with real CRLF, exact LF-canonical hash and unchanged live journal. Provider/client proof awaits the ordinary scheduled result.
+
 ## 1.4.0
 
 - Added an OFFLINE HTML-email/private-browser-preview renderer, original inline/table/system-font templates, byte-identical plaintext fallback and RFC2822 multipart/alternative inspection sample. No live relay/provider/config/scheduler change or repeat email.

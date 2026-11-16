@@ -31,8 +31,10 @@ link separately to setup and historical migration material. Audits:
 Nova's public-source brief and the explicitly selected Daisy mail relay
 (chris.r@ to Chris's chris@). Sender/send-as authorization and Daisy's narrow
 received-digest NO-OP owner handling are verified; both approved M/W/F timers
-are active. The digest page records next fires separately from first actual
-mail, which has not yet been sent.
+are active. The first Nov13 issue was accepted once and Chris confirmed receipt.
+The checked future-edition multipart relay preserves canonical plain first/HTML
+second; no repeat/test mail or extra style-approval stage. Source/offline format
+proof remains separate from actual provider/client results.
 
 | Agent | Role | Model | Thread strategy | Reachable via |
 |---|---|---|---|---|

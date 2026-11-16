@@ -110,16 +110,18 @@ the four shared ones.
   Austin-local landscape/project news and public-business firm leads, with
   Nova preparing and Daisy executing the explicitly selected From chris.r@
   to Chris's chris@ recipient. Includes local issue journal/atomic claims,
-  fixed-envelope owner-only GWS relay and offline tests. Also includes an
-  offline HTML-email/private-preview/MIME inspection formatter, canonical
-  plaintext/guard roundtrip checks and public design references; no live HTML
-  transport or unsolicited resend is activated by the preview. Daisy's selected
+  fixed-envelope owner-only GWS relay and offline tests. Includes a pure
+  HTML/private-preview/MIME composer, canonical plaintext/guard roundtrip checks
+  and public design references. Checked `multipart` transport uses existing GWS
+  raw-MIME with exact plain first/HTML second and unchanged claim/time/identity
+  guards; preview generation itself never sends or activates it. Daisy's selected
   sender/send-as is verified and she accepted READY under narrowly identified
   generated-digest NO-OP handling in actual router/main owner contexts;
   existing polling/routes stay unchanged. Both approved M/W/F timers are active;
   the first Nov13 edition was accepted once and Chris confirmed receipt. The
-  new format remains an offline preview, not a repeat email or live transport
-  change. See [scope, delivery and controls](austin-landscape-digest.md).
+  formatting request authorizes improving normal future scheduled editions;
+  unanswered advisory preview feedback is not another approval gate. No repeat,
+  early or test email; source/offline proof is not client/delivery proof. See [scope, delivery and controls](austin-landscape-digest.md).
 - **visual-ui-release-qa** — Chris's pre-deploy visual gate for UI changes.
   The builder previews the committed primary checkout on `127.0.0.1:3100`
   using the app's existing dev command, with no worktree, dependency install
