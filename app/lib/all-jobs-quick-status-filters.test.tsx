@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test, { afterEach, beforeEach } from 'node:test'
 import React, { useEffect, useRef, useState } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { RequestCardHeader } from '../components/workspace/request-list-card.tsx'
 import { JSDOM } from 'jsdom'
 import { cleanup, fireEvent, render, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -20,7 +22,7 @@ let dom: JSDOM
 beforeEach(() => {
   dom = new JSDOM('<html><body></body></html>', { url: 'http://localhost/requests' })
   const win = dom.window
-  for (const [key, value] of Object.entries({ window: win, document: win.document, navigator: win.navigator,
+  for (const [key, value] of Object.entries({ window: win, self: win, document: win.document, navigator: win.navigator,
     HTMLElement: win.HTMLElement, Node: win.Node, MouseEvent: win.MouseEvent, getComputedStyle: win.getComputedStyle,
     requestAnimationFrame: (fn: FrameRequestCallback) => setTimeout(() => fn(Date.now()), 0),
     cancelAnimationFrame: clearTimeout, IS_REACT_ACT_ENVIRONMENT: true })) {
@@ -63,6 +65,72 @@ const open = async (user: ReturnType<typeof userEvent.setup>) => {
   return within(document.body).getByRole('dialog', { name: 'Advanced filters' })
 }
 const params = () => new URL(within(document.body).getByTestId('query').textContent!, 'http://localhost').searchParams
+
+test('mobile quick choices are text only, retain independent pressed state and keyboard full reset', async () => {
+  const user = userEvent.setup({ document })
+  for (const saved of [['Won'], ['Lost'], ['Lost', 'Won'], statuses, []]) {
+    const view = render(<Harness mobile saved={saved} />)
+    const group = view.getByRole('group', { name: 'Sales status' })
+    const buttons = within(group).getAllByRole('button')
+    assert.equal(buttons.length, 5)
+    assert.deepEqual(buttons.slice(0, 4).map((b) => b.textContent), ['Quote', 'Avail', 'Committed', 'Won'])
+    for (const label of ['Quote', 'Availability', 'Committed', 'Won']) {
+      const button = within(group).getByRole('button', { name: label })
+      assert.equal(button.getAttribute('aria-pressed'), String(saved.includes(label)))
+      assert.equal(button.querySelector('svg,input,[aria-hidden]'), null)
+      assert.doesNotMatch(button.textContent!, /✓|☐|☑/)
+      assert.match(button.className, /min-h-11/)
+    }
+    const clear = within(group).getByRole('button', { name: 'Clear all' })
+    assert.equal(clear.textContent, '')
+    assert.equal(clear.title, 'Clear all')
+    assert.match(clear.className, /size-11/)
+    clear.focus()
+    await user.keyboard('{Enter}')
+    assert.equal(params().get('status'), 'availability,committed')
+    const won = within(group).getByRole('button', { name: 'Won' })
+    won.focus()
+    await user.keyboard(' ')
+    assert.equal(params().get('status'), 'availability,committed,closed_won')
+    assert.equal(within(group).getByRole('button', { name: 'Availability' }).getAttribute('aria-pressed'), 'true')
+    clear.focus()
+    await user.keyboard(' ')
+    assert.equal(params().get('status'), 'availability,committed')
+    view.unmount()
+  }
+})
+
+test('compact card is explicit mobile-only opt-in: title first, full facts between stage and Rosie; no per-card count', () => {
+  const request: JobRequestRow = { id: 900001, name: 'Synthetic long garden name', status: 'committed', customer: null,
+    billing: { address: null, city: null, state: null, zip: null }, shipping: { address: null, city: null, state: null, zip: null },
+    noteForCustomer: null, notes: [], noteInternal: null, itemCount: 78,
+    statusCounts: { pending: 0, available: 0, diff_size_sub: 0, unavailable: 0 }, lineTotal: 1234567.89,
+    supplierLinks: [], items: [], createdAt: '2026-11-10T12:00:00Z', updatedAt: '2026-11-10T12:00:00Z' }
+  const props = { request, expanded: false, onToggle: () => {}, onDelete: () => {}, onSaved: () => {} }
+  for (const expectedInstallDate of [null, '2026-11-19']) {
+    const view = render(<RequestCardHeader {...props} request={{ ...request, expectedInstallDate }} mobile compactMobile />)
+    const head = view.container.querySelector('[data-request-card-head]')!
+    assert.ok(head.firstElementChild!.querySelector('a[href="/jobs?jr=900001"]'))
+    assert.ok(head.firstElementChild!.querySelector('[data-job-name-editor]'))
+    const summary = head.querySelector('[data-job-compact-summary]')!
+    assert.ok(summary.firstElementChild!.textContent!.includes('Committed'))
+    assert.ok(summary.querySelector('[data-job-compact-facts] input[aria-label="Edit EDD"]'))
+    assert.ok(summary.querySelector('[data-job-compact-facts] select[aria-label="Pickup or delivery"]'))
+    assert.match(summary.textContent!, /\$1,234,567\.89/)
+    assert.match(summary.textContent!, expectedInstallDate ? /Thu, 11\/19/ : /Set date/)
+    assert.match(summary.textContent!, /Set mode/)
+    assert.ok(within(summary as HTMLElement).getByRole('button', { name: 'Chat with Rosie about JR-900001' }))
+    assert.doesNotMatch(head.textContent!, /78 items/)
+    view.unmount()
+  }
+  const normalDesktop = renderToStaticMarkup(<RequestCardHeader {...props} mobile={false} />)
+  assert.equal(renderToStaticMarkup(<RequestCardHeader {...props} mobile={false} compactMobile />), normalDesktop)
+  assert.match(normalDesktop, /78<!-- --> items|78 items|78/)
+  const legacy = render(<RequestCardHeader {...props} mobile />)
+  assert.equal(legacy.container.querySelector('[data-job-compact-summary]'), null)
+  assert.match(legacy.container.textContent!, /78 items/)
+  assert.match(readFileSync(new URL('../app/(workspace)/requests/page.tsx', import.meta.url), 'utf8'), /<RequestCard compactMobile/)
+})
 
 test('four independent quick statuses preserve restored Lost-only and mixed Lost/Won; keyboard and whole-five controls keep the same set', async () => {
   const user = userEvent.setup({ document })

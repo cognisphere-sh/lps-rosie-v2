@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-19
 
+- **Compact mobile All Jobs.** Four text-only stage quick pills keep their independent selection semantics and 44px targets, with the existing conditional full-reset action shown as a same-row Clear all icon. Mobile cards explicitly opt into title first, then stage left, wrapping EDD/mode/full amount middle and Rosie right, omitting only the per-card count. Desktop, shared defaults, Advanced filters, dates/money/routing and global totals remain unchanged.
+
 - **Parked unreleased selected-plant candidate.** Fresh public/local version checks matched the November 11 production build, predating candidate `461360a`/`b27f27b`. Reversed only that candidate's six app/test/documentation paths before independent mobile All Jobs work. Full source and stopped QA intent remain recoverable at `parked-jr160-selected-plant-b27f27b`; no held AR-header or Order-selector feature was restored or released. The November 16 entry below records the candidate, not a live release.
 
 ## 2026-11-16

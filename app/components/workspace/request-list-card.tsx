@@ -39,13 +39,14 @@ function trimmedIdentity(value: string | null | undefined): string | null {
   return trimmed ? trimmed : null
 }
 
-function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false, actions, trailing }: {
+function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false, compactMobile = false, actions, trailing }: {
   request: JobRequestRow
   edit: { table: 'job_requests'; id: number; onSaved: () => void }
   tone: ReturnType<typeof requestStatusTone>
   onNameSaved?: (requestId: number) => void
   /** The focused Job: its own grid, with the name as the title. */
   stacked?: boolean
+  compactMobile?: boolean
   /** Stacked: the job's actions share the status row, so the name keeps the full width below. */
   actions?: ReactNode
   /** All jobs list: the desktop actions, after Rosie at the end of row 1. */
@@ -110,11 +111,8 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
   // and total in fixed columns, so those facts line up from card to card, and
   // the actions at the end. A narrow card (a sidebar open) narrows the identity.
   const identity = `${requestRef(request.id)} - ${retail ? 'Retail ' : ''}${fullJobName ? '' : `${customer} - `}${job}`
-  return <>
-    <span className="col-span-3 col-start-1 row-start-1 flex min-w-0 items-center min-[900px]:col-span-1 min-[900px]:col-start-2">
-      <StatusPill {...edit} column="status" value={request.status} label={requestStatusLabel(request.status)} accessibleLabel={requestStatusLabel(request.status)} tone={tone} options={REQUEST_STATUS_OPTIONS} />
-    </span>
-    <span className="group/job-name col-span-4 col-start-1 row-start-2 flex min-w-0 items-center gap-1 font-semibold min-[900px]:col-start-3 min-[900px]:col-end-4 min-[900px]:row-start-1 min-[900px]:pr-3">
+  const identityLink = (
+    <span className={cn(compactMobile && "!col-span-full !col-start-1 !row-start-1", "group/job-name col-span-4 col-start-1 row-start-2 flex min-w-0 items-center gap-1 font-semibold min-[900px]:col-start-3 min-[900px]:col-end-4 min-[900px]:row-start-1 min-[900px]:pr-3")}>
       <Link href={`/jobs?jr=${request.id}`} title={`${identity}\nCreated ${formatWeekdayMonthDay(request.createdAt) || '—'}`}
         data-vt-kind="deeper"
         aria-label={`Open ${requestRef(request.id)} — ${fullJobName ? job : `${customer} — ${job}`}`}
@@ -129,6 +127,24 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
           className="size-6 w-auto shrink-0 cursor-pointer p-1 opacity-0 group-hover/job-name:opacity-100 group-focus-within/job-name:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100" />
       </span>
     </span>
+  )
+  if (compactMobile) return <>
+    {identityLink}
+    <div data-job-compact-summary className="col-span-full row-start-2 grid min-w-0 grid-cols-[auto_minmax(0,1fr)_44px] items-center gap-x-1.5">
+      <StatusPill {...edit} column="status" value={request.status} label={requestStatusLabel(request.status)} accessibleLabel={requestStatusLabel(request.status)} tone={tone} options={REQUEST_STATUS_OPTIONS} />
+      <div data-job-compact-facts className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <JobMetadata request={request} onDateSaved={edit.onSaved} showFulfillment={false} className="grid-cols-[max-content]" />
+        <EditableFulfillment request={request} onSaved={edit.onSaved} />
+        <span className="max-w-full text-[12px] font-semibold tabular-nums text-foreground [overflow-wrap:anywhere]">{money(request.lineTotal) || '$0.00'}</span>
+      </div>
+      <div className="flex min-w-11 justify-end [&>button]:min-w-11">{rosieChat}</div>
+    </div>
+  </>
+  return <>
+    <span className="col-span-3 col-start-1 row-start-1 flex min-w-0 items-center min-[900px]:col-span-1 min-[900px]:col-start-2">
+      <StatusPill {...edit} column="status" value={request.status} label={requestStatusLabel(request.status)} accessibleLabel={requestStatusLabel(request.status)} tone={tone} options={REQUEST_STATUS_OPTIONS} />
+    </span>
+    {identityLink}
     <div className="col-start-4 row-start-1 flex items-center gap-1 justify-self-end min-[900px]:col-start-8">
       {rosieChat}
       {trailing}
@@ -146,7 +162,7 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
   </>
 }
 
-export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelete, onSaved, onNameSaved, showActions = mobile === false, stacked = false }: {
+export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelete, onSaved, onNameSaved, showActions = mobile === false, stacked = false, compactMobile = false }: {
   request: JobRequestRow
   mobile: boolean | null
   expanded: boolean
@@ -155,6 +171,8 @@ export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelet
   onSaved: () => void
   onNameSaved?: (requestId: number) => void
   showActions?: boolean
+  /** All Jobs alone opts into the compact phone summary. */
+  compactMobile?: boolean
   /** The focused Job's layout on every breakpoint: actions join the top row of the stacked overview. */
   stacked?: boolean
 }) {
@@ -170,6 +188,12 @@ export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelet
       <div className="flex min-w-0 items-start gap-2.5">
         <RequestCardOverview request={request} edit={edit} tone={tone} onNameSaved={onNameSaved} stacked actions={actions} />
       </div>
+    </div>
+  )
+
+  if (compactMobile && mobile === true) return (
+    <div data-request-card-head data-vt-card className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-center gap-y-1.5 px-3.5 py-2.5 transition-colors duration-150 hover:bg-lps-tint">
+      <RequestCardOverview request={request} edit={edit} tone={tone} onNameSaved={onNameSaved} compactMobile />
     </div>
   )
 
@@ -208,9 +232,11 @@ export function RequestCard({
   onDeleteItem,
   onSaved,
   mobile,
+  compactMobile = false,
 }: {
   request: JobRequestRow
   expanded: boolean
+  compactMobile?: boolean
   /** The page's one resolved 899/900 branch; null owns no responsive action. */
   mobile: boolean | null
   /** Every selected line id on the page; the card reads its own out of it. */
@@ -235,7 +261,7 @@ export function RequestCard({
     <div className="flex-none overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
       {/* The head contains independent controls, so it is not clickable itself.
           Mobile navigates through identity; desktop alone owns disclosure. */}
-      <RequestCardHeader request={request} mobile={mobile} expanded={expanded} onToggle={onToggle} onDelete={onDelete} onSaved={onSaved} />
+      <RequestCardHeader request={request} mobile={mobile} compactMobile={compactMobile} expanded={expanded} onToggle={onToggle} onDelete={onDelete} onSaved={onSaved} />
 
       {mobile !== true && (
         <div id={`request-body-${request.id}`}>

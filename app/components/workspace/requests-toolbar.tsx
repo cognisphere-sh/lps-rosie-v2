@@ -1,6 +1,6 @@
 'use client'
 
-import { ListFilter } from 'lucide-react'
+import { ListFilter, RotateCcw } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import {
   useCallback,
@@ -49,23 +49,32 @@ export function requestAdvancedFilterSummaries(chips: Chip[], mobile: boolean): 
   })
 }
 
-function QuickStatuses({ chip }: { chip: Chip | undefined }) {
+function QuickStatuses({ chip, compact = false, onClear }: { chip: Chip | undefined; compact?: boolean; onClear?: () => void }) {
   if (!chip) return null
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <div role="group" aria-label="Sales status" className="flex min-w-0 flex-wrap gap-1.5">
+      <div role="group" aria-label="Sales status" className={cn('flex min-w-0', compact ? 'items-center gap-0.5' : 'flex-wrap gap-1.5')}>
         {QUICK_STATUSES.map(({ label, text }) => {
           const picked = chip.values.includes(label)
           return (
             <button key={label} type="button" aria-label={label} aria-pressed={picked}
               onClick={() => chip.onChange(picked ? chip.values.filter((value) => value !== label) : [...chip.values, label])}
-              className={cn('inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                picked ? 'border-primary bg-secondary text-secondary-foreground' : 'border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground')}>
-              <span aria-hidden="true" className="inline-flex size-4 flex-none items-center justify-center rounded border border-current text-[12px]">{picked ? '✓' : ''}</span>
-              {text}
+              className={cn('inline-flex min-h-11 cursor-pointer items-center rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                compact ? 'min-w-11 justify-center text-[12.5px]' : 'gap-1.5 border px-3 text-[13px]',
+                !compact && (picked ? 'border-primary bg-secondary text-secondary-foreground' : 'border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground'))}>
+              {compact ? <span className={cn('rounded-full border px-1.5 py-1.5', picked
+                ? 'border-primary bg-secondary text-secondary-foreground [@media(forced-colors:active)]:outline-2 [@media(forced-colors:active)]:outline-offset-[-3px]'
+                : 'border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground')}>{text}</span> : <>
+                <span aria-hidden="true" className="inline-flex size-4 flex-none items-center justify-center rounded border border-current text-[12px]">{picked ? '✓' : ''}</span>
+                {text}
+              </>}
             </button>
           )
         })}
+        {compact && onClear && <button type="button" onClick={onClear} aria-label="Clear all" title="Clear all"
+          className="ml-auto inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <RotateCcw size={16} aria-hidden="true" />
+        </button>}
       </div>
       {(!chip.values.length || chip.values.includes('Lost')) && (
         <span className="px-1 text-[12px] text-muted-foreground">{chip.values.length ? 'Lost included · Advanced filters' : 'No statuses selected'}</span>
@@ -510,11 +519,10 @@ export function RequestsToolbar({
             salesStatusFilters={salesStatusFilters}
           />
         </div>
-        {salesStatusFilters && <QuickStatuses chip={chips.find((chip) => chip.label === 'Status')} />}
+        {salesStatusFilters && <QuickStatuses chip={chips.find((chip) => chip.label === 'Status')} compact onClear={hasFilters ? onClear : undefined} />}
         {summary && <div className="text-[11px] text-muted-foreground">{summary}</div>}
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           {controls}
-          {salesStatusFilters && hasFilters && <button type="button" onClick={onClear} className="min-h-11 px-2 text-[12px] font-semibold text-muted-foreground underline">Clear all</button>}
           {pagination && pagination.pageCount > 1 && <PageControls {...pagination} />}
         </div>
       </div>

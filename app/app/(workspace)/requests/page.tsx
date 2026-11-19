@@ -805,7 +805,7 @@ export default function RequestsPage() {
           />
         )}
         {requests.map((request) => (
-          <RequestCard
+          <RequestCard compactMobile
             key={request.id}
             request={request}
             expanded={expanded.has(request.id)}
