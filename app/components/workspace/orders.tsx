@@ -788,16 +788,9 @@ interface OrdersPayload { orders: Order[]; lines: OrderLineChoice[]; additionalD
  * One order per job and supplier (0146): Chris ticks the lines to order and
  * each becomes a row copied from its selected candidate.
  */
-interface JobOrdersProps { jobRequestId: number; onChanged?: () => void; version?: number; selectionPending?: boolean; selectionVersion?: number }
-
-export function JobOrders(props: JobOrdersProps) {
-  return <JobOrderForm key={props.jobRequestId} {...props} />
-}
-
-function JobOrderForm({ jobRequestId, onChanged, version = 0, selectionPending = false, selectionVersion = 0 }: JobOrdersProps) {
+export function JobOrders({ jobRequestId, onChanged, version = 0 }: { jobRequestId: number; onChanged?: () => void; version?: number }) {
   const [data, setData] = useState<OrdersPayload | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [readError, setReadError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [creating, setCreating] = useState(false)
   const [open, setOpen] = useState(false)
@@ -807,48 +800,31 @@ function JobOrderForm({ jobRequestId, onChanged, version = 0, selectionPending =
   const [createdId, setCreatedId] = useState<number | null>(null)
   const revision = useRef(0)
   const initializedJob = useRef<number | null>(null)
-  const controller = useRef<AbortController | null>(null)
-  const mounted = useRef(true)
-  const supplierIntent = useRef<{ id: number; name: string } | null>(null)
-  const detailsEdited = useRef(false)
-  const draftRevision = useRef(0)
-  const opening = useRef(0)
-  const createAttempt = useRef(0)
 
   const load = useCallback(async () => {
-    const mine = ++revision.current
-    controller.current?.abort()
-    const abort = new AbortController()
-    controller.current = abort
+    const version = ++revision.current
     setLoading(true)
     try {
-      const res = await fetch(`/api/orders?job=${jobRequestId}`, { cache: 'no-store', signal: abort.signal })
+      const res = await fetch(`/api/orders?job=${jobRequestId}`, { cache: 'no-store' })
       const body = await res.json() as OrdersPayload
       if (!res.ok) throw new Error(body.error ?? 'Could not load orders')
-      if (!mounted.current || mine !== revision.current) return
+      if (version !== revision.current) return
       setData(body)
-      setReadError(null)
-      // Only initialize a supplier. A refresh must not silently replace the
-      // user's supplier or tick another supplier's rows if theirs disappears.
-      if (supplierIntent.current == null) {
-        const first = body.lines.find((line) => isApsSupplier(line.supplierName)) ?? body.lines[0]
-        if (first) { supplierIntent.current = { id: first.supplierId, name: first.supplierName }; setSupplierId(first.supplierId) }
-      }
+      setError(null)
+      setSupplierId((current) => body.lines.some((line) => line.supplierId === current) ? current
+        : body.lines.find((line) => isApsSupplier(line.supplierName))?.supplierId ?? body.lines[0]?.supplierId ?? null)
       if (initializedJob.current !== jobRequestId) {
-        if (!detailsEdited.current) setAdditionalDetails(body.additionalDetails ?? [])
+        setAdditionalDetails(body.additionalDetails ?? [])
         initializedJob.current = jobRequestId
       }
-    } catch (error) {
-      if (mounted.current && mine === revision.current && !abort.signal.aborted) setReadError((error as Error).message)
-    } finally { if (mounted.current && mine === revision.current) setLoading(false) }
+    } catch (error) { if (version === revision.current) setError((error as Error).message) }
+    finally { if (version === revision.current) setLoading(false) }
   }, [jobRequestId])
 
-  useEffect(() => { mounted.current = true; void load(); return () => { mounted.current = false; revision.current++; controller.current?.abort() } }, [load])
-  useEffect(() => { if (version || selectionVersion) void load() }, [load, version, selectionVersion])
-  useEffect(() => { return () => { createAttempt.current++ } }, [])
+  useEffect(() => { void load(); return () => { revision.current += 1 } }, [load, version])
+  useEffect(() => { setUnticked(new Set()); setCreatedId(null) }, [jobRequestId, supplierId])
 
   const suppliers = [...new Map((data?.lines ?? []).map((line) => [line.supplierId, line.supplierName])).entries()]
-  if (supplierIntent.current && !suppliers.some(([id]) => id === supplierIntent.current!.id)) suppliers.push([supplierIntent.current.id, supplierIntent.current.name])
   const lines = (data?.lines ?? []).filter((line) => line.supplierId === supplierId)
   const picked = lines.filter((line) => !unticked.has(line.jobRequestItemId))
   const pickedTotal = picked.reduce((sum, line) => sum + (line.quantity ?? 0) * (line.unitPrice ?? 0), 0)
@@ -859,10 +835,6 @@ function JobOrderForm({ jobRequestId, onChanged, version = 0, selectionPending =
 
   async function create() {
     if (supplierId == null || !picked.length) return
-    const mine = ++createAttempt.current
-    const sentDraft = draftRevision.current
-    const sentOpening = opening.current
-    revision.current++; controller.current?.abort()
     setCreating(true); setError(null)
     try {
       const res = await fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
@@ -870,41 +842,30 @@ function JobOrderForm({ jobRequestId, onChanged, version = 0, selectionPending =
         jobRequestItemIds: picked.map((line) => line.jobRequestItemId) }) })
       const body = await res.json() as { id: number; error?: string }
       if (!res.ok) throw new Error(body.error ?? 'Could not create order')
-      if (!mounted.current || mine !== createAttempt.current) return
-      setCreatedId(body.id)
-      if (sentDraft === draftRevision.current && sentOpening === opening.current) {
-        setOpen(false)
-        // Reset only the draft actually submitted, never a newer user edit.
-        initializedJob.current = null
-        detailsEdited.current = false
-        setUnticked(new Set())
-      }
+      setCreatedId(body.id); setOpen(false)
+      // The next order starts from a fresh skeleton.
+      initializedJob.current = null
       await load(); onChanged?.()
-    } catch (error) { if (mounted.current && mine === createAttempt.current) setError((error as Error).message) }
-    finally { if (mounted.current && mine === createAttempt.current) setCreating(false) }
+    } catch (error) { setError((error as Error).message) }
+    finally { setCreating(false) }
   }
 
   return <section className="flex flex-col gap-3 p-3" aria-label="Job orders">
-    <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-[12px] text-muted-foreground">{data?.orders.length ?? 0} {data?.orders.length === 1 ? 'order' : 'orders'} · One order per supplier; each row is a line&apos;s selected candidate.</p><button type="button" className={button} onClick={() => { if (!open) { opening.current++; void load() } setOpen(!open) }}>{open ? 'Cancel new order' : 'Create order'}</button></div>
+    <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-[12px] text-muted-foreground">{data?.orders.length ?? 0} {data?.orders.length === 1 ? 'order' : 'orders'} · One order per supplier; each row is a line&apos;s selected candidate.</p><button type="button" className={button} onClick={() => setOpen(!open)}>{open ? 'Cancel new order' : 'Create order'}</button></div>
     {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     {createdId && <p role="status" className="text-[12px] font-medium">Saved to {orderRecordName({ id: createdId, recordName: data?.orders.find((order) => order.id === createdId)?.recordName })}.</p>}
     {open && <form className="flex flex-col gap-3 rounded-lg border border-border bg-card p-3" onSubmit={(event) => { event.preventDefault(); void create() }}>
       <h3 className="text-[13px] font-bold">Order selected candidates · JR-{jobRequestId}</h3>
-      <p role="status" className="m-0 text-[12px] text-muted-foreground">{loading ? `Refreshing order choices…${data ? ' Previously loaded choices are shown below.' : ''}` : readError ? (data ? 'Could not refresh order choices; showing previously loaded choices.' : 'Order choices could not be loaded.') : data ? 'Choices refreshed. Changes made afterward may not appear here.' : 'No choices loaded.'}</p>
-      {selectionPending && <p role="status" className="m-0 text-[12px] text-muted-foreground">Selection changes are still saving; these choices may reflect earlier values.</p>}
-      {readError && <p role="alert" className="m-0 text-[12px] text-destructive">{readError} <button type="button" className={button} onClick={() => void load()}>Retry choices</button></p>}
-      {loading && !data ? <p className="text-[12px] text-muted-foreground">Loading lines…</p> : !suppliers.length ? <p className="text-[12px] text-muted-foreground">No current orderable lines.</p> : <>
+      {loading && !data ? <p className="text-[12px] text-muted-foreground">Loading lines…</p> : !suppliers.length ? <p className="text-[12px] text-muted-foreground">Every line&apos;s selected candidate is already on an order.</p> : <>
         <div className="flex flex-wrap gap-3">
-          <label className="flex flex-col gap-1 text-[11px] text-muted-foreground">Supplier<select className={field} value={supplierId ?? ''} onChange={(event) => { const id = Number(event.target.value); supplierIntent.current = { id, name: suppliers.find(([value]) => value === id)?.[1] ?? 'Supplier' }; setSupplierId(id); setUnticked(new Set()); draftRevision.current++ }}>{suppliers.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+          <label className="flex flex-col gap-1 text-[11px] text-muted-foreground">Supplier<select className={field} value={supplierId ?? ''} onChange={(event) => setSupplierId(Number(event.target.value))}>{suppliers.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
         </div>
-        {!lines.length && <p className="m-0 text-[12px] text-muted-foreground">No current orderable lines for this supplier.</p>}
         {openOrder && <p className="m-0 text-[12px] text-muted-foreground">These lines are added to {orderRecordName(openOrder)}, the open order with this supplier.</p>}
         <div className="flex flex-col divide-y divide-border">
           {lines.map((line) => {
             const checked = !unticked.has(line.jobRequestItemId)
             return <label key={line.jobRequestItemId} className="flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 py-1.5 text-[12px]">
               <input type="checkbox" aria-label={`Order ${line.name}`} checked={checked} onChange={(event) => setUnticked((current) => {
-                draftRevision.current++
                 const next = new Set(current)
                 if (event.target.checked) next.delete(line.jobRequestItemId); else next.add(line.jobRequestItemId)
                 return next
@@ -917,7 +878,7 @@ function JobOrderForm({ jobRequestId, onChanged, version = 0, selectionPending =
         </div>
         {!openOrder && <fieldset className="m-0 flex flex-col gap-1.5 border-none p-0">
           <legend className="mb-1.5 p-0 text-[11px] text-muted-foreground">Additional details (shown to the supplier)</legend>
-          <DetailsEditor value={additionalDetails} onChange={(next) => { detailsEdited.current = true; draftRevision.current++; setAdditionalDetails(next) }} />
+          <DetailsEditor value={additionalDetails} onChange={setAdditionalDetails} />
         </fieldset>}
         {picked.length > 0 && <p className="m-0 text-[12px] text-muted-foreground">
           <span className="font-semibold tabular-nums text-foreground">{money(pickedTotal) || '$0.00'}</span>

@@ -15,6 +15,10 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-11-19
+
+- **Parked unreleased selected-plant candidate.** Fresh public/local version checks matched the November 11 production build, predating candidate `461360a`/`b27f27b`. Reversed only that candidate's six app/test/documentation paths before independent mobile All Jobs work. Full source and stopped QA intent remain recoverable at `parked-jr160-selected-plant-b27f27b`; no held AR-header or Order-selector feature was restored or released. The November 16 entry below records the candidate, not a live release.
+
 ## 2026-11-16
 
 - **Requested versus selected plant clarity.** Job rows now label requested identity separately and keep structured Selected plant/offer name, effective size and supplier visible on desktop and phone. NULL-only size inheritance and missing identity are explicit; descriptions do not stand in for selected names. Selection updates distinguish pending intent from saved line values. Each mounted Create order opening refreshes existing API choices while preserving drafts, supplier intent and unticked stable line IDs; retained stale/error states and late-response handling are explicit. No new candidate editor, synchronization, eligibility, commercial, snapshot or preview-submit-lock semantics. The unrelated unreleased AR-header candidate was parked separately as `3f02bb0` with recovery tag `parked-ar-desktop-1457154`, without resuming its stopped QA or shipping it.
