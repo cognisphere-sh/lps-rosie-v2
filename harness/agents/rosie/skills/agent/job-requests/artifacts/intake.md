@@ -112,7 +112,7 @@ APS (`supplier_id = 1`) unless Chris names another supplier for this job.
 |---|---|
 | The **default** (the original ask; always, even when not listed) | Created by the database with the line: APS, `is_original = true`, the line's `name` and `size`, unpriced (NULL), selected. **Update it, never insert another**: `unit_price` from [pricing](pricing.md), **NULL = price not found** (0 is a $0 price: only when Chris gives $0); `mapped_inventory_id` = the exact listing or NULL; `description`. No `note_for_customer`. It can't be hidden, deleted or demoted. |
 | Another supplier's original ask (only a supplier Chris named for this job) | A copy of the default for that supplier: `is_original = true`, same `name`, `size`, `description` (no quantity: it reads the line's); that supplier's list price (NULL = not found); no `mapped_inventory_id`. Select it (`select_candidate`, Chris's direction): the line shows it. The APS default stays unpriced unless APS is priced too. |
-| Each listed alternative: nearest smaller and larger size, another variant or color | `is_original = false`. The listing's name and size, its own list price and inventory id; `note_for_customer` says how it differs, for the customer: `5 G NA, 3 G only` · `Only blue`. |
+| Each listed alternative: nearest smaller and larger size, another variant or color | `is_original = false`. The listing's name and size, its own list price and inventory id; `note_for_customer` records only a size difference (`3 G instead of 5 G`); same size → NULL. Agree any other difference wording with Chris first ([notes](notes.md#candidate-customer-note)). |
 
 Every candidate also gets a short **`description`** (required): size plus
 one common or botanical name, retaining the needed cultivar or variant. Never

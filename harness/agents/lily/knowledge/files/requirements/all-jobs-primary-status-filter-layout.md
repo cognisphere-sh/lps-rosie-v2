@@ -1,6 +1,6 @@
 # Put four routine Job-status buttons above Advanced filters
 
-- Status: routed · Pi867 scoped full-error diagnosis/SAME isolated QA resumption authorized; fresh preflight pending, no full PASS/release
+- Status: shipped · builder-confirmed LIVE7bcdf5e53661b9b1ee50cce439cbe77490ed1122 on plantsupply.app; synthetic-QA/live-public-probe limits below
 - Route: nova (existing owner only)
 - Raised: 2026-10-22 by Chris (Nova relay, Telegram809/photo809)
 - Updated: 2026-11-10
@@ -66,11 +66,27 @@ Keep current Select all/Deselect all for the ENTIRE five-stage Sales selection r
 - Saved-session restore, current defaults/all/none/reset/query/storage/API behavior and 899/900 responsive switching remain unchanged apart from placement. Protect unrelated shared-toolbar surfaces.
 - Nova cleared safe pure-UI execution on the current clean verified-live7c105b8 checkpoint; the existing owner still performs fresh source/operator preflight and stops on actual dirty overlap or unsafe capability. Independent exact-candidate review/normal checks and interactive real-browser evidence cover320/390/480+desktop, keyboard/toggles/panel/focus, hidden Lost and saved states. Static-only screens are insufficient. Deployment direction/evidence follows the actual candidate; clearance is not a built/QA/released claim.
 
-## Current scoped QA resumption (2026-11-10 21:41:22 CST)
+## Shipped release and verification limits (2026-11-10 23:00:02 CST)
+
+Nova22:59:41 confirms SHIPPED/LIVE exact `7bcdf5e53661b9b1ee50cce439cbe77490ed1122`. Four Quote/Avail/Committed/Won independent quick filters, Advanced Lost/other filters, current defaults/restore/query, All Jobs-only opt-in with legacy sibling Orders/Availability/generic behavior preserved. Nova869 already shared the safe synthetic390 preview with Chris replying854; no new user approval or duplicate message is required.
+
+Builder/reviewer report: typecheck and37 focused tests PASS; SAME second independent technical+visual overall PASS. R1 light-ink and desktop-gap issues CLOSED. Reviewer independently read/recomputed all86 raw PNGs/110 contrast cases, plus192 native-Tab focus records across six widths without manual scroll. Actual-frame light contrast4.7258/dark6.8902, five accents and fine-hover CSS evidence reported. Historical1393 first FAIL and07 keyboard FAIL stay failed historical runs, not retroactively relabelled. Fine-hover CSS evidence is not physical desktop-profile verification: anyHover/pointerFine were false.
+
+QA exercised synthetic ACTUAL React with genuine CSS/Inter/file-CSP/no HTTP backend/auth/real records. It proves the bounded interactive UI representation, not live authenticated business behavior or inherited-feature correctness. Builder reports app-only restart exit0, production compile/TS generation PASS, app PID4042363 Exec0, exact harness identity unchanged; build `HSwfvkV9HgzRttXCb-D3i`, input `5313d92e96efa82f4d9f39b2de70971aea5677927dbe2e9a2affd8d3273595ae` matches Ubuntu.
+
+Public/local plantsupply.app login/version returned200 with the exact build; `/requests` returned307 login-next, without login or business API calls. Served JS `2crsuk217067e.js` contains opt-in/four-label/Advanced/paired-ink markers; three CSS public/local/disk hashes match. Later Git HEAD83005c7 contains agent-state/knowledge changes only, no app/docs/lifecycle/dependency delta from reviewed7bc and no extra app restart; builder reports prior Daisy staged route untouched before outside operator commit. Owner browsers closed/no server.
+
+Evidence (Nova-owned; not re-audited by Lily):
+- `../nova/workspace/threads/main/files/visual-qa/7bcdf5e-all-jobs/release/`
+- `../nova/workspace/threads/main/tasks/review-all-jobs-quick-filters/files/review-7bcdf5e.md`
+
+This closes only Chris854 All Jobs pure-UI delta from builder confirmation/current-domain evidence. It does not resolve CI836/data-audit/tool-repair, certify current logo/inherited business features or implement nav385/ARprint/native cases; no claim those capabilities are absent elsewhere. No Lily test/browser/audit or operational write.
+
+## Historical scoped QA resumption (2026-11-10 21:41:22 CST)
 
 Pi867 at21:38:14 explicitly answers “Yes” to Nova866 full-error inspection/resumption request; Nova868 acknowledges. The SAME builder may diagnose/resume the SAME safe isolated All Jobs QA after fresh source/base/host preflight following the nine-hour gap. This supersedes the continued All Jobs two-failure stop for that path only, not backend/auth/real-record access, CI836 routing/data-audit/tool-repair or other features.
 
-Inspect the FULL CLI JSON before assigning cause. A native VISIBLE-dialog-click correction is allowed only if the cause is established as automation-only; no forced JavaScript reset or assumed root cause. If an actual UI bug is proved, minimally regress/fix it, create a NEW candidate, then complete the four-width and899/900 keyboard/reset/focus matrix and ONE fresh independent review. Prior partial8PNG are not full visual PASS; preserve failed-correction provenance. No duplicate builder/layout reapproval/new gate or deployment before independent PASS and main direction. Current action is scoped authorization/preflight, not proof diagnosis/QA/review completed.
+Inspect the FULL CLI JSON before assigning cause. A native VISIBLE-dialog-click correction is allowed only if the cause is established as automation-only; no forced JavaScript reset or assumed root cause. If an actual UI bug is proved, minimally regress/fix it, create a NEW candidate, then complete the four-width and899/900 keyboard/reset/focus matrix and ONE fresh independent review. Prior partial8PNG are not full visual PASS; preserve failed-correction provenance. No duplicate builder/layout reapproval/new gate or deployment before independent PASS and main direction. At that time the report established scoped authorization/preflight only; the later exact release evidence above closes this UI delta.
 
 ### Prior failed run (historical evidence, 2026-11-10 12:41:14 CST)
 
@@ -82,11 +98,11 @@ Capture setup failed twice: hidden-output visibility wait, then after one correc
 
 Chris854 explicitly approves this narrow UI direction; no repeat layout-approval question is needed. Route the full corrected scope to Nova MAIN’s SAME owner (reuse its existing All Jobs preview/implementation task if appropriate), never start parallel builders or apply a historical patch.
 
-2026-11-10 12:27:12 CST — Nova MAIN explicitly clears SAFE UI EXECUTION on the current clean verified-live7c105b8 checkpoint/copy release, resolving the November5 baseline and nonnetwork-QA-path blockers for this approved pure-UI scope. Same existing owner/fresh preflight, no repeat user approval or parallel builder. Candidate/source work and checks are pending; clearance is not proof they ran.
+2026-11-10 12:27:12 CST — Nova MAIN explicitly clears SAFE UI EXECUTION on the current clean verified-live7c105b8 checkpoint/copy release, resolving the November5 baseline and nonnetwork-QA-path blockers for this approved pure-UI scope. Same existing owner/fresh preflight, no repeat user approval or parallel builder. That clearance alone was not proof of execution; later exact-candidate/release evidence is recorded above.
 
 Permitted review path: synthetic ACTUAL RequestsToolbar React/controller plus current pure query/session helpers, genuine CSS/fonts, file CSP denying connect/form and an in-memory boundary. Use a faithful framework browser shim only if needed, never fake production ENV or a new framework. Require real-browser interactive keyboard/toggle/panel/focus/hidden-Lost/responsive evidence, not static-only screenshots. No real-app auth/data/backend or failed-CI routing authority. Stop on specific actual unsafe capability/dirty operator overlap, not a newly invented gate.
 
-CI836 actual record-audit/tool-repair/controls/data uncertainty remains separately HELD; no retroactive PASS or adoption of unreviewed CI controls. One fresh review/normal-check and later deploy direction require the actual candidate. No approved-release/deploy proof yet, and no logo/native Android/navigation385 fallback/AR-print/price UI/copy-feature/CI-control bundle or DB/schema/workflow authority.
+CI836 actual record-audit/tool-repair/controls/data uncertainty remains separately HELD; no retroactive PASS or adoption of unreviewed CI controls. The scoped candidate later passed its required second independent review and release checks as recorded above. No logo/native Android/navigation385 fallback/AR-print/price UI/copy-feature/CI-control bundle or DB/schema/workflow authority is implied.
 
 ## Out of scope
 
@@ -95,6 +111,8 @@ CI836 actual record-audit/tool-repair/controls/data uncertainty remains separate
 - Lily implementation, testing, browser/API/DB work, SOP changes or external Telegram. Builder ownership and independent release gates stay with Nova.
 
 ## Handoff log
+
+- 2026-11-10 23:00:02 CST — Parent relays Nova22:59:41 builder-confirmed SHIPPED/LIVE exact7bcdf5e53661b9b1ee50cce439cbe77490ed1122, typecheck37focused PASS, second independent technical/visual overall PASS,86PNG/110contrast/192focus evidence and app-only exact-build/public served-asset checks. Marked shipped from builder confirmation. Synthetic/no-auth-business and fine-hover-profile limits retained; historical FAILs not relabelled, CI836/other deltas untouched. Nova869 already delivered390 preview toChris854. Evidence paths above; no Lily tests/browser/audit/send.
 
 - 2026-11-10 21:41:22 CST — Parent relays Nova21:41:09, Pi867 exact “Yes” at21:38:14 to866 and Nova868 acknowledgment. SAME builder authorized fresh nine-hour-gap preflight/full CLI JSON diagnosis and SAME safe isolated QA resumption, with conditional automation-only native dialog-click correction or proved-bug minimal regression/new candidate. Full matrix/one new review pending; no backend/auth/records/CI836/other-feature authority or release proof. Previous two-failure stop historical for this path, prior evidence retained.
 

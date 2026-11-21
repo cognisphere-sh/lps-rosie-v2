@@ -45,3 +45,27 @@ description: For JR-82, Chris approved Austin Plant Supply's generic Sedge 1G
   does not freeze future prices; AR automatic prefill would be a separate
   money/workflow decision for Bhoumik. Chris explicitly rejected the phrase
   “proxy pricing” in internal notes but wanted the provenance retained.
+
+-----$-----$-----$-----
+
+
+
+name: chris-austin-landscape-email-digest
+lastUpdated: 2026-11-21 13:51:40
+description: Chris requested a personal Austin-metro landscape/design/high-end-development news email with ranked reports and separate verified official-business firm/contact leads, not CRM/outreach/public-news UI (web277/279/282). Telegram872 selected Daisy-owned chris.r@localplantsupply.com From, chris@localplantsupply.com To; normal Monday/Wednesday/Friday8am America/Chicago, prepare7/send8 timers remain active. Sole owner main-§-[TASK]-§-austin-news-digest; procedural authority is the austin-landscape-digest skill. Nov13 provider-accepted once/id1a1d5365a0fc10bc, receipt explicitly confirmed by Chris884, who requested improved formatting. Private886 preview was advisory, not a new approval gate. Checked multipart relay c847322fc19bbed8c15f9de16cefeba1cedd4238 activated Nov16 with canonical plaintext first/HTML second; actual Nov16 accepted once08:00:49/id-thread1a1e4a919abf5e58, then Nov18 accepted once08:00:48/id-thread1a1eef5dddb40de0. Nov18 canonical SHA445e0628bb97347b57ee9352d20594bc77cfd3c4753788bcb1da3fdabcba1d32/owned claimed-file hash privately reconciled. Later Inbox/HTML-client rendering and optional887 feedback remain unknown; provider acceptance is not recipient rendering proof. FridayNov20 missed: interrupted8SEND recovered10:17 after window, with no Nov20input/stage/claim/attempt/provider; missing7PREP cause not established. Scheduler expected-fire calculations and replayed events are not execution proof. Main918 offered fresh Friday catch-up versus Monday, but no exception arrived before interruption resumed Saturday; offer expired. Fresh Friday10:30 draft is historical398-word/3reports1official-form snapshot (SHA6d008b6520f6ba859154cc3ace7760cbdbebafd22e2774c428781dac1dc8e1d4), not current/send-ready. No Nov20/21 claim or mail, weekend exception, clock/timer/code/auth/Sent change or cadence/style hold. Main920 clarified stale-unsent Friday draft and normal Mon23 schedule; last actual accepted18 anchors next current research. Archive/proofs in owner runtime/drafts and task notes; current reconciliation workspace/threads/main/handoff-2026-11-21-current.md. Separate paused app/CI work is unrelated.
+
+-----$-----$-----$-----
+
+
+
+name: chris-mobile-ar-visual-review-preference
+
+lastUpdated: 2026-11-12 21:37:08
+
+description: Chris said a five-page PDF with Grokbot mockups helped clarify his preferred AR UX/UI direction (Nova Telegram875), then clarified mobile AR specifically (876). He values visual comparisons for deciding direction, not just textual descriptions. Nova offered a pain-points/three-alternatives/recommendation visual pack and optional review of the referenced PDF; no PDF was supplied at that point. This is a design preference, not an objective model benchmark, every-task five-page requirement, print-worksheet activation or permission to deploy workflow changes. Lily owns the design brief/feedback; current scope and audience clarification are in workspace/threads/main/handoff-2026-11-12.md and main notes.
+
+-----$-----$-----$-----
+
+name: all-jobs-mobile-compact-nov19
+lastUpdated: 2026-11-21 13:51:40
+description: Chris909/910/912 approved compact MOBILE All Jobs text-only Quote/Avail/Committed/Won pills plus Clear icon in one row, no checkmarks/empty squares; title first then Stage/date-mode-full amount/Rosie summary, omit card item count only while retaining footer totals and desktop/shared behavior. Sole builder main-§-[TASK]-§-all-jobs-mobile-compact-layout implemented a7ff559/typecheck88focusedPASS after surgical own JR160b27 parking55d2e75/tagparked-jr160-selected-plant-b27f27b; older AR145/Orderccf remain parked. An external Nov20~10:20 app build Hw8R0Y_AT4ICEXSplIFkF already contains compact-summary code before independent visual review; not Nova task deployment, operator intent919 still unanswered. Fourteen partial actual LIGHT PNGs durable, but native/dark/1440/hosts/forced-colors/final coverage and reviewer incomplete. Post916 authorized QA recovery had corrected metadata failure then disk-full metrics failure; current STOP persists despite17GBfree. Main920 asks new permission for remaining read-only checks/no app restart or rollback; no reply as ofNov21. No source patch/revert/production action or full visual PASS claimed. Candidate/source and partial evidence/provenance retained; source runtime fingerprint difference alone did not prove source difference. Current facts in workspace/threads/main/handoff-2026-11-21-current.md; this does not clear older AR/JR160/Order870/CI836 or PlantSearch907 holds.

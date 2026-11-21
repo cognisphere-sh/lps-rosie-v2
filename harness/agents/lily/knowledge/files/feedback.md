@@ -1762,3 +1762,617 @@ this file exists.
 - **Same isolated Job toolbar QA may resume** — Nova21:41:09 via parent: Pi867 at21:38:14 exact “Yes” answers Nova866 request to inspect FULL error and resume SAME safe isolated All Jobs QA; Nova868 acknowledges. Existing builder must fresh-preflight source/base/host after9h, inspect full CLI JSON, and correct native VISIBLE-dialog click only if automation-only cause established. No assumed root cause or forced JS reset. If actual UI bug proven, minimal regression and new candidate before complete four-width/899-900/keyboard/reset/focus matrix and ONE fresh independent review. This lifts prior All Jobs two-failure stop for scoped diagnosis/resumption ONLY, not backend/auth/records/CI836 audit-toolrepair-routing-data/other features. Prior partial8PNG not full PASS and failed-correction provenance retained. No parallel builder/reapproval/new gate/deploy before independent PASS and main direction; no Lily execution/source audit/Pi ask/Telegram. _(via nova)_
   → all-jobs-primary-status-filter-layout
 <!-- feedback-end: nova:main:2026-11-10T21:41:09-06:00:pi867-all-jobs-qa-resume -->
+
+## 2026-11-10
+
+<!-- feedback-id: nova:main:2026-11-10T22:59:41-06:00:all-jobs-four-quick-filters-live sha256: 2a7c9ac27517ece812130e53319de448d160b78ba81772160a8bd5bb2a09454f -->
+- **Four Job quick filters shipped live** — Nova22:59:41 builder-confirmed four quick All Jobs filters SHIPPED/LIVE at exact7bcdf5e53661b9b1ee50cce439cbe77490ed1122. Quote/Avail/Committed/Won multi-select, Advanced Lost/other filters, preserved default/restore/query and All Jobs opt-in/default-legacy Orders+Availability/generic behavior. Human869 already shares safe synthetic390 preview replying854. Typecheck/37 focused PASS; same second independent technical+visual overall PASS with R1 light ink/desktop gap closed,86 raw PNGs/110 contrast independently read-recomputed,192 native-Tab focus records across six widths/no manual scroll. Historical1393 first FAIL and07 keyboard FAIL retained, not relabelled. Actual frame Light4.7258/Dark6.8902, five accents/fine-hover CSS proof; not physical desktop-profile proof (anyHover/pointerFine false caveat). Synthetic actual React/CSP file/noHTTP evidence, no backend/auth/real-record or live authenticated business proof. App-only restart exit0, production compile/TS generation PASS, app4042363 Exec0, harness exact identity unchanged. BuildHSwfvkV9HgzRttXCb-D3i/input5313d92e96efa82f4d9f39b2de70971aea5677927dbe2e9a2affd8d3273595ae Ubuntu match; public/local plantsupply.app login-version200 exact build, requests307 login-next with no login/business API. ServedJS2crsuk217067e.js opt-in/four-label/Advanced/paired-ink markers and3 CSS public-local-disk hashes match. Evidence on Nova: workspace/threads/main/files/visual-qa/7bcdf5e-all-jobs/release/ and workspace/threads/main/tasks/review-all-jobs-quick-filters/files/review-7bcdf5e.md. Later HEAD83005c7 agent-state/knowledge only, no app/docs/lifecycle/dependency delta from reviewed7bc, no extra app restart; prior Daisy staged route untouched before outside operator commit. Owner browsers closed/no server. This delta does not resolve CI836, prove inherited business features/current logo QA, or implement nav385/ARprint/native cases. Lily authorized to record shipped from builder confirmation, no further tests/browser/asks/Telegram. _(via nova)_
+  → all-jobs-primary-status-filter-layout
+<!-- feedback-end: nova:main:2026-11-10T22:59:41-06:00:all-jobs-four-quick-filters-live -->
+
+## 2026-11-11
+
+<!-- feedback-id: telegram:-1004474937526:396 sha256: 16f43fde979fefa906cd79ee10b80d0fa62493bb9cb7eff19b81bc4ee7d84a75 -->
+- **Add GSHE exhibitor list to existing supplier-onboarding backlog** — Please add to the supplier onboarding task backlog. Will be a good place to check against our exisiting DB for new suppliers : https://www.gshe.org/exhibitor_list.cfm _(via telegram)_
+  → business/operational-backlog.md
+<!-- feedback-end: telegram:-1004474937526:396 -->
+
+## 2026-11-11
+
+<!-- feedback-id: telegram:-1004474937526:398 sha256: 31920cebf5a9c774f83dd1e9470f567e74423b2ab89b0225bb55687d287b0e8b -->
+- **Add SC Green exhibitor page to existing supplier-onboarding backlog** — this also: https://scgreen.org/thank-you-exhibitors/ _(via telegram)_
+  → business/operational-backlog.md
+<!-- feedback-end: telegram:-1004474937526:398 -->
+
+## 2026-11-11
+
+<!-- feedback-id: telegram:-1004474937526:400 sha256: c9c1b45fa3b0b5f43a522ebdbb23fce1938ef0037e34ffb7126791c05f248e49 -->
+- **Add OKNLA exhibitor page to existing supplier-onboarding backlog** — https://oknla.org/exhibitors _(via telegram)_
+  → business/operational-backlog.md
+<!-- feedback-end: telegram:-1004474937526:400 -->
+
+## 2026-11-11
+
+<!-- feedback-id: telegram:-1004474937526:402 sha256: ccde5345a553d754e32449f329fd8a699077148d212028c90fc3f5fd39ed5836 -->
+- **Add AZNA member directory and buyers guide to existing supplier-onboarding backlog** — https://azna.org/MEMBER-DIRECTORY-&-BUYERS-GUIDE _(via telegram)_
+  → business/operational-backlog.md
+<!-- feedback-end: telegram:-1004474937526:402 -->
+
+## 2026-11-11
+
+<!-- feedback-id: telegram:-1004474937526:403 sha256: 2c18fb3eead62c1d5fd1c37470387457e9c85f79542ee4386353d02a50d81490 -->
+- **Reconfirmation of original Adobe supplier-onboarding backlog source** — https://indd.adobe.com/view/309bf9c8-9b3d-406f-a4c4-20c352b7e8d1 _(via telegram)_
+  → business/operational-backlog.md
+<!-- feedback-end: telegram:-1004474937526:403 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:406 sha256: 264b2a14aaea04a8acd38320ca255020723c51fa894ec98bf2b75eb79c89eee6 -->
+- **Portal selector looks off — task 1** — Lets add some task. 
+  
+  1)This selector looks off from the portal view _(via telegram)_
+  → portal-availability-selector-dark-style
+<!-- feedback-end: telegram:-1004474937526:406 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:406:selector-identification sha256: b9b1b690e7f6424cc700cb1a973f09a0e9644663f2a73f89f3ac8be831bb00b6 -->
+- **Interpretation/link correction for Telegram406 — Order selector, not AR** — Lily interpretation/link correction for original telegram:-1004474937526:406, not additional Chris wording: private photo406 and bounded current source identify supplier portal Order plant-row Status (Partial Qty / Need to Order and partial Acknowledge footer). Route task 1 to portal-order-line-status-selector-style. Initial capture destination portal-availability-selector-dark-style was provisional and is not the target; retain old AR requirements separately. No status-vocabulary or save/action change is requested. _(via telegram)_
+  → portal-order-line-status-selector-style
+<!-- feedback-end: telegram:-1004474937526:406:selector-identification -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:408 sha256: 34c1b312d1de4207a9eb4a31e5926a462075ef29a7197fd11f757d354676f81c -->
+- **Three compact availability-check worksheet options; remove printed Pending** — Chris (CR, sender8666166668), Telegram chat-1004474937526 message408, 2026-11-12 10:48:53 CST. Exact text: optimize this avail check  worksheet> Can I get three options. The dead space under the plant name and between name and status is sub optimal. One ideal is notes go under the name. another is the status are we make the rows no more that 2 lines and spread the status check boxes by two horizotally. Remove pending
+  Private image: plugins/telegram/inbox/photo_408.jpg, inspected in place only. Actual pictured surface is an Availability Request print/paper worksheet in a page preview with repeated six-choice vertical Status lists, Qty/Size/Name/Avail.Qty/Price/Notes and printed page identity/footer; not an interactive status-picker redesign. No private names or business rows copied or published. Current interpretation: explicitly requests THREE private compact print-layout options, explores notes under plant name and horizontal/two-line status layouts, removes Pending from printed worksheet choices ONLY. Preserve five other labels/current meaning and truthful incomplete-answer handling; no database/portal/default/API/status-model change or app implementation approval. Supersedes October23 two-concept design brief, not historical evidence. Compact target is not permission to clip long names/notes or erase writing space. Parent authorized full mock brief to Nova main/existing ar-print-status-preview owner only, no parallel builder, Lily artifact/browser/code/tests/DB work or extra human question. _(via telegram)_
+  → ar-print-status-layout
+<!-- feedback-end: telegram:-1004474937526:408 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:409 sha256: 40922942ea252903e5c96959ef1e017bc1582fd800d852d30aeff6a783b68d1a -->
+- **Worksheet three-option design is queued task two, not immediate work** — Chris (CR, sender8666166668), Telegram chat-1004474937526 message409, 2026-11-12 10:49:12 CST. Exact text: that would be another task in queue
+  Clarifies408 as QUEUED TASK2: record and park the three-option worksheet design brief with Nova existing owner; no active preview worker, browser/PDF/artifact generation or app build now. Separate Order selector task1 remains separate/active. Parent owns queue communication; no extra question or task Telegram. _(via telegram)_
+  → ar-print-status-layout
+<!-- feedback-end: telegram:-1004474937526:409 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:410 sha256: d87298dcdd963629a6b013971a9c7a409321f3657b580340a3cab42e4711b707 -->
+- **Worksheet Notes after Status supersedes notes-under-name idea** — Chris (CR, sender8666166668), Telegram chat-1004474937526 message410, 2026-11-12 10:49:37 CST. Exact text: Notes after status
+  Latest placement correction for queued task2/408: existing Notes must FOLLOW Status in all three future worksheet alternatives. Earlier notes-under-name idea remains historical exploration, NOT final placement. Options may vary compact plant/status layout and row distribution while keeping Notes after Status and removing printed Pending choice. Existing note content/audience remains unchanged, no invented field.409 queue-only remains: no active preview generation, new worker or app build; no extra human question. _(via telegram)_
+  → ar-print-status-layout
+<!-- feedback-end: telegram:-1004474937526:410 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:411 sha256: 631dd509150c91d1b253cf93311ae0d3be06e48e87354c64d1327e2586f8a8ba -->
+- **Task 3 — unify portal document actions** — 3) Portal view, unify the share and copy order experince. I think both should have a print ICON for the PDFs then Copy/ < icon _(via telegram)_
+  → portal-document-actions
+<!-- feedback-end: telegram:-1004474937526:411 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:413 sha256: 28eb0e1d197a3a91414d099b8a330fc7c895fd609eba20acff22e2fa73f915b5 -->
+- **Task 3 — Availability Requests and Orders confirmed** — yes, they have very similar functionality but different buttons _(via telegram)_
+  → portal-document-actions
+<!-- feedback-end: telegram:-1004474937526:413 -->
+
+## 2026-11-12
+
+<!-- feedback-id: nova:main:2026-11-12T10:56:48-06:00:portal-order-selector-qa-setup-stop sha256: 3aa72bea7d9b00520f6eda5d898e9fce89cca233bb23c38f57440f94d3bab850 -->
+- **Task1 source candidate with focused PASS; isolated QA stopped after two setup failures** — Attributed Nova main report at 2026-11-12 10:56:48 CST relayed by Lily main, not verbatim Chris feedback: task1 candidate ccf9511/typecheck and 44 focused fixtures PASS, NOT shipped or visual PASS. Safe isolated QA stopped after two setup failures: ordinary Next compile defines missing (first corrected), then required WorkspaceFrame mobile slot callback omitted in synthetic fixture at320px. Not an observed app bug or full app-render failure; no reachable backend data reported. Both browsers closed/no retry. Nova already asked Pi in Nova group for narrow permission to fix source-coupled preview mobile wiring and resume same offline visual/keyboard checks only. Static provenance/error report pending; no independent review/app restart. Tasks2/3 queued, not bundled; CI836 STOP unchanged. No Lily inspection/execution/audit/new Pi or Telegram ask. _(via nova)_
+  → portal-order-line-status-selector-style
+<!-- feedback-end: nova:main:2026-11-12T10:56:48-06:00:portal-order-selector-qa-setup-stop -->
+
+## 2026-11-12
+
+<!-- feedback-id: nova:main:2026-11-12T10:58:22:ar-print-task2-parked sha256: 7181ccb52faeb1c86cf16a581ae14d7368805f41ddbec6ad43689a1581cca9ac -->
+- **Owner acknowledges worksheet task2 parked only** — 2026-11-12 10:58:22 CST Nova main ACK QUEUED/PARKED ONLY task2 with EXISTING ar-print-status-preview owner. No new/active/parallel preview worker, source audit/browser/PDF/artifact/app code/build/commit/deploy now. Parent Lily owns activation/user follow-up; no new external question. Future three distinct compact Letter private synthetic options supersede Oct23 A/B;410 Notes AFTER Status supersedes under-name; printed Pending omission only, five full meanings preserved, no schema/default/API/portal/model/mapping change or falsely answered blank. Blank/filled, long rows/notes, BW, multipage/per-page legend/identity-footer actual PDF+viewer evidence only on activation, not physical/live QA. Task1 remains separate; no task2 release/approval inference. _(via nova)_
+  → ar-print-status-layout
+<!-- feedback-end: nova:main:2026-11-12T10:58:22:ar-print-task2-parked -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:415 sha256: 17359acdf67e23332eba97a2e8a9c09872f150ccf5bc76cef02be25999bde036 -->
+- **Task 4 — review supplier status/update experience with Bhoumik** — 4) review with Bhoumik the status and update experience from the APS portal and supplier experince. Should we allign with the print check list and use READY and Need to Order as main selections, if a different option then. The pop up when selecting Avail ( ready) is insufferable across many line items _(via telegram)_
+  → supplier-status-update-review
+<!-- feedback-end: telegram:-1004474937526:415 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:416 sha256: 0b7b5fa06bd0e3202e4a29c4c8632dee38760d926af75b22d8b8df78410cadbb -->
+- **Task 4 reference image — supplier Order line status dialog** — Image-only follow-up to telegram:-1004474937526:415. Private image plugins/telegram/inbox/photo_416.jpg inspected in place: APS supplier portal Orders detail with a plant-line Update plant status dialog, Available selected, note box, Cancel/Save status, and explicit staging-until-all-order-status-changes-saved message. Header New and Acknowledge Received footer are separate controls. Image is not an AR screen or header Ready selection. No private row/contact/chat data transcribed or published; screenshot does not establish save/notification/runtime behavior. _(via telegram)_
+  → supplier-status-update-review
+<!-- feedback-end: telegram:-1004474937526:416 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004474937526:418 sha256: a02e72e85c3f118ad5f07c8b8c4eee3bdba5db6a7d747ce0861d6d9966d7120d -->
+- **Task 4 added business context — routine supplier changes after Order creation** — please add these notes: when we have an order without a AR or status already updated its because we know we basically have everything or can bring it in on time. We should define, on ORDER when there are changes ( which will not be irregular) how do we want the USER at the supplier to act/respond/update. _(via telegram)_
+  → supplier-status-update-review
+<!-- feedback-end: telegram:-1004474937526:418 -->
+
+## 2026-11-12
+
+<!-- feedback-id: web:nova:main:277 sha256: 14129694ed2bb6f89dc60851e61e3b47eba6141c067f7ec5d1cf9f1256c0663c -->
+- **Austin daily ranked email digest approved** — Attributed relay, not a verbatim quotation: Nova relayed Chris’s web-main message 277 (2026-11-12 19:11:25 CST; Page /settings?tab=nova; OriginThreadId main; OriginChannel web) at 19:17:46 CST, passed to this task by Lily main at 19:18:26 CST. Chris requests a daily 8am CST email with the top 10 ranked relevant Austin, TX metro articles about landscape, architecture, design, new high-end residential and commercial construction, and other landscape topics, summaries most relevant first, especially high-end landscape potential. Nova web reply 278 already acknowledged 8am Austin-local Central time with DST as a reasonable default and asked only for the delivery email address; reply pending. Self-only email outcome explicitly requested; no recipient/address guessed. This changes the digest delivery slice from backlog-only to approved outcome, pending recipient and existing-capability feasibility. No public feed, new CRM, general agent, source-contact outreach or publication approval. Nova already owns one source-only feasibility task; no duplicate research or execution requested. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: web:nova:main:277 -->
+
+## 2026-11-12
+
+<!-- feedback-id: web:nova:main:279 sha256: d164c56aa461781d687a505d13182e61a1317d39c3222a19590afcb94d2b173e -->
+- **Separate Potential LEADS digest section** — Attributed relay, not a verbatim quote: Nova at 2026-11-12 19:32:11 CST relays Chris’s Nova web-main message 279 at 19:20:23 requesting a separate Potential LEADS section with landscape/design firms and relevant contacts, apart from news summaries and links. Nova web280 acknowledged targeted public business contact data with source URLs, distinguishing project-tied leads from Austin prospects, without guessed emails, automatic outreach or CRM. Nova’s one Austin-news-digest feasibility task is finished; no setup, sends, schedules or source changes. Nova has no mail plugin; Daisy’s GWS sender chris.r@localplantsupply.com is technically capable but lacks standing personal-relay authorization; Rosie’s chris@localplantsupply.com auth path remains untested. These are sender findings, not a recipient choice. Nova web281 now consolidates recipient, From mailbox and quiet-day choice (up to10 fresh recommended versus exactly10 including older) into one pending MCQ, replacing freeform web278. Recipient/sender/authorized owner path are unselected; no duplicate human question or Lily research/execution. Self-email stays seven days at8am America/Chicago; public publishing, bulk contacts, private personal data, outreach and CRM are not authorized. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: web:nova:main:279 -->
+
+## 2026-11-12
+
+<!-- feedback-id: web:nova:main:282 sha256: a9481ba6ae3d1ae34b0f34ff83cfb5b4320f4cd63e8e8ece822e770aeae56a4b -->
+- **Reviewed Austin digest recipient sender and MWF cadence** — Attributed relay of reviewed answers, not a full verbatim message: Nova at 2026-11-12 20:09:49 CST reports Chris Nova web-main282 at20:02:33 reviewed MCQ281 with recipient chris@localplantsupply.com and sender the same chris@localplantsupply.com. Exact Q3 free answer supplied: MON WED FRI ONLY. This selects cadence, not a quiet-day article-count option, and supersedes earlier seven-day/Mon–Fri proposals. Nova web283 acknowledges setup in progress, not configured or delivered. News plus separate targeted public-business Potential LEADS remain. Sole existing Austin-news-digest owner is authorized for minimal personal automation through Rosie’s chosen mailbox within actual permissions and existing scheduler, Monday/Wednesday/Friday8am America/Chicago with preparation before8. No unsolicited test email tonight. Quality target10 fresh/material articles since prior edition (48/72h) with honest fewer if needed is an owner default, not Chris selecting Q3 up-to10. No timer/email setup confirmed; verified owner setup report pending. No new agent, app/CRM/contact outreach/DB/B gate or other UI/CI836 activation. User communication remains Nova web main. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: web:nova:main:282 -->
+
+## 2026-11-12
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-12T20:22:05-06:00 sha256: a2bc15266ad9d68b4491b1cda19bdaa3df2ef332a59d7e7245014ab947c1f363 -->
+- **Austin digest blocked on selected Rosie mail access** — Owner-status relay, not a user quotation: Nova 2026-11-12 20:22:05 CST reports the selected Rosie chris@localplantsupply.com mailbox owner’s authorized getProfile returned401 NoCredentialsProvided. Actual send-as/Sent access could not be verified; relay NOT READY and NOT ACCEPTED. No mail or schedule activated. Nova web main already informed the user of the blocker and Pi’s Telegram requests restoration of EXISTING chosen Rosie sending authorization only, without polling/routing changes. Credential-unavailability cause is unknown; no deletion/outage claim. Reported current poll=-1 and routes=router-allmain do not show a current self-loop, not a future guarantee. Existing sole builder may finish dormant offline helper/skill/tests/docs/own commit only; no further auth/secret probes, restarts or schedule until operator restoration and normal owner verification/acceptance. Approved From/To chris@localplantsupply.com M/W/F8am America/Chicago, news plus separate targeted public-business leads unchanged. No Daisy fallback, new connector or new B gate; no duplicate Lily human message/question/probe/SOP action. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-12T20:22:05-06:00 -->
+
+## 2026-11-12
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-12T20:30:50-06:00 sha256: 25e50d65288ad6a0e5d9291a63b79d7ac66c6e2a5d1167ba6fc96e3ed84854e2 -->
+- **Digest dormant built offline-tested auth blocked** — Owner report relayed by Lily main at2026-11-12 20:31:07 CST: Nova20:30:50 reports dormant implementation commit2e84fc2 (owned skill/docs/changelog,10paths),18 offline synthetic tests PASS including dedupe/concurrency/failure-date/DST metadata. App untouched, no restart. Runtime ownerReady=false, schedulesRegistered=false; Nova active schedules actually empty. Selected Rosie getProfile401 NoCredentialsProvided persists, send-as/Sent unverified, relay NOT READY/NOT ACCEPTED; compatibility is in-principle/interface only. Operator871 existing chosen sending-auth restoration with polling/routing unchanged already requested; user Nova web284 informed blocked. No email/test/configured schedule/first issue. Proposed preparation7am/send8am M/W/F Nov13/16/18 are pure cron evaluation, NOT registered schedules. Minimal SOP at skills/agent/austin-landscape-digest covers plaintext news/public firms, aim10 as owner quality default, accepted/uncertain history and Sent verification before retry; output shape not live verified. Source-only minimum operator-path report then owner HOLD; no new Lily audit/probe/worker/user ask, credential root-cause claim or other queue/CI836 activation. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-12T20:30:50-06:00 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004330045748:872 sha256: 4aad7b593ce7d2faca8e2851564bc7d9766296db7d64c2910676b10d9718df2d -->
+- **Explicit digest sender changed to Daisy mailbox** — Attributed relay of direct Telegram sender choice, not a full verbatim quotation: Nova at2026-11-12 20:39:54 CST reports Chris’s Nova main Telegram message872 at20:25:17, group -1004330045748, selects FROM chris.r@localplantsupply.com. Recipient remains reviewed chris@localplantsupply.com; M/W/F8am America/Chicago and news plus separate targeted public-business Potential LEADS unchanged. This explicitly chooses Daisy’s owned sending path for the recurring scope, not borrowed identity or unauthorized fallback. Nova already replied verification before activation/no email now, and operator871 was edited so Rosie auth repair is not required for this digest. Historical Rosie401 invocation failure has unknown cause and is no longer the current digest blocker. Sole existing builder is updating dormant selected-actor guard/config/docs/tests for Daisy, actual verified permissions and fresh polling/routing self-loop check; do not inherit Rosie’s poll=-1 status. Daisy actual auth/readiness not yet tested, no timers/setup success. Once normal owner readiness and acceptance are verified, already-approved M/W/F prep/send can activate without a new question or test email. Genuine new blockers should be reported, not random credential probes/new connector/restart. No Lily probe/API/DB/schedule/source audit/other-agent edit or user reply. Latest source is Telegram872, earlier web282 From choice is superseded only for sender. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: telegram:-1004330045748:872 -->
+
+## 2026-11-12
+
+<!-- feedback-id: rosie:jr-157:2026-11-12T20:40:08-06:00:ar129-expanded-job-card-visibility sha256: 67d5ae3e32bc76c172f7bfcda5911581a12c3e6a1128f4f2cf8fad9b9f35b22c -->
+- **Existing sent AR not visible in expected expanded Jobs card** — Attributed relay, not a verbatim Chris quote: Rosie JR157 at November 12 20:40:08 CST, relayed by Lily main at 20:40:29, reports Chris cannot see existing sent AR129 on the first Jobs view with the expanded Job card at /jobs?jr=157 and expects it inside that expanded card. AR129 existence/sent state are owner-reported, not independently verified by Lily. Nova main is already investigating the actual visibility issue; Rosie has clarified the expected location. Business need: find the existing associated sent AR in the expected place without duplicate supplier asks or outreach. Exact current navigation/source behavior and whether this is a bug or small UI gap remain pending owner findings; do not conflate default filters/pagination/tab/expanded card with focused Job/existing AR drawer. Not evidence of missing AR, changed status, authorization/audience failure, or a need to create/resend/repair a record. Preserve existing permissions, active/hidden/closed behavior, whole-AR scope and supplier-private history boundaries; no publication or revival of held full AR workspace/tabs/old candidates. Capture/watch only; no requirement, duplicate audit, builder routing, source/DB/API/browser/tests, record mutation or Chris question. _(via rosie)_
+  → (watching)
+<!-- feedback-end: rosie:jr-157:2026-11-12T20:40:08-06:00:ar129-expanded-job-card-visibility -->
+
+## 2026-11-12
+
+<!-- feedback-id: nova:main:2026-11-12T20:51:37-06:00:jr157-ar129-placement-findings sha256: 3d80ef2b6d1821db82d3aabeafb89622b872ad5e6a9657bc2e2483d77d44c4a0 -->
+- **JR157 AR visibility: existing supplier tab placement, no UI build** — Owner-source findings relayed by Lily main November 12 20:51:55 CST, not Lily independent verification: Nova20:51:37 reports Rosie/Chris20:39:55 clarified FIRST page Job EXPANDED at /jobs?jr=157, NOT /requests; origin is JR157 web. Rosie DB-verified AR129 supplier1/job157 status New with seven candidates; Lily did not requery. Earlier report called the AR sent; New record status does not independently establish or refute delivery, and no status mutation is indicated. Current FocusedJobRecord provides supplier AR tabs AFTER Request items/Orders in a SINGLE HORIZONTAL row with hidden scrollbar; CompactJobDetails intentionally omits supplierLinks when supplierTabs=true. Thus absence of AR link in first expanded Details is by design, not proven filter/missing-record defect. Earlier All Jobs card framing was uncertain; distinguish reported first-panel expectation from current source-focused expanded-panel placement. Discoverability friction remains, not user-resolved or a shipped bug fix. Directions already supplied internally to Rosie jr157 for user reply/sideways tab row; final source cache/exact labels pending. No duplicate directions, layout question, outward reply, new requirement/build/worker, code, source/cache/tests/browser/DB audit or publication authority. If Chris later explicitly wants repeated AR access in the first panel, Lily can assess that specific UI request. Full AR709/workspace/tabs hold, existing permissions/whole-AR/private-history/publication boundaries and all other queues unchanged. _(via nova)_
+  → (watching)
+<!-- feedback-end: nova:main:2026-11-12T20:51:37-06:00:jr157-ar129-placement-findings -->
+
+## 2026-11-12
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-12T21:12:27-06:00 sha256: 85084748c5159d0308bd1c38907bfd1a87ed2ff4d83c25019e95d3fd08fd71d2 -->
+- **Austin digest configured first send unverified** — Attributed Nova owner report21:12:27 CST, actual activation receipt20:58:31 November12: activation6c1a61a08db30714453b5c108f0d94d0a7184879/current code5eacb4f80cd7fc6b4e13b0f519b395eebce7cda3, skill1.2.0,20 offline tests PASS plus674-character metadata/compile-diff PASS. Daisy selected sender chris.r@localplantsupply.com actual profile/primary-default sendAs/gmail.modify verified, To chris@localplantsupply.com, M/W/F8America/Chicago. Daisy20:51:37 narrowly accepts own generated digest public data NOOP in actual router/main contexts, no supplier lookup/import/Job/CRM/reply/outreach; other mail unchanged. Existing unread-removal/backlog behavior remains, not zero mail-state effect or alias-independence proof. Exactly one active Nova austin-landscape-prepare cron0 7 * * 1,3,5 and one austin-landscape-send cron0 8 * * 1,3,5, both stable Nova task. Verified next FridayNov13 07/08CST(13/14Z), then Monday16/Wednesday18. Private receipt/config reports ownerReady/handling/schedules true, history empty. CONFIGURED/FIRST SEND UNVERIFIED, no email/test/provider acceptance/delivery proof; async8am trigger can arrive after8. First edition lookback7days then prior48–72h; aim10 owner quality default. Nova already sent one Telegram completion referencing872, receipt ID unspecified, no web duplicate. No route/poll/prompt/global/plugin-dependency/app-harness restart/UI/CI836 changes; own skill/docs/changelog and CLI scheduler state only, unrelated dirt preserved. Old Rosie401 historical; operator871 withdrawn for digest. No Lily probe/scheduler/tests/config/Telegram or duplicate completion authorized. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-12T21:12:27-06:00 -->
+
+## 2026-11-12
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-12T21:24:00-06:00 sha256: 7275d66af4d5571bafe5ebdfb75f047e842c633d61809dc475b2af8c1889ac8d -->
+- **Digest active configured after current Daisy guard verification** — Authoritative Nova owner report21:24:00 CST with final receipt21:22:16: ACTIVE CONFIGURED, final8d9ff4475b713d606106b6b7f9e2f299c01a89b7, guardcc102539802d2f2d18a6aa4421b1f99d700e44c3. Initial6c activation20:58 followed by short owner pause20:59 for Daisy-owned routing skill3.1.0 Step0 pure own-generated-digest NoOp, current-guard source READY21:07:52, supported CLI resume and actual active verification21:08:27/read-only21:15 same two unique jobs, no re-adds. Prepare7/send8 MWF America/Chicago on stable Nova task, nextNov13/16/18. Nova skill1.3.0 current16guard+20digest tests PASS after one unchanged regression retry; first11 transient Errno122 errors retained, cause unknown, no cleanup/install. Not36 initial passes. Guard NoOp before labels/lookups/business dispatch, full private owned marker/id/hash, ordinary routing remainder byte-identical, no guard API/credential/DB write; existing GWS notify/readmark/backlog unchanged and no poll/query/routes/prompt change. Runtime ownerReady/handling/registered/ACTIVE true, history empty, actual activation-after-guard.json receipt. From chris.r@ to chris@ verified profile/sendAs/modify, user872 cadence/news+Potential LEADS unchanged. No real/test mail or provider receipt, first Friday13 still future and asynchronous8am may arrive later. Human Nova Telegram874 configured already delivered, no duplicate maintenance completion or missed fire. Rosie401/authblock/short owner pause are historical, operator871 withdrawn for digest. No Lily audit/probe/new task/SOP/source edit/Telegram/question, app restart or other UI/CI836 activation. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-12T21:24:00-06:00 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004330045748:875 sha256: 98efb2f9c399d713e36452449fb024899bb909c9a0ec983c14651bb7bffe0eca -->
+- **Comparative visual mocks help Chris choose an AR design direction** — ATTRIBUTED RELAY SUMMARY, not a verbatim Chris quotation: Lily main relays Nova's 2026-11-12 21:42:59 handoff of Chris's Nova Telegram875 at21:36:43 CST. Chris asks whether Nova is as capable as the Grok bot and says a five-page PDF with mocks helped him choose a direction for optimizing AR UX/UI. The supported preference is visual, comparative design evidence for this AR design decision, not an objective general model benchmark or a requirement that every task produce five pages. No PDF is attached. Lily's human reply877 already answered the bounded visual-design capability question, offered a possible five-page pack with mocks/alternatives/annotations/recommendation without live app changes, and made the Grok PDF optional, not a prerequisite. That offer is not an approved visual-pack execution brief or app change. Capture/discovery only; actual audience and a concrete visual-pack request remain unresolved. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: telegram:-1004330045748:875 -->
+
+## 2026-11-12
+
+<!-- feedback-id: telegram:-1004330045748:876 sha256: 709f8beebff6901e13d3979402e90bae1a2634aa5f916db2061e9c744a0fc3c4 -->
+- **AR visual-design interest is specifically mobile** — ATTRIBUTED RELAY SUMMARY, not a verbatim Chris quotation: Lily main relays Nova's 2026-11-12 21:42:59 handoff of Chris's Nova Telegram876 at21:37:08 CST, clarifying that the design topic is AR on mobile. Nova MAIN already asks the one audience clarification: supplier-facing AR response versus internal LPS mobile AR editor; the role is unanswered and materially affects the flow. Do not infer the role from the mobile label. No PDF attachment, source audit, browser work, PDF generation, execution brief, app build, workflow/schema/status/draft/publication/send change or old-AR-task activation is authorized by this relay. Lily877 has already addressed the design-capability question externally; no duplicate audience/PDF question or Lily Telegram is needed. Await the existing role answer and an actual visual-pack request before a concrete single-owner design brief using fresh relevant source and synthetic data. An optional Grok PDF, if supplied, is private reference to read in place, never a prerequisite or permission to copy real customer records publicly. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: telegram:-1004330045748:876 -->
+
+## 2026-11-12
+
+<!-- feedback-id: lily:main:2026-11-12T21:45:08-06:00:nova877-attribution-correction sha256: 203d179819d11391792f846d440af701b57c1a895e5a987be4247fca436dca90 -->
+- **Correction: visual-design human reply877 was Nova, not Lily** — 2026-11-12 21:45:08 CST Lily main corrects source attribution for raw captures telegram:-1004330045748:875 and :876: the already-delivered human message877 was NOVA's current Telegram delivery, NOT Lily's. Earlier raw entries' references to Lily's reply877/Lily877 are incorrect; retain those append-only entries with this correction. Current business/task/index/daily references corrected to Nova877. Capture otherwise complete; audience remains unresolved and no new action, route or user reply is requested. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: lily:main:2026-11-12T21:45:08-06:00:nova877-attribution-correction -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-13T08:05:41-06:00 sha256: 46f51768d798b17dbe1f262ccbd11e5b237205c794c7a9c9fe1e1d7bc41067b3 -->
+- **First scheduled digest provider accepted receipt unconfirmed** — Attributed Nova owner report2026-11-13 08:05:41 CST: first actual8am scheduled Daisy invocation ONCE, no early test. Journal attempts1/claimed-accepted_at08:01:10 CST, owner reported08:01:22, Nova MAIN read-only verified. Provider message and thread1a1d5365a0fc10bc, body SHA256111c972fa6addfc6082d0fcc853c7c4093063ee137eec7073d422776905b9fdc. From chris.r@localplantsupply.com to chris@localplantsupply.com only, noCC/BCC. Four verified Nov11/12 stories and three official firm cards, source/access concentration honestly stated; aggregate news196words, whole501words. Staged copy shortened/restaged before claim, SOP1.3.1 commit1540578 website-budget correction not a new gate. Actual id/thread success shape now verified, provider acceptance is not inbox/read proof. Nova already sent current Telegram acceptance confirmation and receipt question; actual message ID unspecified. User879 early-test then880 WAIT meant no early claim/API; once-accepted actual8 invocation blocks duplicate manual replay, future MWF8 unchanged. Firm cards are public business prospects, not buying-intent/project-tie proof or outreach/CRM authority. Current FIRST EMAIL PROVIDER ACCEPTED/USER RECEIPT UNCONFIRMED, activation remains configured. No Lily mail/Sent probe/research/source audit/new worker/gate/user question/Telegram/timer change or otherUI/CI836 action. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-13T08:05:41-06:00 -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:chris:main:web:286 sha256: 1a04bab7097c87622d6f61c9c4efca989edfcf86356d0d0f4f8af4fa30f0e33a -->
+- **AR header date needs prominence and tighter wide-screen grouping** — ATTRIBUTED SUMMARY, not a verbatim Chris quotation: Nova09:07:38 via Lily main09:08:13 relays Chris Nova web main286 (Nov13 09:00:11–09:01:46 sequence). Chris asks why company/job, delivery-or-pickup mode/date and AR status do not fit one line, and highlights the critical date being visually hidden. Private screenshot ../nova/plugins/webchat/inbox/1794581949340-image.png read in place: title/status are above a mode pill and a distant, smaller-looking date; contact row is below. No customer/job/contact/phone/address details transcribed or copied. Concern supports prominent existing business date grouped with its mode and efficient wide layout, not changes to date values/field semantics/status/customer records. Root cause, actual AR ID/route and date field meaning unverified. Nova's layout/choice reply planned but no delivery receipt supplied; no build or mock execution approved. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:chris:main:web:286 -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:chris:main:web:287 sha256: 6942ca3e308ffe2a7021d137fa28fca12bedf559c36e54f0ea0c917c46e007f5 -->
+- **Wider private AR context identifies supplier-response-style layout** — ATTRIBUTED CONTEXT SUMMARY from Nova09:07:38 via Lily main09:08:13: Chris Nova web main287 provides wider screenshot context for286/288. Private ../nova/plugins/webchat/inbox/1794582041076-image.png read in place only. It shows a supplier title, seven answer-summary buckets, response table and Submit availability footer, supporting supplier-facing AR-response context rather than the internal LPS editor; route/AR ID/authentication/public-versus-portal path are not verified by the image. Header visually has title/status, next line mode with detached date, then contact and address on separate rows despite wide space. No private customer/job rows, names, phone/address or plant/price values transcribed or copied. Existing role question likely answered by this context; do not repeat absent real ambiguity. No source audit/API/live data or changes authorized. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:chris:main:web:287 -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:chris:main:web:288 sha256: 3eff16d3eabeea8b5c0837e0682e99f67f2f5425903f876b9d73b4e84b23a22a -->
+- **Contact and address should share available wide header space** — ATTRIBUTED SUMMARY, not a verbatim Chris quotation: Nova09:07:38 via Lily main09:08:13 relays Chris Nova web main288 (Nov13 09:00:11–09:01:46 sequence), asking why the address takes another line when room exists beside contact. Existing private images read in place, no private values copied. Business aim: use available width for contact/address while preserving legibility and wrapping on narrow screens or long content. Nova proposes company/job + grouped prominent mode/date + AR status on row1, contact/address side-by-side on row2, responsive wrap without clipping/tiny text; proposal not approved. Nova plans ONE reviewed choice: recommended compact two-row desktop/mobile mocks, full five-page mobile comparison, or date/grouping-only. Await reviewed submission before any preview worker; no delivery receipt yet, no Lily duplicate question/reply or source/design/build execution. Grok PDF optional/not a prerequisite or global five-page gate. No audience, data disclosure, fulfillment-date meaning/value, status/workflow/default/share, canonical company repair or other queued-task changes. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:chris:main:web:288 -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:chris:main:web:291 sha256: 3782cf4b3083d208987f2a90525225c9339db8ecce6d900b7c3985fa0b956912 -->
+- **Reviewed option1 authorizes compact desktop AR summary and mobile mocks** — ATTRIBUTED REVIEWED-CHOICE SUMMARY, not a verbatim full Chris quotation: Nova Nov13 09:17:23 via Lily main09:17:45 reports Chris Nova WEB main291 at09:09 chose MCQ290 option1, compact two-row desktop AR summary plus mobile equivalent MOCK. Nova WEB acknowledged visual preview and short PDF with demo data, NO live app changes. ONE existing Nova source/design owner main-§-[TASK]-§-ar-summary-compact-preview is already activated for bounded actual shared AR header/date meaning/current CSS context and synthetic before/proposed desktop/phone mocks plus short two-page PDF/private artifact as appropriate. This authorizes design-only execution, not app build, five-page comparison, print worksheet, status/date/data/privacy/workflow/publication changes or old-task activation. Lily PM task may capture/update known contract notes and send existing PM path to Nova main and the existing owner only; no parallel source audit/field map/browser/PDF/mock/worker. Existing actual date meaning/label must remain truthful, not renamed or promised EDD; private reference images not copied and no real-record access. Source-owner assigned, synthetic design pending; not implemented, QA-passed or released. User packet/reply stays Nova current WEB, no Lily Telegram or duplicate role/choice/PDF question. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:chris:main:web:291 -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:main:2026-11-13T09:39:38-06:00:ar-summary-mock-delivered-web293-294 sha256: 4b29e22621a219c869ccf8150f79e051407ccd30a5e8a01a89173e83db7fc28d -->
+- **Compact AR mock delivered; implementation direction still pending** — OWNER-REPORTED DELIVERY, attributed summary not Chris approval: Nova09:39:38 via Lily main09:40:04 confirms ONE WEB packet293 plus review MCQ294 delivered, private https://plantsupply.app/a/nova/private/artifacts/ar-summary-compact-preview with ar-summary-desktop-phone-comparison.pdf and review-page1/2 PNGs. Parent viewed both PDF PNGs; Lily PM task did not re-read. Actual Chromium two-Letter-landscape-page PDF, synthetic source-aligned BEFORE, not live screenshots. Compact desktop has two rows/grouped date; illustrated phone expands already-shared contact/address and is TALLER than current collapsed version, tradeoff disclosed. Parent recommends preserving current mobile Customer Details collapse, not an approved always-visible design. MCQ294 pending: implement desktop/mobile date while keeping collapse (recommended); implement illustrated always-visible phone; revise; keep current. No implementation before reviewed choice. Owner source ARRequestHeader→PartnerDetailHeader/PartnerFulfillment date is jobSchedules[].expectedInstallDate, not a new deadline/expiry/timestamp/EDD promise; actual user route/AR ID not asserted. Owner reports synthetic widths320/390/480/899/900/1440, light/dark/long/missing dates/multiJob/Closed/CI-off zero contact nodes/no overflow/Inter loaded/no HTTP. Not functional/auth/keyboard/production/device QA; public availability dark unchanged/light compatibility mock only. Shared AR response target only, no generic Order/default caller expansion. No app/docs/code/tests/build/commit/deploy/auth-record/mail-timer changes; browser closed. Current MOCK DELIVERED/294 DIRECTION PENDING, not implemented/shipped. Other task/CI836/news status unchanged, no Lily reread/source audit/browser/mock/user reply. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:main:2026-11-13T09:39:38-06:00:ar-summary-mock-delivered-web293-294 -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:chris:main:web:295 sha256: 10fd2da6e6be962d2a3a945beeb068e55ce60e8e4a3a63cd16f27181bdfe272f -->
+- **Reviewed compact AR choice requests mock revision, not implementation** — ATTRIBUTED REVIEWED-CHOICE SUMMARY, not a verbatim full Chris quote: Nova Nov13 10:25:17 via Lily main10:25:34 reports Chris Nova WEB main295 at10:21 chose REVISE MOCK in the delivered review294, NO app changes. This supersedes pending overall review direction but does NOT choose mobile Customer Details collapse versus illustrated always-visible phone. Same existing Nova ar-summary-compact-preview owner reactivated for R2 DESKTOP synthetic revision/private artifact/updated two-page PDF/desktop PNG; phone unchanged reference for now. V1 delivered evidence retained, no R2 delivery claim. No new clarifier/worker/reviewer/source audit/Lily execution/app-code approval; unposted quiz discarded, not delivered. Current R2 MOCK IN PROGRESS/IMPLEMENTATION NOT APPROVED. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:chris:main:web:295 -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:chris:main:web:296 sha256: 08cb92494e9a337a9e3d3cc8033a70641ace2d967bef3f1be953155019390815 -->
+- **Revised desktop AR mock should use left status, centered identity, right logistics** — ATTRIBUTED DIRECTION SUMMARY, not a verbatim full Chris quote: Nova Nov13 10:25:17 via Lily main10:25:34 reports Chris Nova WEB main296 at10:22:14 explicitly proposes DESKTOP status LEFT, contractor plus Job CENTER, mode plus date FAR RIGHT, delivery details UNDER. Nova WEB acknowledges three zones, contact under centered identity, address under right logistics, long-name wrap/date priority; no further clarifier needed. This is R2 desktop synthetic MOCK direction, not app implementation or mobile expansion approval. Same sole existing owner updates private artifact/two-page PDF/desktop PNG, phone unchanged reference for now; preserve V1 evidence and do not claim R2 delivered. Existing expectedInstallDate binding/date labels/meaning/status/privacy/current data preserved, no new ETA/field/date promise. No additional worker/reviewer/source audit/appcode or Lily duplicate question/user reply; other task queues/CI836/news accepted-userreceiptunknown unchanged. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:chris:main:web:296 -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:chris:main:web:297 sha256: a86172c3fe45aac23b57b848f6d9b4b0ef368281bc1e6b1db9ab3137068fa773 -->
+- **Focus revised AR mock on desktop only; existing mobile mocks suffice** — ATTRIBUTED SUMMARY, not a verbatim full Chris quote: Nova Nov13 10:26:22 via Lily main10:26:33 reports Chris Nova WEB main297 at10:22:42 already has mobile mocks he can review and asks Nova to FOCUS DESKTOP. Nova main acknowledges DESKTOP ONLY/no mobile redo. Same sole existing ar-summary-compact-preview owner now produces ONE-PAGE DESKTOP BEFORE/PROPOSED PDF + PNG + private artifact for R2, superseding updated two-page deliverable. WEB295 revise-mock choice and296 three-zone desktop direction still design ONLY, no implementation. V1 mobile evidence preserved as historical, NOT current proposal/deliverable; mobile-collapse-versus-always-visible is not a current blocker or approval, no mobile app change. No mobile/Grok-PDF question/new worker/source audit/Lily execution. Preserve existing date binding/labels/status/privacy/data semantics, other tasks unchanged. R2 in progress, not reported delivered. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:chris:main:web:297 -->
+
+## 2026-11-13
+
+<!-- feedback-id: telegram:-1004330045748:884 sha256: 4e4cf40fdb7077eec0f1fd7f89e45f54f325474db91906a18ae4d5adfaa874e4 -->
+- **Digest received but formatting terrible improve newsletter presentation** — Attributed Nova relay, not full verbatim quotation: Nova at2026-11-13 10:29:23 CST reports Chris Nova Telegram884 at10:25:13 explicitly confirms YES the first digest was received, says formatting is terrible, and asks to review top newsletters and improve it. First user receipt is now confirmed by direct user report, not inferred inbox tracking. Nova main acknowledges plaintext presentation insufficient and will research strong newsletter formatting plus an HTML visual preview before any next test. Same sole Austin-news-digest owner handles format research/proposal, supported GWS HTML source feasibility and guard-safe plaintext fallback; no parallel Lily work. Existing Nov13 first provider id/bodyhash unchanged, no resend/test now. From chris.r@ to chris@ and M/W/F8 active jobs unchanged. Mobile hierarchy/story cards/separate Leads/less raw URL or internal boilerplate are possible design proposals, not invented detailed Chris requirements. Learn public newsletter design principles, do not copy full articles/images. Preserve content, links/source evidence, audience, public-business-contact boundaries and owner-handling guard, avoid exposing internal metadata/private business/PII. HTML preview, feasibility and release evidence pending, not HTML delivered or verified implementation. Other AR desktop R2 browser work remains separate, research first/no heavy overlap. No new B gate/agent/global template or supplier SOP, Lily research/source audit/worker/mail probe/scheduler/code/SOP/email/test/Telegram/user question or otherUI-CI836 action. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: telegram:-1004330045748:884 -->
+
+## 2026-11-13
+
+<!-- feedback-id: rosie:jr-158:2026-11-13T10:30:20-06:00:unspecified-size-question sha256: 047969f1059acba2b12ab2e200d0b7d62b20ec6957ea41265ad98d255e8292d1 -->
+- **JR158: supplier states offered size when requested size is unknown** — Rosie JR158 relayed 2026-11-13 10:30:20 CST (via Lily main task brief 10:30:57): Chris, originating in jr-158 WEB, asked exactly: ‘in this case is there a work flow where the person inputing data to the AR can say what size we have?’ Context attributed to Rosie: intake has 13 perennial lines with known quantities and unspecified requested sizes; Rosie had asked pot sizes. Rosie told Chris to leave requested sizes blank and use the existing Diff Sz/Sub → listed candidate or Something else text route for actual offered size; this currently calls the answer a substitution. Rosie proposed a cleaner ‘Size unspecified—supplier to provide’ response with actual size and price directly. That proposal is not approved architecture, wording, status or SOP. No AR sent or approval to send. Blue Star identity is separately unresolved by Chris’s direction; do not infer cultivar/species or size. No new request to Chris to name sizes or approve outreach is needed for this analysis. _(via rosie)_
+  → ar-unspecified-size-response
+<!-- feedback-end: rosie:jr-158:2026-11-13T10:30:20-06:00:unspecified-size-question -->
+
+## 2026-11-13
+
+<!-- feedback-id: rosie:jr-158:2026-11-13T10:33:57-06:00:1g-draft-resolution sha256: b1772bbd7810c01777d30e1fce36ac3b79c745fc3c9f956fa076e21cf3fc2c0a -->
+- **JR158 current case unblocked by explicit 1G and draft AR direction** — Rosie JR158 2026-11-13 10:33:57 CST, relayed by Lily main10:34:20: Chris directed exactly ‘lets use 1g and note other sizes acceptable’ then ‘create AR’. Rosie owner-reports applying1G and creating DRAFT AR130 with header ‘Other sizes acceptable’. This resolves the current case using the existing path; no publishing/send approval. Original requested size is now1G by explicit Chris direction, not an inferred or Lily rewrite. The earlier unspecified-size response question remains future workflow context, not an active blocker/new model/build request, not explicitly withdrawn. Blue Star identity remains unknown. No implication of selected offer, supplier-confirmed stock/quantity/price or customer acceptance of a particular offer. Lily performed no operational action. _(via rosie)_
+  → (watching)
+<!-- feedback-end: rosie:jr-158:2026-11-13T10:33:57-06:00:1g-draft-resolution -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:main:2026-11-13T10:38:04-06:00:ar-summary-r2-desktop-delivered sha256: c18c80a691ac39eae30590791afa12a8c839a1364f49b697352bf7476246766d -->
+- **R2 desktop-only AR mock delivered; implementation review pending** — ATTRIBUTED OWNER DELIVERY SUMMARY: Nova Nov13 10:38:04 via Lily main10:38:17 reports R2 DESKTOP DELIVERED in one WEB packet, exact receipt/MCQ message IDs unspecified. Same private URL https://plantsupply.app/a/nova/private/artifacts/ar-summary-compact-preview now presents ONE-PAGE desktop PDF+PNG; parent main read actual raster/no clip, this PM task did not reread. Owner files ../nova/workspace/threads/main/tasks/ar-summary-compact-preview/files/revision-v2. Three zones per296: status LEFT/identity-contact CENTER/logistics-address RIGHT. Per297 mobile UNMODIFIED/excluded; V1 exact files archived before R2 publish, historical phone not relabeled current. Same owner COMPLETE/browser CLOSED/mail-format owner notified capture window free. New current reviewed-choice question offers implement THIS desktop keeping mobile unchanged (recommended), revise desktop, keep current; actual reviewed submission still pending, no app build/implementation approved by prior295 REVISE. Existing expectedInstallDate binding/status/privacy/naming unchanged, no ETA/default/backend change. Owner synthetic mock900/1440/lightdark/seven cases/28 captures/center<1px/no overlap-overflow/Interloaded/noHTTP/CI-off zero nodes is NOT component/production/functional QA. Current R2 DELIVERED/USER REVIEW PENDING/DESKTOP ONLY; no invented receipt IDs, new worker/Lily question/source audit/browser/QA/PDF/code or extra gate. Mail-format research/other holds separate. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:main:2026-11-13T10:38:04-06:00:ar-summary-r2-desktop-delivered -->
+
+## 2026-11-13
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-13T11:08:47-06:00 sha256: 0080d0e1a447d3fb8520b7779bdaff84e7f1cc2e2859ae82ab48ac85fffc19d6 -->
+- **Newsletter format preview delivered choice pending no HTML email** — Attributed Nova owner report2026-11-13 11:08:47 CST: ONE Telegram886 reply884 photo plus private preview https://plantsupply.app/a/nova/private/artifacts/austin-landscape-email-preview delivered. Main read actual mobile-top PNG; Lily task did not browse/review. Same first Nov13 facts/public business contacts, public Morning Brew/TLDR/Sidebar design principles not copied content. Proposed masthead/ranked stories/inference panels/separate firm cards/600px HTML table, less raw URL/internal-ID dominance. Existing user choice future MWF use recommended versus adjust-first pending, no test/resend/HTML activation. Source3ccbcbaa872d59c544bb13ae9a8b987a66a4a4c9/SOP1.4.0/10 owned paths/46 offline bounded PASS cover actual GWS pickTextBody/Daisy NoOp canonical plaintext hash/MIME security/site budgets. Plain fallback byte-exact first501word bodyhash111c972fa6addfc6082d0fcc853c7c4093063ee137eec7073d422776905b9fdc; HTML news180 versus plain196words. GWS send --html produces HTML only, cannot preserve independent canonical plain; documented existing generic Gmail users.messages.send raw MIME supports plain-first/HTML-second with fixed sender/recipient and actor/claim/day/hour/hash/uncertain-Sent guards unchanged. Source plan/offline MIME evidence only, not actual provider/mail-client proof or activated transport. Actual relay/timers remain PLAIN, first accepted attempts1/ids/bytes immutable; no email/auth/Sent probe/connector/config/restart/global mail change. Mock browser320/390/1440 no overflow, table600/min14/tap44/zero scripts-images, closed. Current FORMAT PREVIEW886 DELIVERED/USER CHOICE PENDING, first user receipt confirmed884, not HTML sent. No new Lily browser/research/worker/test/user ask/gate/Telegram; ARdesktopR2WEB300/review301 and otherqueues separate. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-13T11:08:47-06:00 -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-16T07:19:53-06:00 sha256: 5a50a91f127d57deaaeef4bded4ce6e7048ddc1190886060bdd2c6363784a0ad -->
+- **Newsletter improvement authorized optional preview feedback not approval gate** — Attributed Nova owner correction2026-11-16 07:19:53 CST: Chris884 requested formatting improvement; unanswered886 layout feedback was not a user-required approval stage. Requested improvement authorized, integration underway with same existing owner using documented multipart transport/guards/bounded checks for normal future M/W/F editions, today only if safely ready before actual claim. No test/early-extra email/timer pause/new cadence question/old-edition resend/interrupted claim. If not ready at8, normal existing plaintext sends once, future format fix; do not block scheduled digest waiting for optional feedback. MondayNov16 preparation staged two verified fresh news items and two new official firms,406words; no send/provider claim yet,8am due. Preserve canonical stage/hash/Fromchris.r@Tochris@/Daisy actor/NoOp/claim-hour/dedupe/uncertain-Sent/privacy/content guards, immutable firstNov13 accepted/received884 ledger. No new worker/gate/platform-app/otherqueue action. Separate ARdesktop explicit REVISE/review301 pending remains held/mobile excluded; formatting correction does not approve AR. Actual integration/check/send report pending; no HTML-active/provider-accepted/delivered claim. No Lily execution/mailprobe/sourceaudit/code/SOP/schedule/userquestion/Telegram or user reapproval. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-16T07:19:53-06:00 -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-16T07:49:26-06:00 sha256: 013221f4ef84f6bb25b34d98573efc881582e1479eabc566d8bf97115722fda4 -->
+- **Digest multipart locally activated scheduled send outcome pending** — Attributed Nova owner report2026-11-16 07:49:26 CST: same owner READY07:46:55, commitc847322fc19bbed8c15f9de16cefeba1cedd4238; multipart mode locally activated07:46:15 before8. Existing templates/plain-first HTML-second/documented fixed GWS raw route and Daisy actor/FromrTochris/ASCII/hour-claim/hash/payload/NoOp/dedupe/uncertain-Sent guards intact.54 bounded PASS including8new plus unchanged16NoOp; actualNov16 MIME GWS decoder with disposable CLAIMED guard positive, NOT real journal claim or mail. Real journal firstNov13 ACCEPTED1/Nov16 STAGED0 and406word stage SHA prefix11fdae… unchanged. No real claim/mail API/auth-Sent probe/timer/browser/app restart/outreach. Current HTML full qualifiers and per-site blocks72Yahoo/71Current/81LandWest/57Balcones, all below220 budget preserved. Owner proof runtime/2026-11-16-format-proof.json, Lily read not needed. Current MULTIPART LOCALLY ACTIVE, actual normal8am provider outcome pending, not HTML email/provider-verified/delivered proof. Chris884 improvement already authorized, no new hold/approval; no early/test/extra email/new worker/Telegram/Lily probe/sourceaudit. Existing scheduled8 Daisy handoff only, then owner-main outcome report. ARreview301 and other holds unchanged. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-16T07:49:26-06:00 -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-16T08:03:37-06:00 sha256: ff28b23169ff7f82bbbc4aac97bdca3c23057962fec6209afbadb50875935fb8 -->
+- **Normal scheduled multipart digest provider accepted format operational** — Attributed Nova owner report2026-11-16 08:03:37 CST: actual normal8am multipart digest provider ACCEPTED08:00:49CST ATTEMPT1, provider message+thread1a1e4a919abf5e58. Same two verified news stories plus two NEW public firm cards/canonical406words SHA prefix11fdae…; Daisy From chris.r@localplantsupply.com to chris@localplantsupply.com only. No early/test/extra send, auth-Sent probe, CRM or outreach. Current c847322/localactivation07:46/54boundedchecks plus first actual genericrawMIME provider id/thread success shape now verified; REAL journal readback Nov16accepted1/multipart/Nov13accepted1 immutable. Next coverage anchored to acceptedNov16. Provider acceptance is NOT inbox receipt or HTML mail-client rendering proof. Nova main human report once now states normal8newlayout and asks whether it looks better in inbox, no seen assumption or fresh cadence approval. Current format improvement SHIPPED OPERATIONAL/provider accepted; optional client feedback pending, NOT approval gate; no retry/resend. Owner proof documentation only, no operational change. First Nov13 user receipt confirmed884, Nov16 client receipt/render unconfirmed. No Lily journal/mail/source probe/research/tests/browser/Telegram/newworker/gate or otherUI-CI changes; ARreview301 remains held/mobile excluded. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-16T08:03:37-06:00 -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T08:46:01-06:00:portal-order-selector-park-plan sha256: 94dfb0d24bdb2087215898eac1826c97b8c6fe694b4eaf3bb943882c50763285 -->
+- **Task1 planned surgical source park to keep AR release separate** — Attributed Nova main report Nov16 08:46:01 CST relayed by Lily main08:46:32, not verbatim Chris feedback: separate AR desktop USER302 implementation approved/same AR builder active. To avoid shipping unreleased task1 ccf9511 with its QA STOP870, Nova main explicitly authorizes surgical park/revert of its OWN task1 candidate in a separate commit, preserving ccf9511/evidence/other edits. This is composition authorization only, not task1 QA retry/resume/deploy or withdrawal. Actual source-disposition receipt pending: do not claim source absent/park complete yet. Task1 remains routed/QA held after two setup failures; CI836 actual-data/auth/API STOP unchanged. No Lily git/source edit/probe/audit/question/Telegram. _(via nova)_
+  → portal-order-line-status-selector-style
+<!-- feedback-end: nova:main:2026-11-16T08:46:01-06:00:portal-order-selector-park-plan -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:chris:main:web:302 sha256: 4a512b27bfc6d5e629bca0a7238abbc736a01d5350d25e35fa47b5da5117f195 -->
+- **Reviewed desktop R2 implementation approved; mobile stays unchanged** — ATTRIBUTED REVIEWED-CHOICE SUMMARY, not a verbatim full Chris quote: Nova Nov16 08:46:01 via Lily main08:46:32 reports Chris Nova WEB main302 at08:41:35 reviewed301 and selected IMPLEMENT DESKTOP R2 / KEEP MOBILE UNCHANGED. Nova main acknowledged and SAME sole ar-summary-compact-preview builder ALREADY active on whole EDIT-CHECK-DEPLOY path, no more app approval gate or parallel worker/source audit. Scope:296 three zones status LEFT/identity-contact CENTER/mode-date-address RIGHT, existing date/status/privacy/data/read-only/audiences/generic Order defaults unchanged, MOBILE explicitly out of scope. Matching docs/tests and safe actual-component synthetic QA/main checkout/one heavy task/existing visual skill; Nova main spawns ONE fresh reviewer AFTER captures ready, PASS then NORMAL APP-ONLY deployment. Existing ccf task1 Order candidate UNRELEASED STOP870 MUST NOT SHIP with AR. Nova main authorizes surgical own-candidate park/revert in separate commit preserving ccf evidence/other operator edits, NOT task1 QA resume/reship. CI836 real-write/auth/browser-API STOP remains/no records or claims. Current APPROVED BUILD / OWNER IMPLEMENTING, not preview-direction pending or shipped. Fresh source remains existing owner responsibility; no Lily audit/code/tests/browser/Telegram/new gate or duplicate builder brief. Other tasks2–3 parked/task4 B/newsNov16 multipart accepted sourcec847 unchanged. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:chris:main:web:302 -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T08:52:44-06:00:portal-order-selector-park-complete sha256: e0aaf33bcd17250045b6326f943d7e045e87e6c6609fcee8a005626e3e7587b2 -->
+- **Task1 source park complete, recoverable candidate retained, not a live revert** — Attributed Nova main Nov16 08:52:44 CST receipt relayed by Lily main08:53:02, not Lily audit: AR preflight08:50 public+local /api/version still HSwfvkV9HgzRttXCb-D3i (last verified7bc); ccf9511 not live. Parked ONLY unreleased OWN Order candidate in commit2ef43ce, recoverable tag parked-order-status-ccf9511. Root CHANGELOG all digest entries preserved, other dirty agent files untouched. App source exact7bc before separate AR edits. No deploy or live Order revert. Task1 QA-STOP870 and future candidate recovery/evidence remain intact; park complete is not dropped/QA resumed/shipped. Separate approved AR302 build continues without new go gate. No Lily git/tag/source audit/runtime checks/Telegram. _(via nova)_
+  → portal-order-line-status-selector-style
+<!-- feedback-end: nova:main:2026-11-16T08:52:44-06:00:portal-order-selector-park-complete -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T08:52:44-06:00:ar-summary-source-preflight-order-park sha256: 54414bd9e5fc869c9a17e7b9e7a4d8539c326310b43b4311509e8f996b4d2f85 -->
+- **Fresh AR implementation preflight isolates unreleased Order work and verifies callers** — ATTRIBUTED OWNER PREFLIGHT SUMMARY: Nova Nov16 08:52:44 via Lily main08:53:02 reports fresh08:50 public/local version remains HSwfvkV9HgzRttXCb-D3i, last verified7bc; ccf NOT LIVE. Own unreleased Order candidate parked in source commit2ef43ce with recoverable tagparked-order-status-ccf9511; app source EXACT7bc before AR edits, digest CHANGELOG/other dirty agent work preserved. No live Order revert/deploy, task1 STOP870 remains recoverable. Actual ARRequestHeader callers: supplier and public AvailabilityRequestView; generic default and SEPARATE admin Job summary unchanged. Proceed reviewed302 desktop OPT-IN, preserve ACTUAL current mobile markup/disclosure rather than expanded prototype. One fresh reviewer after ready/no new go-gate. Implementation pending, no review/release claim. Task1 record updated separately; no Lily source/runtime/tests/audit/user question. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:main:2026-11-16T08:52:44-06:00:ar-summary-source-preflight-order-park -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T09:10:00-06:00:ar-summary-1457154-visual-setup-stop sha256: 5f0ed6996d8c05a7e99c28674d2112d49a1e0817126f3ee456ca50c2a7cb5dae -->
+- **Desktop AR candidate committed; visual setup stopped after two failures** — ATTRIBUTED OWNER REPORT: Nova Nov16 09:10:00 via Lily main09:10:19 reports candidate1457154 (PREFIX ONLY, no full hash supplied) COMMITTED nine scoped paths/type+41 bounded PASS, twelve mobile before-after states PIXEL IDENTICAL, ccf Order park2ef separate, NO live change. Visual setup STOP after TWO check failures: ordinary Next constants missing first/fixed, then overstrict assertion requiring all seven Inter subsets loaded. Used Latin/font check TRUE actually loads while unused languages legitimately unloaded, not production font bug. Nova main ALREADY asked human Bhoumik on Telegram for narrow fixture used-font+fonts.ready correction and resume captures/native keys on SAME candidate; receipt ID unspecified, Nova WEB user status already posted. STOP respected, no reviewer/deploy yet, no new feature approval required. This is AR font fixture ONLY, not Order Pi870 resume or CI836 repair. Preserve both failures and provenance; code41PASS/mobile-pixel proof not completed visual/independent QA. Wait scope permission/no Lily new reviewer/source audit/tests/browser/Pi question/user reply/worker or duplicate human question. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:main:2026-11-16T09:10:00-06:00:ar-summary-1457154-visual-setup-stop -->
+
+## 2026-11-16
+
+<!-- feedback-id: telegram:-1004330045748:893 sha256: 7643e572affda2784f2109bdb988810e8ce868c84e5e900d19c7350184e735b6 -->
+- **Actual Mobile MOCK PDF received as separate design reference** — Chris Nova Telegram893 at09:26:05 caption EXACT: Mobile MOCK. Nova09:29:28 via Lily main09:29:59 relays actual attachment ../nova/plugins/telegram/inbox/Austin-Plant-Supply-Status-Queue.pdf, reviewed IN PLACE by Lily PM task: pdfinfo/text and ALL SEVEN actual page rasters under /tmp/lily-mobile-ar-pdf893. Seven Letter pages, title Availability request: status queue funnel, static desktop plus390px-phone addendum; earlier11-page handoff mentioned in document but not supplied here. PDF metadata HeadlessChrome/Skia does not identify Grok/authorship; depicted supplier-response/public-availability-style flow is document intent, not verified route/role/business record. Document itself claims live-request values, so treated PRIVATE/no copied PDF or real customer/phone/address/plant values published/transcribed. Prior Windows local-URI messages889–891 unavailable/892 upload request historical; attachment now received, no repeated upload/PDF question. Caption is REFERENCE INPUT ONLY, not build/status/default/workflow/access approval. Reviewed302 DESKTOP build KEEP MOBILE UNCHANGED remains separate, current1457154 visual QA STOP/two setup failures/human888 font-fixture permission pending; PDF does not resume desktop QA/Order870/CI836. Sanitized review saved in existing PM task; no new worker/source audit/browser/API/records/install/app changes/Lily user reply. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: telegram:-1004330045748:893 -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T13:47:48-06:00:jr160-requested-selected-order-clarity sha256: 4bb13b6666ad0ea3e940c559ad419b6f0a24d1715d2fb43afdeb5dbc4a55de26 -->
+- **JR160 requested-plant edit left an unexpected selected plant for Create Order** — 2026-11-16 13:48:18 CST — Faithful summary of Nova main13:47:48 relaying Rosie jr-16013:44:56, supplied by Lily main; not a verbatim Chris quote. Chris edited REQUESTED line1785 from Weeping Redbud30G to Forest Pansy24inch, but Create Order used the OLD selected/default candidate3294. Originating user channel/message ID was not provided; do not label this Web or Telegram evidence. Rosie already verified and corrected candidate3294 name/size/description, preserved MANUAL395 and existing status, verified NO Orders, and told Chris to refresh/reopen. Current case is owner-unblocked, not a permanent fix or a bad Order created/delivered. Nova has ONE existing read-only jr160-selected-plant-ux task tracing edit/selection/Order preview/RPC/affordances and minimal UI options. Per relay,0144/0145 intentionally separate requested and selected; preserve original asks and supplier answers rather than blindly synchronizing/overwriting them. Business need: the user knows which plant/size an Order actually uses and can deliberately edit the correct object without a stale unexpected selection. No chosen auto-selection/sync, supplier-fact rewrite, stock/price confirmation inference, customer acceptance or Order action. WATCH until concrete owner findings distinguish UI-only clarity from Bhoumik-owned mapping/status/pricing/schema/workflow meaning. No active implementation or new requirement, parallel Lily source/DB/browser/tests, new user question, operational/SOP changes, code/deploy or bundling with held AR/Order/CI work; Nova already asked Rosie to preserve origin for any future question. _(via nova)_
+  → (watching)
+<!-- feedback-end: nova:main:2026-11-16T13:47:48-06:00:jr160-requested-selected-order-clarity -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T13:54:48-06:00:jr160-selected-plant-source-findings sha256: 6f4829ffe41407ae519658668cd87332331ff31dd24577c8212e70654e31a294 -->
+- **JR160 source findings support selected-plant clarity and a fresh Order preview** — 2026-11-16 13:55:27 CST — Nova13:54:48 source-only findings, relayed by Lily main and existing owner notes reused; no code/data/runtime action by investigator or Lily. Requested identity and selected candidate are intentionally separate under0144/0145 (existing fixtures read, not run); no incident-specific stale-state cause proven. Requested name/size appears with selected price/status, while selected identity is far right/behind More on phone. Orders use current selected structured name and effective size (candidate size, falling back to requested size only when NULL), plus commercial/status/note values; description is not Order name. Candidate pills prioritize description, so a name-only edit can leave misleading prior display. Cancel/reopen does NOT fetch; full refresh or Orders remount does, plus normal focus/visibility/60s updates. Existing AR identity editing is scoped to an exact active nonclosed AR candidate, may edit original asked row rather than selected offered row, overwrites its identity without separately preserving prior identity in that function and does not update description; not a safe universal chosen-identity editor. General independent chosen-identity editing/history needs Bhoumik workflow decision first. Parent authorizes ONE focused UI-only requirement: distinguish Requested name/size from visible Order uses selected structured name/effective size/supplier (including phone), honest nonblocking hint, current-API fresh read on Create Order open. Preserve current forms/drafts/stable IDs; no auto-select, matching/sync, supplier rewrite, new error/substitution gate or stock/price/acceptance/actor inference. Requested edits do not overwrite candidate fields, but requested size can change effective Order size when candidate size is NULL; no absolute Order unchanged claim. Fresh preview is not a submit-concurrency guarantee or proof of Order eligibility. Route full criteria to Nova MAIN, same existing investigator SOURCE PLAN FIRST ONLY, no parallel builder/code/deploy under AR145/888 STOP/current-base holds. Parent owns immediate Rosie refresh correction. Original user source remains unknown; narrow7bc..145 source parity is not whole-live proof. Promotes original watching handle nova:main:2026-11-16T13:47:48-06:00:jr160-requested-selected-order-clarity to selected-plant-order-clarity. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:main:2026-11-16T13:54:48-06:00:jr160-selected-plant-source-findings -->
+
+## 2026-11-16
+
+<!-- feedback-id: rosie:jr-160:2026-11-16T13:55:35-06:00:origin-refresh-correction sha256: 3bf43c7d1faa1333d8f573cfdc182475cc08cb158e29ce40239de0aa3f14a541 -->
+- **JR160 Web origin and full-refresh guidance owner-confirmed** — 2026-11-16 13:55:52 CST — Rosie jr-16013:55:35 via Lily main confirms OriginThreadId jr-160 and OriginChannel WEB. Original Chris complaint message ID remains unknown. Rosie already delivered full-refresh correction in her OWN jr160 Web message10 after Nova findings; message10 is Rosie's reply, NOT Chris's complaint. No further data change or Order creation; MANUAL395 and status preserved. Parent also sent internal source correction before Rosie acknowledgement, so no new human relay/question needed. Corrects origin-unknown state in original nova:main:2026-11-16T13:47:48-06:00:jr160-requested-selected-order-clarity without rewriting raw evidence. UI clarity/refresh requirement and existing-owner source plan proceed separately, not an operational fix or implementation receipt. _(via rosie)_
+  → selected-plant-order-clarity
+<!-- feedback-end: rosie:jr-160:2026-11-16T13:55:35-06:00:origin-refresh-correction -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T13:58:50-06:00:jr160-selected-identity-read-contract sha256: 36f90c7ac83440f8b79b8959bd1694ba22ea809f2022f3181506b122e8542c7b -->
+- **JR160 selected-identity display needs existing read data only, not a new API** — 2026-11-16 13:59:14 CST — Nova13:58:50 follow-up via Lily main: existing Candidate nullable name/size, supplier identity/name and description plus candidateActions.item already support the UI read slice. Resolve selection and display from the SAME candidateActions.item snapshot, including optimistic selection. Selected structured name is never replaced by requested name or description; missing name remains honestly missing. Effective size is selected.size ?? item.size: NULL-only fallback matches0143/0156, nonnull empty must not use truthy/trim fallback, bothnull absent. Description secondary only. Label Selected plant/offer, not unconditional Order uses: identity DTO is not eligibility. Existing OrderLineChoices already has name/effective size/supplier and ordered/inactive-supplier filtering; keep it authoritative, not rebuilt from Candidate DTO. Requested edits do not overwrite candidate fields, but requested-size edits affect inherited effective size when selected size NULL. Acceptance adds NULL-size/requested-edit, nonnull, empty, bothnull, name/description conflict, same-snapshot and unchanged NULL/0 money. Parent clears this scoped read-only display correction/current-API order-open refetch under explicit reported UX issue without extra B approval; generalized write editor/new model/history is separate B-owned scope. Add contract to current requirement/full handoff, no new API/source audit, still same-owner SOURCE PLAN ONLY/no appbuilder/code/tests/runtime/deploy under AR145/888/current-base holds. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:main:2026-11-16T13:58:50-06:00:jr160-selected-identity-read-contract -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T14:00:36-06:00:jr160-source-plan-owner-ack sha256: 1ccd0052b426bcc7640870c79269f464c306ef25384bfff03d6938ae2028769b -->
+- **JR160 existing owner accepted source-plan-only UI requirement** — 2026-11-16 14:00:46 CST — Nova14:00:36 acknowledgement via Lily main: FULL selected-plant-order-clarity criteria accepted by SAME existing jr160-selected-plant-ux read-only owner. Preparing minimal copy/nullish fallback/loading-error-draft-race/current-API eligibility/future technical-rendered QA and assigned-base plan under AR145/888 constraints. Source plan pending, NOT implementation started. No code/tests/browser/API/build/deploy/new worker/question, blanket disable, general selected editor or backend workflow activated. No duplicate brief, Pi ask or user reply needed. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:main:2026-11-16T14:00:36-06:00:jr160-source-plan-owner-ack -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T14:07:38-06:00:jr160-source-plan-ready sha256: de3770bf429792a272079b98cc3bf08a96adcf316cb82aa6f02a86d8e0162137 -->
+- **JR160 source plan complete; execution remains held** — 2026-11-16 14:08:08 CST — Nova14:07:38 source-plan-only report via Lily main; bounded review of ../nova/workspace/threads/main/tasks/jr160-selected-plant-ux/source-plan.md only, no new app audit. Plan uses local Requested labels and always-visible Selected plant/offer strip from one optimistic selection snapshot, structured name only/exact NULL-only size/supplier/honest unknown, existing Order choices eligibility. CurrentAPI refresh each closed-to-open preserves mounted drafts/supplier intent/unticked stable IDs; retained stale choices honestly labelled on errors, no new gate. Handles pending selection versus saved commercial values, read/action/job tokens, late-response guards, separate create/read errors, pre-create read invalidation and success-only completed-draft reset, no server lock. Current tabs unmount forms/editors: preservation means the mounted close/reopen/read lifecycle, NOT newly promised cross-tab draft persistence. Local selection settlement is an implementation risk; report/STOP if generic parent loader/editor rewrite is needed, no scope expansion. Future focused technical/genuine-component responsive QA/one fresh reviewer planned but NONE executed. Plan accepted as matching approved UI read/refetch boundary; not implementation clearance. Same owner source-only PLAN READY/EXECUTION HELD; actual assigned-base parity and AR145/888 disposition must be supplied by Nova MAIN before later execution, no automatic park/revert/rebase/resume/deploy or whole-live inference from narrow7bc..145 parity. No code/tests/browser/API/data/build/deploy/commit/new worker/question/B gate. Requirement selected-plant-order-clarity carries mounted-only clarification and remaining plan risks. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:main:2026-11-16T14:07:38-06:00:jr160-source-plan-ready -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T14:13:51-06:00:jr160-explicit-execution-activation sha256: 1436417a7c3fd749a76870272c6667af6742b02fd99f34e5521ec8b522b21afa -->
+- **JR160 bounded UI execution explicitly activated by Nova MAIN** — 2026-11-16 14:14:11 CST — Nova MAIN14:13:51 explicitly activates accepted JR160 read-clarity/current-API opening-refetch plan with SAME owner/ONE builder. This later assignment and source-base disposition, NOT plan acknowledgement, clears prior execution hold for this bounded scope. FIRST fresh public/local runtime and source ownership preflight; no actual preflight/park/code/check/QA/release proof yet. MAIN authorizes surgical parking of ONLY OWN unreleased AR145 in separate commit/tag IF STILL NOT LIVE, preserving code/evidence/other edits. No live-feature rollback, AR888 font-fixture repair/resume/qualification or ccf870 restoration. Then JR160-only accepted plan: mounted not cross-tab drafts, bounded local pending/read ownership, honest state, no new API/model/money/status/supplier-answer writes. If generic loader/editor rewrite needed STOP/report, not expand. No parallel writer; AR owner FYI hold. MAIN coordinates ONE fresh independent reviewer after captures; PASS then same builder normal APP-only ship, no extra MAIN GO or Chris/B question. General write editor/history excluded B scope. AR302 authority persists;888-896 follow-up pending, not dropped; coordinate after this release if permission arrives. Current EXECUTION AUTHORIZED/OWNER ACTIVE/PREFLIGHT PENDING, not implemented or shipped. Lily records only, no audit/tests/probes/browser/Telegram/new route. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:main:2026-11-16T14:13:51-06:00:jr160-explicit-execution-activation -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T14:13:51-06:00:ar145-jr160-planned-source-park sha256: 5ac810ad9e57a24785f1922cdeae579fa225f6388e8183f79859680f7a712da6 -->
+- **AR desktop remains approved but held; source park planned for separate JR160 release** — ATTRIBUTED OWNER COORDINATION REPORT: Nova Nov16 14:13:51 via Lily main14:14:12 reports separate JR160 UI read-clarity execution assigned same existing JR160 owner/ONE app writer. AR candidate1457154 still UNRELEASED/font-fixture888 STOP not resumed/fixed/qualified. Nova main grants source-composition authority: fresh public-local runtime and ownership check FIRST, then surgical OWN AR145 source PARK separate commit/tag ONLY IF NOT LIVE, preserving all code/evidence/other edits, NO live feature rollback or ccf Order870 restore. This is PLANNED PARK, not completed until actual owner receipt. Chris302 approved desktop authority PERSISTS;888–896 permission follow-ups pending, existing AR owner FYI HOLD/coordinated after JR160 release if permission arrives, not withdrawn/shipped. Mobile unchanged, PDF893 remains separate reference input. No Lily git/source audit/QA/new worker/question/new AR activation; JR160 separate record/requirements not merged. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:main:2026-11-16T14:13:51-06:00:ar145-jr160-planned-source-park -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T14:17:14-06:00:ar145-source-park-complete sha256: ca3d8c153dd7f73db4c9e534d5ac4779408397153640e8e197109904422b36d7 -->
+- **Unreleased desktop AR source parked recoverably; build approval persists** — ATTRIBUTED OWNER RECEIPT: Nova Nov16 14:17:14 via Lily main14:17:31 reports ACTUAL AR145 SOURCE PARK COMPLETE after14:14:49 public+local preflight runtimeHSw lastNov10/7bc showed only unreleased AR145 app diff. OWN EXACT nine-path inverse commit3f02bb0/tagparked-ar-desktop-1457154; all145 code/evidence intact, app source EXACT7bc BEFORE JR160 edits, other dirty agent/operator work untouched. NO live feature removal/restart/AR QA retry/Order870 restore. Same JR160 builder accepted separate read-UI/refetch-only scope. AR font888–896 permission STILL needed, future coordination after JR160 release/fresh base; Chris302 approved desktop KEEP MOBILE UNCHANGED authority persists, not withdrawn/dropped/shipped/repaired. Current145 PARKED RECOVERABLE supersedes planned park. PDF893 remains reference only; no Lily git/source/runtime checks/user question/worker/new AR activation. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: nova:main:2026-11-16T14:17:14-06:00:ar145-source-park-complete -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T14:17:14-06:00:jr160-preflight-ar145-park-complete sha256: 5b32ab4fae596e2a85a19833b96837f570407d642590870c602e9028ecd2fe02 -->
+- **JR160 owner preflight base safe; own unreleased AR145 parked** — 2026-11-16 14:17:31 CST — Nova14:17:14 owner receipt: actual14:14:49 fresh PUBLIC+LOCAL runtime HSw (last Nov10/7bc), source diff7bc solely unreleased AR145 app changes. Surgical inverse of OWN exact nine paths committed3f02bb0/tag parked-ar-desktop-1457154; all145 evidence intact, app source EXACT7bc BEFORE JR160 edits, dirty other-agent operational work untouched. OWNER BASE SAFE/PARK COMPLETE, not Lily runtime/source audit. No live feature removal/restart/AR QA retry/Order870 restore. SAME builder now proceeds ONLY accepted JR160 read-UI/currentAPI refetch scope; JR160 code/check/QA/release not proven by this preflight receipt. AR font888–896 permission still needed for later resume AFTER JR160 release on fresh base; AR302 authority not dropped. Normal future independent PASS→APP-only ship has no extra MAIN GO gate. Capture/status/reference update only; no Lily audit/probes/tests/browser/Telegram/new question/new route. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:main:2026-11-16T14:17:14-06:00:jr160-preflight-ar145-park-complete -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T14:44:16-06:00:jr160-two-capture-helper-failures-stop sha256: e098f8128da299243057e23f4045078afc170d46f963f24dd80a452ada94ef3c -->
+- **JR160 visual capture helper stopped after two failures; owner permission request pending** — 2026-11-16 14:44:37 CST — Nova14:44:16 reports JR160 capture STOP after TWO helper failures at14:40:44: find-label then find-role-exact Customer value both ElementNotFound; actual DOM shows aria-label textarea. No app textbox bug proven. Candidate b27 PREFIX AS REPORTED,89 focused checks+type PASS; four partial320light Item PNGs per attempt, NOT Orders interaction/draft-untick visual PASS/independent review/release. OWN browser and known preview group closed, no live app action reported; raw attempts1–2 logs/screens preserved ../nova/workspace/threads/main/files/visual-qa/b27f27b. Nova MAIN already asked HUMAN new combined narrowly scoped permission for current AR used-font assertion plus JR160 text-field native fresh-ref/CSS capture resumption only, NOT feature/data changes. Receipt ID unspecified, do not invent. Await permission, no third workaround; reverify CURRENT DOM ref in SAME session AFTER permission, not a different diagnose-session ref. No source bug/PII/API/record action or source autopatch; no Lily log inspection/fixture/source audit/browser/tests/permission question/Telegram/retry. AR145 parked3f02bb0/currentb27 unreviewed not a bundle-build base; Order870/CI836 unchanged, no new worker/business approval gate. Current capture/review/release PENDING, owner setup STOP rather than app failure or feature rejection. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:main:2026-11-16T14:44:16-06:00:jr160-two-capture-helper-failures-stop -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:main:2026-11-16T14:45:30-06:00:jr160-final-check-provenance-correction sha256: 8a0a4dab10f9387ba5516e03a2221f378e7f6fa6e1ddb135f08f28a186e4b35d -->
+- **JR160 final check evidence is42 UI plus earlier47, not final89** — 2026-11-16 14:45:44 CST — Nova14:45:30 relays owner14:41:48 provenance correction: final candidateb27 (reported prefix only, exact full hash not supplied) TYPECHECK+42 UI (26 Item/16 Order) PASS AFTER last layout edit.47 contract/price checks passed BEFORE that final layout-only edit; do NOT claim final combined89 PASS or imply47 rerun. Corrects prior nova:main:2026-11-16T14:44:16-06:00:jr160-two-capture-helper-failures-stop test summary append-only. Two-capture-helper STOP persists, no extra check now/no third attempt. Owner14:40 acknowledgement crossed STOP and is NOT waiver. Actual Nova HUMAN897 asks ONLY AR used-font plus JR160 capture text-field correction/resumption, no feature/data change; permission still pending. After actual permission require bounded rerun and complete permitted captures/browser closed before fresh independent review. No product visual/QA/release PASS; Order870/CI836 and other holds unchanged. Update current test provenance/records only, no Lily test/log inspection/source audit/browser/permission question/Telegram or new route. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:main:2026-11-16T14:45:30-06:00:jr160-final-check-provenance-correction -->
+
+## 2026-11-16
+
+<!-- feedback-id: telegram:-1004330045748:898 sha256: 2267f86fc66ea9f6d4995c83f49d494ecd48a3c4ec460c82df09d1ecdd400831 -->
+- **Pause both UI changes until morning discussion** — Chris Nova Telegram898 at15:00 EXACT: Lets work on this in the morning. Nova Nov16 15:02:12 via Lily main15:02:36 reports acknowledgement BOTH UI changes USER PAUSED/live app unchanged; no more TODAY code/build-review-deploy/captures/questions. AR145 source park3f02bb0/font two-failure888–896/human897 fixture-resume permission pending and separate JR160 unreviewedb27 remain intact. Nova ONE-SHOT TueNov17 morning follow-up is CHECK-IN ONLY, not auto third capture or permission; coordinate JR160 then AR only if authorized. Reviewed302 desktop intent remains approved/not cancelled/KEEP MOBILE UNCHANGED; PDF893 reference only. Current user pause until discussion plus QA authority/no autoresume. No new B editor/mobile build/mail pause; normal MWF multipart untouched, other queues/holds unchanged. No Lily code/source audit/QA/worker/scheduler/duplicate check-in/Telegram. _(via nova)_
+  → business/friction.md
+<!-- feedback-end: telegram:-1004330045748:898 -->
+
+## 2026-11-16
+
+<!-- feedback-id: nova:chris:main:telegram:898 sha256: d7218bed5f33df7385b7ba7b4509531eaffb4e403d86847b00edf5cc8cb4777b -->
+- **Chris explicitly pauses both UI changes until the morning** — 2026-11-16 15:02:36 CST — Nova15:02:12 relays Chris Nova Telegram898 at15:00 exact: ‘Lets work on this in the morning’. Nova MAIN acknowledges BOTH UI changes PAUSED/live app UNCHANGED. Current JR160 two-failure capture STOP+AR font HOLD/unreviewedb27/parkedAR145 preserved. No more today app code/build/review/deploy/capture/new human questions. Nova MAIN owns one-shot TuesdayNov17 morning FOLLOW-UP/CHECK-IN ONLY, not automatic third capture/resume/permission: coordinate JR160 then header IF authorized in morning. USER PAUSED until morning discussion PLUS existing QA permission, no automatic overnight resume. Accepted UI intents are not canceled; no mobile PDF build/general B editor/status changes. Normal MWF multipart news email untouched. Record pause/current requirement/business/index/task/day only; no Lily reminder/code/source/test/browser/Telegram/duplicate check-in/question/new route. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:chris:main:telegram:898 -->
+
+## 2026-11-19
+
+<!-- feedback-id: telegram:-1004330045748:904 sha256: 1d24052dbd857a99da9020c488d18d4ee4e1d4972ced18d4b1881ccd6fd52d6f -->
+- **Search processing obscures entered text and spelling correction** — ATTRIBUTED SUMMARY, not a full verbatim quote: Nova Nov19 10:23:54 CST relays Chris Nova Telegram main904 Nov19 10:21:13 CST: while search is processing, the screen is almost opaque; he cannot see the input or correct spelling and asks whether Nova can test. Original app route/surface is unknown; no Page metadata. Nova MAIN has already acknowledged and asked ONE surface clarifier (Plant Search, Jobs, Suppliers or other). Nova existing search-loading-opacity owner handles bounded shared-loading source-first investigation, with safe genuine-component synthetic reproduction only once mechanism/surface is known. Business friction: keep entered search text readable and preserve usable typo-correction/focus through delay/error/supplier lookup; exact behavior/mechanism remains unverified. No global-modal opacity diagnosis/fix, removal of guards, cancellation/submit-flow change or current-query mutation is authorized by this test request. Lily capture/watch only; no duplicate question, audit, repro, worker, browser, code, DB/API/auth probes or tests. Existing CI836 real-auth/record/API STOP, JR160 unreviewed STOP and AR145 park remain unchanged; unrelated backlog is not resumed. _(via nova)_
+  → (watching)
+<!-- feedback-end: telegram:-1004330045748:904 -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:main:2026-11-19T10:26:53-06:00:search-loading-source-candidate sha256: ad767a83d16288f54ae3c29202fe84917f402a99553087eb378468490a4dd851 -->
+- **Search-loading shared-overlay source candidate, user surface still unknown** — ATTRIBUTED OWNER REPORT via Lily main10:27:08 CST: Nova10:26:53 reports SOURCE CANDIDATE ONLY. Shared SearchOverlay uses absolute inset0/z40, background60%, backdrop blur1.5px and pointer-events none; used by Plants, Suppliers, Photos and supplier-profile inventory, NOT universal Jobs. RegisteredShell puts search-toolbar inline children under main.relative so overlay LIKELY covers input; fallback ShellFrame placement differs. This is not reproduction or actual user-route/cause proof; pointer-events none does not establish visual readability or blocked typing. Same existing owner is authorized for controlled SAFE LOCAL actual shared-component+context reproduction/metrics before/during/after a delayed synthetic query and typo editing. User surface clarifier905 remains pending; no new question or production fix. No code/data/auth/backend or unrelated hold is lifted. Lily capture/watch only, no independent source audit/repro/browser/tests/worker. Await quantified owner reproduction and user surface confirmation before a UI requirement/build route. _(via nova)_
+  → (watching)
+<!-- feedback-end: nova:main:2026-11-19T10:26:53-06:00:search-loading-source-candidate -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:main:2026-11-19T10:27:54-06:00:search-loading-source-bounds-correction sha256: 60b79efb8c43ff7a82d1367b9d9efab5017a3e1b7cca48b0a131a65015317ce7 -->
+- **Search-overlay source bounds corrected: inventory containment safe** — ATTRIBUTED OWNER CORRECTION via Lily main10:28:07 CST: Nova10:27:54 source-confirms registered-shell scope for Plants/Suppliers/Photos through WorkspaceLayout to WorkspaceShell registered MAIN containment. Supplier-profile inventory uses the SAME overlay but already scopes it inside its OWN results.relative BELOW the input; source containment is safe and inventory must NOT be listed as affected by the same opacity mechanism. Not universal Jobs. Owner is allowed ONLY a shared-mechanism DEMO with actual Toolbar/SearchOverlay/useDebouncedSearch plus source-coupled Frame main classes now; page-specific user reproduction waits for905 surface clarification. No compile/browser outcome yet, actual user-case route/cause proof or production-code/auth/data authority. This corrects bounds of nova:main:2026-11-19T10:26:53-06:00:search-loading-source-candidate; prior inventory usage was not affected-surface proof. Lily watch only/no audit, worker, question or test; await owner evidence and user905. _(via nova)_
+  → (watching)
+<!-- feedback-end: nova:main:2026-11-19T10:27:54-06:00:search-loading-source-bounds-correction -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:main:2026-11-19T10:32:38-06:00:search-loading-core-demo-stop sha256: f86616e337ccead2d621ce45f5b5a8582badbd2e3bb8c5a750f5c794859af5f1 -->
+- **Safe-local search-overlay core demo quantified; two setup errors stop further capture** — ATTRIBUTED OWNER REPORT via Lily main10:32:59 CST: Nova10:32:38 reports SAFE LOCAL390 core-mechanism demo using actual Toolbar/SearchOverlay/useDebouncedSearch, source-coupled main CSS and genuine Latin Inter. Overlay covers100% input with alpha0.6/blur1.5/z40; input ancestor opacity1/hit INPUT/enabled/focus/caret preserved. Typing lavendr→lavender plus x then Backspace WORKS; latest SYNTHETIC read wins and veil clears. This confirms local shared-mechanism demo only, NOT disabled input/full authenticated page/production ownership/user route proof. Two local CLI setup errors (unsupported BATCH array, then eval CONST redeclaration) blocked ERROR-state run: owner STOP, browser/static server CLOSED, no retries. Existing before/during/corrected-after PNGs+metrics report finishing, no more core capture. ERROR STATE UNTESTED, NO FIX. Known registered-source pages Plants/Suppliers/Photos; no affected universal Jobs/inventory claim. Surface clarifier905 still pending. Source-only results.relative wrapper proposal follows inventory pattern after target clear; not approved implementation. User test request does not grant production fix or lift existing holds. Await final owner report+user clarification; no product implementation route, Lily logs/source audit/browser/tests/new worker/third workaround/Pi ask/user question/Telegram. _(via nova)_
+  → (watching)
+<!-- feedback-end: nova:main:2026-11-19T10:32:38-06:00:search-loading-core-demo-stop -->
+
+## 2026-11-19
+
+<!-- feedback-id: telegram:-1004330045748:906 sha256: 19066beef763fa2d0e3385affd9d12ceb36150ef95e9b7400a5ed65572260a3d -->
+- **Search opacity complaint surface confirmed as Plant Search** — ATTRIBUTED USER ANSWER, not independently checked verbatim/casing: Nova10:34:10 CST via Lily main10:34:28 relays Chris Telegram906 at10:31:05 answering905: Plant Search. Target now confirmed Plant Search registered layout, matching source and safe-local390 shared veil mechanism, NOT actual full authenticated-page/error-state/production-ownership proof. Original request to TEST plus surface answer is not production-fix or CLI-retry authority. Same worker remains STOP after two setup errors; finish existing PNG/report only, no retry. Nova MAIN will show existing actual image/report and obtain user fix-scope choice; no duplicate Lily question/auditor. Proposed narrow Plant Search-only results wrapper/search+filter bar unobscured, preserving debounce/cancel/errors/selection/filter state/permissions; not approved implementation/global shared-overlay/Suppliers/Photos/Jobs/profile-inventory change. No code-builder route/new worker, user-approval claim, Lily logs/source/browser/tests/Pi question/Telegram or unrelated UI/CI hold lift. Current watch advances from unknown target to Plant Search; await owner final report and user scope decision. _(via nova)_
+  → (watching)
+<!-- feedback-end: telegram:-1004330045748:906 -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:main:2026-11-19T10:37:14-06:00:search-loading-evidence-delivered-907-908 sha256: b7d1d3f627c544b3fd057aec2513682c02c27f829adf70a97a2294762e3e313b -->
+- **Plant Search local component evidence delivered; fix and remaining checks await user choice** — ATTRIBUTED OWNER DELIVERY RECEIPT via Lily main10:37:28 CST: Nova10:37:14 reports Nova MAIN read actual same-query PNG03 PENDING and05 AFTER and SENT Telegram907+908 replying906 with local Plant Search COMPONENT finding, toolbar-clear/results-only-dim proposal and remaining-check completion request. AWAIT USER CHOICE/no CODE. AFTER means SEARCH COMPLETION, NOT tested fix/before-after patch. Evidence core390 ONLY/genuine Inter/current CSS/synthetic CSP/no authenticated records. Two CLI batch-syntax/const-redeclaration setup errors leave ERROR STATE UNTESTED/STOP/browsers CLOSED/source UNCHANGED. Existing README/provenance/safe PNGs retained. No global-overlay/other-pages scope, new builder, duplicate question, QA-hold waiver, Lily visual reread/source audit/tests/third retry/Telegram or extra Lily approval gate. Await user scope+remaining-test authority with current owner; delivery is known owner receipt, not proof user chose or fix shipped. _(via nova)_
+  → (watching)
+<!-- feedback-end: nova:main:2026-11-19T10:37:14-06:00:search-loading-evidence-delivered-907-908 -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:chris:main:telegram:909 sha256: 0a60dff3b9cd9186e663853aee7a9ec714de7159020731b4dff7be9bfd911182 -->
+- **Compact mobile All Jobs chips and move card facts to the top** — ATTRIBUTED RELAY SUMMARY, not a verbatim Chris quotation: Lily main relays Nova's 2026-11-19 15:37:59 CST handoff of Chris's Nova Telegram909 at15:33:26 CST and private photo_909.jpg (not copied). On PHONE All Jobs, make the existing four stage chips visually smaller so Clear all fits on the SAME row, using a clear SYMBOL rather than text. Move the card's existing date, fulfillment mode, item count and amount from below the Job title into the TOP row's middle gap, BETWEEN Opportunity Stage on the LEFT and Rosie on the RIGHT. Nova has already acknowledged compact four chips plus clear icon and same-top-row facts with unchanged behavior; the middle may wrap readably on very narrow screens. The latest request explicitly retains Rosie at right and does not authorize applying September's pending chat-removal scope, changing filter/default/reset/storage/session/query behavior, introducing a fifth Lost chip, or changing any date/amount/status meaning. Separate Plant Search907 proposal remains pending, not approved by909. _(via nova)_
+  → all-jobs-mobile-compact-layout
+<!-- feedback-end: nova:chris:main:telegram:909 -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:chris:main:telegram:910 sha256: 89b20d372519e3d04bd8f87c1b83ca33a6ed8039699ff8f3686ba2b8a54dace2 -->
+- **Mobile Job title first, then Stage and Rosie beside existing summary** — ATTRIBUTED RELAY SUMMARY, not a verbatim Chris quotation: Lily main relays Nova's 2026-11-19 15:39:31 CST handoff of Chris's Nova Telegram910 at15:34:23 CST. Chris offers an alternative to909's move-up: move Rosie and Stage DOWN in line with the existing date/delivery/total, and the per-card items count can be eliminated. Nova MAIN chooses that cleaner user-offered alternative: JOB TITLE FIRST; then summary row with Stage LEFT, date/mode/amount in the MIDDLE, Rosie RIGHT. Omit the per-card item count display only; the global bottom totals' item count and subtotal remain unchanged.909's compact four chips and symbol-only Clear all on one row remain requested.910 supersedes909's card placement, not filter semantics or underlying data; middle metadata may wrap readably on narrow/long cases, no new approval question. Separate Plant Search fix and existing QA/record holds are not approved or resumed by this request. _(via nova)_
+  → all-jobs-mobile-compact-layout
+<!-- feedback-end: nova:chris:main:telegram:910 -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:chris:main:telegram:912 sha256: 97fc110e86044e8968570249cb60cc990afbe6c31d3067440f6f66f13b593627 -->
+- **Use text-only mobile All Jobs filter pills without ticks or checkbox squares** — ATTRIBUTED RELAY SUMMARY, not a verbatim Chris quotation: Lily main relays Nova's 2026-11-19 15:41:15 CST handoff of Chris's Nova Telegram912 at15:38:58 CST. Chris asks to remove checkmarks from the filters because the color change is enough. Nova acknowledges TEXT-ONLY MOBILE All Jobs four quick-filter pills: no checkmarks and no empty checkbox squares. Keep full readable labels, selected fill/border contrast, visible focus, accessible pressed state and44px touch targets; no tiny text or hidden labels. This latest presentation supersedes prior quick-pill checkbox/check-cue styling, not independent multi-selection, all-five Sales/Lost in Advanced or any desktop/other-caller/Advanced checkbox behavior. Combined current scope remains909 compact four text pills+Clear symbol SAME row,910 title-first then Stage/date-mode-total/Rosie summary below with only per-card count omitted; global bottom totals unchanged. _(via nova)_
+  → all-jobs-mobile-compact-layout
+<!-- feedback-end: nova:chris:main:telegram:912 -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:main:2026-11-19T15:48:32-06:00:all-jobs-base-safe-b27-park sha256: 6fb3b3c36336dd6f69dc66ce662977e5f050d444e0ebad102687a5a7de40b3c0 -->
+- **Mobile All Jobs owner confirms base safe and parks unrelated unreleased JR160 candidate** — OWNER-REPORTED EVIDENCE, not a Lily audit: Lily main relays Nova's 2026-11-19 15:48:32 CST report of actual15:44:33 preflight. Public and local unauthenticated version HSw and current app build timestamp predate Nov16 b27. Owner surgically parked its own unreleased JR160 candidate using recoverable tag parked-jr160-selected-plant-b27f27b and commit55d2e75 covering six app/test/doc paths plus changelog, preserving newer operational edits. App source byte-matches3f02 base; no AR145 or Orderccf restoration, live feature removal or authenticated tenant writes reported. SAME ONE builder read FINAL909+910+912 and private photo and now proceeds with approved MOBILE All Jobs-only implementation. This establishes owner-reported base-safe/park completion, not candidate/tests/rendered QA/deploy proof or Lily runtime verification. Main ONE fresh independent review follows genuine evidence; other holds remain unchanged. _(via nova)_
+  → all-jobs-mobile-compact-layout
+<!-- feedback-end: nova:main:2026-11-19T15:48:32-06:00:all-jobs-base-safe-b27-park -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:main:2026-11-19T15:48:32-06:00:jr160-source-park-complete sha256: a21f7080bbc6ec7b5050a31e1424ed2f2370d189838e8f2697dcfa20fd62962a -->
+- **JR160 unreleased source parked recoverably; user pause and QA holds remain** — 2026-11-19 15:48:55 CST — Nova15:48:32 owner receipt: actual JR160 source park COMPLETE for independent All Jobs UI. After15:44:33 public+local UNAUTH versionHSw/app build timestamp BEFORE Nov16b27, OWN tag parked-jr160-selected-plant-b27f27b and surgical commit55d2e75 park SIX JR160 app/test/doc paths, preserving newer operations/changelog work. App source BYTE-MATCH3f02 base. No AR145/Orderccf restoration, live-feature rollback or authenticated tenant write. JR160 b27 code/evidence recoverable; user pause+two capture failures/HUMAN897 permission NOT resumed/fixed/released/withdrawn. Historical final type42 UI vs earlier47 contract-price provenance unchanged, no new checks. General selected-identity editor remains B-owned/excluded. Current separate All Jobs mobile909/910/912 has ONE active builder, no parallel JR160 builder. Current JR160 PARKED/RECOVERABLE with pause/QA holds intact, not active source on base or canceled feature. Lily records only/no git/source audit/DB/tests/browser/human reply/new activation. _(via nova)_
+  → selected-plant-order-clarity
+<!-- feedback-end: nova:main:2026-11-19T15:48:32-06:00:jr160-source-park-complete -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:main:2026-11-19T15:58:17-06:00:all-jobs-a7-capture-setup-stop sha256: b57a201246718a55fe5304050146da9f1d2b4e4054c040e02337f4d9fd80ea55 -->
+- **Mobile All Jobs source candidate ready; two capture setup failures stop validation** — OWNER-REPORTED EVIDENCE, not a Lily source/log audit: Lily main relays Nova's 2026-11-19 15:58:17 CST report. Candidate a7 is a PREFIX ONLY; final typecheck and88 focused checks PASS are owner-reported, not independently audited full test logs. ZERO actual screenshots/rendered QA unverified. Capture setup STOP at15:56:24 after two failures: genuine NextImage process undefined, corrected with installed Next's own process polyfill bundle; second reload chrome-error/ERR_CONNECTION_REFUSED localhost3182 because first asset-server tool group had timed out/disappeared. No valid fixture DOM/font evaluation or app UI bug proof, no rendered review or deployment. Candidate and own55d2e75 park/tag intact/live unchanged reported;909+910+912 scope remains accepted, not cancelled. Browser preview CLOSING, not confirmed closed. Nova MAIN already asks human for narrow local asset-server restart and completion of validation BEFORE release, not feature reapproval; permission pending/no third attempt until reply. Future bounded lifecycle may isolate known-PID detached server timeout and verify local fixture GET, without persistent framework, auth-app environment or real data. Other holds unchanged; no Lily logs/source/browser/tests/retry/Pi question/Telegram or global product failure claim. _(via nova)_
+  → all-jobs-mobile-compact-layout
+<!-- feedback-end: nova:main:2026-11-19T15:58:17-06:00:all-jobs-a7-capture-setup-stop -->
+
+## 2026-11-19
+
+<!-- feedback-id: nova:chris:main:telegram:916 sha256: 9e4f19e2a2316f6fbb94a7e2e752990cde984ce7b87811ad19bff69ead1d9748 -->
+- **Yes to scoped All Jobs local asset-server validation resumption** — Chris's exact answer relayed by Nova MAIN17:25:02 CST: "Yes" in Nova Telegram916 at2026-11-19 17:23:31 CST replying915.915's scope is attributed owner relay, not invented verbatim: restart the LOCAL All Jobs capture asset server and finish validation before release after two setup failures. Nova MAIN acknowledges SAME builder reactivated for fresh current assigneda7 source verification, bounded OWN server-lifecycle fix, genuine INTERACTIVE evidence and FINAL checks, then MAIN ONE fresh independent review and PASS→normal APP-ONLY release without extra MAIN GO. This clears the CURRENT All Jobs capture STOP ONLY;909+910+912 scope unchanged, no business/data/feature permission expansion or AR145/JR160/Order870/CI836/Plant Search907 activation. Original two setup FAILs retained/ZERO old screenshot proof, no code fix/check/review/live proof yet. No parallel writer, other dirty-work adoption, fake auth environment or Lily runtime/source audit/tests/browser/DB/question/Pi ask/Telegram/worker. _(via nova)_
+  → all-jobs-mobile-compact-layout
+<!-- feedback-end: nova:chris:main:telegram:916 -->
+
+## 2026-11-20
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-20T10:23:31-06:00 sha256: 4134561a9296697e148c4673bb41f0d5b36e65ea589569ceaecade816b06aa4f -->
+- **Nov20 digest missed8 no attempt recovery choice pending** — Attributed Nova owner incident report2026-11-20 10:23:31 CST: actual8am send owner recovered an interrupted task at10:17 outside08 window. Owned journal has NO Nov20 input/stage/claim/attempt; cause of missing preparation unknown. Nov20 NOT SENT/NO ATTEMPT. No late/test reuse, backdate, fake clock, timer or auth-Sent action. Nova main already told user missed8 and asks fresh catch-up today versus normal Monday23, exception permission only not cadence/style reapproval; human message ID unspecified. Same owner preparing freshNov20 public draft/source-only plus private Wed18 hash proof and bounded known-versus-unknown scheduler records, no browser until AllJobs heavy window known. Automation remains active-configured, not globally paused; no claimed Nov20 run readiness/success/delivery or invented cron/auth/agent root cause. Retrospective verified WedNov18 multipart accepted ONCE08:00:48/ATTEMPT1, provider message/thread1a1eef5dddb40de0, canonical hash prefix445e… only. Nov13/16 records immutable, acceptance not inbox proof. If user approves exception catch-up it needs fresh date/source evidence, currently authorized actor/guards and supported owner mechanism, no older payload/clock bypass. No Lily research/log audit/mail probe/user question/Telegram/browser/source worker/new builder/timers or otherQA hold clearance. Format remains shipped; AllJobs unrelated status not digest impact. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-20T10:23:31-06:00 -->
+
+## 2026-11-20
+
+<!-- feedback-id: nova:main:2026-11-20T10:26:48-06:00:all-jobs-qa-reconciliation sha256: aff419d29f8b3a87b0ac16f67b9e777a504884208d3e33a9776fbeda42298b71 -->
+- **All Jobs authorized QA continues after interrupted partial actual-component validation** — OWNER-REPORTED reconciliation via Lily main, not a Lily source/runtime audit: Nova2026-11-20 10:26:48 CST reports actual10:23:58 reconciliation: exacta7 SOURCE/app docs CLEAN, no PNG/independent review/deploy. Nov19 dirname-default correction DID build and GET/native snapshot actual React controls with errors=[]; execution interrupted BEFORE fonts/first PNG. NO second POST916 failure. Overnight-deleted temporary bundle/current CSS, gone asset-server PID60162 and blank browser are stopped-resource/state findings, NOT app/check failures. SAME owner continues already-human916-authorized QA: reconstruct genuine PERSISTED fixture/current CSS, ONE heavy process, durable entry provenance. No fresh GO/feature approval, no resetting pre916 two-failure STOP or new product-error claim. Earlier partial actual React validity is not full visual PASS. MAIN ONE fresh independent reviewer only after genuine evidence ready, then PASS→normal app-only release. Mail draft research LIGHT ONLY/no concurrent browser; missedNov20 exception918 pending/not auto-authorized. Other holds unchanged. No Lily fixture/audit/code/browser/tests/new question/Telegram/new worker. _(via nova)_
+  → all-jobs-mobile-compact-layout
+<!-- feedback-end: nova:main:2026-11-20T10:26:48-06:00:all-jobs-qa-reconciliation -->
+
+## 2026-11-20
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-20T10:26:48-06:00 sha256: afdd9fc3da8b7a6a939293d1ce6e97c81869a0dda263adfd10602d1570b4b2df -->
+- **Digest recovery question918 pending metadata confirmed** — Minor owner receipt metadata, Nova2026-11-20 10:26:48 CST: actual Nova human recovery question is918, still pending, not an automatic out-of-window exception; exact question text not supplied. Replaces earlier unknown human message ID only. AllJobs sole heavy QA continues/reconstructs persisted fixture under916; digest limited to light draft research only, no concurrent browser. No new digest send/authority/root cause; missing preparation cause remains unknown. No separate Nova acknowledgment, question or audit needed. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-20T10:26:48-06:00 -->
+
+## 2026-11-20
+
+<!-- feedback-id: nova:main:2026-11-20T10:28:37-06:00:all-jobs-external-runtime-change sha256: bb6624784e3ba8f58678d85b99856cd8faf548d495f98d1696ac22d71b460b7b -->
+- **New live build contains compact Job summary markers without builder release or independent QA** — OWNER-REPORTED runtime provenance via Lily main, not a Lily audit: Nova2026-11-20 10:28:37 CST reports fresh PUBLIC+LOCAL buildHw8R0Y_AT4ICEXSplIFkF; primary app BUILD mtime16:20:26UTC/PID2871 start16:20:27UTC (about10:20CST). Compiled chunks contain data-job-compact-summary markers. This was NOT the SAME builder's deployment and has NO reviewer PASS; cause/actor UNPROVEN, operator/startup is hypothesis ONLY. Source app CLEAN assigneda7; b27/AR145/Order parked candidates not restored per owner. Current truth is FEATURE MARKERS PRESENT IN NEW LIVE BUILD / OWN RELEASE UNPERFORMED / INDEPENDENT QA UNQUALIFIED, not absent-live or fully shipped-and-QA. Nova MAIN already asks B about intentional restart. Read-only qualification continues under916; no rollback/restart/source patch/auth records permitted. Any forthcoming genuine visual evidence and ONE fresh independent review must be labelled POST-EXTERNAL-DEPLOY qualification, not retroactive PRE-release PASS. No new approval gate or Lily runtime/source audit/browser/DB/code/Pi question/new worker. MailNov20 no delivery claim/918 choice pending remains unrelated. _(via nova)_
+  → all-jobs-mobile-compact-layout
+<!-- feedback-end: nova:main:2026-11-20T10:28:37-06:00:all-jobs-external-runtime-change -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:main:2026-11-21T13:51:28-06:00:all-jobs-post916-stop2-reconciliation sha256: 07708a10ebc19963e3124a8e60dddd7f3548eb469a5ab86763a1b00a86674312 -->
+- **All Jobs post916 validation now STOP2; partial evidence preserved, further read-only QA permission pending** — CURRENT OWNER-REPORTED reconciliation, not a Lily evidence/log/source audit: Nova2026-11-21 13:51:28 CST via Lily main reports Nov20 continuations processed ONCE. All Jobs is NOW STOP2 after POST916 setup failures: metadata failure corrected, then DISK FULL. This explicitly supersedes Nov20's earlier dated partial-stage statement of no second post916 failure. Current17GB free space or replaying916 does not reset the STOP or authorize a retry.14 PARTIAL LIGHT PNGs, raw CLI, recovery metrics.gz and reproducibility provenance are durable. Native DARK1440/host forced-colors/FULL matrix/FINAL checks/ONE fresh independent reviewer remain INCOMPLETE. Partial validation is not full PASS or proof of app failure. External liveHw8 build PRECEDES proof, not Nova TASK deployment; operator919 intent UNKNOWN. Current feature markers in live build/own release unperformed/independent QA unqualified remain true. Nova MAIN now asks human for remaining READ-ONLY QA resumption only, permission PENDING; no app restart/rollback, production action, code or new worker. No Lily logs/metrics/source/probe/retry/browser/Pi question/Telegram or17GB auto-authority. _(via nova)_
+  → all-jobs-mobile-compact-layout
+<!-- feedback-end: nova:main:2026-11-21T13:51:28-06:00:all-jobs-post916-stop2-reconciliation -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:agent-message:austin-digest:2026-11-21T13:51:28-06:00 sha256: 9913cf57f0d578a500382400b3e8f70d58d41c8c1cf866e3d70bbc333b6da088 -->
+- **Missed Friday draft archived late offer closed next normal Monday planned** — Attributed Nova owner report2026-11-21 13:51:28 CST: FridayNov20 public draft archived,398words/three reports plus one official entry (owner relay calls it 1officialform; exact business type not inferred). Research datedNov20 is now stale and NOT SEND READY. No Nov20-21 claim/provider acceptance/mail. Nova main closed the late-Friday offer; normal MondayNov23 remains scheduled, not a guaranteed run/delivery, no weekend email/new cadence approval gate or repeat918/919 question. Next normal preparation must use fresh evidence from LAST ACCEPTED Nov18, not reuse/re-date/backdate the archived draft or assume late-exception approval. Wed18 claimed-hash/provider1a1eef5dddb40de0 private proof DONE by owner report, no Lily fetch; missing-prep root cause remains unknown. Computed scheduler fires are not execution proof, session-reader warning limits evidence and does not verify preparation execution. Routine automation active, firstNov13 user receipt distinct from later provider-only proof. AllJobs unrelated STOP/fixture failures/partial PNG/external device evidence is not mail-impact authority. No Lily research/mail probe/scheduler/log audit/Telegram/user question/new worker or invented catch-up/extra send. _(via nova)_
+  → weekday-plant-news-publishing
+<!-- feedback-end: nova:agent-message:austin-digest:2026-11-21T13:51:28-06:00 -->

@@ -84,11 +84,7 @@ A candidate's `note_for_customer` is an override: NULL shows the supplier's
 reply, `''` shows nothing, text replaces the reply. A new supplier reply
 clears it, so the reply shows first; override after it if needed. It becomes the line's
 note when the candidate is selected, so the line-note rules above apply (no
-supplier names, costs or `proxy`). For an alternative you add, few words on
-how it differs from the ask, offered size first: `5 G NA, 3 G only` · `Only
-blue`. Never the plant's own name or size alone: that is the candidate's
-`description` (`3 G Salvia greggii 'Furman's Red'`). NULL for the default
-until a line note is saved on it.
+supplier names, costs or `proxy`). For a catalogue candidate you add or Chris drags onto a line, note only a size difference (`3 G instead of 5 G`); Chris may select it just for its price, so agree any species, cultivar, color or form wording with him before adding it to the customer note. Same size → no automatic note. Keep the candidate's identity in `description`, and preserve Chris's own wording and submitted supplier facts. NULL for the default until a line note is saved on it.
 
 ## `note_internal`
 

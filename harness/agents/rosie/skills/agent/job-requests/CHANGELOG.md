@@ -1,5 +1,9 @@
 # job-requests — changelog
 
+## 9.15.0 — 2026-11-17
+
+- Chris, JR-162 message 5: catalogue candidate notes show only size differences; dragging a candidate may be for price alone. Agree species, cultivar, color and form wording with Chris before adding customer notes.
+
 ## 9.14.1 — 2026-10-30
 
 - Orders gain **Completed** after Order Ready (0154): the supplier's last step; the order stays open until LPS closes it. No supplier message for it.
