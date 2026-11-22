@@ -91,7 +91,10 @@ retains the accessible label and the same formatted amount). From 900px the
 legacy grid and label remain visible, and other shared callers are unchanged.
 The button uses the existing licensed `lucide-react` Funnel, native keyboard
 operation and expanded/controlled-region semantics; the hidden grid takes no
-space and has no keyboard stops.
+space and has no keyboard stops. The focused mobile totals row stays near the
+44px target height (growing for unusually long totals), with 4px vertical
+wrapper padding and 4px above the first plant card; desktop/shared spacing is
+unchanged.
 
 The shared request body has Request items and Orders tabs. The availability
 dialog defaults to APS; selected lines across jobs become one request per job

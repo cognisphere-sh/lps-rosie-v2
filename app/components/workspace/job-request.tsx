@@ -2219,7 +2219,7 @@ export function RequestBody({
       <div data-vt-panel>
       {openAR ? <SupplierARPanel key={openAR.ar.id} arId={openAR.ar.id} />
       : tab === 'orders' ? <JobOrders jobRequestId={request.id} onChanged={onSaved} version={version} /> : <>
-      {(!compactJobDetails || !summaryInHeader) && <div className="flex flex-col gap-2 border-t border-border bg-lps-tint p-2.5 sm:p-3">
+      {(!compactJobDetails || !summaryInHeader) && <div className={cn('flex flex-col gap-2 border-t border-border bg-lps-tint p-2.5 sm:p-3', focusedMobileStatusDisclosure && 'max-[899px]:py-1')}>
         {!compactJobDetails && <RequestOverview request={request} />}
         {!summaryInHeader && <DemandSummary
           lineTotal={request.lineTotal}
@@ -2299,7 +2299,7 @@ export function RequestBody({
 
       {/* The line table scrolls sideways rather than crushing resized columns. */}
       {mobile ? (
-        <div data-request-line-cards className="flex flex-col gap-4 border-t border-border p-2.5 min-[640px]:grid min-[640px]:grid-cols-2 min-[640px]:items-start min-[640px]:gap-3">
+        <div data-request-line-cards className={cn('flex flex-col gap-4 border-t border-border p-2.5 min-[640px]:grid min-[640px]:grid-cols-2 min-[640px]:items-start min-[640px]:gap-3', focusedMobileStatusDisclosure && 'max-[899px]:pt-1')}>
           {shownItems.length ? shownItems.map((item) => (
             <ItemRow
               key={item.id}

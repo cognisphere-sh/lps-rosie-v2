@@ -67,7 +67,7 @@ export function DemandSummary({
           aria-label={`${statusesOpen ? 'Hide' : 'Show'} request-item status filters`}
           aria-expanded={statusesOpen} aria-controls={statusesId}
           onClick={() => setStatusesOpen(open => !open)}
-          className="my-1 flex size-11 flex-none cursor-pointer items-center justify-center rounded-lg border-none bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring min-[900px]:hidden print:hidden">
+          className="flex size-11 flex-none cursor-pointer items-center justify-center rounded-lg border-none bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring min-[900px]:hidden print:hidden">
           <span className={cn('flex size-[30px] items-center justify-center rounded-md border',
             statusesOpen ? 'border-foreground bg-foreground text-background forced-colors:border-[3px]' : 'border-input bg-card text-foreground')}>
             <Funnel aria-hidden="true" size={16} />
