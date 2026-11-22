@@ -122,6 +122,15 @@ the four shared ones.
   formatting request authorizes improving normal future scheduled editions;
   unanswered advisory preview feedback is not another approval gate. No repeat,
   early or test email; source/offline proof is not client/delivery proof. See [scope, delivery and controls](austin-landscape-digest.md).
+- **mobile-ui-design** — design and whole-composition self-review before
+  sharing mobile concepts or implementation screenshots: hierarchy/data truth,
+  toolbar and painted-edge alignment, all-tab access, compact metadata/amounts,
+  canonical icons, native hit targets/accessibility, responsive context and
+  fresh feedback iteration. Includes a compact worksheet and public-reference
+  access limits. Identical copies live in Nova's and Lily's `skills/agent/`;
+  current agents can read the file directly and discover it on next session
+  spawn, without an install or restart. It is not an extra release/approval gate;
+  actual app release checks still use **visual-ui-release-qa**.
 - **visual-ui-release-qa** — Chris's pre-deploy visual gate for UI changes.
   The builder previews the committed primary checkout on `127.0.0.1:3100`
   using the app's existing dev command, with no worktree, dependency install

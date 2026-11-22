@@ -29,6 +29,18 @@ Split mixed scopes. Requirements contain evidence and checkable behavior; routed
 means successful delivery, shipped needs builder confirmation, dropped needs
 Chris's decision. Operational status questions return to Rosie or Daisy.
 
+## Design skill
+
+[mobile-ui-design](../../harness/agents/lily/skills/agent/mobile-ui-design/SKILL.md)
+is the mobile composition/self-review procedure for concepts and iterative user
+feedback. It covers task/data hierarchy, whole-toolbar and painted-edge alignment,
+all tabs, compact metadata/amounts, canonical icons, native hit targets and
+accessibility, responsive context and fresh evidence labels. A compact worksheet
+and bounded public references travel with it. Nova has the identical skill.
+Lily may read it directly now; existing skill discovery picks it up on the next
+session spawn, without installation or restart. It does not authorize app edits
+or replace Nova's **visual-ui-release-qa**, add a reviewer or create an approval gate.
+
 [Setup](lily-setup.md) covers the model, plugins and Telegram main route.
 [Prompt maintenance](prompt-maintenance.md) covers prompt ownership and offline
 checks. Harness-provided base prompts and Lily's existing historical feedback

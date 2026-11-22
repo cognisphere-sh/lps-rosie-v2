@@ -15,6 +15,10 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-11-22
+
+- **Mobile design procedural memory.** Added identical `mobile-ui-design` skills to Nova and Lily, with a whole-composition worksheet and bounded public-reference/access notes. Covers toolbar/painted-edge alignment, truthful amounts, icon and touch/accessibility context, responsive checks and fresh feedback iteration; no app change, new release gate, installation or restart.
+
 ## 2026-11-21
 
 - **Focused mobile job status disclosure.** Request items keeps its totals visible with a native 44px transparent Lucide funnel-only button with a compact 30px painted box and tightened mobile row/card spacing; filled highlight opens the existing seven-status grid, initially locally collapsed. Folding preserves all filters, counts and line data. Only this mobile row hides the visible Subtotal word, not its accessible context or amount. Desktop, other shared summaries and business/query behavior are unchanged.
