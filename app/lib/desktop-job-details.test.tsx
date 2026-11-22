@@ -6,6 +6,9 @@ import { cleanup, fireEvent, render, waitFor, within } from '@testing-library/re
 import userEvent from '@testing-library/user-event'
 import { JSDOM } from 'jsdom'
 
+import { DemandSummary } from '../components/workspace/demand-summary.tsx'
+import { SummaryStrip } from '../components/workspace/partner-summary-strip.tsx'
+import { ITEM_STATUS_OPTIONS } from './job-requests.ts'
 import { EditableText, EditableTextarea } from '../components/workspace/editable.tsx'
 import { FocusedJobRecord } from '../components/workspace/focused-job-record.tsx'
 import { FocusedJobsRailRow } from '../components/workspace/focused-jobs-rail.tsx'
@@ -478,6 +481,74 @@ test('focused header opens the job chat, not the customer chat; supplier ARs are
   assert.deepEqual(chatRoutes, [{ agentId: 'rosie', threadId: 'jr-19', label: linked.name }])
   assert.deepEqual(ars, [])
   view.unmount()
+})
+
+test('focused mobile status disclosure retains every filter, totals and shown items across folding and breakpoint rerenders', async () => {
+  const items = ITEM_STATUS_OPTIONS.map((option, index) => ({ ...sourcingItem, id: 100 + index, name: `Synthetic plant ${index}`, status: option.value }))
+  const value = request({ items, itemCount: items.length, lineTotal: 8820.25,
+    statusCounts: Object.fromEntries(ITEM_STATUS_OPTIONS.map(option => [option.value, 1])) })
+  const props = { request: value, version: 0, onSaved: () => undefined }
+  const view = render(<FocusedJobRecord {...props} mobile />)
+  const summary = view.container.querySelector<HTMLElement>('[data-demand-summary]')!
+  const trigger = within(summary).getByRole('button', { name: 'Show request-item status filters' })
+  const panel = document.getElementById(trigger.getAttribute('aria-controls')!)!
+  const amount = within(summary).getByText('$8,820.25')
+  assert.equal(trigger.textContent, '')
+  assert.equal(trigger.querySelectorAll('svg').length, 1)
+  assert.ok(trigger.querySelector('svg.lucide-funnel'))
+  assert.equal(trigger.getAttribute('aria-expanded'), 'false')
+  assert.equal(panel.className, 'hidden min-[900px]:block print:block')
+  assert.ok(within(summary).getByText('Subtotal').classList.contains('max-[899px]:sr-only'))
+  const user = userEvent.setup({ document })
+  trigger.focus()
+  await user.keyboard(' ')
+  assert.equal(trigger.getAttribute('aria-expanded'), 'true')
+  assert.equal(document.activeElement, trigger)
+  assert.equal(panel.className, 'block')
+  const tiles = within(panel).getAllByRole('button')
+  assert.deepEqual(tiles.map(tile => tile.textContent), ITEM_STATUS_OPTIONS.map(option => `1${option.label}`))
+  for (const [index, tile] of tiles.entries()) {
+    await user.click(tile)
+    assert.equal(tile.getAttribute('aria-pressed'), 'true')
+    const cards = view.container.querySelector('[data-request-line-cards]')!
+    assert.deepEqual([...cards.querySelectorAll('[data-line-card]')].length || cards.children.length, 1)
+    assert.ok(cards.textContent?.includes(`Synthetic plant ${index}`))
+    trigger.focus()
+    await user.keyboard('{Enter}')
+    assert.equal(trigger.getAttribute('aria-expanded'), 'false')
+    assert.equal(tile.getAttribute('aria-pressed'), 'true')
+    assert.equal(amount.textContent, '$8,820.25')
+    assert.ok(cards.textContent?.includes(`Synthetic plant ${index}`))
+    await user.keyboard(' ')
+    assert.equal(tile.getAttribute('aria-pressed'), 'true')
+    await user.click(tile)
+    assert.equal(tile.getAttribute('aria-pressed'), 'false')
+  }
+  await user.click(tiles[0])
+  await user.click(tiles[6])
+  trigger.focus()
+  await user.keyboard('{Enter}')
+  view.rerender(<FocusedJobRecord {...props} mobile={false} />)
+  assert.equal(tiles[0].getAttribute('aria-pressed'), 'true')
+  assert.equal(tiles[6].getAttribute('aria-pressed'), 'true')
+  assert.ok(view.container.querySelector('[data-request-line-table]'))
+  view.rerender(<FocusedJobRecord {...props} mobile />)
+  assert.equal(trigger.getAttribute('aria-expanded'), 'false')
+  await user.click(trigger)
+  assert.equal(tiles[0].getAttribute('aria-pressed'), 'true')
+  assert.equal(tiles[6].getAttribute('aria-pressed'), 'true')
+})
+
+test('shared summaries keep visible Subtotal and their legacy disclosure/default without focused opt-in', () => {
+  const cells = ITEM_STATUS_OPTIONS.map(option => ({ ...option, count: 1, color: '#123456' }))
+  const ordinary = render(<DemandSummary lineTotal={8820.25} itemCount={7} cells={cells} />)
+  assert.equal(ordinary.queryByRole('button', { name: /request-item status filters/ }), null)
+  assert.equal(ordinary.getByText('Subtotal').classList.contains('max-[899px]:sr-only'), false)
+  ordinary.unmount()
+  const portal = render(<SummaryStrip items={[]} subtotal={0} collapseOnMobile />)
+  assert.ok(portal.getByRole('button', { name: 'Expand counts by status' }))
+  assert.equal(portal.queryByRole('button', { name: /request-item status filters/ }), null)
+  assert.equal(portal.getByText('Subtotal').classList.contains('max-[899px]:sr-only'), false)
 })
 
 test('focused header keeps the job chat when no customer is linked', async () => {

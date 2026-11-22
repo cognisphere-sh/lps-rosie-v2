@@ -82,6 +82,17 @@ Pickup/Delivery tag. Jobs, availability requests and orders share the job's
 EDD; nothing has a separate fulfillment date (orders lost theirs in 0149).
 Display dates use `MM-DD`. See
 [Availability header metadata](availability-header-metadata.md).
+On the focused Job's **Request items** tab below 900px, the totals row has a
+44px transparent funnel-only button with a smaller 30px painted box; its
+filled highlight means the seven-status grid is open. The grid starts locally collapsed, without changing or persisting the
+selected filters. Folding/reopening retains every selection and line; totals
+stay visible. Only this mobile row visually omits the word **Subtotal** (it
+retains the accessible label and the same formatted amount). From 900px the
+legacy grid and label remain visible, and other shared callers are unchanged.
+The button uses the existing licensed `lucide-react` Funnel, native keyboard
+operation and expanded/controlled-region semantics; the hidden grid takes no
+space and has no keyboard stops.
+
 The shared request body has Request items and Orders tabs. The availability
 dialog defaults to APS; selected lines across jobs become one request per job
 (migration 0119: `availability_requests.job_request_id`). A job has one AR

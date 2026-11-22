@@ -66,6 +66,7 @@ export function FocusedJobRecord({
           detailsOpen={detailsOpen}
           onToggleDetails={() => setDetailsOpen((open) => !open)}
           compactJobDetails
+          focusedMobileStatusDisclosure
           touchTargets
           emptyItemsCopy="No active line items have been saved for this job yet."
           supplierTabs

@@ -2089,6 +2089,7 @@ export function RequestBody({
   onToggleDetails,
   compactJobDetails = false,
   summaryInHeader = false,
+  focusedMobileStatusDisclosure = false,
   touchTargets = false,
   selected,
   onSelect,
@@ -2110,6 +2111,8 @@ export function RequestBody({
   compactJobDetails?: boolean
   /** The focused job already shows its rollup beside the header actions. */
   summaryInHeader?: boolean
+  /** Explicit focused JR-only mobile status-grid disclosure; shared callers keep their existing strip. */
+  focusedMobileStatusDisclosure?: boolean
   /** Explicitly enlarge shared edit/status controls only on focused/compact Job work. */
   touchTargets?: boolean
   /** Every selected line id on the page; the body reads its own out of it. */
@@ -2221,6 +2224,7 @@ export function RequestBody({
         {!summaryInHeader && <DemandSummary
           lineTotal={request.lineTotal}
           itemCount={request.itemCount}
+          focusedMobileStatusDisclosure={focusedMobileStatusDisclosure}
           cells={ITEM_STATUS_OPTIONS.map((o) => ({
             value: o.value,
             label: o.label,
