@@ -44,6 +44,17 @@ harness config), while the chat rail and selector show her disabled as "On
 Telegram" and `/api/chat/lily/*` answers 404. See
 [`../app/README.md`](../app/README.md) § *Agent chat*.
 
+## Local conversion helper
+
+Lily's agent-owned `scripts/agent/markitdown` wrapper resolves her existing
+`.venv` CLI first, then PATH and the usual user/system CLI locations. For the
+local CLI it invokes `.venv/bin/python -m markitdown`, bypassing an installed
+entrypoint's stale absolute shebang after the venv was copied from another
+agent. Installed package files and the other fallback paths are unchanged.
+This is a deployment-specific divergence from the seeded wrapper; preserve it
+when refreshing agent helpers until the upstream seed has equivalent behavior.
+The next CLI invocation uses it immediately; no harness restart is needed.
+
 ## Operator setup
 
 Done, 2026-08-25: bot token set, group `-1004474937526` pinned in

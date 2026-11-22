@@ -15,6 +15,10 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-11-21
+
+- **Lily's document conversion helper repaired.** Her local markitdown wrapper now invokes the existing venv interpreter/module instead of its copied CLI's stale Luna shebang. Existing fallback paths and installed packages are unchanged; no install or restart required.
+
 ## 2026-11-19
 
 - **Compact mobile All Jobs.** Four text-only stage quick pills keep their independent selection semantics and 44px targets, with the existing conditional full-reset action shown as a same-row Clear all icon. Mobile cards explicitly opt into title first, then stage left, wrapping EDD/mode/full amount middle and Rosie right, omitting only the per-card count. Desktop, shared defaults, Advanced filters, dates/money/routing and global totals remain unchanged.

@@ -59,4 +59,10 @@ if [ -z "$bin" ]; then
   exit 127
 fi
 
+# Use the local interpreter so a copied venv's stale CLI shebang cannot
+# point at the original agent directory.
+if [ "$bin" = "$agent_dir/.venv/bin/markitdown" ] && [ -x "$agent_dir/.venv/bin/python" ]; then
+  exec "$agent_dir/.venv/bin/python" -m markitdown "$@"
+fi
+
 exec "$bin" "$@"
