@@ -490,15 +490,21 @@ test('focused mobile status disclosure retains every filter, totals and shown it
   const props = { request: value, version: 0, onSaved: () => undefined }
   const view = render(<FocusedJobRecord {...props} mobile />)
   const summary = view.container.querySelector<HTMLElement>('[data-demand-summary]')!
-  const trigger = within(summary).getByRole('button', { name: 'Show request-item status filters' })
+  const totals = view.container.querySelector<HTMLElement>('[data-focused-request-totals]')!
+  const trigger = within(totals).getByRole('button', { name: 'Show request-item status filters' })
   const panel = document.getElementById(trigger.getAttribute('aria-controls')!)!
-  const amount = within(summary).getByText('$8,820.25')
+  const amount = within(totals).getByText('$8,820.25')
+  assert.equal(trigger.closest('[role="tab"]'), null)
+  assert.equal(trigger.closest('[role="tablist"]'), null)
+  assert.ok(view.getByRole('tab', { name: 'Request', selected: true }))
+  assert.ok(totals.closest('[data-vt-tabs]'))
   assert.equal(trigger.textContent, '')
   assert.equal(trigger.querySelectorAll('svg').length, 1)
   assert.ok(trigger.querySelector('svg.lucide-funnel'))
   assert.equal(trigger.getAttribute('aria-expanded'), 'false')
   assert.equal(panel.className, 'hidden min-[900px]:block print:block')
-  assert.ok(within(summary).getByText('Subtotal').classList.contains('max-[899px]:sr-only'))
+  assert.ok(within(totals).getByText('Subtotal').classList.contains('sr-only'))
+  assert.ok(summary.firstElementChild?.classList.contains('max-[899px]:hidden'))
   const user = userEvent.setup({ document })
   trigger.focus()
   await user.keyboard(' ')

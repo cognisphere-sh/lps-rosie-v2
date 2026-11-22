@@ -2376,3 +2376,185 @@ this file exists.
 - **Missed Friday draft archived late offer closed next normal Monday planned** — Attributed Nova owner report2026-11-21 13:51:28 CST: FridayNov20 public draft archived,398words/three reports plus one official entry (owner relay calls it 1officialform; exact business type not inferred). Research datedNov20 is now stale and NOT SEND READY. No Nov20-21 claim/provider acceptance/mail. Nova main closed the late-Friday offer; normal MondayNov23 remains scheduled, not a guaranteed run/delivery, no weekend email/new cadence approval gate or repeat918/919 question. Next normal preparation must use fresh evidence from LAST ACCEPTED Nov18, not reuse/re-date/backdate the archived draft or assume late-exception approval. Wed18 claimed-hash/provider1a1eef5dddb40de0 private proof DONE by owner report, no Lily fetch; missing-prep root cause remains unknown. Computed scheduler fires are not execution proof, session-reader warning limits evidence and does not verify preparation execution. Routine automation active, firstNov13 user receipt distinct from later provider-only proof. AllJobs unrelated STOP/fixture failures/partial PNG/external device evidence is not mail-impact authority. No Lily research/mail probe/scheduler/log audit/Telegram/user question/new worker or invented catch-up/extra send. _(via nova)_
   → weekday-plant-news-publishing
 <!-- feedback-end: nova:agent-message:austin-digest:2026-11-21T13:51:28-06:00 -->
+
+## 2026-11-21
+
+<!-- feedback-id: telegram:-1004474937526:423 sha256: 47265fdf0a69a59da671c3ad45e85f6a33fc4380c86aac0808503152c9585bad -->
+- **Proper JR workflow for available different size** — whats the proper work flow for this common experience. I am updating status in JR and the customer ask for one size but we have a different size.. _(via telegram)_
+  → (watching)
+<!-- feedback-end: telegram:-1004474937526:423 -->
+
+## 2026-11-21
+
+<!-- feedback-id: telegram:-1004474937526:425 sha256: 97824814b979e41dd5d664b0769c6b0c9ce338546b33da565540ab0a31024dc0 -->
+- **Fix direct JR alternative-size entry gap** — can we fix the gap _(via telegram)_
+  → jr-alternative-size-entry
+<!-- feedback-end: telegram:-1004474937526:425 -->
+
+## 2026-11-21
+
+<!-- feedback-id: telegram:-1004474937526:423:requirement-link-425 sha256: e17ab4c6f71a2ddad076eac3dbe2efbb0bccab741c78bb569b36898b2c182f57 -->
+- **JR different-size workflow promoted after explicit fix request** — 2026-11-21: Original feedback telegram:-1004474937526:423 and parent-delivered workflow/gap reply424 are linked to requirement jr-alternative-size-entry following Chris425 exact 'can we fix the gap'. Requested outcome approved; minimal Bhoumik write contract staged, dependent Nova UI not routed. Original raw evidence preserved. _(via telegram)_
+  → jr-alternative-size-entry
+<!-- feedback-end: telegram:-1004474937526:423:requirement-link-425 -->
+
+## 2026-11-21
+
+<!-- feedback-id: telegram:-1004474937526:427 sha256: 1d67ded81af0cd162f8c011711b39ae968b7ba6ab8eb4822aa6fbccd69fae4bf -->
+- **ETA requested for JR actual-size entry fix** — great. when will this be complete _(via telegram)_
+  → jr-alternative-size-entry
+<!-- feedback-end: telegram:-1004474937526:427 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:921:2026-11-21 sha256: edb17e1fbc726bd27922ef72e737ce573033998901f37effe4b70570ed596be4 -->
+- **Focused JR mobile status filters: three wordless collapse/open concepts** — Attributed relay, not a verbatim Chris quotation: Nova relayed Chris Telegram message 921 (2026-11-21 18:18:56 CST; Nova handoff 18:20:47 CST). Chris requests three mobile collapse/open design options without visible words on the action, using color/symbols. The circled seven-status counter/filter grid on focused Job Request > Request items is prominent but rarely used on mobile. Private reference ../nova/plugins/telegram/inbox/photo_921.jpg inspected in place; no real job/customer/amount/count/plant content reproduced. Three concepts requested: totals-row chevron, totals-row sliders/filter icon, subtle handle below totals with tap fallback. This records approval to produce concepts only, not to build an app change. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:921:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:923:2026-11-21 sha256: 8e2a93f0960536054b2b8866bfa449519df281bd90e4a493742b11b2570666ea -->
+- **Universal filter symbol clarification** — Nova relay 2026-11-21 18:22:40 CST quotes Chris Telegram923 at18:22 asking: whats the universal filter icon? Parent reports Nova already answered that funnel is the most recognised filter symbol and sliders look like settings, recommending FUNNEL for concept2. This supersedes the earlier sliders glyph for the second of three concepts; final set is chevron / funnel / tap-swipe handle. The question does not select concept2 or approve app implementation. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:923:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:927:2026-11-21 sha256: 01f490aab8efae0680f93ab9589c529a4030ed1e5e89dce5e305fe3337dc55cc -->
+- **Use actual icon-library SVGs in the three concepts** — Attributed Nova relay at2026-11-21 18:25:45 CST: Chris Telegram927 asks whether there is access to an icon library. Nova already answered yes, naming Lucide, Heroicons and Material Symbols; recommends actual Lucide SVGs for the existing three concepts, with thin-line style, not emoji or invented icons. Record canonical icon names/source URLs/license provenance. This clarifies concept styling only, not a fourth option or implementation permission. Separate925 show.me already answered by Nova926 with a funnel glyph example; not a completed three-concept packet or a user selection. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:927:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:jr921:visual-delivery-929-931:2026-11-21 sha256: 57cd013be0d2a51ad5122df9d53741c4182a293523cfcfbee82231df09da563d -->
+- **Three focused-JR wordless concepts delivered; user choice pending** — Attributed owner delivery report: Nova MAIN at2026-11-21 18:38:03 CST, confirmed by parent18:38:17, states full three-pair visual comparison delivered as Telegram929/930/931 reply921. Nova read actual packet/full funnel closed-open/handle, composed three phone-legible860x934 pairs from the six actual synthetic browser PNGs with captions outside UI and concept-not-live/privacy/canonical-Lucide limits retained. 931 asks Chris for1/2/3 preference; no user choice or app implementation approval reported. Lily recommends1Chevron for minimal disclosure; Nova prefers2Funnel for familiar filter identity; both are recommendations, not user selection.3Handle remains quiet/less obvious/extra strip, swipe proposed only. Task owner done/browser closed; no duplicate human reply/question/publication, app QA or build. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:jr921:visual-delivery-929-931:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:932:2026-11-21 sha256: 3ce6a217ac701088d4848404abcd89b5cc6660183c9d8ba26ddc9caf517221c8 -->
+- **Approved option2 funnel only, no arrow; open highlight is the indicator** — Exact Chris quotation relayed by Nova MAIN2026-11-21 18:51:14 CST from Chris Nova Telegram93218:49:37: funnel 2, no arrow. indicator is the highlight. Nova MAIN acknowledged FUNNEL ONLY, no arrow, highlight when OPEN. Parent18:52:13 authorizes full approved mobile focused-JR Request items UI handoff to Nova MAIN existing owner now; no additional mock/user-choice approval round. This supersedes choice-pending and the sample option2 small arrow. Sole visible trigger must be canonical Lucide funnel, no arrow/chevron/tick/check/other glyph/visible words; preserve accessible name/state/native keyboard/44px target and current seven actual status labels/counts/filter behavior, Pending, totals/items/query/selection. Collapsing must not reset selection. Highlight uses filled-versus-outline/luminance contrast, not merely hue; no extra icon contradicting Chris. Proposed local presentation-only initial collapsed state, not new DB/default-filter/business-state/persistence. App implementation requires fresh actual source/live/owned-path preflight, bounded genuine-component synthetic interactive checks and one fresh independent technical/visual review before normal app-only shipment; other holds remain unchanged. No Lily code/source-read/browser/QA/user send/new worker. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:932:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:934:2026-11-21 sha256: 6675d152a8370bc7b3fb0178e27c2fb03c634cd7641f620026c480dd3ae4ae60 -->
+- **Subtotal wording/placement concern; one clarification pending** — Exact Chris quotation from Nova Telegram93418:55:16, relayed Nova MAIN2026-11-21 18:57:09 CST and parent18:57:31: I don’t like the copy subtotal, its unnecessary if its tied to other.project level details. Nova MAIN asks one clarification: remove only the word Subtotal while keeping the amount in the same place? Answer pending. Preserve existing Subtotal label, value and placement until answered; do not delete/relabel/recalculate/move amount/project header or assume known-price versus full-total meaning. This related copy/placement choice is OPEN, not a re-selection or implementation hold on approved932 funnel-only/open-highlight UI. Confirmed minimal copy may join same candidate/one existing builder later, no extra worker/mock approval stage. Parent confirms Nova full approved funnel handoff acknowledged18:53:53; builder-spawn actual send receipt still pending, not preflight/code/ship proof. No Lily duplicate question/source/mock/code/browser/check/worker. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:934:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:935:2026-11-21 sha256: 3164e711bd1e815e793fc934bc852beaee80698847223158119592725f9c24d4 -->
+- **Remove visible Subtotal word only; same approved funnel candidate** — Exact Chris Nova Telegram93518:55:31 quotation, relayed by Nova18:57:52 and parent2026-11-21 18:58:18 CST: i dont need the label. This resolves934 copy/placement clarification: remove only visible Subtotal word from current MOBILE focused-JR totals; retain existing amount, calculation, formatting, meaning, placement, item totals and desktop/other callers. Existing accessible monetary label may stay screen-reader-only if needed; no new amount interpretation/full-versus-known calculation. Crossed Nova936 clarification answered/Nova937 acknowledged, no repeat question. Final combined approved UI is932 FUNNEL ONLY/no arrow/open highlight +935 visible label removal, SAME candidate. Parent confirms actual ONE builder spawn delivered18:57:52 to nova/main-§-[TASK]-§-focused-jr-mobile-status-disclosure;935 addendum included before spawn. Preflight STARTING/ACTIVE only, not passed source/runtime/code/QA/shipped. No new task/browser/source/test/DB/SOP/user send or other-hold permission. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:935:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:focused-jr-mobile-status-disclosure:preflight:2026-11-21-18:59:05 sha256: 5a6893a60b919ddd678ca03ca19d11ed7f2444990d6defab8e1c7c8f038e3cab -->
+- **Owner reports exact current app base safe; new UI implementation active** — Attributed owner preflight report via parent2026-11-21 19:00:25 CST: Nova19:00:08 reports actual preflight PASS18:59:05. Primary mainHEAD306b00b, app/docs/changelog clean; app tree unchanged sincea7 becausea56/306 are NONAPP. Public+localHw8/static JS byte-identical to existing Nov20.next, no unrelated UNRELEASED app changes. Existing externally LIVEa7 is now explicit BASE ONLY, not inherited feature QA or old920STOP resolution.919 external actor intent remains UNKNOWN. Same ONE actual Nova focused-jr-mobile-status-disclosure builder proceeds approved932 funnel-only/noarrow/openhighlight +935 remove visible Subtotal word only, retain amount meaning/place/calc/items. BASESAFE/preflightcomplete/implementationactive owner report only; no new candidate/test/PNG/review/livefix proof. Foreign browser processes observed not touched; no OWN heavy started at report, coordination remains owner. No Lily source/runtime audit/probe/browser/test/new worker/question/Telegram; other Bsize/AR/JR160/Order/CI/Search holds unchanged. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:focused-jr-mobile-status-disclosure:preflight:2026-11-21-18:59:05 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:938:2026-11-21 sha256: af058994c68162479791ba9d373e621c74e956ce1d0c58dfeed7fb1a30d00303 -->
+- **Reduce painted filter-highlight size without shrinking touch target** — Attributed summary, NOT an exact Chris quotation: Nova2026-11-21 19:02:21 CST relays Chris Nova Telegram93819:00:27 saying the filter highlight box is too big and should be reduced. Main939 acknowledges shrinking the VISIBLE painted highlight while retaining easy tapping; same actual whole builder directly briefed, no new worker/mock/user GO. Additive refinement to approved932 funnel-only/noarrow/openhighlight +935 visible Subtotal label removal only. Suggested painted inner box around28–32px or existing app-proportional size is OWNER design range, not user-fixed pixels. Transparent native outer hit area remains at least44x44 CSSpx, nonoverlapping with clear focus; measure painted rect separately from hit rect in genuine current-component images/metrics. Canonical funnel only/no arrow/text/extra glyph, fill/luminance open indicator; amount meaning/calc/format/placement/items/desktop-other callers unchanged. No new candidate/check/review/release claim or Lily code/source/mock/browser/tests/user question/Telegram. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:938:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:940:2026-11-21 sha256: 8b4b6c3ddcfb5b3552fefa147d09827d2a07708b11577127d62e519947373c32 -->
+- **Tighten whole mobile totals/filter row to recover plant-list space** — Attributed SUMMARY, NOT an exact Chris quotation: Nova2026-11-21 19:05:27 CST relays Chris Nova Telegram94019:03:36 concern that vertical spacing uses too much screen real estate. Main941 acknowledges tightening the WHOLE mobile totals/filter row, not just the icon; SAME actual whole builder already directly updated932+935+938+940. Remove excess vertical padding/margins/nested spacers/hidden-grid reserved footprint; no extra strip so more plant list is visible. Preserve native transparent44x44 hit/nonoverlap/readability/full amount in same region/value-format-meaning-calc/item totals; no visible Subtotal word. Auto-height for long fields/text scaling, no fixed-height clipping; desktop unchanged. Painted compact28–32px per938 and normal row around44–48px WHEN FEASIBLE are OWNER design ranges, NOT user-fixed pixel requirements. Actual current-component evidence must measure row height/gaps/first-card position before-after, paint versus hit rectangles, and FINAL checks AFTER940, not old-candidate screenshots. No broader project-header/card/action/status/API/default changes. Existing owner safe-base preflight not a new pass; implementation active, no candidate/test/PASS/deploy proof yet. No Lily app read/code/render/test/browser/Telegram/question/new assignment; other holds/Bsize/mail unchanged. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:940:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:941:reference-correction:2026-11-21 sha256: d34bd57ec3162d903e899617176d8feb6029b237fbb95ffe1a560822780d90cb -->
+- **Correction:941 is private annotated synthetic mock;943 is actual ACK** — Append-only correction to attributed940 relay (nova:telegram:940:2026-11-21), not an exact user quote: parent2026-11-21 19:07:12 relays Nova19:06:49 clarification. CURRENT941 is private photo ../nova/plugins/telegram/inbox/photo_941.jpg, an annotated zoom of Lily’s SYNTHETIC MOCK, NOT live UI proof. Yellow marks padding ABOVE/BELOW Total items line in the SUMMARY/TOTALS STRIP BETWEEN TABS and seven-status grid. Earlier relay’s941ACK was provisional/wrong attribution; authoritative actual Main943 ACKs tightening that strip, same existing builder directly notified. No new scope/question/status-cell/counter deletion/amount move. Reference stays private/in-place, no exported annotation or actual-component baseline claim. This task records Nova’s region description, without claiming a new image inspection. Internal agent forwarding quoting failed before agent delivery only; user943 sent once, not duplicate delivery. Approved932+935+938+940 geometry/touch/paint/readability/final actual before-after proof remains; no new builder/mock/gate/Telegram/source/browser/code/tests. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:941:reference-correction:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:944:2026-11-21 sha256: 633736a46330edb01ebfe299a043c6fdfe7ac4ed604f711c8583dacc341bc610 -->
+- **Tab-associated totals proposal; current placement contract needs owner capability report** — Attributed SUMMARY, NOT an exact Chris quotation: Nova2026-11-21 19:09:51 relays Chris Nova Telegram94419:07:08 asking whether total items and dollar amount would make sense in Request items/Orders tabs. Nova MAIN accepts the UI proposal: each tab’s own count/amount beneath its name, no separate totals strip; Orders must use its own accurate current data, not request estimates. SAME existing builder now bounded SOURCE-CAPABILITY ONLY (count unit/money meaning/tab parent/current DTO/state) before rewiring; FINAL candidate/review/release PAUSED until changed-placement contract clear, not funnel re-selection/new userGO/mock round. Goal includes compact canonical funnel only beside Request items, separate nonnested interactive target≥44 with small painted area/open highlight, all seven filters/selection preserved/no Subtotal label. Do not invent Orders counts/amount aggregates, zero/unknown handling, new query/API/model, auto-tab switching or control-state across Orders; await actual owner context. If missing data, report exact gap/B if needed, no blocker-packet gate. Prior932/935/938/940/ref941 intent retained EXCEPT old totals-strip position/height superseded by tab-associated placement pending capability. Desktop/shared callers/other holds/Bsize unchanged; no Lily source audit/worker/code/mock/browser/test/DB/SOP/user send/question. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:944:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:945:2026-11-21 sha256: 75da7e4e9e6ad00623d521af21d58010986319de701b8386530abc6dd6d9f173 -->
+- **Correction: current totals share the tabs ROW, not inside tabs or below each name** — Exact Chris Nova Telegram94519:07:29 quotation relayed Nova19:11:42/parent2026-11-21 19:12:18: that row with them*. This clarifies944: TOTAL ITEMS and current dollar amount in SAME ROW as Request items/Orders tabs, NOT inside tab labels or on a second line under each name. Nova MAIN ACK supersedes its946 inside-tab interpretation. Earlier944 each-tab-own count/amount/Orders-aggregate interpretation is HISTORICAL only and corrected here; user did not request new Orders stats/aggregates/B-totals gate. Preserve current JR amount value/calculation/format/MEANING, only prior same-placement requirement superseded; no visible Subtotal word, compact funnel-only painted~30/native44/openhighlight/seven-filter semantics retained. Remove separate summary strip after actual UI bridge known. Existing ONE builder bounded actual SOURCE PLAN/capability only before rewire; inspect actual tab-parent/header-field slot/minimal responsive fit and preserve ALL actual tabs incl possible supplier AR tabs, scrolling/active actions/ARIA, no hardcoded2-tab demo. No Request estimate represented as Order total/new calc/query/API/zero-unknown semantics/new global-total visibility. Final evidence follows latest945 shared-row contract. No Lily sourceaudit/worker/code/mock/browser/tests/Pi ask/question/Telegram; await actual owner report. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:945:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:947:2026-11-21 sha256: 03aafebdede1c7be389328dc1611dcd064c5cc3eb23955e22991a373b62d80bd -->
+- **Rename visible mobile Request Items tab to Request** — Attributed explicit rename instruction: Nova2026-11-21 19:12:30 relays Chris Nova Telegram94719:10:56 to change visible copy “Request Items” to “Request”. Only those labels are quoted, not a fabricated full user sentence. Nova MAIN acknowledges (ACK message ID not supplied); SAME existing source owner directly informed. Current MOBILE focused-JR shared-row945 scope only; routes/internal tab IDs/selection/data/global navigation/DESKTOP/other callers unchanged. Rename may help320px fit but does not authorize Orders aggregates/backend changes/new worker/mock/userGO/hold waiver. Actual source capability/tab-parent/slot plan still pending before final rewire; no final candidate/check claim. Prior Request Items captions/task reports retained as historical input, not current desired mobile label. No Lily source/read/render/code/test/browser/Telegram/question. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:947:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:focused-jr-mobile-status-disclosure:tab-capability:2026-11-21 sha256: 062b55bfec24911226dd3f586e0d15f22301ab30eebac44ab279aed708973c59 -->
+- **Owner resolves tab bridge: existing Request totals on shared row only while Request active** — Attributed OWNER facts via parent2026-11-21 19:15:16 CST, Nova19:14:41 report ../nova/workspace/threads/main/tasks/focused-jr-mobile-status-disclosure/files/tab-capability-report.md (not Lily source validation): RequestBody owns native tabs and exact existing request.itemCount/lineTotal (SERVER ALL ITEMS); UI-only move feasible. Orders uses private lazy JobOrders data/per-order card known-price-nullUnknown, orderCount is NOT itemCount; no combined Orders amount contract and pickedTotal is new supplier DRAFT, not usable. User945 meant SAME ROW, not per-tab stats. Nova MAIN authorizes minimal truth-preserving CURRENT REQUEST count+amount+funnel on tabs row ONLY when original totals visible=ACTIVE REQUEST, hide original mobile totals strip/947 rename visibleRequest; desktop unchanged. Orders/supplierAR tabs/navscroll/cardtotals/lazyloading unchanged; no Orderheader aggregate/callback/fetch/newblankstate/requestestimateonOrders/Bmoney gate. Future combinedOrders summary would need inclusion/Closed/partial-price contract, NOT this request. Source capability RESOLVED, SAME builder final rewire IMPLEMENTATION PROCEEDS/no extraGO/mock/auditor. Partial source89b307d+f28fd62/type39PASS after940 but BEFORE945tabrewire947, NOT final currentQA. Final candidate/checks/PNGs/independentreview/release pending/not shipped; oldholds unchanged, no Lily audit/code/browser/test/userquestion/Telegram. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:focused-jr-mobile-status-disclosure:tab-capability:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:949:2026-11-21 sha256: 7f712adaf168263ae94ce9bebf0df26effeeb543ee90c3cc6cfcf1e7b9025976 -->
+- **Plain same-row clarification delivered; final review/release awaits actual clarification** — Attributed SUMMARY, not exact user quote: parent2026-11-21 19:15:55 CST relays Nova19:15:36 that Chris Nova949 replying946 asks to rephrase/explain what Nova thinks he meant. MAIN delivers plain one compact row: Request–Orders–item count–dollar amount–small funnel; no separate totals strip/Subtotal word/extra padding/arrow, highlight only when open, NUMBERS UNCHANGED/layout ONLY. MAIN admits946 per-tab second-line/new Orders-total caveat overcomplicated matters and was NOT user requirement. Delivery ACK message ID not supplied, do not invent. Same builder FINAL review/release PAUSED only while actual active clarification settles, work preserved; no new mock/worker/Lily question or additional userGO gate beyond real clarification. Source capability RESOLVED, minimal existingRequest totals/original activeRequest visibility/Orders unchanged/no aggregate plan still matches layout-only request; no Bcontract or new Order figures/persistence/statusdefault/business change. Await actual user response; final candidate/review/release pending/not shipped, partial checks not final. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:949:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:951:2026-11-21 sha256: 307bcc6295933a1f82cedcd9da3bf4f778287be46a0b20e013a9568f8adb443e -->
+- **One updated same-tab-row mock pair requested; original visual owner reused** — Exact user request relayed by Nova MAIN2026-11-21 19:17:16 CST: Chris Nova951 “do a mock up” (actual user timestamp not supplied). Explicit new mock request after944/945 shared-row clarification/947 Request label/949 rephrase. SAME original Lily visual owner reused, NOT new worker: prepare source only for now; do NOT open browser until Nova MAIN resource-clear because app builder requested to stop heavy work/check. Preserve original six concept/history files; new files/tab-row-v2/ standalone synthetic ONE390px funnel-only collapsed/expanded pair, not three options. Request and Orders tabs + item count + amount + compact canonical funnel on SAME ROW, no secondline under tab names/separate totals strip/Subtotal word/padding; Request visible label, no arrow/check/text/replacement indicator, highlight only when open. Painted28–32 owner range/native44 transparent hit/nonoverlap/nativekeys/focus. Existing synthetic12/$470.00/seven statuses only, Request active/Orders inactive, no invented Orders aggregates/data-source/persistence/production claim.320/390/480 fit/fullmoney checks after resource clear, actual browser captures with concept captions outside UI; no API/auth/server/real data/app QA. Parent informed/Main alone user delivery951; no duplicate task user reply/question. Same unique browser session only when cleared, close own browser afterward/report paths/limits. Source capability resolved/real app review-release paused for actual clarification; other holds unchanged. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:951:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:955:2026-11-21 sha256: 42f8a2109f6adfc6b26b395f2c928863b932234673540b9cc1282db1a03a8729 -->
+- **Remove aggregate mobile Total items count AND label; retain seven filter counts** — Attributed SUMMARY, NOT fabricated exact quote: Nova2026-11-21 19:23:27/parent19:24:05 relays Chris Nova Telegram95519:19:19 request to remove aggregate Total items altogether from mobile focused-JR header as not useful. Nova956 ACK per later owner report. Remove BOTH header count12 and items/Total items label, not only the word; retain underlying data, seven status-filter counts, plant-row quantities, desktop/other callers/All Jobs footer items. Current mock row is ONLY Request | Orders | $470.00 | canonical funnel; no Subtotal word/separate totals strip/arrow, smallpaint30/native44/openhighlight. Supersedes944/945 count-placement portion only; same user951 revision/one owner/builder pause, no new API/Orders aggregate/business/default/old-hold change. First count-row preview became HISTORICAL, new uniquely named collapsed-390-no-count.png/expanded-390-no-count.png are actual current mock captures, not relabeled old metrics. No duplicate user question/task Telegram; MAIN owns current visual delivery. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:955:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:953:2026-11-21 sha256: 5a69c81cd9bd0e492867b75e9a84cd05d19dfb24abbc49dc205b1678c975c98c -->
+- **Show current revised mock now; correct390 visuals before packaging** — Exact Chris Nova Telegram95319:16:05 request via Nova19:20:33 and parent19:21:01: show me. Follows951 do a mock up, same original visual owner; prioritize personally inspected actual current390 collapsed/expanded images to Nova MAIN for user preview, not text-only progress or manifest/multiwidth gate.955 then removes aggregate header count+label, so only new *-390-no-count.png images are current; earlier count previews historical. Both correct955390images visually inspected and successfully delivered internally MAIN+parent before remainingwidth checks. Human delivery receipt not yet supplied to this task; do not claim user saw them. Six final955320/390/480 statefit and native44/paint30/keyboard-filter retention checks completed afterward; owned browser closed. No external task send or actualapp/componentQA claim. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:953:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:957:delivery:2026-11-21 sha256: 61c72a37f25d1b70106651a029f212baeb69742e8839ae04fbb8efdeff361d6b -->
+- **Current no-count shared-row mock delivered once; actual user layout response pending** — Attributed owner delivery receipt, Nova MAIN2026-11-21 19:29:56 CST: Main READ BOTH CURRENT collapsed-390-no-count.png/expanded-390-no-count.png, confirmed no header count/Subtotal/arrow/separate strip, composed closedLEFT/openRIGHT pair and SENT USER ONCE as Nova Telegram957 reply953. Caption asks whether this is the layout meant. This is actual corrected951/953/955 mock delivery, not the superseded count-bearing preview. Main accepted mock correctness, not user approval or actual app QA. App builder remains PAUSED pending actual957 user response; preserve source/partial checks/no app shipment. Task current six320/390/480 state-fit/native44/paint30/focus-key/filter-retain checks completed and owned browser already CLOSED/resourcesfree; no rerender/duplicateexternalreply/question/GO wait/new worker. Final pair/canonical actual proof limits retained. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:957:delivery:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:958:2026-11-21 sha256: af8d375c677e7d0b2d8a6783a82faf4e58b21a4783357f9e6823c9e32e4fbd99 -->
+- **Try half-size visible funnel and highlight; unchanged44px hit target** — Attributed SUMMARY, not a fabricated full quote: Nova2026-11-21 19:35:39/parent19:36:13 relays Chris Nova Telegram95819:34:19 saying icon too big/try half size. SAME original visual owner asked to revise current955 no-count row only: Request|Orders|$470.00|canonical funnel; no Subtotal/arrow/separate strip/header count. Half the VISIBLE funnel SVG18→9px AND painted highlight30→15px proportionally; native transparent44x44 touch target/focus/nonoverlap/row46/amount/seven status counts/data unchanged. This is user958 TRIAL mock pending feedback, NOT final production-size approval/layout reselection/appQA. Explicit still-cleared browser window, same owned session only/no prep-wait/newGO/worker; preserve v2-no-count957/originalsix. Both new390 collapsed/expanded actualPNG paths sent MAIN+parent immediately after personal inspection, before six320/390/480 state-fit checks; actual before-after SVG/paint/hit/row metrics recorded. Own browser closed after bounded checks. No appsource/API/auth/backend/server/real data/persistence/Orders figures/userquestion/Telegram; MAIN alone user visual delivery. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:958:2026-11-21 -->
+
+## 2026-11-21
+
+<!-- feedback-id: nova:telegram:960:delivery:2026-11-21 sha256: e6f85deebb1697008c112e76dae5f3eaf162bae1dd7a328d772ea5222143d164 -->
+- **Half-size trial mock delivered960; actual size feedback pending** — Attributed owner receipt via Nova MAIN2026-11-21 19:38:35/parent19:38:51 CST: Main READ BOTH actual revision-v3-half-funnel390 screenshots, composed closedLEFT/openRIGHT at SAME860x914 scale as957 and SENT ONCE Nova Telegram960 reply958. Caption reports half-size funnel/highlight, same tap area, asks Better? Current955 no-count row/RequestOrdersamountfunnel/no Subtotal-arrow-strip retained. Parent also read both current images. Main/parent mock reads are NOT production-component QA or user size approval. ActualUSER960 size feedback PENDING/appbuilderPAUSED/workpreserved; SVG18→9/paint30→15/nativehit44/row46 actual metrics recorded. Task six320/390/480 boundedmock state checks/focus-nativekeys-hiddenTab-Pendingretention already complete and own browser CLOSED/resourcesfree; no rerender/GO/userquestion/newworker/appsource/API/code/deploy claim. Final package/records only, no duplicate task external send. _(via nova)_
+  → focused-jr-mobile-status-disclosure
+<!-- feedback-end: nova:telegram:960:delivery:2026-11-21 -->

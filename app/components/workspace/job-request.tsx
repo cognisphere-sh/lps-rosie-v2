@@ -12,7 +12,7 @@ import { DemandSummary, toggleStatus } from '@/components/workspace/demand-summa
 import { LeafBurst } from '@/components/workspace/leaf-burst'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type Dispatch, type DragEvent, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode, type SetStateAction } from 'react'
 import { createPortal } from 'react-dom'
-import { CircleAlert, MessagesSquare } from 'lucide-react'
+import { CircleAlert, Funnel, MessagesSquare } from 'lucide-react'
 
 import { Markdown } from '@/components/workspace/chat-kit'
 import {
@@ -2136,6 +2136,8 @@ export function RequestBody({
   const arTabs = supplierTabs ? supplierARTabs(request) : []
   // The count cells the lines are narrowed to; each click toggles one, none shows all.
   const [statusFilter, setStatusFilter] = useState<string[]>([])
+  const [statusesOpen, setStatusesOpen] = useState(false)
+  const statusesId = useId()
   const shownItems = statusFilter.length ? request.items.filter((item) => statusFilter.includes(item.status)) : request.items
   // The Candidates header's eye: list candidates hidden from LPS (0124) too.
   const [showHidden, setShowHidden] = useState(false)
@@ -2164,7 +2166,7 @@ export function RequestBody({
   const lineGrid = gridOf(!!onSelect, !!onDeleteItem, lineColumns, lineTable.widthOf)
   const lineMinWidth = lineColumns.reduce((sum, column) => sum + lineTable.widthOf(column), 0)
     + (onSelect ? SELECT_COLUMN : 0) + (onDeleteItem ? ACTION_COLUMN : 0)
-  useEffect(() => { setTab('items'); setStatusFilter([]) }, [request.id])
+  useEffect(() => { setTab('items'); setStatusFilter([]); setStatusesOpen(false) }, [request.id])
   const edit = { table: 'job_requests', id: request.id, onSaved, touchTarget: touchTargets }
   const ship = addressLine(request.shipping)
   const bill = addressLine(request.billing)
@@ -2199,16 +2201,33 @@ export function RequestBody({
   return (
     <>
       {/* The Items tab's one action ends the tab row rather than taking a band of its own. */}
-      <div data-vt-tabs className="flex items-center gap-2 border-t border-border px-3 py-1">
-        <div role="tablist" aria-label="Job request" className="flex min-w-0 flex-1 flex-nowrap gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div data-vt-tabs className={cn('flex items-center gap-2 border-t border-border px-3 py-1', focusedMobileStatusDisclosure && 'max-[899px]:flex-wrap max-[899px]:gap-1 max-[899px]:px-1 max-[899px]:py-0')}>
+        <div role="tablist" aria-label="Job request" className={cn('flex min-w-0 flex-1 flex-nowrap gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', focusedMobileStatusDisclosure && 'max-[899px]:min-w-[108px]')}>
           {(['items', 'orders'] as const).map((value) => <button key={value} type="button" role="tab"
             aria-selected={tab === value} onClick={(e) => switchTab(e.currentTarget, () => setTab(value))}
-            className={`min-h-11 flex-none whitespace-nowrap rounded-md px-3 text-[12px] font-semibold transition-colors duration-150 ease-lps ${tab === value ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'}`}>
-            {value === 'items' ? 'Request items' : 'Orders'}
+            className={cn('min-h-11 flex-none whitespace-nowrap rounded-md px-3 text-[12px] font-semibold transition-colors duration-150 ease-lps', focusedMobileStatusDisclosure && 'max-[899px]:px-1', tab === value ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground')}>
+            {value === 'items' ? focusedMobileStatusDisclosure && mobile ? 'Request' : 'Request items' : 'Orders'}
           </button>)}
           {arTabs.map((t) => <SupplierARTab key={t.ar.id} requestId={request.id} tab={t}
             selected={openAR?.ar.id === t.ar.id} onSelect={() => setTab(t.ar.id)} />)}
         </div>
+        {focusedMobileStatusDisclosure && tab === 'items' && <div data-focused-request-totals className="ml-auto flex max-w-full flex-none flex-wrap items-center justify-end gap-1 min-[900px]:hidden">
+          <span className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground">
+            <strong className="text-[12px] tabular-nums text-foreground">{request.itemCount}</strong>
+            <span className="whitespace-nowrap">Total {request.itemCount === 1 ? 'item' : 'items'}</span>
+          </span>
+          <span className="min-w-0 text-[13px] font-bold tabular-nums text-foreground [overflow-wrap:anywhere]">
+            <span className="sr-only">Subtotal </span>{money(request.lineTotal) || '$0.00'}
+          </span>
+          <button type="button" aria-label={`${statusesOpen ? 'Hide' : 'Show'} request-item status filters`}
+            aria-expanded={statusesOpen} aria-controls={statusesId} onClick={() => setStatusesOpen(open => !open)}
+            className="flex size-11 flex-none cursor-pointer items-center justify-center rounded-lg border-none bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+            <span className={cn('flex size-[30px] items-center justify-center rounded-md border', statusesOpen
+              ? 'border-foreground bg-foreground text-background forced-colors:border-[3px]' : 'border-input bg-card text-foreground')}>
+              <Funnel aria-hidden="true" size={16} />
+            </span>
+          </button>
+        </div>}
         {onDeleteItem && tab === 'items' && (
           <button type="button" onClick={() => void addItem()} className="min-h-9 flex-none rounded-md border border-border bg-card px-3 text-[12px] font-semibold hover:bg-muted">
             New row
@@ -2219,12 +2238,12 @@ export function RequestBody({
       <div data-vt-panel>
       {openAR ? <SupplierARPanel key={openAR.ar.id} arId={openAR.ar.id} />
       : tab === 'orders' ? <JobOrders jobRequestId={request.id} onChanged={onSaved} version={version} /> : <>
-      {(!compactJobDetails || !summaryInHeader) && <div className={cn('flex flex-col gap-2 border-t border-border bg-lps-tint p-2.5 sm:p-3', focusedMobileStatusDisclosure && 'max-[899px]:py-1')}>
+      {(!compactJobDetails || !summaryInHeader) && <div className={cn('flex flex-col gap-2 border-t border-border bg-lps-tint p-2.5 sm:p-3', focusedMobileStatusDisclosure && cn('max-[899px]:border-t-0 max-[899px]:py-0', !statusesOpen && 'max-[899px]:hidden'))}>
         {!compactJobDetails && <RequestOverview request={request} />}
         {!summaryInHeader && <DemandSummary
           lineTotal={request.lineTotal}
           itemCount={request.itemCount}
-          focusedMobileStatusDisclosure={focusedMobileStatusDisclosure}
+          focusedMobileStatusDisclosure={focusedMobileStatusDisclosure ? { id: statusesId, open: statusesOpen } : undefined}
           cells={ITEM_STATUS_OPTIONS.map((o) => ({
             value: o.value,
             label: o.label,
