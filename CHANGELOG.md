@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-23
 
+- **Visual-QA procedural memory.** Recorded native forced-colors proof with a retained current-page CDP session and actual MQL/focus checks, route-specific Frame host deductions, and explicit own-path commit hygiene. Existing one-reviewer release workflow and recovery permissions are unchanged; no app code, new gate/framework, build or restart.
+
 - **Focused mobile JR presentation.** Restored the complete scoped feature on the live AR base: Request tab, exact active-Request amount beside Opportunity stage, no visible aggregate item count/Subtotal or separate totals strip, and a far-right 9px Lucide funnel with 15px highlight/44px native target. The seven-status grid starts locally folded and preserves filters/data. Focused-mobile Copy quote omits only its arrow, keeps its compact painted control inside a transparent 44px native target, focuses its menu after visible placement and retains its existing menu/actions; desktop, shared callers, Orders data and business calculations are unchanged.
 
 - **Desktop AR response summary.** Restored the reviewed AR-only three-zone screen layout on the current already-live app base: existing read-only status left, contractor/job display centered with shared contact below, mode/prominent existing schedule date at right with shared delivery address below. Mobile/disclosure, generic helper defaults, printing, date/privacy meanings and all business actions remain unchanged. Human-approved recovery corrects only the used-font capture check, not app fonts or the separately stopped focused-JR feature.

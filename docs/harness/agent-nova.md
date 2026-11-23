@@ -142,8 +142,11 @@ the four shared ones.
   before deployment; the historical worktree preview helper is not used.
   Troubleshooting notes cover current CLI selectors/full safe error payloads,
   native target/postcondition versus keyboard-focus defects, faithful ancestor
-  colours/content width and observed hover capabilities. They do not authorize
-  alternate preview/auth modes or add release gates or mandatory matrices.
+  colours/route-specific content width and observed hover capabilities. They
+  also cover path-scoped commits with foreign staged work and retaining a
+  current-page CDP session while verifying actual forced-colors MQL, colours
+  and visible focus, followed by owned reset/cleanup. These notes do not
+  authorize alternate preview/auth modes or add gates or mandatory matrices.
 - **app-video-tutorials** — creates or updates the app's narrated video
   tutorials (the partner onboarding series on `/partner-onboarding`) in the
   house style, using `video/partner-onboarding/`. Footage comes only from a

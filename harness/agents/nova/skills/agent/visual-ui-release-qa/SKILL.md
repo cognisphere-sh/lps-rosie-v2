@@ -1,9 +1,9 @@
 ---
 name: visual-ui-release-qa
-description: Visual check before deploying a UI change — preview the committed primary checkout, screenshot affected states at 320/390/480/1440 in a real browser, and have one fresh task thread review the PNGs against Chris's reference and record PASS/FAIL. Covers the primary dev preview, login/capture helpers, browser-only synthetic states, the review template, deployment blockers, and CLI/geometry/theme/input evidence troubleshooting. Use for any app change that can affect what is rendered; skip for non-UI changes. (v2.1.1)
+description: Visual check before deploying a UI change — preview the committed primary checkout, screenshot affected states at 320/390/480/1440 in a real browser, and have one fresh task thread review the PNGs against Chris's reference and record PASS/FAIL. Covers the primary dev preview, login/capture helpers, browser-only synthetic states, the review template, deployment blockers, and CLI/geometry/theme/input/retained-CDP forced-colors troubleshooting. Use for any app change that can affect what is rendered; skip for non-UI changes. (v2.2.0)
 metadata:
   author: nova
-  version: "2.1.1"
+  version: "2.2.0"
 ---
 
 # Visual UI release QA
@@ -18,7 +18,10 @@ Run from the app-home root. `skill=harness/agents/nova/skills/agent/visual-ui-re
 ## 1. Preview the committed primary checkout (builder)
 
 Finish the targeted checks, then commit only your changes in the primary
-checkout. Coordinate overlapping operator edits first: do not include them in
+checkout. Check the index as well as the working tree: a bare commit can capture
+another writer's already-staged files. Use explicit own-path commits (and only
+own hunks in shared files), leaving foreign staged work intact. Coordinate
+overlapping operator edits first: do not include them in
 your commit or silently preview/deploy a different dirty app. Run the existing
 dev command on an unused local preview port in a terminal you own:
 
@@ -110,6 +113,10 @@ workflow above is unchanged.
   the visible surface. Check that the actual target is unobscured before a
   native pointer action, and check the real selection/query/postcondition
   afterward; a CLI `success:true` click is not an application-state change.
+  For controlled inputs (including native dates), record the final DOM value
+  and the actual callback/model postcondition needed by that case, not just
+  attempted keystrokes. Evidence labels/metadata must describe what completed;
+  a requested device/input mode is not proof that a touch or date path ran.
   Legitimate user-equivalent scrolling can expose an offscreen pointer target.
   Separately exercise keyboard focus without manual scrolling to rescue it:
   an obscured focused control is a UI defect, not something to hide with a
@@ -126,7 +133,10 @@ workflow above is unchanged.
   rather than passing root-token estimates as full-context contrast. Desktop
   media viewport is not necessarily available content width: model the
   relevant current frame-column deductions/offsets without switching a narrow
-  desktop host to a mobile viewport. Bound coverage to the task; do not turn
+  desktop host to a mobile viewport. Read the actual route's Frame flags and
+  sidebar/chat defaults rather than inheriting an ordinary list's deductions;
+  a focused route can hide the global nav and open a chat column. Bound coverage
+  to the task; do not turn
   these examples into fixed column sizes or a new all-theme/layout gate.
 - **Hover capability:** a native `:hover` match alone does not prove that
   `@media (hover: hover)` styles are active. Record actual media/pointer
@@ -136,3 +146,22 @@ workflow above is unchanged.
   primary-hover capability was enabled in one capture while `any-hover` and
   fine-pointer capability remained false. Neither a requested device name nor
   a selector match substitutes for observing the rule actually applied.
+- **Forced colors, when relevant to the changed surface:** a command ACK is not
+  proof. Use the existing browser/CDP capability for the current owned page and
+  verify real `matchMedia('(forced-colors: active)').matches`, computed colours
+  and actual screenshots while the override is in effect. A JS MQL shim is not
+  evidence. No new mandatory theme matrix or auth/control permission is added.
+  With raw CDP, get the current browser endpoint via the documented CLI, select
+  the exact intended page from `Target.getTargets`, attach using
+  `Target.attachToTarget` with `flatten:true`, and send
+  `Emulation.setEmulatedMedia` with
+  `features:[{name:'forced-colors',value:'active'}]` on that returned session.
+  **Keep that connection/session attached through the MQL/style/capture checks.**
+  Detaching it immediately can remove the emulation before a later CLI check;
+  a stale/detached target or false real MQL must never be reported PASS. Keep
+  controls within the existing bounded recovery/resource rules, not session
+  rotation or a new framework. Reset media features and close only the owned
+  CDP connection on cleanup, then observe that the real MQL returns to normal.
+  Inspect actual focus, not just a class: forced colors can remove box shadows,
+  and an outline can have nonzero width while its computed style is `none`.
+  Confirm visible style/width/colour in the image; preserve shared defaults.

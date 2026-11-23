@@ -1,5 +1,10 @@
 # visual-ui-release-qa — changelog
 
+## 2.2.0
+
+- Capture observed forced-colors CDP lifecycle: retain the exact current-page session through real MQL/style/screenshots, then reset/close; command acknowledgment or detached-session state is not proof. Include actual visible focus rather than class/shadow assumptions.
+- Clarify route-specific Frame/sidebar/chat host deductions and path-scoped commits when other writers have staged work. Existing one-reviewer workflow, viewport minimum, permissions and bounded failure/resource rules are unchanged; no new framework, mandatory matrix or approval stage.
+
 ## 2.1.1
 
 - Clarify capture troubleshooting from observed CLI lookup/wait/error-payload, native hit-test/postcondition and keyboard-focus failures; distinguish readiness fixes from genuine UI defects.
