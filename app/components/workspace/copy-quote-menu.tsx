@@ -24,7 +24,7 @@ const TEMPLATES: readonly Template[] = [
   { label: 'HTML Availability', html: true, options: { includeAvailabilityStatus: true } },
 ]
 
-export function CopyQuoteMenu({ request }: { request: JobRequestRow }) {
+export function CopyQuoteMenu({ request, focusedMobile = false }: { request: JobRequestRow; focusedMobile?: boolean }) {
   const toast = useToast()
   const [open, setOpen] = useState(false)
   const [copying, setCopying] = useState<string | null>(null)
@@ -105,9 +105,9 @@ export function CopyQuoteMenu({ request }: { request: JobRequestRow }) {
   }}>
     <CopyButton aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined}
       title="Copy quote" aria-label="Copy quote" onClick={() => setOpen((value) => !value)}
-      className={`relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 gap-0.5 px-1.5 has-[>svg]:px-1.5 ${copied ? 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]' : ''}`}>
+      className={`relative ${focusedMobile ? 'h-11 w-11 p-0 has-[>svg]:px-0' : "pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 gap-0.5 px-1.5 has-[>svg]:px-1.5"} ${copied ? 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]' : ''}`}>
       {copied ? <Check aria-hidden="true" className="size-3.5" /> : <Copy aria-hidden="true" className="size-3.5" />}
-      <ChevronDown aria-hidden="true" className="size-3" />
+      {!focusedMobile && <ChevronDown aria-hidden="true" className="size-3" />}
     </CopyButton>
     {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Copy quote template" style={position ? { top: position.top, left: position.left, maxHeight: position.maxHeight } : { visibility: 'hidden' }} className={`lps-pop ${position?.upwards ? 'lps-pop-up' : 'lps-pop-down'} fixed z-[100] w-48 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--lps-shadow)]`}>
       {TEMPLATES.map((template) => <button key={template.label} type="button" role="menuitem" disabled={copying != null}

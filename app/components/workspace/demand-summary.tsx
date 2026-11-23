@@ -21,6 +21,7 @@ export function DemandSummary({
   activeStatuses = [],
   onToggleStatus,
   collapseOnMobile = false,
+  focusedMobileStatusDisclosure,
 }: {
   lineTotal: number | null
   itemCount: number
@@ -29,6 +30,8 @@ export function DemandSummary({
   activeStatuses?: readonly string[]
   onToggleStatus?: (status: string) => void
   collapseOnMobile?: boolean
+  /** Only the focused JR Request items surface opts into the wordless mobile control. */
+  focusedMobileStatusDisclosure?: { id: string; open: boolean }
 }) {
   const statusCells = <div className="grid w-full grid-cols-4 gap-px bg-lps-hair @[760px]:grid-cols-7">
     {cells.map((c) => <StatusFilterTile key={c.value} label={c.label} count={c.count} color={c.color}
@@ -36,8 +39,8 @@ export function DemandSummary({
       className="rounded-none border-0 px-1 focus-visible:-outline-offset-2" />)}
   </div>
   return (
-    <div data-demand-summary className="w-full overflow-hidden rounded-lg border border-lps-hair bg-secondary/45 @container">
-      <div className={cn('flex w-full flex-wrap items-center justify-between border-b border-lps-hair bg-card', collapseOnMobile && 'max-[899px]:grid max-[899px]:grid-cols-3')}>
+    <div data-demand-summary className={cn('w-full overflow-hidden rounded-lg border border-lps-hair bg-secondary/45 @container', focusedMobileStatusDisclosure && 'max-[899px]:rounded-none max-[899px]:border-0')}>
+      <div className={cn('flex w-full flex-wrap items-center justify-between border-b border-lps-hair bg-card', collapseOnMobile && 'max-[899px]:grid max-[899px]:grid-cols-3', focusedMobileStatusDisclosure && 'max-[899px]:hidden')}>
         <div className={cn('flex items-center justify-center gap-1.5 px-3 py-2', collapseOnMobile && 'max-[899px]:flex-col max-[899px]:gap-0.5 max-[899px]:px-2')}>
           <span className="text-[12px] font-bold tabular-nums text-foreground">{itemCount}</span>
           <span className="whitespace-nowrap text-[11px] text-muted-foreground">
@@ -55,7 +58,9 @@ export function DemandSummary({
           </span>
         </div>
       </div>
-      {collapseOnMobile ? <MobileDisclosure label="Counts by status">{statusCells}</MobileDisclosure> : statusCells}
+      {focusedMobileStatusDisclosure
+        ? <div id={focusedMobileStatusDisclosure.id} className={focusedMobileStatusDisclosure.open ? 'block' : 'hidden min-[900px]:block print:block'}>{statusCells}</div>
+        : collapseOnMobile ? <MobileDisclosure label="Counts by status">{statusCells}</MobileDisclosure> : statusCells}
     </div>
   )
 }
