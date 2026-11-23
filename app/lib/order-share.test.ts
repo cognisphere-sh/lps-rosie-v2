@@ -51,10 +51,10 @@ test('the change log is not copied (2026-10-21)', () => {
 
 test('a public copy links the public order; a private copy links the supplier portal order', () => {
   const published = orderShareContent({ ...order(), publicToken: '11111111-1111-4111-8111-111111111111' }, 'https://example.com')
-  assert.match(published.text, /^Garden: https:\/\/example.com\/public\/orders\/11111111/)
+  assert.match(published.text, /^Garden: https:\/\/example.com\/2q0oJtQN1k\n/)
   assert.doesNotMatch(published.html + published.text, /\/partner\//)
   const privateCopy = orderShareContent({ ...order(), publicToken: '11111111-1111-4111-8111-111111111111' }, 'https://example.com', 'private')
-  assert.doesNotMatch(privateCopy.html + privateCopy.text, /\/public\/orders\//)
+  assert.doesNotMatch(privateCopy.html + privateCopy.text, /2q0oJtQN1k/)
   assert.match(privateCopy.html, /<a href="https:\/\/example.com\/partner\/7\/orders\/42"[^>]*>Garden<\/a>/)
   const bare = orderShareContent({ ...order(), recordName: null, jobNames: [], fulfillmentMethod: null, jobSchedules: [], shareJobs: [], additionalDetails: null }, 'https://example.com')
   assert.match(bare.text, /^O-42: https:\/\/example.com\/partner\/7\/orders\/42\n\nMode: To be confirmed\nTarget date: To be confirmed\n\n2 x/)

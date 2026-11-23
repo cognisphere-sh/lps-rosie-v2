@@ -1,3 +1,26 @@
+## 0158 — short public links (2026-11-23)
+
+Bhoumik: "When creating public url for AR, orders, use url shortner. i.e:
+https://plantsupply.app/short-id". Adds IMMUTABLE `public_link_code(uuid)`
+(the token's 59 random leading bits as ten base62 characters) and a generated
+`public_code text UNIQUE` on `availability_requests` and `orders`, so the code
+follows `public_token` with no trigger or writer of its own; existing public
+rows get theirs from the column default rewrite (no row triggers fire, so
+`updated_at` is untouched). The app shares `https://<app>/<public_code>` and
+resolves it to the long token URL, which keeps working. `app/lib/public-link.ts`
+must stay in step with the function (shared vectors in both tests). Rollback:
+drop both columns, then the function.
+
+Rehearsed 2026-11-23 against live data in one transaction ending in a forced
+error (nothing committed), with `tests/0158_short_public_links.assert.sql`:
+passed (11 public orders, 0 public ARs at the time).
+
+Applied via the Supabase MCP (`apply_migration`, file text verbatim, file md5
+5a273595d11f122114c5c4a373f805eb) on 2026-11-23 (version 20261123152705);
+live `md5(prosrc)` of `public_link_code` is b6c1c0d8e23f4e688251c76da334745a,
+matching the file. All 11 public orders got their code. The asserts re-ran
+live (test rows rolled back): passed.
+
 ## 0157 — customers split into companies and contacts (2026-11-23)
 
 Bhoumik: "Separate out [customers] into company and contacts. One company can

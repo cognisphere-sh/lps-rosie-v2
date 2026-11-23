@@ -60,12 +60,14 @@ updated_at timestamptz NOT NULL DEFAULT now()
 note_for_supplier text
 public_token uuid
 job_request_id bigint NOT NULL
+public_code text GENERATED ALWAYS AS (public_link_code(public_token)) STORED
 ```
 
 Constraints:
 - `availability_requests_job_request_id_fkey`: `FOREIGN KEY (job_request_id) REFERENCES job_requests(id) ON DELETE SET NULL` (never fires since 0139: deleting a job deletes its ARs first, see below)
 - `availability_requests_pkey`: `PRIMARY KEY (id)`
 - `availability_requests_public_token_key`: `UNIQUE (public_token)`
+- `availability_requests_public_code_key`: `UNIQUE (public_code)`
 - `availability_requests_status_check`: `CHECK ((status = ANY (ARRAY['draft'::text, 'new'::text, 'processing'::text, 'submitted'::text, 'closed'::text])))`
 - `availability_requests_supplier_id_fkey`: `FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE CASCADE`
 
@@ -975,3 +977,14 @@ Table-returning RPC columns:
 `orders.public_token uuid UNIQUE` is nullable (private by default). The
 `guard_order_public_link` trigger clears it for closed/inactive orders and rejects
 publication for inactive suppliers. No anonymous table or RPC grants are added.
+
+### Short public links (migration 0158)
+
+`availability_requests.public_code` and `orders.public_code` are `text UNIQUE
+GENERATED ALWAYS AS (public.public_link_code(public_token)) STORED`: null while
+private, and recomputed whenever the token is set, rotated or cleared. The
+IMMUTABLE `public_link_code(uuid)` encodes the token's 59 random leading bits
+(hex digits 1-12 and 14-16, shifted right one) as ten base62 characters, the
+same as the app's `lib/public-link.ts`. The public URL is
+`https://$DOMAIN/<public_code>`. Uniqueness is per table; a cross-table clash
+(about one in 10^17 per pair) would resolve to the AR.

@@ -166,11 +166,11 @@ test('copy order toggles public access, copies each format using that visibility
       open()
     }
     assert.deepEqual(calls, [{ isPublic: true }])
-    assert.match(copied[0], new RegExp(`/public/orders/${token}`))
+    assert.match(copied[0], /https:\/\/example.com\/2q0oJtQN1k"/)
     assert.doesNotMatch(copied[0], /\/partner\/|\/jobs\?jr=/)
-    assert.match(copied[1], new RegExp(`^O-42: https://example.com/public/orders/${token}\\n`))
+    assert.match(copied[1], /^O-42: https:\/\/example.com\/2q0oJtQN1k\n/)
     assert.doesNotMatch(copied[1], /<table/)
-    assert.equal(copied[2], `https://example.com/public/orders/${token}`)
+    assert.equal(copied[2], 'https://example.com/2q0oJtQN1k')
     fireEvent.click(visibility())
     await waitFor(() => assert.equal(visibility().getAttribute('aria-checked'), 'false'))
     assert.deepEqual(calls, [{ isPublic: true }, { isPublic: false }])
@@ -181,7 +181,7 @@ test('copy order toggles public access, copies each format using that visibility
     }
     assert.match(copied[3], /<a href="https:\/\/example.com\/partner\/7\/orders\/42"[^>]*>O-42<\/a>/)
     assert.match(copied[4], /^O-42: https:\/\/example.com\/partner\/7\/orders\/42\n\nMode: To be confirmed\nTarget date: To be confirmed\n/)
-    assert.doesNotMatch(copied[4], /<table|\/public\/orders\//)
+    assert.doesNotMatch(copied[4], /<table|2q0oJtQN1k/)
     assert.equal(copied[5], 'https://example.com/partner/7/orders/42')
     view.rerender(<OrderCard order={{ ...order, status: 'closed_won' }} canEdit />)
     assert.equal((visibility() as HTMLButtonElement).disabled, true)

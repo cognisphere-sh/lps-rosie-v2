@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server'
 
 import { resolveUser } from '@/lib/session'
 import { jobLoginReturn } from '@/lib/login-return'
+import { PUBLIC_LINK_PATH } from '@/lib/public-link'
 
 // The app-wide gate. Since 2026-08-30 the app owns its own sign-in: a session
 // is the `app_sid` cookie minted by `/api/auth/login` against Supabase Auth,
@@ -39,6 +40,12 @@ const PARTNER_PREFIXES = ['/partner', '/api/partner']
 // it, and the harness serves an artifact here only while it is flagged public.
 const PUBLIC_AVAILABILITY = /^\/(?:api\/)?public\/(?:availability|orders)\/[0-9a-f-]{36}$/i
 
+// A short public link `/<10-character code>` (migration 0158) is rewritten,
+// for everyone and before the gate, to the page that resolves it. A rewrite,
+// not an exemption: a real route of that shape would be shadowed — visibly
+// broken — instead of quietly opened to signed-out visitors.
+const SHORT_LINK_PAGE = '/public/link'
+
 const PUBLIC_ARTIFACT = /^\/a\/[a-z0-9][a-z0-9-]*\/public\/artifacts\/[a-z0-9][a-z0-9-]*$/
 
 // The partner onboarding page (a static handbook file, rewritten in
@@ -56,6 +63,12 @@ const under = (pathname: string, prefixes: string[]) =>
 
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
+
+  if (PUBLIC_LINK_PATH.test(pathname)) {
+    const url = req.nextUrl.clone()
+    url.pathname = `${SHORT_LINK_PAGE}${pathname}`
+    return NextResponse.rewrite(url)
+  }
 
   if (under(pathname, PUBLIC_PREFIXES) || PUBLIC_PAGES.has(pathname) || pathname.startsWith(PUBLIC_DOCS) || PUBLIC_ARTIFACT.test(pathname) || PUBLIC_AVAILABILITY.test(pathname)) {
     return NextResponse.next()

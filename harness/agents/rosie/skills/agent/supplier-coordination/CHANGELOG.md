@@ -1,5 +1,9 @@
 # supplier-coordination — changelog
 
+## 6.8.0 — 2026-11-23
+
+- Bhoumik: "When creating public url for AR, orders, use url shortner. i.e: https://plantsupply.app/short-id". A public AR or order link is the short `<app origin>/<public_code>` (column added by migration 0158), not `/public/<kind>/<token>`.
+
 ## 6.7.0 — 2026-11-23
 
 - Bhoumik: "No need to send them" (Rosie's order-change notices in the supplier's portal chat). The standing order-change notice is gone: a change to a placed order is logged on the order (which the supplier sees in the portal) and posted in the job's chat; the supplier is messaged about it only when Chris asks. The replacement-change message format (6.5.0) goes with it.

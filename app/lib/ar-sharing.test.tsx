@@ -21,7 +21,7 @@ test(`Share menu publishes, copies, and revokes through ${endpoint}`, async () =
     assert.equal(url, endpoint)
     const { isPublic } = JSON.parse(String(init?.body))
     writes.push(isPublic)
-    return Response.json(fail ? { error: 'Save failed' } : { publicToken: isPublic ? 'new-token' : null }, { status: fail ? 400 : 200 })
+    return Response.json(fail ? { error: 'Save failed' } : { publicToken: isPublic ? '33333333-3333-4333-8333-333333333333' : null }, { status: fail ? 400 : 200 })
   }
   function Sharing() {
     const [token, setToken] = useState<string | null>(null)
@@ -34,7 +34,7 @@ test(`Share menu publishes, copies, and revokes through ${endpoint}`, async () =
     assert.deepEqual(writes, [])
     fireEvent.click(view.getByRole('button', { name: 'Make public' }))
     await waitFor(() => assert.ok(view.getByRole('button', { name: 'Make private' })))
-    assert.deepEqual(copied, ['https://lps.example/public/availability/new-token'])
+    assert.deepEqual(copied, ['https://lps.example/8W2QxgH75F'])
     await waitFor(() => assert.ok(view.getByRole('button', { name: 'Copied!' })))
     await waitFor(() => assert.ok(view.getByRole('button', { name: 'Copy public URL' })), { timeout: 3000 })
     fireEvent.click(view.getByRole('button', { name: 'Copy public URL' }))

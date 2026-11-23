@@ -1,9 +1,9 @@
 ---
 name: supplier-coordination
-description: Work with suppliers from the job's thread, writing in their conversation. Includes creating, adding to and publishing ARs, Chris's edits to open ARs, reading submitted answers, Chris-approved chat updates, quick MCQ questions, non-partner email, and order confirmations and changes. Use in a jr-<id> thread for supplier work or events. (v6.7.0)
+description: Work with suppliers from the job's thread, writing in their conversation. Includes creating, adding to and publishing ARs, Chris's edits to open ARs, reading submitted answers, Chris-approved chat updates, quick MCQ questions, non-partner email, and order confirmations and changes. Use in a jr-<id> thread for supplier work or events. (v6.8.0)
 metadata:
   author: lps
-  version: "6.7.0"
+  version: "6.8.0"
 ---
 
 # Supplier coordination
@@ -34,9 +34,9 @@ their own thread routes it ([party thread](../message-routing/artifacts/party-th
   supplier's sharing setting.
 - Include a direct link to the record, using the configured app origin:
   order `/partner/<supplierId>/orders/<orderId>`, AR
-  `/partner/<supplierId>/requests/<arId>`, non-partner AR
-  `/public/availability/<token>`. Never the portal home, an admin page or an
-  invented token.
+  `/partner/<supplierId>/requests/<arId>`, non-partner AR or public order
+  the short link `/<public_code>` (the row's `public_code`). Never the portal
+  home, an admin page, a long `/public/...` token URL or an invented code.
 - Shape: `<Job name>: <brief update>. View order: <URL>` (or `View
   availability request: <URL>`). Plain text: the full URL; HTML email: a link.
 - No automatic email acknowledgements without email approval.

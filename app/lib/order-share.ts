@@ -1,5 +1,6 @@
 import { formatWeekdayMonthDay, money, num } from './format'
 import { orderEdd, orderRecordName, orderSubtotal, type Order } from './orders'
+import { publicLinkUrl } from './public-link'
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!)
 
@@ -56,13 +57,13 @@ export function changeLogBullets(text: string): string {
 
 /**
  * A copied order (2026-10-21) is titled with its job's name, linked to the
- * order: the public page when public, the supplier's portal page when private.
+ * order: the short public link when public, the supplier's portal page when private.
  * Mode, Target date and each Additional details field
  * are rows of one table; the change log is not copied.
  */
 export function orderShareContent(order: Order, origin: string, visibility: 'public' | 'private' = order.publicToken ? 'public' : 'private') {
   if (visibility === 'public' && !order.publicToken) throw new Error('A public order link is required')
-  const url = new URL(visibility === 'public' ? `/public/orders/${order.publicToken}` : `/partner/${order.supplierId}/orders/${order.id}`, origin).href
+  const url = visibility === 'public' ? publicLinkUrl(order.publicToken!, origin) : new URL(`/partner/${order.supplierId}/orders/${order.id}`, origin).href
   const name = order.jobNames?.join(' · ') || orderRecordName(order)
   const cell = 'border:1px solid #dce4de;padding:10px 12px;text-align:left;vertical-align:top'
   const details = orderSheetDetails(order)

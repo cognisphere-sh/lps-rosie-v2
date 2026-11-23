@@ -33,7 +33,7 @@ for (const supplierId of [undefined, 7]) {
       const body = JSON.parse(String(init?.body))
       writes.push({ url: String(input), body })
       return failSharing ? Response.json({ error: 'Sharing failed. Please try again.' }, { status: 403 })
-        : Response.json({ publicToken: body.isPublic ? 'public-token' : null })
+        : Response.json({ publicToken: body.isPublic ? '11111111-1111-4111-8111-111111111111' : null })
     }) as typeof fetch
     function Fixture({ canShare = true, closed = false }: { canShare?: boolean; closed?: boolean }) {
       const [publicToken, setPublicToken] = useState<string | null>(null)
@@ -63,8 +63,8 @@ for (const supplierId of [undefined, 7]) {
       assert.deepEqual(writes, [{ url: supplierId == null ? '/api/orders/42' : '/api/partner/7/orders/42', body: { isPublic: true } }])
       fireEvent.click(view.getByRole('menuitem', { name: 'Copy HTML' }))
       await waitFor(() => assert.ok(!view.queryByRole('menu')))
-      assert.match(await htmlCopies[0]['text/html'].text(), /href="https:\/\/lps.example\/public\/orders\/public-token"/)
-      assert.match(await htmlCopies[0]['text/plain'].text(), /^Courtyard: https:\/\/lps.example\/public\/orders\/public-token\n/)
+      assert.match(await htmlCopies[0]['text/html'].text(), /href="https:\/\/lps.example\/2q0oJtQN1k"/)
+      assert.match(await htmlCopies[0]['text/plain'].text(), /^Courtyard: https:\/\/lps.example\/2q0oJtQN1k\n/)
       assert.equal(document.activeElement, trigger)
       open()
       failSharing = true

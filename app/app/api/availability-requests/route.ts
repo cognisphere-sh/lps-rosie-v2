@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { availabilityRequest, createAvailabilityRequest, listAvailabilityRequests, ReopenRequired } from '@/lib/availability-queries'
+import { publicLinkCode } from '@/lib/public-link'
 
 /** Ids out of `?supplier=1,2,3` — anything non-numeric is simply dropped. */
 const idsOf = (raw: string | null): number[] =>
@@ -83,7 +84,7 @@ export async function POST(req: Request) {
       reopen: body.reopen,
     })
     const request = await availabilityRequest(id)
-    return NextResponse.json({ id, reopened, publicPath: request?.publicToken ? `/public/availability/${request.publicToken}` : null })
+    return NextResponse.json({ id, reopened, publicPath: request?.publicToken ? `/${publicLinkCode(request.publicToken)}` : null })
   } catch (e) {
     if (e instanceof ReopenRequired) {
       return NextResponse.json({ error: e.message, reopen: { id: e.arId, status: e.status } }, { status: 409 })

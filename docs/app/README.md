@@ -719,6 +719,7 @@ in the desktop rail and through mobile More.
 | `/settings` | client | The generic shared header is omitted on mobile, where More and the first tab strip identify the workspace; desktop keeps the compact title row. Tabbed: **Global** (the harness's OpenAI Codex login and model allowlist, then the app header/accent palette and Reset all) and one tab per agent (that agent's chat colour and wallpaper with a live preview, model + thinking level, Google account, scheduled tasks). The tab is in `?tab=`. Available from desktop Settings and mobile More. See *Settings*. |
 | `/a/:agent/private/artifacts/:slug` | server | An agent-published page, for signed-in users, with the public/private toggle above it. See *Agent artifacts*. |
 | `/a/:agent/public/artifacts/:slug` | route | The same page for anyone with the link, and **the app's only ungated path besides `/login`** — served only while the artifact is flagged public. |
+| `/:code` | rewrite | A short public AR or order link (10 base62 characters). `proxy.ts` rewrites it, signed in or out, to `/public/link/:code`, which redirects to the record's `/public/availability/:token` or `/public/orders/:token`, or 404s. See *Short public links*. |
 
 | API route | Purpose |
 |---|---|
@@ -755,7 +756,7 @@ in the desktop rail and through mobile More.
 | `POST /a/:agent/private/artifacts/:slug/share` | `{"public":bool}` — flips which of the artifact's two links works. |
 | `GET /api/availability-requests?supplier=1,2&job=&all=1` | Availability-request summaries for a supplier's locations, one job request, or `all=1` for every request (newest 500) — the supplier profile's Requests tab, `/requests/availability`, and anything else that lists them. Each summary carries its job `jobSchedules`, `jobStatus` and `subtotal` (`arSubtotal` of its lines) for the AR cards; answer counts and subtotals page through `candidates`, so a long list is not cut at the API row cap. |
 | `GET /api/orders?job=&supplier=1,2&all=1` | **Admin only.** Active orders for one job (plus that job's order-line choices and new-order details), a supplier's locations, or `all=1` for every active order — `/requests/orders`. Admin orders carry their job's `jobStatus`. |
-| `POST /api/availability-requests` | Create one from a job request's selected lines (`{jobRequestId, supplierId, shareCustomerDetails, itemIds}`), or add them to the job's existing AR with that supplier; answers `{id, reopened, publicPath}`, where `reopened` says a submitted or processing AR was reopened as New first — only with `reopen: true` (LPS confirmed); without it the answer is `409` with `reopen: {id, status}`. Requires an active supplier; non-partners receive a public URL for HTML email outreach. Snapshots the lines' name/size/quantity at share time and prefills each line's `unit_price` where our catalogue answers it for that supplier at that size. It does **not** write `mapped_inventory_id` (migration 0077) — the price look-up takes a number when every surviving row agrees on one, which is not the same as one row mapping. Rosie's supplier thread is the column's only writer for now, so a priced line with no mapping is a request made here. |
+| `POST /api/availability-requests` | Create one from a job request's selected lines (`{jobRequestId, supplierId, shareCustomerDetails, itemIds}`), or add them to the job's existing AR with that supplier; answers `{id, reopened, publicPath}`, where `reopened` says a submitted or processing AR was reopened as New first — only with `reopen: true` (LPS confirmed); without it the answer is `409` with `reopen: {id, status}`. Requires an active supplier; non-partners receive a public URL for HTML email outreach (`publicPath` is the short `/<code>`). Snapshots the lines' name/size/quantity at share time and prefills each line's `unit_price` where our catalogue answers it for that supplier at that size. It does **not** write `mapped_inventory_id` (migration 0077) — the price look-up takes a number when every surviving row agrees on one, which is not the same as one row mapping. Rosie's supplier thread is the column's only writer for now, so a priced line with no mapping is a request made here. |
 | `GET·PATCH /api/availability-requests/:id` | Admin view and writes: `{status}`, `{noteForSupplier}`, `{shareCustomerDetails}` (boolean; refused on a closed request), `{itemId, details}` or `{itemId, changes}`. Draft → New uses `send_availability_request` (Publish), validating an active job/supplier and at least one active candidate; non-partners get a fresh public link. Other states can return to Draft, which revokes the link. Draft answer preparation uses the service-only `edit_availability_request`; supplier answer routes remain draft-blocked. LPS ask/answer edits keep the request's status (0130). `{status: 'new'}` on a submitted, processing or closed request goes through `reopen_availability_request` (a closed one only while its job is open), which keeps `submitted_at` as history; closed ARs remain read-only until then. |
 | `DELETE /api/availability-requests/:id` | Unsupported (405). ARs cannot be deleted, including through database DELETE or TRUNCATE. Use Draft to withdraw supplier access. |
 | `GET /api/availability-requests/suppliers` | All active suppliers, including non-partners, with `is_lps_partner`. The nav rail filters this list to partners for valid portal shortcuts. |
@@ -2950,7 +2951,10 @@ works, so their next sign-in is the one that re-mints it.
 ### The gate
 
 `proxy.ts` (Next 16's replacement for `middleware`) gates every route except
-`/login`, `/api/auth/*` and the public artifact path (*Agent artifacts*). It
+`/login`, `/api/auth/*` and the public artifact path (*Agent artifacts*). A
+short public link `/<10-character code>` (*Short public links*) is rewritten to
+its resolver ahead of the gate, for everyone; a rewrite rather than an
+exemption, so a real route of that shape would be shadowed, not opened. It
 **verifies the signature**, so a hand-set `app_sid=anything` is nothing; a
 missing or rotated `APP_SESSION_SECRET` fails closed, signing everyone out
 rather than letting stale cookies through. That check is load-bearing: pages
@@ -3273,6 +3277,19 @@ refreshes on focus and every 30 seconds; every write independently checks access
 `{ id, publicPath }`. `PATCH /api/availability-requests/:id` accepts `{ isPublic }`
 and returns `publicToken`. Public page/API paths are `/public/availability/:token`
 and `/api/public/availability/:token`. Responses are not cached or indexed.
+
+### Short public links
+
+Every public URL the app hands out for an AR or an order — the admin Share
+panel and Copy menus, the partner Share menu, and `publicPath` above — is the
+short `https://$DOMAIN/<code>` (migration 0158, 2026-11-23), not the long token
+URL. The code is ten base62 characters derived from `public_token`
+(`lib/public-link.ts`, mirrored by `public.public_link_code(uuid)` and stored as
+the generated `public_code` column), so it appears, rotates and is revoked with
+the token. `proxy.ts` rewrites `/<code>` to `app/public/link/[code]`, which
+looks the code up (ARs, then orders) and redirects to
+`/public/availability/:token` or `/public/orders/:token`; an unknown or revoked
+code is the app's 404. Long token URLs already sent keep working.
 The public page's title is *Availability Request* and its description the job
 name its header shows (request refs redacted) — what a messaging app's link
 preview shows. `generateMetadata` looks the token up with the page's own

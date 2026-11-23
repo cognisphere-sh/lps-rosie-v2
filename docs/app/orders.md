@@ -200,7 +200,8 @@ an order invalidates its public link. Publishing again after revocation generate
 a new UUID; previous links stay invalid.
 
 `/public/orders/[token]` is a read-only supplier-facing order view, accessible
-without signing in. `/api/public/orders/[token]` returns uncached supplier data:
+without signing in. The link the app copies is the short `https://$DOMAIN/<code>`,
+which redirects there ([Short public links](README.md#short-public-links)). `/api/public/orders/[token]` returns uncached supplier data:
 plants, quantities, prices, statuses, supplier notes, schedules and the
 Additional details already visible in the supplier portal. It excludes the
 availability request link and the sharing token.

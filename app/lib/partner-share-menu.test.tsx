@@ -28,10 +28,9 @@ for (const kind of ['order', 'request'] as const) {
     window.print = () => { prints++ }
     globalThis.fetch = (async (input, init) => {
       writes.push({ url: String(input), body: JSON.parse(String(init?.body)) })
-      return failPublish ? Response.json({ error: 'Could not publish' }, { status: 403 }) : Response.json({ publicToken: 'public-token' })
+      return failPublish ? Response.json({ error: 'Could not publish' }, { status: 403 }) : Response.json({ publicToken: '11111111-1111-4111-8111-111111111111' })
     }) as typeof fetch
     const path = kind === 'order' ? 'orders/69' : 'requests/107'
-    const publicPath = kind === 'order' ? 'orders' : 'availability'
     const items = [
       { name: 'Live Oak', size: '30 G', quantity: 12, demandedQuantity: 12, availableQuantity: 4, unitPrice: 125 },
       { name: 'Rose', size: null, quantity: 0, demandedQuantity: null, availableQuantity: null, unitPrice: null },
@@ -65,11 +64,11 @@ for (const kind of ['order', 'request'] as const) {
       select('Copy text')
       await waitFor(() => assert.ok(view.queryByRole('menu') === null))
       assert.deepEqual(writes, [{ url: `/api/partner/1/${path}`, body: { isPublic: true } }], 'Copy text makes the record public for its link')
-      assert.equal(copies.at(-1), `12 x 30 G Live Oak $125.00\n${kind === 'order' ? '0' : '—'} x — Rose —\n1 x 1 G Sage $0.00\n\nhttps://lps.example/public/${publicPath}/public-token`)
+      assert.equal(copies.at(-1), `12 x 30 G Live Oak $125.00\n${kind === 'order' ? '0' : '—'} x — Rose —\n1 x 1 G Sage $0.00\n\nhttps://lps.example/2q0oJtQN1k`)
       open(); select('Copy URL')
       await waitFor(() => assert.ok(view.queryByRole('menu') === null))
       assert.equal(writes.length, 1, 'Reuse an existing public URL')
-      assert.equal(copies.at(-1), `https://lps.example/public/${publicPath}/public-token`)
+      assert.equal(copies.at(-1), `https://lps.example/2q0oJtQN1k`)
       open(); select('Print')
       assert.equal(prints, 1)
       assert.equal(view.queryByRole('menu'), null)

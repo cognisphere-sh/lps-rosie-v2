@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom'
 import type { ARDetail } from '@/lib/availability'
 import { money, num } from '@/lib/format'
 import type { Order } from '@/lib/orders'
+import { publicLinkUrl } from '@/lib/public-link'
 
 type Props = ({ order: Order; request?: never } | { request: ARDetail; order?: never }) & {
   onPublicToken: (token: string) => void
@@ -79,7 +80,7 @@ export function PartnerShareMenu({ order, request, onPublicToken }: Props) {
       token = body.publicToken as string
       onPublicToken(token)
     }
-    return `${window.location.origin}/public/${order ? 'orders' : 'availability'}/${token}`
+    return publicLinkUrl(token, window.location.origin)
   }
 
   async function select(option: (typeof options)[number]) {

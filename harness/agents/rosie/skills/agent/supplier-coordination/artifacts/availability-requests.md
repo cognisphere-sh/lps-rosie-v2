@@ -116,9 +116,10 @@ supplier's answer to give.
    and line notes.
 4. Send it once Chris approves:
    `SELECT public.send_availability_request($arId);` → status `new`; the
-   supplier sees it now. Public link (non-partners, created at send):
-   `<configured app origin>/public/availability/<token>`. Never invent the
-   host. A link is not a sent email.
+   supplier sees it now. Public link (non-partners, created at send): the
+   short link `<configured app origin>/<public_code>` —
+   `SELECT public_code FROM public.availability_requests WHERE id = $arId`.
+   Never invent the host or the code. A link is not a sent email.
 5. Sending a partner (portal) AR records `availability_sent` for its job
    (moves Quote → Availability). For a public-link AR, record it once the
    email is actually sent

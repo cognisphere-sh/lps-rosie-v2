@@ -2,6 +2,7 @@ import { arLineTotal, arResponseLabel, arResponseTone, arShownStatus, arSubtotal
 import { money, num } from './format'
 import { TONE_COLORS } from './job-request-html-quote'
 import { requestRef } from './job-requests'
+import { publicLinkUrl } from './public-link'
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!)
 
@@ -16,14 +17,14 @@ function answer(item: ARItem): string {
 
 /**
  * A copied availability request (2026-10-26), in the Copy order's shape: the
- * job's name linked to the request — the public page for a Public copy, the
+ * job's name linked to the request — the short public link for a Public copy, the
  * supplier's portal page for a Private one — then the print sheet's columns
  * and the subtotal. The text copy is only the lines and the link. No customer
  * details: those follow the Share Customer Info switch.
  */
 export function availabilityShareContent(ar: ARDetail, origin: string, visibility: 'public' | 'private') {
   if (visibility === 'public' && !ar.publicToken) throw new Error('A public availability link is required')
-  const url = new URL(visibility === 'public' ? `/public/availability/${ar.publicToken}` : `/partner/${ar.supplierId}/requests/${ar.id}`, origin).href
+  const url = visibility === 'public' ? publicLinkUrl(ar.publicToken!, origin) : new URL(`/partner/${ar.supplierId}/requests/${ar.id}`, origin).href
   const name = ar.jobName ?? (ar.jobRequestId != null ? requestRef(ar.jobRequestId) : availabilityRecordName(ar))
   const ref = `${availabilityRecordName(ar)} · ${ar.supplierName}`
   const cell = 'border:1px solid #dce4de;padding:8px 10px;text-align:left;vertical-align:top'

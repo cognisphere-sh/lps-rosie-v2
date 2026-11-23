@@ -1,6 +1,7 @@
 'use client'
 import { Check, Copy, LoaderCircle, Share2 } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { publicLinkUrl } from '@/lib/public-link'
 
 export function ARSharing({ id, token, closed, onChange, align = 'left', compact = false, endpoint = `/api/availability-requests/${id}` }: {
   id: number; token: string | null; closed: boolean; onChange: (token: string | null) => void
@@ -51,7 +52,7 @@ export function ARSharing({ id, token, closed, onChange, align = 'left', compact
   async function copy(value: string) {
     setCopyState('copying')
     setNotice('')
-    const url = `${window.location.origin}/public/availability/${value}`
+    const url = publicLinkUrl(value, window.location.origin)
     try {
       await navigator.clipboard.writeText(url)
       setCopyState('copied')
@@ -91,7 +92,7 @@ export function ARSharing({ id, token, closed, onChange, align = 'left', compact
       <p className="font-semibold">{token ? 'Public request' : 'Private request'}</p>
       <p className="text-xs text-muted-foreground">{closed ? 'This request is closed and cannot be made public.' : token ? 'Anyone with this link can view and answer this request until it closes or is made private.' : 'Make this request public so anyone with the link can view and answer it.'}</p>
       {token && <>
-        <input aria-label="Public request URL" readOnly className="w-full rounded border p-2 text-xs" value={`${typeof window === 'undefined' ? '' : window.location.origin}/public/availability/${token}`} onFocus={e => e.target.select()} />
+        <input aria-label="Public request URL" readOnly className="w-full rounded border p-2 text-xs" value={typeof window === 'undefined' ? '' : publicLinkUrl(token, window.location.origin)} onFocus={e => e.target.select()} />
         <button type="button" disabled={copyState === 'copying'}
           className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 text-[13px] font-semibold transition-colors duration-150 ease-lps disabled:opacity-60 ${copyState === 'copied' ? 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]' : 'hover:bg-muted'}`}
           onClick={() => void copy(token)}>

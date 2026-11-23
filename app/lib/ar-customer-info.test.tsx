@@ -224,7 +224,7 @@ test('Closed is noneditable, draft is only a preference; summary drawer has no n
 })
 
 test('the AR card carries status and Copy availability; Public/Private sets the link; no Share or Print row', async () => {
-  patch = async body => { saved = { ...saved, publicToken: body.isPublic ? 'tok' : null }; return Response.json({ publicToken: saved.publicToken }) }
+  patch = async body => { saved = { ...saved, publicToken: body.isPublic ? '22222222-2222-4222-8222-222222222222' : null }; return Response.json({ publicToken: saved.publicToken }) }
   const copied: string[] = []
   const user = userEvent.setup({ document: dom.window.document })
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (value: string) => { copied.push(value) } } })
@@ -248,11 +248,11 @@ test('the AR card carries status and Copy availability; Public/Private sets the 
   assert.deepEqual(writes().map(call => call.body), [{ isPublic: true }])
   fireEvent.click(view.getByRole('menuitem', { name: 'Copy text' }))
   await waitFor(() => assert.equal(copied.length, 1))
-  assert.match(copied[0], /\nhttp:\/\/localhost\/public\/availability\/tok$/)
+  assert.match(copied[0], /\nhttp:\/\/localhost\/5g1cdmqk3V$/)
   open()
   fireEvent.click(view.getByRole('menuitem', { name: 'Copy link' }))
   await waitFor(() => assert.equal(copied.length, 2))
-  assert.equal(copied[1], 'http://localhost/public/availability/tok')
+  assert.equal(copied[1], 'http://localhost/5g1cdmqk3V')
   let printed = 0
   window.print = () => { printed += 1 }
   open()
