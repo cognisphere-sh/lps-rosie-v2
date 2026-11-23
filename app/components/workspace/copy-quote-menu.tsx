@@ -117,7 +117,7 @@ export function CopyQuoteMenu({ request, focusedMobile = false }: { request: Job
         ? 'h-11 w-11 border-0 bg-transparent p-0 shadow-none hover:bg-transparent focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring dark:bg-transparent dark:hover:bg-transparent'
         : "pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 gap-0.5 px-1.5 has-[>svg]:px-1.5", !focusedMobile && copiedStyle)}>
       {focusedMobile
-        ? <span className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'h-6 gap-0.5 px-1.5 text-[12px] text-muted-foreground', copiedStyle)}>{mark}</span>
+        ? <span className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'h-6 gap-0.5 px-1.5 has-[>svg]:px-1.5 text-[12px] text-muted-foreground', copiedStyle)}>{mark}</span>
         : <>{mark}<ChevronDown aria-hidden="true" className="size-3" /></>}
     </CopyButton>
     {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Copy quote template" style={position ? { top: position.top, left: position.left, maxHeight: position.maxHeight } : { visibility: 'hidden' }} className={`lps-pop ${position?.upwards ? 'lps-pop-up' : 'lps-pop-down'} fixed z-[100] w-48 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--lps-shadow)]`}>
