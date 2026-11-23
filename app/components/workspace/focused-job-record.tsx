@@ -28,7 +28,6 @@ export function FocusedJobRecord({
   const toast = useToast()
   const [expanded, setExpanded] = useState(true)
   const [detailsOpen, setDetailsOpen] = useState(false)
-  const [amountTarget, setAmountTarget] = useState<HTMLSpanElement | null>(null)
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [deleteBusy, setDeleteBusy] = useState(false)
   const [deleteError, setDeleteError] = useState('')
@@ -54,7 +53,6 @@ export function FocusedJobRecord({
         onNameSaved={onNameSaved}
         showActions
         stacked
-        onRequestAmountTarget={mobile ? setAmountTarget : undefined}
         onDelete={(returnFocus) => {
           deleteReturnFocus.current = returnFocus
           setDeleteError('')
@@ -68,8 +66,6 @@ export function FocusedJobRecord({
           detailsOpen={detailsOpen}
           onToggleDetails={() => setDetailsOpen((open) => !open)}
           compactJobDetails
-          focusedMobileStatusDisclosure
-          mobileRequestAmountTarget={amountTarget}
           touchTargets
           emptyItemsCopy="No active line items have been saved for this job yet."
           supplierTabs

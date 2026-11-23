@@ -82,26 +82,6 @@ Pickup/Delivery tag. Jobs, availability requests and orders share the job's
 EDD; nothing has a separate fulfillment date (orders lost theirs in 0149).
 Display dates use `MM-DD`. See
 [Availability header metadata](availability-header-metadata.md).
-On the focused Job below 900px, the **Request items** tab is labelled
-**Request**. Its exact current request amount appears at the right end of the
-existing date/mode line in the header, only while Request is active; a small
-portal/slot preserves that context without cached money, new queries or Orders
-aggregates. Long/scaled content can wrap naturally. The mobile aggregate item
-count/label and standalone totals strip are omitted, not the underlying counts,
-quantities or amount. The monetary accessible context remains; **Subtotal** is
-not visible.
-
-The tablist still scrolls through every supplier AR. Its far-right sibling
-funnel-only button has a transparent 44px native target, a 15px painted box and
-a 9px existing licensed Lucide Funnel. Filled highlight means the seven-status
-grid below is open. The grid starts locally collapsed without changing or
-persisting selected filters; folding/reopening keeps selections and lines.
-Native keyboard operation, independent visible focus and expanded/controlled
-region semantics are retained. The hidden grid and its wrapper take no space
-and have no keyboard stops; cards begin 4px below their container edge.
-From 900px, the legacy Request items label, summary count/amount/grid and
-spacing remain visible. Other shared callers and All Jobs are unchanged.
-
 The shared request body has Request items and Orders tabs. The availability
 dialog defaults to APS; selected lines across jobs become one request per job
 (migration 0119: `availability_requests.job_request_id`). A job has one AR

@@ -15,13 +15,15 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-11-23
+
+- **Preserved and parked unreleased focused-JR UI.** Saved the complete stopped mobile-status/header/amount/tab source and tests at `parked-focused-jr-mobile-20261123` (`92be055`), then removed only that unreleased feature's app/docs delta before independent AR validation. Existing operator nonapp history and mobile-design skill changes remain intact. This is source quarantine, not a live rollback, test retry, feature cancellation or recovery of the focused-JR OOM stop.
+
 ## 2026-11-22
 
 - **Mobile design procedural memory.** Added identical `mobile-ui-design` skills to Nova and Lily, with a whole-composition worksheet and bounded public-reference/access notes. Covers toolbar/painted-edge alignment, truthful amounts, icon and touch/accessibility context, responsive checks and fresh feedback iteration; no app change, new release gate, installation or restart.
 
 ## 2026-11-21
-
-- **Focused mobile job status disclosure.** The mobile Request tab keeps its exact current amount at the right end of the existing header date/mode line, without an aggregate count, visible Subtotal label or separate totals strip. A far-right sibling funnel uses a 44px transparent native target with the approved 15px painted box/9px Lucide icon; filled highlight opens the existing seven-status grid, initially locally collapsed. Folding preserves filters, all seven status counts and line data. Amount visibility follows active Request, never an Orders aggregate. Desktop, other shared summaries and business/query behavior are unchanged.
 
 - **Lily's document conversion helper repaired.** Her local markitdown wrapper now invokes the existing venv interpreter/module instead of its copied CLI's stale Luna shebang. Existing fallback paths and installed packages are unchanged; no install or restart required.
 
