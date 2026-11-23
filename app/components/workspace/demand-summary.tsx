@@ -39,8 +39,8 @@ export function DemandSummary({
       className="rounded-none border-0 px-1 focus-visible:-outline-offset-2" />)}
   </div>
   return (
-    <div data-demand-summary className={cn('w-full overflow-hidden rounded-lg border border-lps-hair bg-secondary/45 @container', focusedMobileStatusDisclosure && 'max-[899px]:rounded-none max-[899px]:border-0')}>
-      <div className={cn('flex w-full flex-wrap items-center justify-between border-b border-lps-hair bg-card', collapseOnMobile && 'max-[899px]:grid max-[899px]:grid-cols-3', focusedMobileStatusDisclosure && 'max-[899px]:hidden')}>
+    <div data-demand-summary className={cn('w-full overflow-hidden rounded-lg border border-lps-hair bg-secondary/45 @container', focusedMobileStatusDisclosure && '[@media(max-width:899px)]:rounded-none [@media(max-width:899px)]:border-0')}>
+      <div className={cn('flex w-full flex-wrap items-center justify-between border-b border-lps-hair bg-card', collapseOnMobile && 'max-[899px]:grid max-[899px]:grid-cols-3', focusedMobileStatusDisclosure && '[@media(max-width:899px)]:hidden')}>
         <div className={cn('flex items-center justify-center gap-1.5 px-3 py-2', collapseOnMobile && 'max-[899px]:flex-col max-[899px]:gap-0.5 max-[899px]:px-2')}>
           <span className="text-[12px] font-bold tabular-nums text-foreground">{itemCount}</span>
           <span className="whitespace-nowrap text-[11px] text-muted-foreground">

@@ -509,7 +509,7 @@ test('focused mobile status disclosure retains every filter, totals and shown it
   assert.equal(trigger.getAttribute('aria-expanded'), 'false')
   assert.equal(panel.className, 'hidden min-[900px]:block print:block')
   assert.ok(within(totals).getByText('Subtotal').classList.contains('sr-only'))
-  assert.ok(summary.firstElementChild?.classList.contains('max-[899px]:hidden'))
+  assert.ok(summary.firstElementChild?.classList.contains('[@media(max-width:899px)]:hidden'))
   const user = userEvent.setup({ document })
   trigger.focus()
   await user.keyboard(' ')

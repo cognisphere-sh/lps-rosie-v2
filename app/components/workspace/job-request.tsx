@@ -2208,11 +2208,11 @@ export function RequestBody({
         mobileRequestAmountTarget,
       )}
       {/* Existing tabs scroll independently; the focused mobile funnel is the trailing action. */}
-      <div data-vt-tabs className={cn('flex items-center gap-2 border-t border-border px-3 py-1', focusedMobileStatusDisclosure && 'max-[899px]:flex-wrap max-[899px]:gap-1 max-[899px]:px-1 max-[899px]:py-0')}>
-        <div role="tablist" aria-label="Job request" className={cn('flex min-w-0 flex-1 flex-nowrap gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', focusedMobileStatusDisclosure && 'max-[899px]:min-w-[108px]')}>
+      <div data-vt-tabs className={cn('flex items-center gap-2 border-t border-border px-3 py-1', focusedMobileStatusDisclosure && '[@media(max-width:899px)]:flex-wrap [@media(max-width:899px)]:gap-1 [@media(max-width:899px)]:px-1 [@media(max-width:899px)]:py-0')}>
+        <div role="tablist" aria-label="Job request" className={cn('flex min-w-0 flex-1 flex-nowrap gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', focusedMobileStatusDisclosure && '[@media(max-width:899px)]:min-w-[108px]')}>
           {(['items', 'orders'] as const).map((value) => <button key={value} type="button" role="tab"
             aria-selected={tab === value} onClick={(e) => switchTab(e.currentTarget, () => setTab(value))}
-            className={cn('min-h-11 flex-none whitespace-nowrap rounded-md px-3 text-[12px] font-semibold transition-colors duration-150 ease-lps', focusedMobileStatusDisclosure && 'max-[899px]:px-1', tab === value ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground')}>
+            className={cn('min-h-11 flex-none whitespace-nowrap rounded-md px-3 text-[12px] font-semibold transition-colors duration-150 ease-lps', focusedMobileStatusDisclosure && '[@media(max-width:899px)]:px-1', tab === value ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground')}>
             {value === 'items' ? focusedMobileStatusDisclosure && mobile ? 'Request' : 'Request items' : 'Orders'}
           </button>)}
           {arTabs.map((t) => <SupplierARTab key={t.ar.id} requestId={request.id} tab={t}
@@ -2237,7 +2237,7 @@ export function RequestBody({
       <div data-vt-panel>
       {openAR ? <SupplierARPanel key={openAR.ar.id} arId={openAR.ar.id} />
       : tab === 'orders' ? <JobOrders jobRequestId={request.id} onChanged={onSaved} version={version} /> : <>
-      {(!compactJobDetails || !summaryInHeader) && <div className={cn('flex flex-col gap-2 border-t border-border bg-lps-tint p-2.5 sm:p-3', focusedMobileStatusDisclosure && cn('max-[899px]:border-t-0 max-[899px]:py-0', !statusesOpen && 'max-[899px]:hidden'))}>
+      {(!compactJobDetails || !summaryInHeader) && <div className={cn('flex flex-col gap-2 border-t border-border bg-lps-tint p-2.5 sm:p-3', focusedMobileStatusDisclosure && cn('[@media(max-width:899px)]:border-t-0 [@media(max-width:899px)]:py-0', !statusesOpen && '[@media(max-width:899px)]:hidden'))}>
         {!compactJobDetails && <RequestOverview request={request} />}
         {!summaryInHeader && <DemandSummary
           lineTotal={request.lineTotal}
@@ -2317,7 +2317,7 @@ export function RequestBody({
 
       {/* The line table scrolls sideways rather than crushing resized columns. */}
       {mobile ? (
-        <div data-request-line-cards className={cn('flex flex-col gap-4 border-t border-border p-2.5 min-[640px]:grid min-[640px]:grid-cols-2 min-[640px]:items-start min-[640px]:gap-3', focusedMobileStatusDisclosure && 'max-[899px]:pt-1')}>
+        <div data-request-line-cards className={cn('flex flex-col gap-4 border-t border-border p-2.5 min-[640px]:grid min-[640px]:grid-cols-2 min-[640px]:items-start min-[640px]:gap-3', focusedMobileStatusDisclosure && '[@media(max-width:899px)]:pt-1')}>
           {shownItems.length ? shownItems.map((item) => (
             <ItemRow
               key={item.id}
