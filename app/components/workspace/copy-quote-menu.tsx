@@ -4,6 +4,8 @@ import { Check, ChevronDown, Copy, LoaderCircle } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CopyButton } from '@/components/workspace/copy-button'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 import { jobRequestToHtmlQuote, type QuoteTemplateOptions } from '@/lib/job-request-html-quote'
 import type { JobRequestRow } from '@/lib/rows'
@@ -100,6 +102,8 @@ export function CopyQuoteMenu({ request, focusedMobile = false }: { request: Job
     }
   }
 
+  const mark = copied ? <Check aria-hidden="true" className="size-3.5" /> : <Copy aria-hidden="true" className="size-3.5" />
+  const copiedStyle = copied ? 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]' : ''
   return <div ref={root} className="relative flex-none" onKeyDown={(event) => {
     if (event.key === 'Escape' && open) {
       event.preventDefault()
@@ -109,9 +113,12 @@ export function CopyQuoteMenu({ request, focusedMobile = false }: { request: Job
   }}>
     <CopyButton aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined}
       title="Copy quote" aria-label="Copy quote" onClick={() => setOpen((value) => !value)}
-      className={`relative ${focusedMobile ? 'h-11 w-11 p-0 has-[>svg]:px-0' : "pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 gap-0.5 px-1.5 has-[>svg]:px-1.5"} ${copied ? 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]' : ''}`}>
-      {copied ? <Check aria-hidden="true" className="size-3.5" /> : <Copy aria-hidden="true" className="size-3.5" />}
-      {!focusedMobile && <ChevronDown aria-hidden="true" className="size-3" />}
+      className={cn('relative', focusedMobile
+        ? 'h-11 w-11 border-0 bg-transparent p-0 shadow-none hover:bg-transparent focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring dark:bg-transparent dark:hover:bg-transparent'
+        : "pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 gap-0.5 px-1.5 has-[>svg]:px-1.5", !focusedMobile && copiedStyle)}>
+      {focusedMobile
+        ? <span className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'h-6 gap-0.5 px-1.5 text-[12px] text-muted-foreground', copiedStyle)}>{mark}</span>
+        : <>{mark}<ChevronDown aria-hidden="true" className="size-3" /></>}
     </CopyButton>
     {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Copy quote template" style={position ? { top: position.top, left: position.left, maxHeight: position.maxHeight } : { visibility: 'hidden' }} className={`lps-pop ${position?.upwards ? 'lps-pop-up' : 'lps-pop-down'} fixed z-[100] w-48 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--lps-shadow)]`}>
       {TEMPLATES.map((template) => <button key={template.label} type="button" role="menuitem" disabled={copying != null}

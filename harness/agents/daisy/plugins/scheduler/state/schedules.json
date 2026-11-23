@@ -546,7 +546,8 @@
       "cron": "5 0 23 11 *",
       "text": "Activate future-effective R.A. Dudley supplier10 availability now (Nov23 2026 00:05 America/Chicago). Follow availability-ingestion; one task for this email, no subtasks. Gmail1a1fa46bc5ba3ad6 from avail@radudley.com received2026-11-20T12:44:28-06:00. Workbook Catalog header explicitly Availability for 11/23/2026, Thomson GA30824; do not use filename as evidence. Workbook plugins/gws/inbox/1a1fa46bc5ba3ad6/3-Avail.xls; preserved lps key suppliers/r-a-dudley-nurseries/rate-cards/avail-2026-11-23-1a1fa46bc5ba3ad6.xls. Re-read full body: H-2A workforce leaving Nov20 until late January; shipping CONTINUES but slower; Thanksgiving closure Nov26-27. These facts verified saved supplier10 notes; no body price amendments. Photo collage plugins/gws/inbox/1a1fa46bc5ba3ad6/1-11.23.26.png preserved lps key suppliers/r-a-dudley-nurseries/rate-cards/photos-2026-11-23-1a1fa46bc5ba3ad6.png shows Ligustrum coriaceum #3 and Camellia October Magic Orchid #3; catalogue under photo skill during activation. Second attachment 2-e4NgYUYkWjzBHXnZ.png is logo, skip. Intake broadcast and deferral already posted internally parent panel; no terminal label yet. Verify live sources and later-date conflicts before write; Nov21 active source6bc2b68d-98d6-4ee6-bb30-625de031293a held363 rows;459 active supplier rows total. Complete source-check/full ingest/QA/photos/labels/cleanup/daily and silent final report. Intake evidence workspace/threads/supplier-r-a-dudley-nurseries/tasks/intake-nov20/notes.md.",
       "threadId": "supplier-r-a-dudley-nurseries",
-      "onetime": true
+      "onetime": true,
+      "paused": true
     },
     {
       "name": "james-greenhouses-2026-11-11-week48",
@@ -574,7 +575,8 @@
       "cron": "5 0 23 11 *",
       "text": "Apply Brantley supplier9 now-effective Nov23 PDF Gmail1a1fa96c3df22427 receivedNov20. Source6111a125-3dab-40b0-bca3-9d71cec09be9. Prepared files workspace/threads/supplier-brantley-nurseries/files/2026-11-23/{ready-plan.json,ready-guarded.sql,page-ledger.md,before-current.csv}.94offers pages41/43/10/0;92updates2parks. Read notes/ledger, check already applied/newer precedence/current rows. Date/replay/source/old-value guards; dry-run final ROLLBACK before commit, never force stale guard. MCQ20 Nikko/Penny and MCQ32 DwarfFakahatchee remain unanswered, preserve parks and no rename/duplicate unless explicit reviewed answer. Nov16 recovered Nov21 already89updates3new735fieldsQA, do not replay. Current independent YellowAnise7G15.95 source841ef3a4-865b-4e09-b4a6-440a4e482d37 and photo45bf38c6-9a44-45c2-90c3-a7079bb5cb94 already done; do not repeat. BFI44November separately complete unchanged. After apply full field/source QA qa-check, guarded pending source-note update, preserve partial/pending sources; cleanup only superseded empty sources; panel/daily-note and partial Gmail label. No full receipt while parks. No supplier email.",
       "threadId": "supplier-brantley-nurseries",
-      "onetime": true
+      "onetime": true,
+      "paused": true
     }
   ]
 }

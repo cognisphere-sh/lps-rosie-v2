@@ -60,6 +60,8 @@ test('focused-mobile quote menu waits for visible placement before keyboard focu
     assert.deepEqual(placements, [true])
     assert.equal(document.activeElement === view.getByRole('menuitem', { name: 'Text Quote' }), true)
     assert.equal(trigger.querySelector('.lucide-chevron-down') === null, true)
+    assert.equal(trigger.firstElementChild?.tagName === 'SPAN' && trigger.firstElementChild.classList.contains('h-6'), true)
+    assert.equal(trigger.classList.contains('h-11') && trigger.classList.contains('bg-transparent'), true)
     fireEvent.keyDown(view.getByRole('menu'), { key: 'Escape' })
     assert.equal(document.activeElement === trigger, true)
     assert.equal(view.queryByRole('menu') === null, true)
