@@ -114,7 +114,7 @@ export function CopyQuoteMenu({ request, focusedMobile = false }: { request: Job
     <CopyButton aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined}
       title="Copy quote" aria-label="Copy quote" onClick={() => setOpen((value) => !value)}
       className={cn('relative', focusedMobile
-        ? 'h-11 w-11 border-0 bg-transparent p-0 shadow-none hover:bg-transparent focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring dark:bg-transparent dark:hover:bg-transparent'
+        ? 'h-11 w-11 border-0 bg-transparent p-0 shadow-none hover:bg-transparent focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring dark:bg-transparent dark:hover:bg-transparent'
         : "pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 gap-0.5 px-1.5 has-[>svg]:px-1.5", !focusedMobile && copiedStyle)}>
       {focusedMobile
         ? <span className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'h-6 gap-0.5 px-1.5 has-[>svg]:px-1.5 text-[12px] text-muted-foreground', copiedStyle)}>{mark}</span>
