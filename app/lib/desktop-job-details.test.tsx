@@ -490,14 +490,17 @@ test('focused mobile status disclosure retains every filter, totals and shown it
   const props = { request: value, version: 0, onSaved: () => undefined }
   const view = render(<FocusedJobRecord {...props} mobile />)
   const summary = view.container.querySelector<HTMLElement>('[data-demand-summary]')!
-  const totals = view.container.querySelector<HTMLElement>('[data-focused-request-totals]')!
-  const trigger = within(totals).getByRole('button', { name: 'Show request-item status filters' })
+  const totals = view.container.querySelector<HTMLElement>('[data-focused-request-amount-target]')!
+  const trigger = view.getByRole('button', { name: 'Show request-item status filters' })
   const panel = document.getElementById(trigger.getAttribute('aria-controls')!)!
   const amount = within(totals).getByText('$8,820.25')
   assert.equal(trigger.closest('[role="tab"]'), null)
   assert.equal(trigger.closest('[role="tablist"]'), null)
   assert.ok(view.getByRole('tab', { name: 'Request', selected: true }))
-  assert.ok(totals.closest('[data-vt-tabs]'))
+  assert.ok(totals.closest('[data-request-card-head]'))
+  assert.equal(view.container.querySelector('[data-vt-tabs] [data-focused-request-amount]'), null)
+  assert.equal(view.container.querySelector('[data-focused-request-totals]'), null)
+  assert.equal(trigger.closest('[data-vt-tabs]')?.lastElementChild, trigger)
   assert.equal(trigger.textContent, '')
   assert.equal(trigger.querySelectorAll('svg').length, 1)
   assert.ok(trigger.querySelector('svg.lucide-funnel'))
@@ -523,7 +526,7 @@ test('focused mobile status disclosure retains every filter, totals and shown it
     await user.keyboard('{Enter}')
     assert.equal(trigger.getAttribute('aria-expanded'), 'false')
     assert.equal(tile.getAttribute('aria-pressed'), 'true')
-    assert.equal(amount.textContent, '$8,820.25')
+    assert.match(amount.textContent ?? '', /\$8,820\.25$/)
     assert.ok(cards.textContent?.includes(`Synthetic plant ${index}`))
     await user.keyboard(' ')
     assert.equal(tile.getAttribute('aria-pressed'), 'true')
@@ -543,6 +546,38 @@ test('focused mobile status disclosure retains every filter, totals and shown it
   await user.click(trigger)
   assert.equal(tiles[0].getAttribute('aria-pressed'), 'true')
   assert.equal(tiles[6].getAttribute('aria-pressed'), 'true')
+})
+
+test('focused mobile header amount uses the current DTO only while Request is active, without an Orders summary or extra fetch', async () => {
+  const calls: string[] = []
+  globalThis.fetch = async (input) => {
+    calls.push(String(input))
+    assert.equal(String(input), '/api/orders?job=19')
+    return new Response(JSON.stringify({ orders: [], lines: [], additionalDetails: null }), { headers: { 'content-type': 'application/json' } })
+  }
+  const value = request({ lineTotal: 9876.54, itemCount: 123,
+    supplierLinks: [{ supplierId: 8, name: 'Demo supplier', lpsPartner: true, availabilityRequests: [{ id: 81, status: 'new' }], rosieThreadId: 'supplier-8' }] })
+  const props = { version: 0, mobile: true, onSaved: () => undefined }
+  const view = render(<FocusedJobRecord {...props} request={value} />)
+  const target = () => view.container.querySelector('[data-focused-request-amount-target]')!
+  assert.equal(target().textContent, 'Subtotal $9,876.54')
+  assert.equal(view.container.querySelector('[data-vt-tabs]')?.textContent?.includes('$9,876.54'), false)
+  assert.deepEqual(within(view.getByRole('tablist', { name: 'Job request' })).getAllByRole('tab').map(tab => tab.getAttribute('aria-label') ?? tab.textContent),
+    ['Request', 'Orders', 'AR-81 · Demo supplier — New'])
+  view.rerender(<FocusedJobRecord {...props} request={{ ...value, lineTotal: 0 }} />)
+  assert.equal(target().textContent, 'Subtotal $0.00')
+  assert.deepEqual(calls, [])
+  const user = userEvent.setup({ document })
+  await user.click(view.getByRole('tab', { name: 'Orders' }))
+  assert.equal(target().textContent, '')
+  assert.equal(view.queryByRole('button', { name: /request-item status filters/ }), null)
+  await waitFor(() => assert.deepEqual(calls, ['/api/orders?job=19']))
+  await user.click(view.getByRole('tab', { name: /^Request$/ }))
+  assert.equal(target().textContent, 'Subtotal $0.00')
+  assert.ok(view.getByRole('button', { name: 'Show request-item status filters' }))
+  view.rerender(<FocusedJobRecord {...props} mobile={false} request={value} />)
+  assert.equal(view.container.querySelector('[data-focused-request-amount-target]'), null)
+  assert.ok(view.getByRole('tab', { name: 'Request items' }))
 })
 
 test('shared summaries keep visible Subtotal and their legacy disclosure/default without focused opt-in', () => {

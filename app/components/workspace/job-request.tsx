@@ -2090,6 +2090,7 @@ export function RequestBody({
   compactJobDetails = false,
   summaryInHeader = false,
   focusedMobileStatusDisclosure = false,
+  mobileRequestAmountTarget,
   touchTargets = false,
   selected,
   onSelect,
@@ -2113,6 +2114,8 @@ export function RequestBody({
   summaryInHeader?: boolean
   /** Explicit focused JR-only mobile status-grid disclosure; shared callers keep their existing strip. */
   focusedMobileStatusDisclosure?: boolean
+  /** Header slot for the current Request amount, never an Orders aggregate. */
+  mobileRequestAmountTarget?: HTMLElement | null
   /** Explicitly enlarge shared edit/status controls only on focused/compact Job work. */
   touchTargets?: boolean
   /** Every selected line id on the page; the body reads its own out of it. */
@@ -2200,7 +2203,11 @@ export function RequestBody({
 
   return (
     <>
-      {/* The Items tab's one action ends the tab row rather than taking a band of its own. */}
+      {focusedMobileStatusDisclosure && mobile && tab === 'items' && mobileRequestAmountTarget && createPortal(
+        <span data-focused-request-amount><span className="sr-only">Subtotal </span>{request.lineTotal == null ? '—' : money(request.lineTotal) || '$0.00'}</span>,
+        mobileRequestAmountTarget,
+      )}
+      {/* Existing tabs scroll independently; the focused mobile funnel is the trailing action. */}
       <div data-vt-tabs className={cn('flex items-center gap-2 border-t border-border px-3 py-1', focusedMobileStatusDisclosure && 'max-[899px]:flex-wrap max-[899px]:gap-1 max-[899px]:px-1 max-[899px]:py-0')}>
         <div role="tablist" aria-label="Job request" className={cn('flex min-w-0 flex-1 flex-nowrap gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', focusedMobileStatusDisclosure && 'max-[899px]:min-w-[108px]')}>
           {(['items', 'orders'] as const).map((value) => <button key={value} type="button" role="tab"
@@ -2211,28 +2218,20 @@ export function RequestBody({
           {arTabs.map((t) => <SupplierARTab key={t.ar.id} requestId={request.id} tab={t}
             selected={openAR?.ar.id === t.ar.id} onSelect={() => setTab(t.ar.id)} />)}
         </div>
-        {focusedMobileStatusDisclosure && tab === 'items' && <div data-focused-request-totals className="ml-auto flex max-w-full flex-none flex-wrap items-center justify-end gap-1 min-[900px]:hidden">
-          <span className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground">
-            <strong className="text-[12px] tabular-nums text-foreground">{request.itemCount}</strong>
-            <span className="whitespace-nowrap">Total {request.itemCount === 1 ? 'item' : 'items'}</span>
-          </span>
-          <span className="min-w-0 text-[13px] font-bold tabular-nums text-foreground [overflow-wrap:anywhere]">
-            <span className="sr-only">Subtotal </span>{money(request.lineTotal) || '$0.00'}
-          </span>
-          <button type="button" aria-label={`${statusesOpen ? 'Hide' : 'Show'} request-item status filters`}
-            aria-expanded={statusesOpen} aria-controls={statusesId} onClick={() => setStatusesOpen(open => !open)}
-            className="flex size-11 flex-none cursor-pointer items-center justify-center rounded-lg border-none bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
-            <span className={cn('flex size-[30px] items-center justify-center rounded-md border', statusesOpen
-              ? 'border-foreground bg-foreground text-background forced-colors:border-[3px]' : 'border-input bg-card text-foreground')}>
-              <Funnel aria-hidden="true" size={16} />
-            </span>
-          </button>
-        </div>}
         {onDeleteItem && tab === 'items' && (
           <button type="button" onClick={() => void addItem()} className="min-h-9 flex-none rounded-md border border-border bg-card px-3 text-[12px] font-semibold hover:bg-muted">
             New row
           </button>
         )}
+        {focusedMobileStatusDisclosure && tab === 'items' && <button type="button"
+          aria-label={`${statusesOpen ? 'Hide' : 'Show'} request-item status filters`}
+          aria-expanded={statusesOpen} aria-controls={statusesId} onClick={() => setStatusesOpen(open => !open)}
+          className="ml-auto flex size-11 flex-none cursor-pointer items-center justify-end rounded-lg border-none bg-transparent pr-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring min-[900px]:hidden">
+          <span className={cn('flex size-[15px] items-center justify-center rounded border', statusesOpen
+            ? 'border-foreground bg-foreground text-background forced-colors:border-[3px]' : 'border-input bg-card text-foreground')}>
+            <Funnel aria-hidden="true" size={9} />
+          </span>
+        </button>}
       </div>
       {/* One panel box, so a tab switch can slide it (lib/view-transitions.ts). */}
       <div data-vt-panel>

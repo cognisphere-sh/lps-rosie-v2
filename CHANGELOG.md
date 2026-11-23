@@ -21,7 +21,7 @@ here).
 
 ## 2026-11-21
 
-- **Focused mobile job status disclosure.** Request items keeps its totals visible with a native 44px transparent Lucide funnel-only button with a compact 30px painted box and tightened mobile row/card spacing; filled highlight opens the existing seven-status grid, initially locally collapsed. Folding preserves all filters, counts and line data. Only this mobile row hides the visible Subtotal word, not its accessible context or amount. Desktop, other shared summaries and business/query behavior are unchanged.
+- **Focused mobile job status disclosure.** The mobile Request tab keeps its exact current amount at the right end of the existing header date/mode line, without an aggregate count, visible Subtotal label or separate totals strip. A far-right sibling funnel uses a 44px transparent native target with the approved 15px painted box/9px Lucide icon; filled highlight opens the existing seven-status grid, initially locally collapsed. Folding preserves filters, all seven status counts and line data. Amount visibility follows active Request, never an Orders aggregate. Desktop, other shared summaries and business/query behavior are unchanged.
 
 - **Lily's document conversion helper repaired.** Her local markitdown wrapper now invokes the existing venv interpreter/module instead of its copied CLI's stale Luna shebang. Existing fallback paths and installed packages are unchanged; no install or restart required.
 

@@ -39,7 +39,7 @@ function trimmedIdentity(value: string | null | undefined): string | null {
   return trimmed ? trimmed : null
 }
 
-function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false, compactMobile = false, actions, trailing }: {
+function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false, compactMobile = false, actions, trailing, onRequestAmountTarget }: {
   request: JobRequestRow
   edit: { table: 'job_requests'; id: number; onSaved: () => void }
   tone: ReturnType<typeof requestStatusTone>
@@ -51,6 +51,8 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
   actions?: ReactNode
   /** All jobs list: the desktop actions, after Rosie at the end of row 1. */
   trailing?: ReactNode
+  /** Focused mobile only: the active Request panel mounts its exact amount here. */
+  onRequestAmountTarget?: (target: HTMLSpanElement | null) => void
 }) {
   const customer = trimmedIdentity(request.customer?.company) ?? trimmedIdentity(request.customer?.name) ?? 'Unassigned customer'
   const retail = request.customer?.type === 'Homeowner/Retail'
@@ -80,7 +82,8 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
         </Link>
         <span className="flex items-center [&>[data-pop]]:flex"><StatusPill {...edit} column="status" value={request.status} label={requestStatusLabel(request.status)} accessibleLabel={requestStatusLabel(request.status)} tone={tone} options={REQUEST_STATUS_OPTIONS} /></span>
       </div>
-      <div className="col-span-2 col-start-1 row-start-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 @min-[560px]:col-span-1 @min-[560px]:col-start-2 @min-[560px]:row-start-1 @min-[560px]:justify-self-start">
+      <div className="col-span-2 col-start-1 row-start-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 @min-[560px]:col-span-1 @min-[560px]:col-start-2 @min-[560px]:row-start-1 @min-[560px]:justify-self-start"
+        style={onRequestAmountTarget ? { gridColumn: '1 / -1', gridRow: 3, width: '100%' } : undefined}>
         <span className="inline-flex items-center gap-1.5">
           <CalendarDays size={14} aria-hidden="true" className="flex-none text-muted-foreground" />
           <JobMetadata request={request} onDateSaved={edit.onSaved} showFulfillment={false} tapToEdit className="grid-cols-[max-content]" />
@@ -89,6 +92,8 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
           <Truck size={14} aria-hidden="true" className="flex-none text-muted-foreground" />
           <EditableFulfillment request={request} onSaved={edit.onSaved} tapToEdit />
         </span>
+        {onRequestAmountTarget && <span ref={onRequestAmountTarget} data-focused-request-amount-target
+          className="ml-auto min-w-0 text-right text-[13px] font-bold tabular-nums text-foreground empty:hidden [overflow-wrap:anywhere]" />}
       </div>
       <div className="col-start-2 row-start-1 flex flex-none items-center gap-2 justify-self-end @min-[560px]:col-start-3 [&>*:last-child]:-ml-2">
         {rosieChat}
@@ -162,7 +167,7 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
   </>
 }
 
-export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelete, onSaved, onNameSaved, showActions = mobile === false, stacked = false, compactMobile = false }: {
+export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelete, onSaved, onNameSaved, showActions = mobile === false, stacked = false, compactMobile = false, onRequestAmountTarget }: {
   request: JobRequestRow
   mobile: boolean | null
   expanded: boolean
@@ -175,6 +180,7 @@ export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelet
   compactMobile?: boolean
   /** The focused Job's layout on every breakpoint: actions join the top row of the stacked overview. */
   stacked?: boolean
+  onRequestAmountTarget?: (target: HTMLSpanElement | null) => void
 }) {
   const tone = requestStatusTone(request.status)
   const edit = { table: 'job_requests' as const, id: request.id, onSaved }
@@ -186,7 +192,7 @@ export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelet
   if (stacked) return (
     <div data-request-card-head data-vt-card className="@container flex flex-col gap-1.5 px-3.5 py-2.5 transition-colors duration-150 hover:bg-lps-tint">
       <div className="flex min-w-0 items-start gap-2.5">
-        <RequestCardOverview request={request} edit={edit} tone={tone} onNameSaved={onNameSaved} stacked actions={actions} />
+        <RequestCardOverview request={request} edit={edit} tone={tone} onNameSaved={onNameSaved} stacked actions={actions} onRequestAmountTarget={onRequestAmountTarget} />
       </div>
     </div>
   )
