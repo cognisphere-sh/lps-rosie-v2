@@ -95,7 +95,8 @@ The tablist still scrolls through every supplier AR. Its far-right sibling
 funnel-only button has a transparent 44px native target, a 15px painted box and
 a 9px existing licensed Lucide Funnel. The focused-mobile Copy quote button
 keeps its icon and menu but omits only its small arrow, with a native 44px target;
-other callers retain their usual arrow. Filled highlight means the seven-status
+other callers retain their usual arrow. Focused-mobile Copy waits for the
+portal's visible placement before focusing its first menu choice. Filled highlight means the seven-status
 grid below is open. The grid starts locally collapsed without changing or
 persisting selected filters; folding/reopening keeps selections and lines.
 Native keyboard operation, independent visible focus and expanded/controlled

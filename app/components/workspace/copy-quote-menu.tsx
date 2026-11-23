@@ -52,7 +52,7 @@ export function CopyQuoteMenu({ request, focusedMobile = false }: { request: Job
 
   useEffect(() => {
     if (!open) return
-    menu.current?.querySelector('button')?.focus()
+    if (!focusedMobile) menu.current?.querySelector('button')?.focus()
     const dismiss = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node) && !menu.current?.contains(event.target as Node)) setOpen(false)
     }
@@ -67,7 +67,11 @@ export function CopyQuoteMenu({ request, focusedMobile = false }: { request: Job
       window.removeEventListener('resize', close)
       window.removeEventListener('scroll', close, true)
     }
-  }, [open])
+  }, [open, focusedMobile])
+  useEffect(() => {
+    // A newly opened portal is hidden until its layout position is committed.
+    if (open && focusedMobile && position) menu.current?.querySelector('button')?.focus()
+  }, [open, focusedMobile, position])
   useEffect(() => {
     if (!copied) return
     const timer = window.setTimeout(() => setCopied(null), 2000)
