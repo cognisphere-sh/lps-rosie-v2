@@ -156,7 +156,7 @@ test('drafts remain visible to admins and disappear from all supplier reads', as
 })
 
 for (const shared of [false, true]) {
-  test(`AR customer details render directly only when shared (${shared})`, () => {
+  test(`AR customer details are included only when shared, with the existing phone disclosure (${shared})`, () => {
     const request = {
       id: 42, status: 'new', items: [], shareCustomerDetails: shared,
       customer: { name: 'Shared Customer', company: 'Garden Co', phone: '555-0100', email: 'customer@example.com' },
@@ -171,7 +171,7 @@ for (const shared of [false, true]) {
       assert.equal(header.textContent?.includes('12 Garden Lane'), shared)
       assert.equal(header.querySelector('a[href="mailto:customer@example.com"]') != null, shared)
       assert.equal((dom.window.document.querySelector('textarea[aria-label="Note for this request"]') as HTMLTextAreaElement).value, 'Keep shaded')
-      assert.equal(header.querySelector('button[aria-expanded]'), null)
+      assert.equal(header.querySelector('button[aria-expanded]')?.getAttribute('aria-expanded') ?? null, shared ? 'false' : null)
     } finally { dom.window.close() }
   })
 }

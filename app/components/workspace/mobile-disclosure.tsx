@@ -5,10 +5,10 @@ import { useId, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 /** Secondary portal content starts collapsed on phones and stays visible on desktop. */
-export function MobileDisclosure({ label, children }: { label: string; children: ReactNode }) {
+export function MobileDisclosure({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   const [expanded, setExpanded] = useState(false)
   const contentId = useId()
-  return <div className="min-w-0">
+  return <div className={cn('min-w-0', className)}>
     <button type="button" aria-expanded={expanded} aria-controls={contentId}
       aria-label={`${expanded ? 'Collapse' : 'Expand'} ${label.toLowerCase()}`}
       onClick={() => setExpanded(current => !current)}

@@ -17,6 +17,8 @@ here).
 
 ## 2026-11-23
 
+- **Desktop AR response summary.** Restored the reviewed AR-only three-zone screen layout on the current already-live app base: existing read-only status left, contractor/job display centered with shared contact below, mode/prominent existing schedule date at right with shared delivery address below. Mobile/disclosure, generic helper defaults, printing, date/privacy meanings and all business actions remain unchanged. Human-approved recovery corrects only the used-font capture check, not app fonts or the separately stopped focused-JR feature.
+
 - **Preserved and parked unreleased focused-JR UI.** Saved the complete stopped mobile-status/header/amount/tab source and tests at `parked-focused-jr-mobile-20261123` (`92be055`), then removed only that unreleased feature's app/docs delta before independent AR validation. Existing operator nonapp history and mobile-design skill changes remain intact. This is source quarantine, not a live rollback, test retry, feature cancellation or recovery of the focused-JR OOM stop.
 
 ## 2026-11-22
