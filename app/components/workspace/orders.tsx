@@ -6,6 +6,7 @@ import { Fragment, useCallback, useEffect, useId, useRef, useState, type CSSProp
 import { createPortal } from 'react-dom'
 
 import { SummaryStrip } from './partner-summary-strip'
+import { NothingPending, PendingCountdownBar, PendingTabs, SetStatusLabel, setStatusButton, usePendingTab } from './pending-progress'
 import { StatusFilterTile } from './status-filter-tile'
 import { AnswerCell } from './answer-cell'
 import { EditableText, EditableTextarea } from './editable'
@@ -63,8 +64,8 @@ function OrderIdentity({ order }: { order: Order }) {
   return <>{order.jobNames?.length ? order.jobNames.join(' · ') : orderRecordName(order)}</>
 }
 
-/** Additional details (0151): the field list, label over value, several to a row. */
-function DetailsList({ details }: { details: OrderDetail[] }) {
+/** Additional details (0151): the field list, label over value, several to a row. The request page shows it too (2026-11-23). */
+export function DetailsList({ details }: { details: OrderDetail[] }) {
   return <dl className="m-0 grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-x-6 gap-y-2">
     {details.map(({ field, value }, index) => <div key={index} className="min-w-0">
       <dt className="text-[11px] text-muted-foreground">{field}</dt>
@@ -107,7 +108,7 @@ function DetailsEditor({ value, onChange }: { value: OrderDetail[]; onChange: (n
  * (2026-10-21): Additional details (customer, delivery, contacts; 0151) or the
  * Change log of material changes (0150).
  */
-function OrderSection({ label, defaultOpen = false, className, children }: { label: string; defaultOpen?: boolean; className?: string; children: ReactNode }) {
+export function OrderSection({ label, defaultOpen = false, className, children }: { label: string; defaultOpen?: boolean; className?: string; children: ReactNode }) {
   // Follows defaultOpen (it can change with the viewport) until toggled.
   const [toggled, setOpen] = useState<boolean | null>(null)
   const open = toggled ?? defaultOpen
@@ -229,7 +230,15 @@ const itemColors: Record<string, string> = {
   unavailable: 'text-[var(--lps-tone-red-fg)]', pending: 'text-muted-foreground',
 }
 
-function OrderItemStatus({ status, onChange, portal = false, pill = false }: { status: string; onChange?: (status: string) => void; portal?: boolean; pill?: boolean }) {
+function OrderItemStatus({ status, onChange, portal = false, pill = false, action = false }: { status: string; onChange?: (status: string) => void; portal?: boolean; pill?: boolean; action?: boolean }) {
+  // `action`: a pending line's Set status button in place of its pill, a native select of the other statuses laid over it (2026-11-23).
+  if (action && onChange) return <span className={cn(setStatusButton, 'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring')}>
+    <SetStatusLabel />
+    <select aria-label="Set plant status" className="absolute inset-0 cursor-pointer opacity-0" value="" onChange={(event) => onChange(event.target.value)}>
+      <option value="" disabled hidden>Set status</option>
+      {ORDER_ITEM_STATUSES.filter((value) => value !== 'pending').map((value) => <option key={value} value={value}>{ORDER_ITEM_STATUS_LABELS[value]}</option>)}
+    </select>
+  </span>
   // `pill`: the line card's toned pill, a native select laid over it on a 44px target.
   if (pill) return <span className="relative inline-flex min-h-11 max-w-full min-w-0 items-center justify-center">
     <LineStatusPill tone={itemPill(status, null, null).tone} label={ORDER_ITEM_STATUS_LABELS[status] ?? status} chevron={!!onChange} />
@@ -254,6 +263,7 @@ function SupplierMobileOrderLine({ item, index, source, onStatusChange, onNoteCh
   const [expanded, setExpanded] = useState(false)
   const detailsId = useId()
   const lineName = `Line ${index + 1}, ${item.name}`
+  const setStatus = item.status === 'pending' && onStatusChange != null
   const columns = [
     { label: 'Qty', value: num(item.quantity), figure: true },
     { label: 'Size', value: item.size, figure: true },
@@ -276,7 +286,8 @@ function SupplierMobileOrderLine({ item, index, source, onStatusChange, onNoteCh
     <div id={detailsId} hidden={!expanded} className="space-y-2 border-t border-border px-1 pt-2 pb-1">
       <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">Status</span>
-        <OrderItemStatus pill status={item.status} onChange={onStatusChange ? status => onStatusChange(item, status) : undefined} />
+        {setStatus ? <span data-set-status><OrderItemStatus action status={item.status} onChange={status => onStatusChange(item, status)} /></span>
+          : <OrderItemStatus pill status={item.status} onChange={onStatusChange ? status => onStatusChange(item, status) : undefined} />}
       </div>
       {item.noteForSupplier && <div className="min-w-0"><span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">Note for supplier</span><p className="m-0 whitespace-pre-wrap text-[13px] leading-5 text-foreground [overflow-wrap:anywhere]">{item.noteForSupplier}</p></div>}
       <div className="min-w-0">
@@ -440,7 +451,7 @@ export function OrderLineGroups({ orders, groupBy, supplierId, onStatusChange, o
 }
 
 function OrderSummary({ order }: { order: Order }) {
-  return <section aria-label="Order summary"><SummaryStrip items={order.items} subtotal={orderSubtotal(order)} statusOptions={Object.entries(ORDER_ITEM_STATUS_LABELS).map(([value, label]) => ({ value, label }))} collapseOnMobile /></section>
+  return <section aria-label="Order summary"><SummaryStrip items={order.items} subtotal={orderSubtotal(order)} statusOptions={Object.entries(ORDER_ITEM_STATUS_LABELS).map(([value, label]) => ({ value, label }))} collapseOnMobile mobileTabs /></section>
 }
 
 /** The supplier's availability request for this job, if any (one per job and supplier). */
@@ -590,6 +601,10 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
   const [error, setError] = useState<string | null>(null)
   const closed = order.closed === true || order.status === 'closed_won' || order.status === 'closed_lost'
   const editable = canEdit && !closed
+  // The supplier's phone tabs and countdown (2026-11-23) read the staged statuses as shown.
+  const shownItems = order.items.map((item) => stagedStatuses[item.id] ? { ...item, status: stagedStatuses[item.id].status } : item)
+  const supplierPhone = isMobile && supplierId != null
+  const lines = usePendingTab(shownItems, (item) => item.status === 'pending', supplierPhone, order.id)
 
   // Chris's status dropdown also reaches closed orders, to reopen them (0155).
   async function write(body: Partial<Order>, { reopen = false } = {}) {
@@ -738,11 +753,15 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
         <OrderDetails order={order} defaultOpen={!isMobile} className="rounded-none border-x-0 border-b-0" />
       </section>
       <OrderPrintSheet order={order} />
+      <PendingTabs tab={lines.tab} onChange={lines.choose} pending={lines.pending} total={lines.total} />
       <OrderSummary order={order} />
-      <OrderLines lines={order.items.map((item) => ({ order, item: stagedStatuses[item.id] ? { ...item, status: stagedStatuses[item.id].status } : item }))} supplierId={supplierId} onStatusChange={editable ? requestItemStatus : undefined} onNoteChange={editable && !busy ? writeItemNote : undefined} />
+      {supplierPhone && lines.tab === 'pending' && !lines.shown.length ? <NothingPending />
+        : <OrderLines lines={lines.shown.map((item) => ({ order, item }))} supplierId={supplierId} onStatusChange={editable ? requestItemStatus : undefined} onNoteChange={editable && !busy ? writeItemNote : undefined} />}
       <OrderChangeLog order={order} />
       {closed && <p className="m-0 text-[12px] text-muted-foreground">This order is closed.</p>}
     </div>
+    {supplierPhone && <PendingCountdownBar pending={lines.pending} total={lines.total} subtotal={orderSubtotal(order)}
+      className={cn(((editable && actions) || (editable && Object.keys(stagedStatuses).length > 0)) && 'pb-2')} />}
     {/* Centred and wide, as the request page's Submit availability bar. */}
     {/* No bar once the supplier has nothing left to press (Completed). */}
     {editable && actions && <footer aria-label="Order actions" className="flex flex-none justify-center border-t border-border bg-card px-3 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:px-4 print:hidden">

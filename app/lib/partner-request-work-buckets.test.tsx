@@ -107,7 +107,7 @@ test('open and closed request cards are one row, as a /requests job card: status
     recordName: 'JR-42:AR-1',
     createdAt: '2026-09-15T02:00:00Z',
     noteForSupplier: note,
-    customer: { name: 'Sam Rivera', company: 'Rivera Landscapes', phone: null, email: null },
+    customer: { name: 'Rivera Landscapes', contacts: [{ name: 'Sam Rivera', phone: null, email: null, designation: null }] },
     jobSchedules: [
       { jobRequestId: 11, jobName: 'Private courtyard', expectedInstallDate: '2026-09-20', fulfillmentMethod: 'pickup' },
       { jobRequestId: 22, jobName: 'Private garden', expectedInstallDate: '2026-09-26', fulfillmentMethod: 'delivery' },

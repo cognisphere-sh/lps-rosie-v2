@@ -1,5 +1,9 @@
 # job-requests — changelog
 
+## 9.16.0 — 2026-11-23
+
+- Migration 0157 (Bhoumik): a customer is the company and its people are `customer_contacts`; a job links the contacts it is for in `job_request_contacts` (zero or many, no primary). intake.md says how to match, create and link them.
+
 ## 9.15.0 — 2026-11-17
 
 - Chris, JR-162 message 5: catalogue candidate notes show only size differences; dragging a candidate may be for price alone. Agree species, cultivar, color and form wording with Chris before adding customer notes.

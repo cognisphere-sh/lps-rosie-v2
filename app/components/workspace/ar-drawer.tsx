@@ -354,6 +354,7 @@ function DrawerPanel({ session, mobile, width, onWidth, onStartResize, onClose }
 
       <AREditorFooter
         editor={editor}
+        countdown={mobile && session.presentation === 'focused-job'}
         data-ar-drawer-footer=""
         className="flex-none border-t border-border bg-background pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] pt-2.5 pb-[max(12px,env(safe-area-inset-bottom))] min-[900px]:mx-4 min-[900px]:mb-4 min-[900px]:border-t-0 min-[900px]:p-0"
       />

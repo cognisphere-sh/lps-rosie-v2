@@ -72,7 +72,8 @@ function fixture() {
   })
   const module = { exports: {} as Record<string, (...args: any[]) => Promise<any>> }
   const mocks: Record<string, unknown> = { 'server-only': {}, '@/lib/supabase': { supabase },
-    '@/lib/partner-display': { redactPartnerRequestRefs: (name: string) => name } }
+    '@/lib/partner-display': { redactPartnerRequestRefs: (name: string) => name },
+    '@/lib/customer-queries': { sharedCustomersOfJobs: async () => new Map(), contactsByJob: async () => new Map() }, }
   new Function('require', 'module', 'exports', outputText)((name: string) => name in mocks ? mocks[name] : require(name), module, module.exports)
   return { tables, rpcs, inserted, queries: module.exports }
 }
@@ -204,7 +205,7 @@ test('portal line customer disclosure uses the AR\'s job and the sharing flag', 
   tables.availability_requests = [tables.availability_requests[0]]
   tables.availability_requests[0].share_customer_details = true
   tables.job_requests.at(-1)!.customer_id = 91
-  tables.customers = [{ id: 91, name: 'Customer name', company: 'Customer company' }]
+  tables.customers = [{ id: 91, name: 'Customer company' }]
   const [line] = await queries.listPortalItemLines(7)
   assert.equal(line.arName, 'Job 1105')
   assert.equal(line.arCustomer, 'Customer company')

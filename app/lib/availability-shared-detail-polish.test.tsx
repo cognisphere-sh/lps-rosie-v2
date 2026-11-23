@@ -265,39 +265,53 @@ test('closed, loading and error views keep the existing submit gates and accessi
   assert.equal(view.queryByRole('button', { name: /Submit availability/i }), null)
 })
 
-test('320/390/480px keep stacked phone cards, original Status association and the safe-area submit bar', () => {
+test('320/390/480px keep stacked phone cards, a pending line\'s Set status button and the safe-area submit bar with its countdown', () => {
   for (const phoneWidth of [320, 390, 480]) {
     width = phoneWidth
-    const view = render(<AvailabilityRequestView request={request()} loading={false} error="" saving={false}
-      onPatch={async () => {}} onSubmit={async () => false} />)
+    const view = render(<AvailabilityRequestView request={request({ items: [item, { ...item, id: 2, name: 'Answered elm', status: 'available', availableQuantity: 6 }], answeredCount: 1 })}
+      loading={false} error="" saving={false} onPatch={async () => {}} onSubmit={async () => false} />)
     assert.ok(view.getByRole('article', { name: `Line 1, ${item.name}` }))
     assert.equal(view.queryByTitle('Status — drag to reorder'), null)
-    assert.ok(view.getByRole('button', { name: `Line 1, ${item.name} status, Pending` }).closest('label')!.textContent!.includes('Status'))
-    assert.ok(view.getByRole('button', { name: 'Submit availability' }).parentElement!.className.includes('env(safe-area-inset-bottom)'))
+    // Pending: a Set status button in place of the Status cell's pill (2026-11-23).
+    const setStatus = view.getByRole('button', { name: `Line 1, ${item.name} status, Pending` })
+    assert.equal(setStatus.textContent, 'Set status')
+    assert.ok(setStatus.closest('[data-set-status]'))
+    assert.ok(setStatus.closest('label')!.textContent!.startsWith('Status'))
+    // Answered: its status stays the labelled Status cell's pill.
+    fireEvent.click(view.getByRole('tab', { name: 'All 2' }))
+    assert.ok(view.getByRole('button', { name: /Line 2, Answered elm status, Available/ }).closest('label')!.textContent!.includes('Status'))
+    const bar = view.getByRole('button', { name: 'Submit availability' }).parentElement!
+    assert.ok(bar.className.includes('env(safe-area-inset-bottom)'))
+    assert.match(bar.querySelector('[data-pending-countdown]')!.textContent!, /1 of 2 still pendingSubtotal so far \$72\.00/)
     cleanup()
   }
 })
 
-test('phone customer details and status counts expand independently while totals and pending stay visible', () => {
+test('phone Additional details and status counts expand independently while totals and pending stay visible', () => {
   width = 390
   const view = render(<AvailabilityRequestView request={request({ shareCustomerDetails: true,
     items: [{ ...item, availableQuantity: 6 }],
-    customer: { name: 'Alex', company: 'Garden Co', phone: '555-0100', email: null },
+    customer: { name: 'Garden Co', contacts: [{ name: 'Alex', phone: '555-0100', email: null, designation: null }] },
     shipping: { address: '12 Garden Lane', city: null, state: null, zip: null },
   })} loading={false} error="" saving={false} onPatch={async () => {}} onSubmit={async () => false} />)
-  const details = view.getByRole('button', { name: 'Expand customer details' })
+  // The order page's Additional details (2026-11-23), collapsed on a phone as there.
+  const details = view.getByRole('button', { name: 'Additional details' })
   const counts = view.getByRole('button', { name: 'Expand counts by status' })
   const panel = (button: HTMLElement) => document.getElementById(button.getAttribute('aria-controls')!)!
   assert.equal(details.getAttribute('aria-expanded'), 'false')
   assert.equal(counts.getAttribute('aria-expanded'), 'false')
-  assert.ok(panel(details).classList.contains('hidden'))
+  assert.ok(panel(details).hidden)
   assert.ok(panel(counts).classList.contains('hidden'))
+  // The tabs and the countdown carry the totals on a phone (2026-11-23); the strip's row is desktop-only.
   const summaryHeader = view.container.querySelector('[data-demand-summary] > div')!
-  assert.match(summaryHeader.textContent!, /1Total item1PendingSubtotal\$72\.00/)
-  assert.ok(!panel(counts).contains(summaryHeader), 'the compact totals stay outside the collapsed breakdown')
+  assert.ok(summaryHeader.classList.contains('max-[899px]:hidden'))
+  assert.ok(!panel(counts).contains(summaryHeader), 'the totals row stays outside the collapsed breakdown')
+  assert.deepEqual(view.getAllByRole('tab').map((tab) => [tab.textContent, tab.getAttribute('aria-selected')]), [['Pending 1', 'true'], ['All 1', 'false']])
+  assert.match(view.container.querySelector('[data-pending-countdown]')!.textContent!, /1 of 1 still pendingSubtotal so far \$72\.00/)
   fireEvent.click(details)
   assert.equal(details.getAttribute('aria-expanded'), 'true')
-  assert.match(panel(details).textContent!, /Garden Co · Alex/)
+  assert.match(panel(details).textContent!, /Garden Co/)
+  assert.match(panel(details).textContent!, /Alex, 555-0100/)
   assert.match(panel(details).textContent!, /12 Garden Lane/)
   assert.equal(counts.getAttribute('aria-expanded'), 'false')
   fireEvent.click(counts)

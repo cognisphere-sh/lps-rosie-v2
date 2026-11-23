@@ -1,9 +1,9 @@
 ---
 name: customer-coordination
-description: Handle customer contact from the job's thread, logging it in the customer's conversation. Includes recording inbound messages, acting on requests and acceptance, sending approved quotes and drafts by email, and customer records. Use for customer messages, quote delivery or customer acceptance. (v5.1.1)
+description: Handle customer contact from the job's thread, logging it in the customer's conversation. Includes recording inbound messages, acting on requests and acceptance, sending approved quotes and drafts by email, and customer records. Use for customer messages, quote delivery or customer acceptance. (v5.2.0)
 metadata:
   author: lps
-  version: "5.1.1"
+  version: "5.2.0"
 ---
 
 # Customer coordination
@@ -38,9 +38,10 @@ Gmail conversation is routed there); main hands it to the job
      order's target date and pickup/delivery are the job's. Contact, address
      or payment details for a placed order go in its additional details
      (`job-requests` → orders).
-3. Lasting preferences and contact fixes go in `customers.notes` or the
-   customer's fields (guarded writes). The chat transcript is the contact
-   log.
+3. Lasting preferences go in `customers.notes` (the company). A person's
+   email, phone, designation or own facts go on their `customer_contacts`
+   row; a new person at the company is a new contact row (guarded writes).
+   The chat transcript is the contact log.
 
 Order and job stages: see `job-requests` → lifecycle. Won/Lost only on
 Chris's explicit word.

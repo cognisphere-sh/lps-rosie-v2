@@ -44,7 +44,7 @@ export function FocusedJobRecord({
   }, [request.id])
 
   return (
-    <div data-focused-job-record={request.id} className="m-3 overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+    <div data-focused-job-record={request.id} className="m-3 overflow-hidden max-[899px]:overflow-clip rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
       <RequestCardHeader
         request={request}
         mobile={mobile}

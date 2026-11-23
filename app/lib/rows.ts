@@ -3,7 +3,7 @@
 // not show as a column.
 
 import type { SupplierLink } from '@/lib/availability'
-import type { CustomerType } from '@/lib/customers'
+import type { CustomerContact, CustomerType } from '@/lib/customers'
 
 export type CellValue = string | number | boolean | string[] | null
 
@@ -300,13 +300,13 @@ export interface JobRequestRow {
   status: string
   customer: {
     id: number
+    /** The company name, or the person's own name when there is no company. */
     name: string
-    company: string | null
-    email: string | null
-    phone: string | null
     type: CustomerType | null
     /** `customers.rosie_thread_id` — the customer's chat thread, when minted. */
     rosieThreadId: string | null
+    /** The company's contacts this job is for (`job_request_contacts`, 0157). Zero or many. */
+    contacts: CustomerContact[]
   } | null
   expectedInstallDate?: string | null
   fulfillmentMethod?: 'pickup' | 'delivery' | null
@@ -358,7 +358,7 @@ export interface JobChange {
  */
 export interface JobRequestFacets {
   size: string[]
-  customer: { id: number; name: string; company: string | null }[]
+  customer: { id: number; name: string }[]
 }
 
 /** The option lists the photo-catalogue filters offer, for one search. */
@@ -382,23 +382,23 @@ export interface CustomerRequest {
 }
 
 /**
- * One customer, with the rollup their card is judged on.
+ * One customer company, with the rollup its card is judged on.
  *
  * The request figures are computed over **active** requests and items, so a
- * customer's card and the Job Requests page always agree about them. Contact
- * routes are inline columns rather than a link table — a job request comes from
- * a person, and migration 0055 says why suppliers' shape was not copied.
+ * customer's card and the Job Requests page always agree about them. Its people
+ * are `contacts` (`customer_contacts`, migration 0157); a homeowner is a
+ * company named after themselves.
  */
 export interface CustomerRow {
   id: number
+  /** The company name, or the person's own name when there is no company. */
   name: string
-  company: string | null
   type: CustomerType | null
-  email: string | null
-  phone: string | null
   address: JobAddress
-  /** Durable facts, edited in place. */
+  /** Durable facts about the company, edited in place. */
   notes: string | null
+  /** Its active contacts, oldest first. */
+  contacts: CustomerContact[]
   /**
    * `customers.rosie_thread_id` — their conversation with Rosie, when minted.
    * NULL until she first contacts them; the app does not guess the future id.

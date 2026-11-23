@@ -12,8 +12,7 @@ presentation (see [all-jobs.md](all-jobs.md)).
 `ARRequestHeader` alone opts into `PartnerDetailHeader.desktopARSummary` and
 `PartnerFulfillment.desktopGrouped`. On screen at viewport widths of 900px
 and up, the existing read-only status sits left, existing contractor/job
-display is centered with the shared contact below, and mode plus a prominent
-date sit right with the existing delivery address below. Side tracks are equal,
+display is centered, and mode plus a prominent date sit right. Side tracks are equal,
 so centering does not depend on status or schedule text width. Long content
 wraps without ellipsis. `app/app/ar-summary.css` scopes all changes to this
 opt-in and screen media: generic helper defaults, Order controls and printing
@@ -21,11 +20,16 @@ are unchanged.
 
 A named container query requires 44rem of actual header-content width for the
 three-zone layout. Narrow desktop columns use a readable stacked fallback:
-status left / grouped mode-date right near the top, centered identity/contact,
-then right-aligned address. It does not fake a mobile viewport or shrink text
-to force three columns. Below 900px, the existing markup/layout and the
-customer disclosure (collapsed by default, independently expandable) remain
-unchanged; no always-expanded phone proposal was adopted.
+status left / grouped mode-date right near the top, then centered identity.
+It does not fake a mobile viewport or shrink text to force three columns.
+Below 900px the existing markup/layout remains.
+
+Since 2026-11-23 the shared customer details are not header zones: the card
+closes with the order page's **Additional details** section (`OrderSection` +
+`DetailsList`, fields from `orderDetailsTemplate`: Customer, Delivery address,
+one Delivery contact per contact), so a request and an order show them
+identically — open on desktop, collapsed on phones (`detailsOpen={!mobile}`),
+contacts as plain text.
 
 The date still comes from `jobSchedules[].expectedInstallDate` through
 `formatWeekdayMonthDay`; each linked job keeps its own mode/date pair.
@@ -37,7 +41,8 @@ availability remains forced dark; the authenticated theme remains inherited.
 
 `lib/ar-desktop-summary.test.tsx` checks opt-in/default boundaries, normalized
 legacy phone markup, privacy-off absence, missing details, multi-job schedules,
-long/link content, read-only supplied status and screen/container scoping.
+the Additional details fields and open/collapsed state, long content, read-only
+supplied status and screen/container scoping.
 Actual browser evidence is separate from these DOM/source assertions.
 
 ## Existing table and footer presentation
@@ -71,6 +76,23 @@ error behavior, and closed requests have no submit bar. Notes, answer dialogs,
 prices, disclosures, summaries and the printable sheet are unchanged. This is
 not a database/API/publication/lifecycle change; the existing Draft and
 permission gates remain owned by the routes and APIs.
+
+## Phone tabs, Set status and countdown (2026-11-23)
+
+Below 900px the shared view puts **Pending N** / **All N** tabs where the
+counts strip's Total · Pending · Subtotal row was. `SummaryStrip mobileTabs`
+hides that row, and the *Counts by status* disclosure stays under the tabs. The
+tabs open on Pending while any line is unanswered. A line answered there keeps
+its place until Pending is chosen again. A portal phone card whose line is
+unanswered and editable draws a primary **Set status** button (`LineStatusPicker
+action`) in its Status cell, in place of the status pill, with no chevron. Its
+listbox leaves out Pending, which the button already stands for. The picker,
+answer dialogs and writes are unchanged. `ARSubmitBar` takes a `countdown`:
+*N of M still pending · Subtotal so far $X* over a progress bar, above the
+button. A closed request has no submit bar and gets the countdown as its own
+pinned footer (`PendingCountdownBar`). Chris's portal-drawing AR (focused job
+tab and drawer) uses the same tabs, button and countdown through
+`AREditorBody` / `AREditorFooter countdown`. Desktop is unchanged.
 
 ## Verification boundary
 

@@ -11,12 +11,7 @@
     min-width: 0;
   }
   .ar-summary-layout > header,
-  .ar-summary-identity,
-  .ar-summary-details,
-  .ar-summary-contact-group,
-  .ar-summary-contact-list,
-  .ar-summary-disclosure,
-  .ar-summary-disclosure > div {
+  .ar-summary-identity {
     display: contents;
   }
   .ar-summary-layout > header::before {
@@ -83,31 +78,6 @@
     font-weight: 700;
     overflow-wrap: anywhere;
   }
-  .ar-summary-contact,
-  .ar-summary-address {
-    display: block;
-    grid-column: 1 / -1;
-    min-width: 0;
-    padding: 0 .75rem .1rem;
-    border: 0;
-  }
-  .ar-summary-contact {
-    grid-row: 3;
-    text-align: center;
-  }
-  .ar-summary-contact dd > span {
-    justify-content: center;
-  }
-  .ar-summary-address {
-    grid-row: 4;
-    text-align: right;
-  }
-  .ar-summary-contact dt,
-  .ar-summary-address dt {
-    margin-bottom: .2rem;
-    color: var(--muted-foreground);
-    font-size: .8125rem;
-  }
   /* The media breakpoint stays viewport-based (900px), but three equal-sided
      zones require actual room. Narrow desktop panels use the stacked fallback
      above, keeping mode/date near the top rather than colliding or shrinking. */
@@ -124,14 +94,6 @@
     }
     .ar-summary-schedules {
       grid-column: 3;
-    }
-    .ar-summary-contact {
-      grid-column: 2;
-      grid-row: 2;
-    }
-    .ar-summary-address {
-      grid-column: 3;
-      grid-row: 2;
     }
   }
 }

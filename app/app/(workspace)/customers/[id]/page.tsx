@@ -6,12 +6,14 @@ import { useParams } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { useJobUpdates } from '@/lib/use-job-updates'
 
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { CustomerChatButton } from '@/components/workspace/customer-chat-button'
 import { EditableText, EditableTextarea, patchRow, type EditProps } from '@/components/workspace/editable'
-import { ChevronDown, MailIcon, MapPinIcon, PhoneIcon } from '@/components/workspace/icons'
+import { ChevronDown, MailIcon, MapPinIcon, PencilIcon, PhoneIcon, TrashIcon } from '@/components/workspace/icons'
 import { RequestBody, addressLine } from '@/components/workspace/job-request'
 import { Shell } from '@/components/workspace/shell'
-import { CUSTOMER_TYPES, customerThreadId } from '@/lib/customers'
+import { CUSTOMER_TYPES, contactLabel, customerThreadId, type CustomerContact } from '@/lib/customers'
 import { formatWeekdayMonthDay, formatDate, money } from '@/lib/format'
 import { requestRef, requestStatusLabel, requestStatusTone, toneStyle } from '@/lib/job-requests'
 import type { CustomerRequest, CustomerRow, JobRequestRow } from '@/lib/rows'
@@ -58,6 +60,190 @@ function CustomerTypeField({ customer, onSaved }: { customer: CustomerRow; onSav
       </label>
       {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </div>
+  )
+}
+
+// The editable fields of a `customer_contacts` row, in form order. A contact
+// needs at least a name, email or phone (the database CHECK, migration 0157).
+const CONTACT_FIELDS: { column: keyof CustomerContact & string; label: string; type?: string }[] = [
+  { column: 'name', label: 'Name' },
+  { column: 'designation', label: 'Designation' },
+  { column: 'email', label: 'Email', type: 'email' },
+  { column: 'phone', label: 'Phone', type: 'tel' },
+  { column: 'notes', label: 'Notes' },
+]
+
+type ContactDraft = Record<string, string>
+
+const draftOf = (c?: CustomerContact): ContactDraft =>
+  Object.fromEntries(CONTACT_FIELDS.map((f) => [f.column, (c?.[f.column] as string | null) ?? '']))
+
+/** The add/edit form shared by a new contact and an existing card. */
+function ContactForm({ initial, saveLabel, onSave, onCancel }: {
+  initial: ContactDraft
+  saveLabel: string
+  onSave: (draft: ContactDraft) => Promise<void>
+  onCancel: () => void
+}) {
+  const [draft, setDraft] = useState(initial)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const save = async () => {
+    if (!draft.name.trim() && !draft.email.trim() && !draft.phone.trim()) {
+      setError('A contact needs at least a name, email or phone.')
+      return
+    }
+    setBusy(true)
+    setError('')
+    try {
+      await onSave(draft)
+    } catch (e) {
+      setError((e as Error).message)
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))' }}>
+        {CONTACT_FIELDS.map((f) => (
+          <label key={f.column} className="flex min-w-0 flex-col gap-0.5">
+            <span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">{f.label}</span>
+            <Input
+              type={f.type}
+              value={draft[f.column] ?? ''}
+              onChange={(e) => setDraft((d) => ({ ...d, [f.column]: e.target.value }))}
+              className="h-8 text-[13px]"
+            />
+          </label>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" disabled={busy} onClick={() => void save()}>{busy ? 'Saving…' : saveLabel}</Button>
+        <Button variant="outline" size="sm" disabled={busy} onClick={onCancel}>Cancel</Button>
+        {error
+          ? <span role="alert" className="text-[12px] text-destructive">{error}</span>
+          : <span className="text-[11px] text-muted-foreground">Name, email or phone — any one is enough.</span>}
+      </div>
+    </div>
+  )
+}
+
+const iconButton =
+  "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] inline-flex size-[26px] cursor-pointer items-center justify-center rounded-[7px] border-none bg-transparent text-muted-foreground"
+
+/** One person at the company, read or being edited. */
+function ContactCard({ contact, onSaved }: { contact: CustomerContact; onSaved: () => void }) {
+  const [editing, setEditing] = useState(false)
+  const [error, setError] = useState('')
+  const who = contactLabel(contact)
+
+  if (editing) {
+    return (
+      <div className="rounded-xl border border-border bg-card p-[13px_14px]">
+        <ContactForm
+          initial={draftOf(contact)}
+          saveLabel="Save contact"
+          onCancel={() => setEditing(false)}
+          onSave={async (changes) => {
+            const res = await fetch('/api/rows', {
+              method: 'PATCH',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ table: 'customer_contacts', id: contact.id, changes }),
+            })
+            const body = (await res.json().catch(() => ({}))) as { error?: string }
+            if (!res.ok) throw new Error(body.error ?? 'Could not save contact')
+            setEditing(false)
+            onSaved()
+          }}
+        />
+      </div>
+    )
+  }
+
+  const remove = async () => {
+    if (!window.confirm(`Remove ${who} from this customer?`)) return
+    setError('')
+    const res = await fetch('/api/rows', {
+      method: 'DELETE',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ table: 'customer_contacts', id: contact.id }),
+    })
+    const body = (await res.json().catch(() => ({}))) as { error?: string }
+    if (!res.ok) setError(body.error ?? 'Could not remove contact')
+    else onSaved()
+  }
+
+  return (
+    <div className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-[13px_14px]">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="break-words text-[14px] font-bold">{who}</div>
+          {contact.designation && contact.name && (
+            <div className="text-[12px] text-muted-foreground">{contact.designation}</div>
+          )}
+        </div>
+        <div className="flex flex-none items-center gap-1">
+          <button type="button" onClick={() => setEditing(true)} aria-label={`Edit ${who}`} title="Edit contact"
+            className={cn(iconButton, 'hover:bg-muted hover:text-foreground')}>
+            <PencilIcon size={13} />
+          </button>
+          <button type="button" onClick={() => void remove()} aria-label={`Remove ${who}`} title="Remove contact"
+            className={cn(iconButton, 'hover:bg-destructive/10 hover:text-destructive')}>
+            <TrashIcon size={13} />
+          </button>
+        </div>
+      </div>
+      {contact.email && (
+        <a href={`mailto:${contact.email}`} className="flex min-w-0 items-center gap-1.5 text-[13px] text-primary hover:underline">
+          <MailIcon size={12} className="flex-none" /> <span className="truncate">{contact.email}</span>
+        </a>
+      )}
+      {contact.phone && (
+        <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} className="flex min-w-0 items-center gap-1.5 text-[13px] text-primary hover:underline">
+          <PhoneIcon size={12} className="flex-none" /> <span className="truncate">{contact.phone}</span>
+        </a>
+      )}
+      {contact.notes && <p className="m-0 whitespace-pre-wrap text-[12px] text-muted-foreground">{contact.notes}</p>}
+      {error && <p role="alert" className="m-0 text-[12px] text-destructive">{error}</p>}
+    </div>
+  )
+}
+
+/** The company's people: every active contact, and a form to add one. */
+function ContactsBlock({ customer, onSaved }: { customer: CustomerRow; onSaved: () => void }) {
+  const [adding, setAdding] = useState(false)
+  return (
+    <Block label={`Contacts (${customer.contacts.length})`}>
+      {customer.contacts.length > 0 ? (
+        <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(240px,1fr))' }}>
+          {customer.contacts.map((c) => <ContactCard key={c.id} contact={c} onSaved={onSaved} />)}
+        </div>
+      ) : (
+        !adding && <p className="m-0 text-[12px] italic text-lps-dim">No contacts on file.</p>
+      )}
+      {adding ? (
+        <div className="rounded-xl border border-dashed border-border bg-card p-[13px_14px]">
+          <ContactForm
+            initial={draftOf()}
+            saveLabel="Add contact"
+            onCancel={() => setAdding(false)}
+            onSave={async (fields) => {
+              const res = await fetch(`/api/customers/${customer.id}/contacts`, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ fields }),
+              })
+              const body = (await res.json().catch(() => ({}))) as { error?: string }
+              if (!res.ok) throw new Error(body.error ?? 'Could not add contact')
+              setAdding(false)
+              onSaved()
+            }}
+          />
+        </div>
+      ) : (
+        <Button variant="outline" size="sm" className="w-fit" onClick={() => setAdding(true)}>+ Add contact</Button>
+      )}
+    </Block>
   )
 }
 
@@ -310,24 +496,14 @@ export default function CustomerPage() {
           </Link>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
-            {customer.email && (
-              <span className="inline-flex items-center gap-1">
-                <MailIcon size={12} /> {customer.email}
-              </span>
-            )}
-            {customer.phone && (
-              <span className="inline-flex items-center gap-1">
-                <PhoneIcon size={12} /> {customer.phone}
-              </span>
-            )}
             {where && (
               <span className="inline-flex items-center gap-1">
                 <MapPinIcon size={12} /> {where}
               </span>
             )}
-            {!customer.email && !customer.phone && !where && (
-              <span className="italic text-lps-dim">No contact route on file</span>
-            )}
+            <span>
+              {customer.contacts.length} {customer.contacts.length === 1 ? 'contact' : 'contacts'}
+            </span>
             <span className="ml-auto whitespace-nowrap text-[11px] text-lps-dim">
               Added {formatDate(customer.createdAt)} · Updated {formatDate(customer.updatedAt)}
             </span>
@@ -345,14 +521,13 @@ export default function CustomerPage() {
           <div className="grid gap-3 md:grid-cols-2">
             <div className="flex flex-col gap-2 rounded-xl border border-lps-hair bg-card p-3">
               <h2 className="m-0 font-serif text-[18px] font-bold text-foreground">
-                Who they are
+                Company
               </h2>
               <div className="grid grid-cols-2 gap-2">
-                <Field {...edit} label="Name" column="name" value={customer.name} placeholder="name" />
-                <Field {...edit} label="Company" column="company" value={customer.company} placeholder="—" />
+                <div className="col-span-2">
+                  <Field {...edit} label="Name" column="name" value={customer.name} placeholder="company name" />
+                </div>
                 <CustomerTypeField customer={customer} onSaved={reload} />
-                <Field {...edit} label="Email" column="email" value={customer.email} placeholder="—" />
-                <Field {...edit} label="Phone" column="phone" value={customer.phone} placeholder="—" />
               </div>
             </div>
             <div className="flex flex-col gap-2 rounded-xl border border-lps-hair bg-card p-3">
@@ -368,17 +543,19 @@ export default function CustomerPage() {
             </div>
           </div>
 
+          <ContactsBlock customer={customer} onSaved={reload} />
+
           {/* Durable facts only. The contact log that used to sit beside this
               was dropped by migration 0073 — every contact is in the customer's
               Rosie conversation, which the header's button opens. */}
           <Block label="Notes">
-            <p className="m-0 text-[12px] text-muted-foreground">Durable facts, edited in place.</p>
+            <p className="m-0 text-[12px] text-muted-foreground">Durable facts about the company, edited in place. Facts about one person go on their contact.</p>
             <div className="-mx-[9px]">
               <EditableTextarea
                 {...edit}
                 column="notes"
                 value={customer.notes}
-                placeholder="What is worth knowing about this customer?"
+                placeholder="What is worth knowing about this company?"
               />
             </div>
           </Block>

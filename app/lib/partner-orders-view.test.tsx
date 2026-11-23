@@ -95,7 +95,7 @@ test('partner order lifecycle and matching request layouts', async (t) => {
 
     await t.test('supplier acknowledges without input, then marks ready (0149)', async () => {
       let current = order(11, { fulfillmentMethod: 'delivery', jobSchedules: [{ expectedInstallDate: '2026-09-25', fulfillmentMethod: 'delivery' }], changeLog: '- 10/22: Rose qty 3 → 4',
-        customerDetails: [{ jobName: 'Courtyard', customer: { name: 'Sam', company: 'Gardens', phone: null, email: null }, address: null }],
+        customerDetails: [{ jobName: 'Courtyard', customer: { name: 'Gardens', contacts: [{ name: 'Sam', phone: null, email: null, designation: null }] }, address: null }],
         additionalDetails: [{ field: 'Customer', value: 'Gardens' }, { field: 'Delivery address', value: '12 Garden Lane' }] })
       const writes: unknown[] = []
       let printCalls = 0
@@ -138,9 +138,9 @@ test('partner order lifecycle and matching request layouts', async (t) => {
       assert.deepEqual([...sheet().querySelectorAll('table:not([aria-label]) tbody tr')].map((row) => [...row.querySelectorAll('td')].slice(5).map((cell) => cell.textContent)), [['', '', '']], 'blank boxes to tick, a blank note')
       assert.doesNotMatch(sheet().textContent ?? '', /O-11|APS/)
       assert.equal(view.queryByRole('button', { name: 'Print' }), null)
-      fireEvent.click(view.getByRole('button', { name: 'Copy order O-11' }))
-      assert.ok(view.getByRole('switch', { name: 'Public order link' }))
-      assert.deepEqual(view.getAllByRole('menuitem').map(item => item.textContent), ['Copy HTML', 'Copy text', 'Copy link', 'Print'])
+      // The same Share menu as the supplier's request page.
+      fireEvent.click(view.getByRole('button', { name: 'Share' }))
+      assert.deepEqual(view.getAllByRole('menuitem').map(item => item.textContent), ['Copy text', 'Copy URL', 'Print'])
       fireEvent.click(view.getByRole('menuitem', { name: 'Print' }))
       assert.equal(printCalls, 1)
       fireEvent.click(trigger)
@@ -393,7 +393,7 @@ test('partner order lifecycle and matching request layouts', async (t) => {
 
     await t.test('supplier writes their note inline, reads the price, and reads contacts in the additional details', async () => {
       const current = order(11, { jobNames: ['Courtyard'], additionalDetails: [{ field: 'Customer', value: 'Sam' }, { field: 'Delivery contact', value: 'Sam, sam@example.com' }],
-        customerDetails: [{ jobName: 'Courtyard', customer: { name: 'Sam', company: null, phone: '555-0100', email: 'sam@example.com' }, address: '12 Garden Lane' }], items: [{ ...plant(110, 'Rose'), noteForSupplier: "Keep shaded\n\nReserved" }] })
+        customerDetails: [{ jobName: 'Courtyard', customer: { name: 'Sam', contacts: [{ name: 'Sam', phone: '555-0100', email: 'sam@example.com', designation: null }] }, address: '12 Garden Lane' }], items: [{ ...plant(110, 'Rose'), noteForSupplier: "Keep shaded\n\nReserved" }] })
       const writes: unknown[] = []
       globalThis.fetch = (async (input, init) => {
         assert.equal(String(input), '/api/partner/7/orders/11/items/110')

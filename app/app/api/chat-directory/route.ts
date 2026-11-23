@@ -58,7 +58,7 @@ async function rosieDirectory(): Promise<ChatDirectory> {
     supabase.from('availability_requests').select('supplier_id'),
     supabase
       .from('customers')
-      .select('id, name, company, rosie_thread_id')
+      .select('id, name, rosie_thread_id')
       .eq('is_active', true)
       .order('updated_at', { ascending: false })
       .limit(200),
@@ -76,7 +76,7 @@ async function rosieDirectory(): Promise<ChatDirectory> {
     city: string | null
     state: string | null
   }
-  type CustomerRow = { id: number; name: string; company: string | null; rosie_thread_id: string | null }
+  type CustomerRow = { id: number; name: string; rosie_thread_id: string | null }
 
   const jobs = (jobsRes.data ?? []) as JobRow[]
   const customers = (customersRes.data ?? []) as CustomerRow[]
@@ -109,7 +109,7 @@ async function rosieDirectory(): Promise<ChatDirectory> {
       return {
         threadId: `jr-${j.id}`,
         title: j.name ?? `JR-${j.id}`,
-        subtitle: [`JR-${j.id}`, customer?.company || customer?.name, j.status]
+        subtitle: [`JR-${j.id}`, customer?.name, j.status]
           .filter(Boolean)
           .join(' · '),
       }
@@ -127,8 +127,8 @@ async function rosieDirectory(): Promise<ChatDirectory> {
       return threadId
         ? [{
             threadId,
-            title: c.company || c.name,
-            subtitle: c.company && c.name ? c.name : null,
+            title: c.name,
+            subtitle: null,
           }]
         : []
     }),

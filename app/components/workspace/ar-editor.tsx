@@ -10,6 +10,7 @@ import { ARRequestNote, ARSubmitBar } from '@/components/workspace/availability-
 import { AnswerCell, ARLineTable, ARStatusPill } from '@/components/workspace/availability'
 import { toggleStatus } from '@/components/workspace/demand-summary'
 import { SummaryStrip } from '@/components/workspace/partner-summary-strip'
+import { NothingPending, PendingCountdown, PendingTabs, usePendingTab } from '@/components/workspace/pending-progress'
 import { availabilityRequestStatusChanged } from '@/lib/chat-bus'
 import { arShownStatus, arSubtotal, availabilityRecordName, withLineChanges, type ARDetail } from '@/lib/availability'
 import { formatWeekdayMonthDay } from '@/lib/format'
@@ -381,6 +382,8 @@ export function AREditorBody({ editor, portal = false, mobile, drawerModal = fal
   // The count cells the lines are narrowed to; each click toggles one, none shows all.
   const [statusFilter, setStatusFilter] = useState<string[]>([])
   const { ar, error } = editor
+  // The portal drawing's phone tabs (2026-11-23), as on the supplier's page.
+  const lines = usePendingTab(ar?.items ?? [], (item) => arShownStatus(item) == null, portal && mobile, ar?.id)
   const statusRow = ar && (
     <div className="flex min-w-0 flex-wrap items-center gap-2.5">
       <ARStatusPill status={ar.status} onChange={editor.setStatus} touch={mobile} />
@@ -478,18 +481,19 @@ export function AREditorBody({ editor, portal = false, mobile, drawerModal = fal
           )}
           {/* The portal drawing's answer strip carries the subtotal the
               drawing drops, with the admin's inline edits on top. */}
-          {portal && <SummaryStrip items={ar.items} subtotal={arSubtotal(ar.items)} activeStatuses={statusFilter}
+          {portal && <PendingTabs tab={lines.tab} onChange={lines.choose} pending={lines.pending} total={lines.total} />}
+          {portal && <SummaryStrip items={ar.items} subtotal={arSubtotal(ar.items)} activeStatuses={statusFilter} mobileTabs
             onToggleStatus={(value) => setStatusFilter((cur) => toggleStatus(cur, value))} />}
-          <ARLineTable
+          {portal && mobile && lines.tab === 'pending' && !lines.shown.length ? <NothingPending /> : <ARLineTable
             design={portal ? 'portal' : 'default'}
-            items={statusFilter.length ? ar.items.filter((item) => statusFilter.includes(arShownStatus(item) ?? '')) : ar.items}
+            items={statusFilter.length ? lines.shown.filter((item) => statusFilter.includes(arShownStatus(item) ?? '')) : lines.shown}
             editable={ar.status !== 'closed'}
             onPatch={editor.patchLine}
             onPatchDetails={editor.patchDetails}
             mobileCards={mobile}
             drawerModal={drawerModal}
             centerStatus={!summaryCard}
-          />
+          />}
           {!summaryCard && (
             <ARRequestNote>
               {ar.status !== 'closed' ? (
@@ -517,19 +521,23 @@ export function AREditorBody({ editor, portal = false, mobile, drawerModal = fal
  * request. `portal` draws the supplier page's wide, centered submit bar —
  * the button alone, as there.
  */
-export function AREditorFooter({ editor, className, portal = false, ...data }: {
+export function AREditorFooter({ editor, className, portal = false, countdown: showCountdown = false, ...data }: {
   editor: AREditor
   className?: string
   portal?: boolean
+  /** Phones in the portal drawing: the pending countdown over the button. */
+  countdown?: boolean
 } & Record<`data-${string}`, string>) {
   const { ar, saving, saveNotice } = editor
   if (!ar || ar.status === 'closed') return null
+  const countdown = showCountdown && <PendingCountdown pending={ar.items.filter((item) => arShownStatus(item) == null).length} total={ar.items.length} subtotal={arSubtotal(ar.items)} />
   if (portal) return (
-    <ARSubmitBar onSubmit={() => void editor.submit()} disabled={saving} className={className}
+    <ARSubmitBar onSubmit={() => void editor.submit()} disabled={saving} className={className} countdown={countdown}
       label={saving ? ar.status === 'draft' ? 'Publishing…' : 'Submitting…' : ar.status === 'draft' ? 'Publish' : ar.submittedAt ? 'Submit again' : 'Submit request'} />
   )
   return (
     <footer {...data} className={cn('flex flex-col gap-1.5 min-[900px]:flex-row min-[900px]:items-center', className)}>
+      {countdown && <div className="pb-1 min-[900px]:hidden">{countdown}</div>}
       <button
         type="button"
         onClick={() => void editor.submit()}

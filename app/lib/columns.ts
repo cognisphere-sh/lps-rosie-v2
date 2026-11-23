@@ -239,7 +239,9 @@ export function plantEditPatch(
   return patch
 }
 
-// Customers — one row per person or company who has asked for plants.
+// Customers — one row per company (or homeowner) who has asked for plants.
+// Its people are `customer_contacts` (0157); the three contact columns list
+// them all and are read-only, since a person is edited on the customer page.
 //
 // The two request figures are computed in the browser from the rollup each
 // customer already carries, so they need no column of their own in the
@@ -249,11 +251,11 @@ export function plantEditPatch(
 export const CUSTOMER_COLS: ColumnDef[] = [
   // A link cell opens the row; it has no second gesture to spare for editing,
   // so the name is corrected on the customer's own page.
-  { key: 'name', label: 'Name', width: 190, kind: 'link' },
-  { key: 'company', label: 'Company', width: 170, edit: true, writes: { table: 'customers', column: 'company' } },
+  { key: 'name', label: 'Customer', width: 190, kind: 'link' },
   { key: 'type', label: 'Type', width: 195, kind: 'select', options: [...CUSTOMER_TYPES], edit: true, filter: 'multiselect', writes: { table: 'customers', column: 'type' } },
-  { key: 'email', label: 'Email', width: 210, edit: true, writes: { table: 'customers', column: 'email' } },
-  { key: 'phone', label: 'Phone', width: 145, edit: true, writes: { table: 'customers', column: 'phone' } },
+  { key: 'contacts', label: 'Contacts', width: 210 },
+  { key: 'email', label: 'Email', width: 210 },
+  { key: 'phone', label: 'Phone', width: 145 },
   { key: 'active_requests', label: 'Active requests', width: 132, align: 'right', num: true, filter: 'range' },
   { key: 'active_request_value', label: 'Active request value', width: 160, align: 'right', money: true, filter: 'range' },
   // Neither carries `num`/`money`: they hold an em dash, not a number, and a

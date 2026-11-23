@@ -28,6 +28,7 @@ import {
 import { BodyModalPortal, firstModalFocusTarget, validModalFocusTarget } from '@/components/workspace/body-modal-portal'
 import { EditableText, EditableTextarea } from '@/components/workspace/editable'
 import { LineCard, LineCardValue, LineStatusPill } from '@/components/workspace/line-card'
+import { SetStatusLabel, setStatusButton } from '@/components/workspace/pending-progress'
 import { CheckIcon, ChevronDown } from '@/components/workspace/icons'
 import { AnswerCell, PORTAL_PURPLE } from '@/components/workspace/answer-cell'
 import { money, num } from '@/lib/format'
@@ -246,8 +247,11 @@ function PortalResponseSelect({
   touch = false,
   drawerModal = false,
   pill = false,
+  action = false,
 }: {
   value: string | null
+  /** A pending line's wide Set status button (phone cards). */
+  action?: boolean
   /** What the trigger reads as (Unavailable with a substitute reads Diff Sz/Sub). */
   shown?: string | null
   onChange: (next: string) => void
@@ -261,7 +265,9 @@ function PortalResponseSelect({
   const trigger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
   const optionId = useId()
-  const selectedIndex = Math.max(0, RESPONSE_PICKER_OPTIONS.findIndex((option) => option.value === (value ?? '')))
+  // Set status is Pending already, so its menu offers only answers (2026-11-23).
+  const choices = action ? RESPONSE_PICKER_OPTIONS.filter((option) => option.value) : RESPONSE_PICKER_OPTIONS
+  const selectedIndex = Math.max(0, choices.findIndex((option) => option.value === (value ?? '')))
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(selectedIndex)
   const [position, setPosition] = useState({ left: 8, top: 8, width: 196, maxHeight: 228 })
@@ -291,7 +297,7 @@ function PortalResponseSelect({
     const availableWidth = Math.max(0, window.innerWidth - 16)
     const availableHeight = Math.max(0, window.innerHeight - 16)
     const width = Math.min(Math.max(196, rect.width), availableWidth)
-    const maxHeight = Math.min(RESPONSE_PICKER_OPTIONS.length * (touch ? 44 : 36) + 12, availableHeight)
+    const maxHeight = Math.min(choices.length * (touch ? 44 : 36) + 12, availableHeight)
     const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8))
     const below = rect.bottom + 6
     const preferredTop = below + maxHeight <= window.innerHeight - 8
@@ -390,8 +396,8 @@ function PortalResponseSelect({
     const repeated = prior.length > 0 && [...prior].every((char) => char === key)
     const query = repeated ? key : `${prior}${key}`
     const start = repeated ? index + 1 : 0
-    const ordered = [...RESPONSE_PICKER_OPTIONS.keys()].map((offset) => (start + offset) % RESPONSE_PICKER_OPTIONS.length)
-    const match = ordered.find((optionIndex) => RESPONSE_PICKER_OPTIONS[optionIndex].label.toLowerCase().startsWith(query))
+    const ordered = [...choices.keys()].map((offset) => (start + offset) % choices.length)
+    const match = ordered.find((optionIndex) => choices[optionIndex].label.toLowerCase().startsWith(query))
     typeahead.current = query
     typeaheadAt.current = now
     if (typeaheadTimer.current) clearTimeout(typeaheadTimer.current)
@@ -406,25 +412,25 @@ function PortalResponseSelect({
   const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End') {
       event.preventDefault()
-      if (event.key === 'ArrowDown') show((selectedIndex + 1) % RESPONSE_PICKER_OPTIONS.length)
-      else if (event.key === 'ArrowUp') show((selectedIndex - 1 + RESPONSE_PICKER_OPTIONS.length) % RESPONSE_PICKER_OPTIONS.length)
-      else show(event.key === 'Home' ? 0 : RESPONSE_PICKER_OPTIONS.length - 1)
+      if (event.key === 'ArrowDown') show((selectedIndex + 1) % choices.length)
+      else if (event.key === 'ArrowUp') show((selectedIndex - 1 + choices.length) % choices.length)
+      else show(event.key === 'Home' ? 0 : choices.length - 1)
     }
   }
 
   const onOptionKeyDown = (event: KeyboardEvent<HTMLDivElement>, index: number) => {
     let next = index
-    if (event.key === 'ArrowDown') next = (index + 1) % RESPONSE_PICKER_OPTIONS.length
-    else if (event.key === 'ArrowUp') next = (index - 1 + RESPONSE_PICKER_OPTIONS.length) % RESPONSE_PICKER_OPTIONS.length
+    if (event.key === 'ArrowDown') next = (index + 1) % choices.length
+    else if (event.key === 'ArrowUp') next = (index - 1 + choices.length) % choices.length
     else if (event.key === 'Home') next = 0
-    else if (event.key === 'End') next = RESPONSE_PICKER_OPTIONS.length - 1
+    else if (event.key === 'End') next = choices.length - 1
     else if (event.key === 'Escape') {
       event.preventDefault()
       close(true)
       return
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      choose(RESPONSE_PICKER_OPTIONS[index].value)
+      choose(choices[index].value)
       return
     } else if (event.key === 'Tab') {
       event.preventDefault()
@@ -456,16 +462,16 @@ function PortalResponseSelect({
           else show()
         }}
         onKeyDown={onTriggerKeyDown}
-        className={cn(
+        className={action ? setStatusButton : cn(
           pill
             ? 'inline-flex min-h-11 max-w-full min-w-0 cursor-pointer items-center justify-center border-none bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring'
             : 'inline-flex max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-secondary/60 px-3 font-medium text-muted-foreground outline-none transition-colors duration-150 ease-lps hover:bg-secondary focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
           !pill && (touch ? 'min-h-11 w-full justify-between text-[14px]' : 'min-h-8 text-[12px]'),
         )}
-        style={shown && !pill ? { color: toneDot(tone) } : undefined}
+        style={shown && !pill && !action ? { color: toneDot(tone) } : undefined}
         title={arResponseLabel(shown)}
       >
-        {pill ? <LineStatusPill tone={tone} label={arResponseLabel(shown)} chevron /> : (
+        {action ? <SetStatusLabel /> : pill ? <LineStatusPill tone={tone} label={arResponseLabel(shown)} chevron /> : (
           <>
             {!shown && <span aria-hidden="true" className="text-[11px] tracking-[.1em] text-lps-dim">···</span>}
             <span className="min-w-0 truncate">{arResponseLabel(shown)}</span>
@@ -484,7 +490,7 @@ function PortalResponseSelect({
           className={cn('lps-pop fixed z-[100] overflow-y-auto rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-[var(--lps-shadow)]', menuUp ? 'lps-pop-up' : 'lps-pop-down')}
           style={position}
         >
-          {RESPONSE_PICKER_OPTIONS.map((option, index) => {
+          {choices.map((option, index) => {
             const selected = option.value === (value ?? '')
             const optionTone = arResponseTone(option.value || null)
             return (
@@ -531,10 +537,12 @@ function ResponseSelect({
   touch = false,
   drawerModal = false,
   pill = false,
+  action = false,
 }: {
   value: string | null
   shown?: string | null
   disabled: boolean
+  action?: boolean
   onChange: (next: string) => void
   portal?: boolean
   ariaLabel?: string
@@ -543,7 +551,7 @@ function ResponseSelect({
   pill?: boolean
 }) {
   const tone = arResponseTone(shown)
-  if (portal && !disabled) return <PortalResponseSelect value={value} shown={shown} onChange={onChange} ariaLabel={ariaLabel} touch={touch} drawerModal={drawerModal} pill={pill} />
+  if (portal && !disabled) return <PortalResponseSelect value={value} shown={shown} onChange={onChange} ariaLabel={ariaLabel} touch={touch} drawerModal={drawerModal} pill={pill} action={action} />
   if (pill) {
     return (
       <span className="relative inline-flex min-h-11 max-w-full min-w-0 items-center justify-center">
@@ -964,9 +972,12 @@ export function LineStatusPicker({
   touch = false,
   drawerModal = false,
   pill = false,
+  action = false,
 }: {
   item: ARItem
   editable: boolean
+  /** Draw the trigger as a pending line's wide Set status button (portal only). */
+  action?: boolean
   onPatch?: (itemId: number, changes: Record<string, string>) => Promise<void>
   /** Use the portal's themed listbox rather than the admin native select. */
   portal?: boolean
@@ -1010,6 +1021,7 @@ export function LineStatusPicker({
       touch={touch}
       drawerModal={drawerModal}
       pill={pill}
+      action={action}
       onChange={(next) => {
         if (!next) void onPatch?.(item.id, { status: '' })
         // The database sets an Available line's quantity to its demand.
@@ -1273,6 +1285,8 @@ export function ARLineTable<T extends ARItem>({
             const lineName = `Line ${index + 1}, ${item.name}`
             const editDetails = editable && onPatchDetails != null
             const tone = arResponseTone(arShownStatus(item))
+            // A pending line on a portal card asks for its answer with a Set status button in its Status cell (2026-11-23).
+            const setStatus = portal && editable && arShownStatus(item) == null
             const askNote = displayText?.(item.noteForSupplier ?? '') ?? item.noteForSupplier ?? ''
             // Saves are not awaited, as the answer inputs never were: the line
             // shows the edit at once, the request reports a failed write, and a
@@ -1322,9 +1336,9 @@ export function ARLineTable<T extends ARItem>({
                 </>}
                 cells={[
                   { key: 'status', label: 'Status', node: (
-                    <div className="relative flex justify-center">
+                    <div className="relative flex justify-center" data-set-status={setStatus || undefined}>
                       <LineStatusPicker item={item} editable={editable} onPatch={onPatch} ariaLabel={`${lineName} status`}
-                        touch portal={portal} drawerModal={drawerModal} pill />
+                        touch portal={portal} drawerModal={drawerModal} pill={!setStatus} action={setStatus} />
                     </div>
                   ) },
                   { key: 'avail', label: 'Avail', node: (

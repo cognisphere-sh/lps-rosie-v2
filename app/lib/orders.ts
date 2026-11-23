@@ -1,5 +1,6 @@
 import type { Tone } from '@/lib/job-requests'
 import type { ARJobSchedule } from '@/lib/availability'
+import type { SharedCustomer } from '@/lib/customers'
 
 export const ORDER_STATUSES = ['new', 'processing', 'order_ready', 'completed', 'closed_won', 'closed_lost'] as const
 export type OrderStatus = (typeof ORDER_STATUSES)[number]
@@ -40,7 +41,7 @@ export interface OrderShareJob {
   jobRequestId: number
   jobName: string | null
   expectedInstallDate: string | null
-  customer: { name: string | null; company: string | null; email: string | null; phone: string | null } | null
+  customer: SharedCustomer | null
   shippingAddress: string | null
 }
 
@@ -82,10 +83,13 @@ export function parseOrderDetails(value: unknown): OrderDetail[] | null {
 export function orderDetailsTemplate(job: Pick<OrderShareJob, 'customer' | 'shippingAddress'>): OrderDetail[] {
   const customer = job.customer
   return [
-    { field: 'Customer', value: customer?.company?.trim() || customer?.name?.trim() || 'Not provided' },
+    { field: 'Customer', value: customer?.name?.trim() || 'Not provided' },
     { field: 'Delivery address', value: job.shippingAddress?.trim() ?? '' },
-    // One field per contact: name, email, phone (2026-10-21).
-    { field: 'Delivery contact', value: [customer?.name, customer?.email, customer?.phone].map((part) => part?.trim()).filter(Boolean).join(', ') },
+    // One field per contact: name, email, phone (2026-10-21); one per job contact (0157).
+    ...(customer?.contacts ?? []).map((c) => ({
+      field: 'Delivery contact',
+      value: [c.name, c.email, c.phone].map((part) => part?.trim()).filter(Boolean).join(', '),
+    })),
   ].filter((detail) => detail.value)
 }
 

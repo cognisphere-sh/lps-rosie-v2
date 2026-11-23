@@ -26,7 +26,7 @@ function fixture() {
       { id: 22, name: 'Pool garden', expected_install_date: '2026-09-26', fulfillment_method: 'delivery',
         customer_id: 92, shipping_address: 'Other private address' },
     ],
-    customers: [{ id: 91, name: 'Private customer', company: 'Private company', email: 'private@example.com', phone: null }],
+    customers: [{ id: 91, name: 'Private customer' }],
     candidates: [],
   }
   const supabase = { from(table: string) {
@@ -59,6 +59,13 @@ function fixture() {
   const module = { exports: {} as Record<string, (...args: any[]) => Promise<any>> }
   const mocks: Record<string, unknown> = {
     'server-only': {}, '@/lib/supabase': { supabase }, '@/lib/partner-display': {},
+    // The company from this fixture's customers table; gating happens before this call.
+    '@/lib/customer-queries': {
+      sharedCustomersOfJobs: async (jobs: { id: number; customer_id: number | null }[]) => new Map(jobs.flatMap((job) => {
+        const customer = tables.customers.find((row) => row.id === job.customer_id)
+        return customer ? [[job.id, { name: customer.name, contacts: [] }]] : []
+      })),
+    },
   }
   new Function('require', 'module', 'exports', outputText)((name: string) => name in mocks ? mocks[name] : require(name), module, module.exports)
   return { tables, queries: module.exports }
@@ -156,10 +163,10 @@ test('drafts remain visible to admins and disappear from all supplier reads', as
 })
 
 for (const shared of [false, true]) {
-  test(`AR customer details are included only when shared, with the existing phone disclosure (${shared})`, () => {
+  test(`AR customer details are included only when shared, in the order page's Additional details (${shared})`, () => {
     const request = {
       id: 42, status: 'new', items: [], shareCustomerDetails: shared,
-      customer: { name: 'Shared Customer', company: 'Garden Co', phone: '555-0100', email: 'customer@example.com' },
+      customer: { name: 'Garden Co', contacts: [{ name: 'Shared Customer', phone: '555-0100', email: 'customer@example.com', designation: null }] },
       shipping: { address: '12 Garden Lane', city: 'Austin', state: 'TX', zip: '78701' },
       noteForSupplier: 'Keep shaded',
     } as unknown as ARDetail
@@ -169,9 +176,10 @@ for (const shared of [false, true]) {
       const header = dom.window.document.querySelector('[aria-label="Job details"]')!
       assert.equal(header.textContent?.includes('Shared Customer'), shared)
       assert.equal(header.textContent?.includes('12 Garden Lane'), shared)
-      assert.equal(header.querySelector('a[href="mailto:customer@example.com"]') != null, shared)
+      assert.equal(header.textContent?.includes('customer@example.com'), shared)
       assert.equal((dom.window.document.querySelector('textarea[aria-label="Note for this request"]') as HTMLTextAreaElement).value, 'Keep shaded')
-      assert.equal(header.querySelector('button[aria-expanded]')?.getAttribute('aria-expanded') ?? null, shared ? 'false' : null)
+      // Open as rendered on the server; a phone collapses it once mounted, as on the order page.
+      assert.equal(header.querySelector('button[aria-expanded]')?.getAttribute('aria-expanded') ?? null, shared ? 'true' : null)
     } finally { dom.window.close() }
   })
 }

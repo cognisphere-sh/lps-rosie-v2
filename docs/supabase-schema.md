@@ -1,7 +1,8 @@
 # Supabase schema
 
 Live `public` catalog for project `xyeyiqchadfszewztnrf` (2026-09-23; 0121–0124 changes 2026-09-30;
-the job-line model of 0130, 2026-10-14; `thread_messages` job tags of 0147, 2026-10-19). 0131 (drop the deprecated job-line value columns) is
+the job-line model of 0130, 2026-10-14; `thread_messages` job tags of 0147, 2026-10-19;
+customer companies and contacts of 0157, 2026-11-23). 0131 (drop the deprecated job-line value columns) is
 written but applied only after the app and Rosie read `job_lines`.
 Daisy and Rosie’s `knowledge/files/SCHEMA.md` paths symlink here.
 
@@ -221,12 +222,13 @@ Constraints:
 
 ### `customers`
 
+One row per customer **company** (0157). `name` is the company name, or the
+person's own name when there is no company (a homeowner). Its people are
+`customer_contacts`; a job's people are `job_request_contacts`.
+
 ```text
 id bigint NOT NULL IDENTITY ALWAYS
 name text NOT NULL
-company text
-email text
-phone text
 address text
 city text
 state text
@@ -244,6 +246,53 @@ Constraints:
 - `customers_pkey`: `PRIMARY KEY (id)`
 - `customers_rosie_thread_ref_fkey`: `FOREIGN KEY (rosie_thread_ref) REFERENCES threads(id) ON DELETE SET NULL`
 - `customers_type_check`: `CHECK ((type = ANY (ARRAY['Homeowner/Retail'::text, 'Landscape Professional'::text])))`
+
+### `customer_contacts`
+
+The people (or main lines) at a customer company (0157). Retired with
+`is_active = false`. `notes` is internal and never reaches a supplier.
+
+```text
+id bigint NOT NULL IDENTITY ALWAYS
+customer_id bigint NOT NULL
+name text
+email text
+phone text
+designation text
+notes text
+is_active boolean NOT NULL DEFAULT true
+created_at timestamptz NOT NULL DEFAULT now()
+updated_at timestamptz NOT NULL DEFAULT now()
+```
+
+Constraints:
+- `customer_contacts_pkey`: `PRIMARY KEY (id)`
+- `customer_contacts_customer_id_fkey`: `FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE CASCADE`
+- `customer_contacts_identity_check`: at least one of `name`, `email`, `phone` is non-blank
+
+### `job_request_contacts`
+
+Which of the job's customer's contacts the job is for (0157): zero or many,
+no primary. Trigger `job_request_contacts_same_customer` refuses a contact
+from another company; `job_requests_drop_stale_contacts` deletes a job's links
+when its `customer_id` changes.
+
+```text
+job_request_id bigint NOT NULL
+contact_id bigint NOT NULL
+created_at timestamptz NOT NULL DEFAULT now()
+```
+
+Constraints:
+- `job_request_contacts_pkey`: `PRIMARY KEY (job_request_id, contact_id)`
+- `job_request_contacts_job_request_id_fkey`: `FOREIGN KEY (job_request_id) REFERENCES job_requests(id) ON DELETE CASCADE`
+- `job_request_contacts_contact_id_fkey`: `FOREIGN KEY (contact_id) REFERENCES customer_contacts(id) ON DELETE CASCADE`
+
+### `customers_pre_0157`, `job_requests_customer_pre_0157`
+
+Every `customers` row, and each job's `customer_id`, before 0157 split
+customers into companies and contacts and merged rows sharing a company
+(service role only). Rollback source; drop once settled.
 
 ### `deleted_job_threads`
 

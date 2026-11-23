@@ -11,7 +11,8 @@ import type { Order } from '@/lib/orders'
 type Props = ({ order: Order; request?: never } | { request: ARDetail; order?: never }) & {
   onPublicToken: (token: string) => void
 }
-const options = ['Copy public URL', 'Copy private URL', 'Copy text', 'Print PDF'] as const
+/** The same three on the supplier's order and request pages: the lines with the public link under them, the link alone, and the printable sheet. */
+const options = ['Copy text', 'Copy URL', 'Print'] as const
 
 export function PartnerShareMenu({ order, request, onPublicToken }: Props) {
   const record = order ?? request
@@ -65,33 +66,38 @@ export function PartnerShareMenu({ order, request, onPublicToken }: Props) {
     trigger.current?.focus()
   }
 
+  /** The record's public link, made public on first use. */
+  async function publicUrl() {
+    let token = record.publicToken
+    if (!token) {
+      const response = await fetch(`/api/partner/${record.supplierId}/${path}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ isPublic: true }),
+      })
+      const body = await response.json()
+      if (!response.ok) throw new Error(body.error ?? 'Could not create public link. Please try again.')
+      if (typeof body.publicToken !== 'string' || !body.publicToken) throw new Error('Could not create public link. Please try again.')
+      token = body.publicToken as string
+      onPublicToken(token)
+    }
+    return `${window.location.origin}/public/${order ? 'orders' : 'availability'}/${token}`
+  }
+
   async function select(option: (typeof options)[number]) {
     setError(''); setMessage('')
-    if (option === 'Print PDF') { finish(); window.print(); return }
+    if (option === 'Print') { finish(); window.print(); return }
     setBusy(option)
     try {
       let value: string
       if (option === 'Copy text') {
         const items = order ? order.items : request.items.map(item => ({ ...item, quantity: item.demandedQuantity }))
         value = items.map(item => `${num(item.quantity) || '—'} x ${item.size?.trim() || '—'} ${item.name} ${money(item.unitPrice) || '—'}`).join('\n')
-      } else if (option === 'Copy private URL') {
-        value = `${window.location.origin}/partner/${record.supplierId}/${path}`
+        // A closed record has no public link, so its text goes alone.
+        if (!closed) value += `\n\n${await publicUrl()}`
       } else {
-        let token = record.publicToken
-        if (!token) {
-          const response = await fetch(`/api/partner/${record.supplierId}/${path}`, {
-            method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ isPublic: true }),
-          })
-          const body = await response.json()
-          if (!response.ok) throw new Error(body.error ?? 'Could not create public link. Please try again.')
-          if (typeof body.publicToken !== 'string' || !body.publicToken) throw new Error('Could not create public link. Please try again.')
-          token = body.publicToken
-          onPublicToken(body.publicToken)
-        }
-        value = `${window.location.origin}/public/${order ? 'orders' : 'availability'}/${token}`
+        value = await publicUrl()
       }
       await navigator.clipboard.writeText(value)
-      setMessage(option === 'Copy text' ? 'Text copied' : `${option === 'Copy public URL' ? 'Public' : 'Private'} URL copied`)
+      setMessage(option === 'Copy text' ? 'Text copied' : 'URL copied')
       finish()
     } catch (error) {
       setError(error instanceof Error ? error.message : 'Could not copy. Please try again.')
@@ -121,8 +127,8 @@ export function PartnerShareMenu({ order, request, onPublicToken }: Props) {
     <span aria-live="polite" className="sr-only">{message}</span>
     {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Share" style={position ?? { visibility: 'hidden' }}
       className="lps-pop lps-pop-down fixed z-[100] w-56 max-w-[calc(100vw-16px)] rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-[var(--lps-shadow)] print:hidden">
-      {options.map(option => <button key={option} type="button" role="menuitem" disabled={busy != null || (option === 'Copy public URL' && closed)}
-        title={option === 'Copy public URL' && closed ? 'Closed records cannot be shared publicly' : undefined}
+      {options.map(option => <button key={option} type="button" role="menuitem" disabled={busy != null || (option === 'Copy URL' && closed)}
+        title={option === 'Copy URL' && closed ? 'Closed records cannot be shared publicly' : undefined}
         onClick={() => void select(option)}
         className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] outline-none hover:bg-muted focus-visible:bg-muted disabled:cursor-not-allowed disabled:opacity-60">
         {busy === option && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />}{option}

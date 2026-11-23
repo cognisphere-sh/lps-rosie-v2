@@ -47,12 +47,21 @@ VALUES ($jobId, $customerId, $name, 'quoted', $noteForCustomer,
 
 - **Status** starts as `quoted` (shown as Quote), even for committed intake.
   Creating the order moves it to Committed.
-- **Customer**: match an existing customer by email, then phone, then name or
-  company. Never guess a name from an email address or street address. A new,
-  known customer gets a customer row and a thread (`message-routing`). If
-  unknown, leave `customer_id` NULL and put any identity clue in the job's
-  `note_internal`. Fill it later with `... WHERE customer_id IS NULL` (an app
-  edit wins).
+- **Customer** (0157): `customers` is the company (a homeowner is a customer
+  named after themselves); its people are `customer_contacts` (`name`,
+  `designation`, `email`, `phone`, `notes`; one of name/email/phone needed).
+  Match an existing company by a contact's email, then phone, then company
+  or person name. Never guess a name from an email address or street address.
+  A new person at a known company is a new contact there, not a new
+  customer. A new, known customer gets a customer row, its contacts and a
+  thread (`message-routing`). If unknown, leave `customer_id` NULL and put
+  any identity clue in the job's `note_internal`. Fill it later with
+  `... WHERE customer_id IS NULL` (an app edit wins).
+- **Job contacts**: link every person the job is for, none chosen over
+  another: `INSERT INTO job_request_contacts (job_request_id, contact_id)`.
+  Zero or many; no primary. A contact must be at the job's customer (the
+  database refuses others), and changing `customer_id` drops the old
+  company's links.
 - **Name**: `Customer or Company | Slug`, e.g. `Acme Landscaping | Oak Grove`,
   `Austin Outdoor Design | Radia and Wilkinson Projects`. Slug = site,
   address, project or PO; if none, a short plant description (`Jane Smith |

@@ -94,6 +94,14 @@ class HelperTests(unittest.TestCase):
         self.assertIn("LIMIT 3", sql)
         self.assertNotRegex(sql.upper(), r"\b(UPDATE|INSERT|DELETE)\b")
 
+    def test_job_snapshot_names_the_company_and_the_jobs_contacts(self):
+        self.db.respond({**JOB, "job": {**JOB["job"], "customer": "Land Water Light",
+                                         "contacts": "Nina Logan, Dior Goodwin"}})
+        result = self.db.run(JOB_SNAPSHOT, "83")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("| customer 12 Land Water Light (Nina Logan, Dior Goodwin) |", result.stdout)
+        self.assertIn("job_request_contacts", self.db.sql())
+
     def test_job_snapshot_shows_default_substitutes_and_note_source(self):
         candidates = [dict(CANDIDATE, id=5001, orig=True, **{"def": True}, status="unavailable",
                            avail=0, unit_price=8, sub=5002, typed=True),

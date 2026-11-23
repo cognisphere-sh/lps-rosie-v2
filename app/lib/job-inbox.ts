@@ -224,7 +224,7 @@ export function jobInboxIdentityLine(
   return structuredJobIdentityLine({
     name: row.name,
     customer: row.customerCompany || row.customerContact
-      ? { company: row.customerCompany, name: row.customerContact }
+      ? { name: row.customerCompany ?? '', contacts: row.customerContact ? [{ name: row.customerContact }] : [] }
       : null,
   })
 }

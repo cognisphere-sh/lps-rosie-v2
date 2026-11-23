@@ -7,7 +7,7 @@ import type { JobRequestRow } from './rows'
 function request(): JobRequestRow {
   return {
     id: 42, name: 'Courtyard', status: 'quoted',
-    customer: { id: 3, name: 'Taylor Lee', company: 'Lee Landscape', email: null, phone: null, type: null, rosieThreadId: null },
+    customer: { id: 3, name: 'Lee Landscape', type: null, rosieThreadId: null, contacts: [{ id: 1, name: 'Taylor Lee', email: null, phone: null, designation: null, notes: null }] },
     billing: { address: null, city: null, state: null, zip: null }, shipping: { address: null, city: null, state: null, zip: null },
     noteForCustomer: null, notes: [], noteInternal: null, itemCount: 2, statusCounts: {}, lineTotal: 390,
     supplierLinks: [], createdAt: null, updatedAt: null,

@@ -2,7 +2,7 @@ import { ACTIVE_JOB_STATUSES } from '@/lib/job-requests'
 import 'server-only'
 
 import type { CustomerFacets, CustomerRequest, CustomerRow, JobAddress } from '@/lib/rows'
-import type { CustomerType } from '@/lib/customers'
+import type { CustomerContact, CustomerType, SharedCustomer } from '@/lib/customers'
 import { supabase } from '@/lib/supabase'
 
 export const CUSTOMER_PAGE_SIZE = 25
@@ -16,10 +16,7 @@ const OPEN_STATUSES: readonly string[] = ACTIVE_JOB_STATUSES
 interface CustomerRecord {
   id: number
   name: string
-  company: string | null
   type: CustomerType | null
-  email: string | null
-  phone: string | null
   address: string | null
   city: string | null
   state: string | null
@@ -31,7 +28,118 @@ interface CustomerRecord {
 }
 
 const COLUMNS =
-  'id, name, company, type, email, phone, address, city, state, zip, notes, rosie_thread_id, created_at, updated_at'
+  'id, name, type, address, city, state, zip, notes, rosie_thread_id, created_at, updated_at'
+
+const CONTACT_COLUMNS = 'id, customer_id, name, email, phone, designation, notes'
+
+/** The editable fields of a `customer_contacts` row — also `/api/rows`' allowlist. */
+export const CONTACT_FIELDS = ['name', 'designation', 'email', 'phone', 'notes'] as const
+
+type ContactRecord = CustomerContact & { customer_id: number }
+
+const toContact = ({ customer_id: _customerId, ...contact }: ContactRecord): CustomerContact => contact
+
+/** Each company's active contacts, oldest first (migration 0157). */
+export async function contactsByCustomer(customerIds: number[]): Promise<Map<number, CustomerContact[]>> {
+  const map = new Map<number, CustomerContact[]>()
+  if (!customerIds.length) return map
+  const { data, error } = await supabase
+    .from('customer_contacts')
+    .select(CONTACT_COLUMNS)
+    .in('customer_id', [...new Set(customerIds)])
+    .eq('is_active', true)
+    .order('id', { ascending: true })
+    .limit(CHUNK)
+  if (error) throw new Error(`customer_contacts: ${error.message}`)
+  for (const row of (data ?? []) as ContactRecord[]) {
+    const list = map.get(row.customer_id) ?? []
+    list.push(toContact(row))
+    map.set(row.customer_id, list)
+  }
+  return map
+}
+
+/** Each job's active contacts (`job_request_contacts`), oldest first. */
+export async function contactsByJob(jobIds: number[]): Promise<Map<number, CustomerContact[]>> {
+  const map = new Map<number, CustomerContact[]>()
+  if (!jobIds.length) return map
+  const { data, error } = await supabase
+    .from('job_request_contacts')
+    .select(`job_request_id, customer_contacts!inner(${CONTACT_COLUMNS}, is_active)`)
+    .in('job_request_id', [...new Set(jobIds)])
+    .eq('customer_contacts.is_active', true)
+    .limit(CHUNK)
+  if (error) throw new Error(`job_request_contacts: ${error.message}`)
+  const rows = (data ?? []) as unknown as { job_request_id: number; customer_contacts: ContactRecord & { is_active: boolean } }[]
+  for (const row of rows.sort((a, b) => a.customer_contacts.id - b.customer_contacts.id)) {
+    const { is_active: _active, ...contact } = row.customer_contacts
+    const list = map.get(row.job_request_id) ?? []
+    list.push(toContact(contact))
+    map.set(row.job_request_id, list)
+  }
+  return map
+}
+
+/**
+ * Job id → its customer as a supplier may see it (company and the job's
+ * contacts, no notes). Callers decide whether disclosure is allowed.
+ */
+export async function sharedCustomersOfJobs(
+  jobs: { id: number; customer_id: number | null }[],
+): Promise<Map<number, SharedCustomer>> {
+  const map = new Map<number, SharedCustomer>()
+  const ids = [...new Set(jobs.flatMap((j) => (j.customer_id == null ? [] : [j.customer_id])))]
+  if (!ids.length) return map
+  const [{ data, error }, contacts] = await Promise.all([
+    supabase.from('customers').select('id, name').in('id', ids),
+    contactsByJob(jobs.map((j) => j.id)),
+  ])
+  if (error) throw new Error(`customers: ${error.message}`)
+  const names = new Map(((data ?? []) as { id: number; name: string }[]).map((c) => [c.id, c.name]))
+  for (const job of jobs) {
+    const name = job.customer_id == null ? undefined : names.get(job.customer_id)
+    if (name === undefined) continue
+    map.set(job.id, {
+      name,
+      contacts: (contacts.get(job.id) ?? []).map(({ name, email, phone, designation }) => ({ name, email, phone, designation })),
+    })
+  }
+  return map
+}
+
+/** Customer ids with an active contact matching the search by name, email or phone. */
+async function customerIdsMatchingContact(safe: string): Promise<number[]> {
+  const { data, error } = await supabase
+    .from('customer_contacts')
+    .select('customer_id')
+    .eq('is_active', true)
+    .or(`name.ilike.%${safe}%,email.ilike.%${safe}%,phone.ilike.%${safe}%`)
+    .limit(CHUNK)
+  if (error) throw new Error(`customer_contacts: ${error.message}`)
+  return [...new Set((data ?? []).map((r) => (r as { customer_id: number }).customer_id))]
+}
+
+/** Add a contact at a company. Needs at least a name, email or phone. */
+export async function createCustomerContact(
+  customerId: number,
+  fields: Partial<Record<(typeof CONTACT_FIELDS)[number], string>>,
+): Promise<CustomerContact> {
+  const values: Record<string, string | null> = {}
+  for (const column of CONTACT_FIELDS) {
+    const raw = fields[column]
+    if (raw !== undefined) values[column] = raw.trim() || null
+  }
+  if (!values.name && !values.email && !values.phone) {
+    throw new Error('a contact needs at least a name, email or phone')
+  }
+  const { data, error } = await supabase
+    .from('customer_contacts')
+    .insert({ ...values, customer_id: customerId })
+    .select(CONTACT_COLUMNS)
+    .single()
+  if (error) throw new Error(`customer_contacts insert: ${error.message}`)
+  return toContact(data as ContactRecord)
+}
 
 export interface CustomerFilters {
   state?: string[]
@@ -137,16 +245,14 @@ const addressOf = (r: CustomerRecord): JobAddress => ({
   zip: r.zip,
 })
 
-function toRow(r: CustomerRecord, requests: CustomerRequest[]): CustomerRow {
+function toRow(r: CustomerRecord, requests: CustomerRequest[], contacts: CustomerContact[]): CustomerRow {
   return {
     id: r.id,
     name: r.name,
-    company: r.company,
     type: r.type,
-    email: r.email,
-    phone: r.phone,
     address: addressOf(r),
     notes: r.notes,
+    contacts,
     rosieThreadId: r.rosie_thread_id,
     requests,
     openCount: requests.filter((req) => OPEN_STATUSES.includes(req.status)).length,
@@ -168,8 +274,11 @@ export async function customer(id: number): Promise<CustomerRow | null> {
   if (!data) return null
 
   const record = data as unknown as CustomerRecord
-  const requests = await requestsByCustomer([record.id])
-  return toRow(record, requests.get(record.id) ?? [])
+  const [requests, contacts] = await Promise.all([
+    requestsByCustomer([record.id]),
+    contactsByCustomer([record.id]),
+  ])
+  return toRow(record, requests.get(record.id) ?? [], contacts.get(record.id) ?? [])
 }
 
 /**
@@ -177,7 +286,7 @@ export async function customer(id: number): Promise<CustomerRow | null> {
  *
  * Ordered by name because that is how a person looks a customer up — unlike
  * the request list, which is ordered by what needs attention. A search matches
- * any of the four ways of naming or reaching someone.
+ * the company name, or any contact's name, email or phone.
  */
 export async function listCustomers(
   search: string,
@@ -192,8 +301,9 @@ export async function listCustomers(
     // `,` and `)` would break out of the or() grammar; PostgREST has no
     // parameter binding for it, so the two characters are simply removed.
     const safe = q.replace(/[,()]/g, ' ')
+    const viaContact = await customerIdsMatchingContact(safe)
     query = query.or(
-      `name.ilike.%${safe}%,company.ilike.%${safe}%,email.ilike.%${safe}%,phone.ilike.%${safe}%`,
+      viaContact.length ? `name.ilike.%${safe}%,id.in.(${viaContact.join(',')})` : `name.ilike.%${safe}%`,
     )
   }
   if (filters.state?.length) query = query.in('state', filters.state)
@@ -211,9 +321,12 @@ export async function listCustomers(
   if (error) throw new Error(`customers: ${error.message}`)
 
   const records = (data ?? []) as CustomerRecord[]
-  const requestMap = await requestsByCustomer(records.map((r) => r.id))
+  const [requestMap, contactMap] = await Promise.all([
+    requestsByCustomer(records.map((r) => r.id)),
+    contactsByCustomer(records.map((r) => r.id)),
+  ])
 
-  const customers = records.map((r) => toRow(r, requestMap.get(r.id) ?? []))
+  const customers = records.map((r) => toRow(r, requestMap.get(r.id) ?? [], contactMap.get(r.id) ?? []))
 
   const total = count ?? customers.length
   return { customers, total, pageCount: Math.max(1, Math.ceil(total / CUSTOMER_PAGE_SIZE)) }

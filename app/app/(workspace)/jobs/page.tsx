@@ -81,7 +81,7 @@ function IntakeSaved({ id }: { id: number }) {
       {!loading && !request && !error && <p className="text-muted-foreground">Nothing has been saved to the job record yet. Chat remains available.</p>}
       {request && <div className="mt-2 space-y-1 text-muted-foreground">
         <p className="m-0 font-semibold text-foreground">{request.name || requestRef(id)}</p>
-        <p className="m-0">{request.customer?.company || request.customer?.name || 'Customer not saved yet'}</p>
+        <p className="m-0">{request.customer?.name || 'Customer not saved yet'}</p>
         <p className="m-0">{requestStatusLabel(request.status)} · {request.itemCount} active {request.itemCount === 1 ? 'line' : 'lines'}</p>
         <p className="m-0">Only record-backed details appear here.</p>
       </div>}

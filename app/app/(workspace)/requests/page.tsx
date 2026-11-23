@@ -419,7 +419,7 @@ export default function RequestsPage() {
 
   const customerIds = useMemo(() => {
     const map = new Map<string, number>()
-    for (const c of facets.customer) map.set(c.company || c.name, c.id)
+    for (const c of facets.customer) map.set(c.name, c.id)
     return map
   }, [facets.customer])
 
@@ -458,7 +458,7 @@ export default function RequestsPage() {
       setFacets(nextFacets)
       if (!didRestore.current) {
         didRestore.current = true
-        const allowedCustomers = new Set(nextFacets.customer.map((c: { name: string; company: string | null }) => c.company || c.name))
+        const allowedCustomers = new Set(nextFacets.customer.map((c: { name: string }) => c.name))
         setCustomer(pendingCustomer.current.filter((name) => allowedCustomers.has(name)))
         setRestored(true)
       }
@@ -658,7 +658,7 @@ export default function RequestsPage() {
     {
       label: 'Customer',
       values: customer,
-      options: facets.customer.map((c) => c.company || c.name),
+      options: facets.customer.map((c) => c.name),
       onChange: setCustomer,
       allLabel: 'All customers',
     },

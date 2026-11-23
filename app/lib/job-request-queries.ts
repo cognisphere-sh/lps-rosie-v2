@@ -1,6 +1,7 @@
 import 'server-only'
 
 import { supplierLinksByRequest } from '@/lib/availability-queries'
+import { contactsByJob } from '@/lib/customer-queries'
 import type { CustomerType } from '@/lib/customers'
 import { quoteLineTotal, quoteSubtotal } from '@/lib/job-request-html-quote'
 import { candidateStatusFilter, itemStatusOf } from '@/lib/job-requests'
@@ -65,9 +66,6 @@ interface ItemRecord {
 interface CustomerRecord {
   id: number
   name: string
-  company: string | null
-  email: string | null
-  phone: string | null
   type: CustomerType | null
   rosie_thread_id: string | null
 }
@@ -387,26 +385,35 @@ async function requestIdsMatchingItems(
 }
 
 
-/** Requests whose customer matches the search, so a name finds their requests. */
+/**
+ * Requests whose customer matches the search: every job of a company whose
+ * name matches, plus the jobs linked to a contact whose name or email does.
+ */
 async function requestIdsMatchingCustomer(search: string): Promise<number[]> {
   const q = search.trim()
   if (!q) return []
-  const { data, error } = await supabase
-    .from('customers')
-    .select('id')
-    .or(`name.ilike.%${q}%,company.ilike.%${q}%,email.ilike.%${q}%`)
-    .limit(500)
+  const [{ data, error }, { data: links, error: linkErr }] = await Promise.all([
+    supabase.from('customers').select('id').ilike('name', `%${q}%`).limit(500),
+    supabase
+      .from('job_request_contacts')
+      .select('job_request_id, customer_contacts!inner(name, email)')
+      .or(`name.ilike.%${q}%,email.ilike.%${q}%`, { referencedTable: 'customer_contacts' })
+      .limit(CHUNK),
+  ])
   if (error) throw new Error(`customers: ${error.message}`)
+  if (linkErr) throw new Error(`job_request_contacts: ${linkErr.message}`)
+  const ids = new Set((links ?? []).map((l) => (l as { job_request_id: number }).job_request_id))
   const customerIds = (data ?? []).map((c) => (c as { id: number }).id)
-  if (!customerIds.length) return []
-
-  const { data: reqs, error: reqErr } = await supabase
-    .from('job_requests')
-    .select('id')
-    .in('customer_id', customerIds)
-    .limit(CHUNK)
-  if (reqErr) throw new Error(`job_requests: ${reqErr.message}`)
-  return (reqs ?? []).map((r) => (r as { id: number }).id)
+  if (customerIds.length) {
+    const { data: reqs, error: reqErr } = await supabase
+      .from('job_requests')
+      .select('id')
+      .in('customer_id', customerIds)
+      .limit(CHUNK)
+    if (reqErr) throw new Error(`job_requests: ${reqErr.message}`)
+    for (const r of reqs ?? []) ids.add((r as { id: number }).id)
+  }
+  return [...ids]
 }
 
 const daysAgoIso = (days: number) =>
@@ -477,7 +484,7 @@ export async function listJobRequests(
   const records = (data ?? []) as RequestRecord[]
   const [itemMap, customerMap, linkMap] = await Promise.all([
     itemsByRequest(records.map((r) => r.id)),
-    customersById(records.map((r) => r.customer_id).filter((v): v is number => v != null)),
+    customersOfJobs(records),
     supplierLinksByRequest(records.map((r) => r.id)),
   ])
 
@@ -491,8 +498,7 @@ export async function listJobRequests(
     // matched; one that reached it through the customer or the id keeps them all.
     const visible = all.filter((item) => visibleRequestItem(item, filters, q, itemIdSet))
 
-    const customer = r.customer_id == null ? null : customerMap.get(r.customer_id) ?? null
-    return toRow(r, all, customer, visible, linkMap[r.id] ?? [], candidateMap)
+    return toRow(r, all, customerMap.get(r.id) ?? null, visible, linkMap[r.id] ?? [], candidateMap)
   })
 
   // Scan only ids and amount fields for the footer, across every result page.
@@ -556,27 +562,34 @@ export async function jobRequest(id: number): Promise<JobRequestRow | null> {
   const r = data as RequestRecord
   const [itemMap, customerMap, linkMap] = await Promise.all([
     itemsByRequest([r.id]),
-    customersById(r.customer_id == null ? [] : [r.customer_id]),
+    customersOfJobs([r]),
     supplierLinksByRequest([r.id]),
   ])
   const all = itemMap.get(r.id) ?? []
-  const customer = r.customer_id == null ? null : customerMap.get(r.customer_id) ?? null
+  const customer = customerMap.get(r.id) ?? null
   const candidateMap = await candidatesByItem(all.map((it) => it.id))
   return toRow(r, all, customer, all, linkMap[r.id] ?? [], candidateMap)
 }
 
-async function customersById(ids: number[]): Promise<Map<number, JobRequestRow['customer']>> {
+/** Job id → its customer company with the contacts that job is for. */
+async function customersOfJobs(
+  jobs: Pick<RequestRecord, 'id' | 'customer_id'>[],
+): Promise<Map<number, JobRequestRow['customer']>> {
   const map = new Map<number, JobRequestRow['customer']>()
+  const ids = [...new Set(jobs.flatMap((j) => (j.customer_id == null ? [] : [j.customer_id])))]
   if (!ids.length) return map
-  const { data, error } = await supabase
-    .from('customers')
-    .select('id, name, company, email, phone, type, rosie_thread_id')
-    .in('id', [...new Set(ids)])
+  const [{ data, error }, contacts] = await Promise.all([
+    supabase.from('customers').select('id, name, type, rosie_thread_id').in('id', ids),
+    contactsByJob(jobs.map((j) => j.id)),
+  ])
   if (error) throw new Error(`customers: ${error.message}`)
-  for (const c of (data ?? []) as CustomerRecord[]) {
-    map.set(c.id, {
-      id: c.id, name: c.name, company: c.company, email: c.email, phone: c.phone, type: c.type,
-      rosieThreadId: c.rosie_thread_id,
+  const byId = new Map(((data ?? []) as CustomerRecord[]).map((c) => [c.id, c]))
+  for (const job of jobs) {
+    const c = job.customer_id == null ? undefined : byId.get(job.customer_id)
+    if (!c) continue
+    map.set(job.id, {
+      id: c.id, name: c.name, type: c.type, rosieThreadId: c.rosie_thread_id,
+      contacts: contacts.get(job.id) ?? [],
     })
   }
   return map
@@ -591,7 +604,7 @@ async function customersById(ids: number[]): Promise<Map<number, JobRequestRow['
 export async function jobRequestFacets(): Promise<JobRequestFacets> {
   const [{ data: sizes, error: sizeErr }, { data: customers, error: custErr }] = await Promise.all([
     supabase.from('job_lines').select('size').eq('is_active', true).not('size', 'is', null).limit(CHUNK),
-    supabase.from('customers').select('id, name, company').eq('is_active', true).order('name').limit(500),
+    supabase.from('customers').select('id, name').eq('is_active', true).order('name').limit(500),
   ])
   if (sizeErr) throw new Error(`job_lines: ${sizeErr.message}`)
   if (custErr) throw new Error(`customers: ${custErr.message}`)

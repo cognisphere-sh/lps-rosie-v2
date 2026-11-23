@@ -20,6 +20,7 @@ import {
   balancedHeaderGeometry,
   structuredJobIdentityLine,
 } from './job-identity.ts'
+import { contactNames } from './customers.ts'
 import { jobInboxRowAriaLabel, orderJobInbox, type JobInboxRow } from './job-inbox.ts'
 import type { JobRequestRow } from './rows.ts'
 import { onOpenAvailabilityRequest } from './chat-bus.ts'
@@ -63,11 +64,9 @@ function request(overrides: Partial<JobRequestRow> = {}): JobRequestRow {
     customer: {
       type: null,
       id: 4,
-      name: 'Johnathan',
-      company: 'Urban Landscape Group',
-      email: 'johnathan@example.com',
-      phone: '+1 512 555 0100',
+      name: 'Urban Landscape Group',
       rosieThreadId: 'customer-johnathan',
+      contacts: [{ id: 6, name: 'Johnathan', email: 'johnathan@example.com', phone: '+1 512 555 0100', designation: null, notes: null }],
     },
     billing: { address: '401 Billing Ave', city: 'Austin', state: 'TX', zip: '78701' },
     shipping: { address: '16202 Oak Grove Rd.', city: 'Buda', state: 'TX', zip: '78610' },
@@ -198,19 +197,19 @@ test('structured identity is exact nonblank Company | Job/Site | Contact values 
   assert.equal(structuredJobIdentityLine(request({
     id: 34,
     name: 'Ox Eye Phase II',
-    customer: { ...request().customer!, company: 'Land Water Light', name: 'Dior Goodwin' },
+    customer: { ...request().customer!, name: 'Land Water Light', contacts: [{ id: 1, name: 'Dior Goodwin', email: null, phone: null, designation: null, notes: null }] },
   })), 'Land Water Light | Ox Eye Phase II | Dior Goodwin')
   assert.equal(structuredJobIdentityLine(request({
     id: 36,
     name: '803 Redbud',
-    customer: { ...request().customer!, company: 'Outdoor Renovations', name: 'Kyle Stoutenger' },
+    customer: { ...request().customer!, name: 'Outdoor Renovations', contacts: [{ id: 1, name: 'Kyle Stoutenger', email: null, phone: null, designation: null, notes: null }] },
   })), 'Outdoor Renovations | 803 Redbud | Kyle Stoutenger')
 
   const blank = request({ name: '  ' })
   assert.equal(structuredJobIdentityLine(blank), 'Urban Landscape Group | Johnathan')
   const hostile: JobRequestRow = {
     ...blank,
-    customer: { ...blank.customer!, company: '  ', name: ' Johnathan ' },
+    customer: { ...blank.customer!, name: '  ', contacts: [{ id: 1, name: ' Johnathan ', email: null, phone: null, designation: null, notes: null }] },
     shipping: { address: 'must not infer site', city: 'Buda', state: 'TX', zip: '78610' },
     createdAt: '2026-09-01T12:00:00Z',
     updatedAt: '2026-09-01T13:00:00Z',
@@ -227,7 +226,7 @@ test('full job names keep the customer or company prefix once in headers and inb
     assert.equal(structuredJobIdentityLine(value), name)
     const inbox: JobInboxRow = {
       id: value.id, name, status: value.status, customer: null,
-      customerCompany: value.customer!.company, customerContact: value.customer!.name,
+      customerCompany: value.customer!.name, customerContact: contactNames(value.customer),
       createdAt: null, updatedAt: null, thread: null,
     }
     const aria = jobInboxRowAriaLabel(orderJobInbox([inbox])[0], 'Quote')
@@ -271,7 +270,7 @@ test('focused header, expanded desktop card and Active Jobs rail share exact sto
   const value = request({
     id: 34,
     name: 'Ox Eye Phase II',
-    customer: { ...request().customer!, company: 'Land Water Light', name: 'Dior Goodwin' },
+    customer: { ...request().customer!, name: 'Land Water Light', contacts: [{ id: 1, name: 'Dior Goodwin', email: null, phone: null, designation: null, notes: null }] },
   })
   const expected = 'Land Water Light | Ox Eye Phase II | Dior Goodwin'
 
@@ -287,7 +286,7 @@ test('focused header, expanded desktop card and Active Jobs rail share exact sto
 
   const inbox: JobInboxRow = {
     id: 34, name: value.name, status: value.status, customer: 'legacy must stay unused',
-    customerCompany: value.customer?.company ?? null, customerContact: value.customer?.name ?? null,
+    customerCompany: value.customer?.name ?? null, customerContact: contactNames(value.customer),
     createdAt: value.createdAt, updatedAt: value.updatedAt, thread: null,
   }
   const row = orderJobInbox([inbox])[0]
@@ -314,7 +313,7 @@ test('rendered missing and invalid identity candidates stay honest in the focuse
     assert.doesNotMatch(view.container.textContent ?? '', /Ignored Billing|PO-44|Install 9\/9/)
     view.unmount()
   }
-  const named = render(stackedHeader({ ...missing, customer: { ...request().customer!, company: 'Company only', name: 'Contact only' } }, true))
+  const named = render(stackedHeader({ ...missing, customer: { ...request().customer!, name: 'Company only', contacts: [{ id: 1, name: 'Contact only', email: null, phone: null, designation: null, notes: null }] } }, true))
   const add = named.getByRole('button', { name: 'Edit job name for JR-19' })
   assert.doesNotMatch(add.textContent ?? '', /Company only|Contact only/)
   assert.ok(named.getByText('Company only'))
@@ -491,6 +490,17 @@ test('focused mobile status disclosure retains every filter, totals and shown it
     statusCounts: Object.fromEntries(ITEM_STATUS_OPTIONS.map(option => [option.value, 1])) })
   const props = { request: value, version: 0, onSaved: () => undefined }
   const view = render(<FocusedJobRecord {...props} mobile />)
+  // The phone opens on Pending (2026-11-23): its one line asks for a status, the countdown rides the panel's foot.
+  assert.equal(view.getByRole('tab', { name: 'Pending 1' }).getAttribute('aria-selected'), 'true')
+  const pendingCards = view.container.querySelectorAll('[data-request-line-cards] [data-line-card]')
+  assert.equal(pendingCards.length, 1)
+  assert.equal(pendingCards[0].querySelector('[data-set-status] button')?.textContent, 'Set status')
+  assert.ok(pendingCards[0].querySelector('[data-set-status]')!.closest('label')!.textContent!.startsWith('Status'))
+  const countdownBar = view.container.querySelector<HTMLElement>('[data-pending-countdown-bar]')!
+  assert.ok(countdownBar.classList.contains('sticky') && countdownBar.classList.contains('bottom-0'))
+  assert.match(countdownBar.textContent!, /1 of 7 still pendingSubtotal so far \$8,820\.25/)
+  // Every line, not only Pending's.
+  fireEvent.click(view.getByRole('tab', { name: `All ${items.length}` }))
   const summary = view.container.querySelector<HTMLElement>('[data-demand-summary]')!
   const totals = view.container.querySelector<HTMLElement>('[data-focused-request-amount-target]')!
   const trigger = view.getByRole('button', { name: 'Show request-item status filters' })
@@ -563,7 +573,8 @@ test('focused mobile header amount uses the current DTO only while Request is ac
   const view = render(<FocusedJobRecord {...props} request={value} />)
   const target = () => view.container.querySelector('[data-focused-request-amount-target]')!
   assert.equal(target().textContent, 'Subtotal $9,876.54')
-  assert.ok(within(target().parentElement!).getByRole('button', { name: 'Quote' }))
+  // It ends the date / mode chips row (2026-11-23); row 1 has no room beside the status and actions on a phone.
+  assert.ok(within(target().parentElement!).getByRole('combobox', { name: 'Pickup or delivery' }))
   const copy = view.getByRole('button', { name: 'Copy quote' })
   assert.equal(copy.querySelector('.lucide-chevron-down') === null, true)
   assert.equal(copy.classList.contains('h-11') && copy.classList.contains('w-11'), true)
@@ -671,7 +682,7 @@ test('parent refetch lifecycle updates both detail and rail before restoring the
       }, [value])
       const inbox = orderJobInbox([{
         id: value.id, name: value.name, status: value.status, customer: 'legacy',
-        customerCompany: value.customer?.company ?? null, customerContact: value.customer?.name ?? null,
+        customerCompany: value.customer?.name ?? null, customerContact: contactNames(value.customer),
         createdAt: value.createdAt, updatedAt: value.updatedAt, thread: null,
       }])[0]
       return <div ref={root}>

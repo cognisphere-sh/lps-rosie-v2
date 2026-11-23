@@ -1,5 +1,7 @@
 import 'server-only'
 
+import { contactsByJob } from '@/lib/customer-queries'
+import { contactNames } from '@/lib/customers'
 import { orderJobInbox, type JobInboxRow } from '@/lib/job-inbox'
 import { ACTIVE_JOB_STATUSES } from '@/lib/job-requests'
 import { supabase } from '@/lib/supabase'
@@ -20,7 +22,7 @@ interface RequestMeta {
   created_at: string | null
   updated_at: string | null
 }
-interface CustomerMeta { id: number; name: string; company: string | null; type: string | null }
+interface CustomerMeta { id: number; name: string; type: string | null }
 interface ItemSearchMeta {
   id: number
   job_request_id: number
@@ -77,11 +79,11 @@ export async function listJobInbox(): Promise<ReturnType<typeof orderJobInbox>> 
 
   const customerIds = [...new Set(requests.flatMap((row) => row.customer_id == null ? [] : [row.customer_id]))]
   const threadIds = requests.map((row) => `jr-${row.id}`)
-  const [customerResults, threadResults, itemResults] = await Promise.all([
+  const [customerResults, threadResults, itemResults, contactResults] = await Promise.all([
     Promise.all(chunks(customerIds).map(async (ids) => {
       const { data, error } = await supabase
         .from('customers')
-        .select('id, name, company, type')
+        .select('id, name, type')
         .eq('is_active', true)
         .in('id', ids)
       if (error) throw new Error(`customers: ${error.message}`)
@@ -114,8 +116,11 @@ export async function listJobInbox(): Promise<ReturnType<typeof orderJobInbox>> 
       }
       return items
     })),
+    // The people each job is for (0157); small chunks keep under the row cap.
+    Promise.all(chunks(requests.map((request) => request.id), 100).map((ids) => contactsByJob(ids))),
   ])
   const customers = new Map(customerResults.flat().map((row) => [row.id, row]))
+  const jobContacts = new Map(contactResults.flatMap((map) => [...map]))
   const threads = new Map(threadResults.flat().map((row) => [row.thread_id, row]))
   const itemText = new Map<number, string[]>()
   for (const item of itemResults.flat()) {
@@ -128,16 +133,18 @@ export async function listJobInbox(): Promise<ReturnType<typeof orderJobInbox>> 
   const rows: JobInboxRow[] = requests.map((request) => {
     const customer = request.customer_id == null ? null : customers.get(request.customer_id)
     const thread = threads.get(`jr-${request.id}`)
+    const contacts = jobContacts.get(request.id) ?? []
     return {
       id: request.id,
       name: request.name,
       status: request.status,
-      customer: customer ? customer.company || customer.name : null,
-      customerCompany: customer?.company ?? null,
-      customerContact: customer?.name ?? null,
+      customer: customer?.name ?? null,
+      customerCompany: customer?.name ?? null,
+      customerContact: customer ? contactNames({ name: customer.name, contacts }) : null,
       customerType: customer?.type ?? null,
       searchText: [
-        `JR-${request.id}`, request.name, customer?.name, customer?.company,
+        `JR-${request.id}`, request.name, customer?.name,
+        ...contacts.flatMap((c) => [c.name, c.email]),
         request.note_internal, request.note_for_customer,
         ...(itemText.get(request.id) ?? []),
       ].filter(Boolean).join('\n'),

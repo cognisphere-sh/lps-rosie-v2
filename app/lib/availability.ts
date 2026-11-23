@@ -2,6 +2,7 @@
 // portal and the API routes — the same reconciliation `lib/job-requests.ts`
 // does for job requests, over migration 0062's tables.
 
+import type { SharedCustomer } from '@/lib/customers'
 import type { Tone } from '@/lib/job-requests'
 
 /** `availability_requests.status` — the CHECK vocabulary, in lifecycle order. */
@@ -227,7 +228,7 @@ export interface ARDetail extends ARSummary {
   /** One schedule per linked job; supplier/public payloads omit the job identity. */
   jobSchedules?: ARJobSchedule[]
   /** Only present when customer details are shared (portal) or always (admin). */
-  customer: { name: string; company: string | null; email: string | null; phone: string | null } | null
+  customer: SharedCustomer | null
   /** Delivery destination; same disclosure rule as `customer`. */
   shipping: { address: string | null; city: string | null; state: string | null; zip: string | null } | null
 }

@@ -11,7 +11,7 @@ import { ChevronRight } from '@/components/workspace/icons'
 import { Cell, ColumnHead, ColumnPicker } from '@/components/workspace/table-parts'
 import { Toolbar, type Chip } from '@/components/workspace/toolbar'
 import { CUSTOMER_COLS, type ColumnDef } from '@/lib/columns'
-import { customerThreadId } from '@/lib/customers'
+import { contactLabel, customerThreadId } from '@/lib/customers'
 import { formatDate, money } from '@/lib/format'
 import type { CellValue, CustomerFacets, CustomerRow } from '@/lib/rows'
 import { applyFilters, compareOptions, optionsFor, useTableConfig } from '@/lib/table-config'
@@ -55,10 +55,12 @@ function toRow(c: CustomerRow): Row {
     name: c.name,
     values: {
       name: c.name,
-      company: c.company,
       type: c.type,
-      email: c.email,
-      phone: c.phone,
+      // Every active contact at the company, read-only here: a person is
+      // added or corrected on the customer's own page.
+      contacts: c.contacts.map(contactLabel).join(', ') || null,
+      email: c.contacts.flatMap((p) => (p.email ? [p.email] : [])).join(', ') || null,
+      phone: c.contacts.flatMap((p) => (p.phone ? [p.phone] : [])).join(', ') || null,
       active_requests: active.length,
       active_request_value: active.reduce((sum, r) => sum + r.lineTotal, 0),
       order_count: '—',
@@ -292,9 +294,9 @@ export default function CustomersPage() {
                       {String(row.values.name ?? '')}
                     </div>
                     <div className="text-[12px] text-muted-foreground">
-                      {String(row.values.company ?? '') ||
+                      {String(row.values.contacts ?? '') ||
                         [row.values.city, row.values.state].filter(Boolean).join(', ') ||
-                        'No company or address on file'}
+                        'No contacts or address on file'}
                     </div>
                     <div className="text-[12px] text-muted-foreground">
                       Type: {String(row.values.type ?? 'Not set')}

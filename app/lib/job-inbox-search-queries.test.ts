@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import ts from 'typescript'
 
+import { contactNames } from './customers.ts'
 import { orderJobInbox, type JobInboxViewRow } from './job-inbox.ts'
 import { ACTIVE_JOB_STATUSES } from './job-requests.ts'
 
@@ -67,6 +68,14 @@ function inbox(tables: Record<string, Row[]>, fail?: (query: QueryCall) => boole
   const mocks: Record<string, unknown> = {
     'server-only': {}, '@/lib/supabase': { supabase },
     '@/lib/job-inbox': { orderJobInbox }, '@/lib/job-requests': { ACTIVE_JOB_STATUSES },
+    '@/lib/customers': { contactNames },
+    // Job contacts (0157) from this fixture's job_request_contacts rows.
+    '@/lib/customer-queries': {
+      contactsByJob: async (ids: number[]) => new Map(ids.flatMap((id) => {
+        const contacts = (tables.job_request_contacts ?? []).filter((row) => row.job_request_id === id)
+        return contacts.length ? [[id, contacts]] : []
+      })),
+    },
   }
   new Function('require', 'module', 'exports', outputText)((name: string) => {
     assert.ok(name in mocks, `Unexpected import: ${name}`)
@@ -86,7 +95,8 @@ test('search corpus includes active job/customer/item fields and preserves saved
       request(5, { status: 'archived', name: 'Archived secret' }),
       request(6, { is_active: false, name: 'Inactive job secret' }),
     ],
-    customers: [{ id: 7, name: 'Jamie Gardner', company: 'Green Landscaping', is_active: true }],
+    customers: [{ id: 7, name: 'Green Landscaping', is_active: true }],
+    job_request_contacts: [{ job_request_id: 1, id: 3, name: 'Jamie Gardner', email: null, phone: null, designation: null, notes: null }],
     job_lines: [
       item(1, 1, { name: 'Wax Myrtle', size: '15 G', note_for_customer: "Item constraint\n\nItem delivery", note_internal: 'Item alternative' }),
       item(2, 1, { is_active: false, name: 'Inactive item secret' }),

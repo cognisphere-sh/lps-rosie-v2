@@ -9,7 +9,10 @@ function load(file: string, mocks: Record<string, unknown>) {
   const source = readFileSync(new URL(file, import.meta.url), 'utf8')
   const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } })
   const module = { exports: {} as Record<string, (...args: any[]) => Promise<any>> }
-  new Function('require', 'module', 'exports', outputText)((name: string) => name in mocks ? mocks[name] : require(name), module, module.exports)
+  new Function('require', 'module', 'exports', outputText)((name: string) => name in mocks ? mocks[name]
+    // The real contact reads (0157), against the same mocked database.
+    : name === '@/lib/customer-queries' ? load('./customer-queries.ts', mocks)
+    : require(name), module, module.exports)
   return module.exports
 }
 

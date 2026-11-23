@@ -10,6 +10,8 @@ import type {
   SupplierItemLine,
   SupplierLink,
 } from '@/lib/availability'
+import { sharedCustomersOfJobs } from '@/lib/customer-queries'
+import type { SharedCustomer } from '@/lib/customers'
 import { redactPartnerRequestRefs } from '@/lib/partner-display'
 import { supabase } from '@/lib/supabase'
 
@@ -329,14 +331,9 @@ export async function availabilityRequest(
         state: j.shipping_state,
         zip: j.shipping_zip,
       }
-      if (j.customer_id != null) {
-        const { data: cust, error: custErr } = await supabase
-          .from('customers')
-          .select('name, company, email, phone')
-          .eq('id', j.customer_id)
-          .maybeSingle()
-        if (custErr) throw new Error(`customers: ${custErr.message}`)
-        customer = (cust as ARDetail['customer']) ?? null
+      if (j.customer_id != null && summary.jobRequestId != null) {
+        const shared = await sharedCustomersOfJobs([{ id: summary.jobRequestId, customer_id: j.customer_id }])
+        customer = shared.get(summary.jobRequestId) ?? null
       }
     }
   }
@@ -703,7 +700,7 @@ export async function listPortalRequests(supplierId: number): Promise<ARDetail[]
   }
   const sharedJobs = [...new Set(summaries.filter((r) => r.shareCustomerDetails && r.jobRequestIds?.length === 1).map((r) => r.jobRequestId).filter((id): id is number => id != null))]
   const jobById = new Map<number, SharedJob>()
-  const customerById = new Map<number, ARDetail['customer']>()
+  let customerByJob = new Map<number, SharedCustomer>()
   if (sharedJobs.length) {
     const { data: jobs, error: jobErr } = await supabase
       .from('job_requests')
@@ -713,17 +710,7 @@ export async function listPortalRequests(supplierId: number): Promise<ARDetail[]
     for (const j of (jobs ?? []) as SharedJob[]) {
       jobById.set(j.id, j)
     }
-    const customerIds = [...new Set([...jobById.values()].map((j) => j.customer_id).filter((v): v is number => v != null))]
-    if (customerIds.length) {
-      const { data: custs, error: custErr } = await supabase
-        .from('customers')
-        .select('id, name, company, email, phone')
-        .in('id', customerIds)
-      if (custErr) throw new Error(`customers: ${custErr.message}`)
-      for (const c of (custs ?? []) as ({ id: number } & Exclude<ARDetail['customer'], null>)[]) {
-        customerById.set(c.id, { name: c.name, company: c.company, email: c.email, phone: c.phone })
-      }
-    }
+    customerByJob = await sharedCustomersOfJobs([...jobById.values()])
   }
 
   return summaries.map((summary) => {
@@ -732,7 +719,7 @@ export async function listPortalRequests(supplierId: number): Promise<ARDetail[]
       ...summary,
       jobSchedules: (summary.jobRequestIds ?? []).flatMap((id) => schedules.has(id) ? [schedules.get(id)!] : []),
       items: itemsByAr.get(summary.id) ?? [],
-      customer: job?.customer_id != null ? customerById.get(job.customer_id) ?? null : null,
+      customer: job ? customerByJob.get(job.id) ?? null : null,
       shipping: job
         ? {
             address: job.shipping_address,
@@ -1042,7 +1029,7 @@ export async function listPortalItemLines(supplierId: number): Promise<SupplierI
 }
 
 /**
- * job id → the customer's company-or-name, for the requests that share it.
+ * job id → the customer's (company) name, for the requests that share it.
  *
  * Two reads and nothing speculative: the jobs named by requests with
  * `share_customer_details`, then those jobs' customers. A request without the
@@ -1064,16 +1051,12 @@ async function sharedCustomerNames(sharedJobIds: number[]): Promise<Map<number, 
 
   const { data: custData, error: custErr } = await supabase
     .from('customers')
-    .select('id, name, company')
+    .select('id, name')
     .in('id', customerIds)
   if (custErr) throw new Error(`customers: ${custErr.message}`)
   const labelById = new Map(
-    ((custData ?? []) as { id: number; name: string; company: string | null }[]).map((c) => [
-      c.id,
-      // The same preference the portal's cards use: the company if there is
-      // one, otherwise the person.
-      c.company || c.name,
-    ]),
+    // The company name (0157) — what the portal's cards show.
+    ((custData ?? []) as { id: number; name: string }[]).map((c) => [c.id, c.name]),
   )
 
   const out = new Map<number, string>()

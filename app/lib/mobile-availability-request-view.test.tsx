@@ -325,6 +325,8 @@ test('supplier request cards edit quantities, multiline notes and complete answe
   assert.equal(view.queryByRole('textbox', { name: /plant name|requested size|requested quantity|note to supplier/ }), null)
   for (const width of [320, 390, 480, 899]) {
     await setWidth(width)
+    // The phone opens on Pending; All shows every line.
+    await user.click(view.getByRole('tab', { name: /^All/ }))
     assert.equal(within(mobileSurface(view.container)).getAllByRole('article').length, 2)
     assert.equal(view.container.querySelector('[style*="min-width: 960px"]'), null)
     assert.ok(view.getByRole('heading', { name: props.request.jobName! }))

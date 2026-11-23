@@ -512,7 +512,7 @@ export { partnerRequestName }
 
 /** Its customer, where the request shares one. */
 export const partnerCustomerLabel = (r: ARDetail) =>
-  r.customer ? r.customer.company || r.customer.name : null
+  r.customer ? r.customer.name : null
 
 /**
  * One availability request as both portal lists draw it — the open ones under

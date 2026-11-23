@@ -7,6 +7,8 @@ export const JOB_REALTIME_TABLES = [
   'orders',
   'order_items',
   'customers',
+  'customer_contacts',
+  'job_request_contacts',
   'suppliers',
 ] as const
 

@@ -7,7 +7,7 @@ import type { ARDetail } from './availability'
 const ar = {
   id: 84, recordName: 'AR-84', jobRequestId: 31, jobName: 'Courtyard <garden>', supplierId: 7, supplierName: 'Valley Growers',
   shareCustomerDetails: false, status: 'processing', submittedAt: null, createdAt: '', itemCount: 2, answeredCount: 2,
-  noteForSupplier: 'Deliver Tuesday', publicToken: 'tok', customer: { name: 'Secret Customer', company: null, email: 'c@example.com', phone: null }, shipping: null,
+  noteForSupplier: 'Deliver Tuesday', publicToken: 'tok', customer: { name: 'Secret Customer', contacts: [{ name: 'Secret Customer', email: 'c@example.com', phone: null, designation: null }] }, shipping: null,
   items: [
     { id: 1, name: 'Abelia', size: '3 gal', demandedQuantity: 10, status: 'partial_qty', availableQuantity: 6, unitPrice: 12, noteForSupplier: 'Full shape', noteFromSupplier: 'Rest in May' },
     { id: 2, name: 'Boxwood', size: '5 gal', demandedQuantity: 4, status: 'unavailable', availableQuantity: 4, unitPrice: 20, noteForSupplier: null, noteFromSupplier: null, offerDescription: 'Boxwood 7 gal' },

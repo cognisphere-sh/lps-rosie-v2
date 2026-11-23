@@ -1,5 +1,9 @@
 # customer-coordination — changelog
 
+## 5.2.0 — 2026-11-23
+
+- Migration 0157: contact fixes go on the person's `customer_contacts` row; `customers.notes` holds facts about the company.
+
 ## 5.1.1 — 2026-10-21
 
 - Migration 0149: an order's target date and pickup/delivery are the job's; contact, address or payment changes for a placed order go in its additional details.

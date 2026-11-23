@@ -11,7 +11,10 @@ function load(file: string, mocks: Record<string, unknown>) {
   const source = readFileSync(new URL(file, import.meta.url), 'utf8')
   const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } })
   const module = { exports: {} as Record<string, (...args: any[]) => Promise<any>> }
-  new Function('require', 'module', 'exports', outputText)((name: string) => name in mocks ? mocks[name] : require(name), module, module.exports)
+  new Function('require', 'module', 'exports', outputText)((name: string) => name in mocks ? mocks[name]
+    // The real contact reads (0157), against the same mocked database.
+    : name === '@/lib/customer-queries' ? load('./customer-queries.ts', mocks)
+    : require(name), module, module.exports)
   return module.exports
 }
 
@@ -79,6 +82,9 @@ function database(tables: Record<string, Record<string, any>[]>) {
         return chain
       },
       order: (_column: string) => chain,
+      limit: (_count: number) => chain,
+      // Awaited directly (no range): the contact reads of 0157.
+      then: (resolve: (value: unknown) => unknown) => Promise.resolve({ data: rows, error: null }).then(resolve),
       maybeSingle: async () => ({ data: rows[0] ?? null, error: null }),
       range: async (from: number, to: number) => ({ data: rows.slice(from, to + 1), error: null }),
     }
@@ -134,7 +140,10 @@ test('orders read pickup/delivery and the EDD from their job (0149)', async () =
     orders: [{ id: 1, job_request_id: 1, supplier_id: 7, status: 'processing', additional_details: [{ field: 'Customer', value: 'Gardens' }], is_active: true }],
     suppliers: [{ id: 7, name: 'APS' }],
     order_items: [{ id: 10, order_id: 1, quantity: 3, is_active: true }],
-    customers: [{ id: 8, name: 'Jane', company: 'Gardens', email: 'jane@example.com', phone: '555-0100' }],
+    customers: [{ id: 8, name: 'Gardens' }],
+    // job_request_contacts rows as PostgREST returns the embedded contact.
+    job_request_contacts: [{ job_request_id: 1, 'customer_contacts.is_active': true,
+      customer_contacts: { id: 5, customer_id: 8, name: 'Jane', email: 'jane@example.com', phone: '555-0100', designation: null, notes: 'internal only', is_active: true } }],
     job_requests: [
       { id: 1, name: 'Private Garden', customer_id: 8, shipping_address: '123 Garden St', expected_install_date: '2026-10-03', fulfillment_method: 'delivery', status: 'committed', is_active: true },
     ],
@@ -142,7 +151,8 @@ test('orders read pickup/delivery and the EDD from their job (0149)', async () =
   const { listOrders } = load('./order-queries.ts', { 'server-only': {}, '@/lib/supabase': { supabase: db } })
   const [partnerOrder] = await listOrders({ supplierId: 7, forSupplier: true })
   assert.equal(partnerOrder.shareJobs, undefined)
-  assert.equal(partnerOrder.customerDetails[0].customer.email, 'jane@example.com')
+  assert.equal(partnerOrder.customerDetails[0].customer.contacts[0].email, 'jane@example.com')
+  assert.doesNotMatch(JSON.stringify(partnerOrder), /internal only/, 'contact notes never reach a supplier')
   assert.equal('fulfillmentDate' in partnerOrder, false)
   assert.equal(partnerOrder.fulfillmentMethod, 'delivery')
   assert.deepEqual(partnerOrder.additionalDetails, [{ field: 'Customer', value: 'Gardens' }])
@@ -150,7 +160,7 @@ test('orders read pickup/delivery and the EDD from their job (0149)', async () =
   assert.doesNotMatch(JSON.stringify(partnerOrder), /jobRequest|candidateId/)
   const [adminOrder] = await listOrders({ supplierId: 7 })
   assert.equal(adminOrder.shareJobs.length, 1)
-  assert.equal(adminOrder.shareJobs[0].customer.phone, '555-0100')
+  assert.equal(adminOrder.shareJobs[0].customer.contacts[0].phone, '555-0100')
   assert.equal(adminOrder.shareJobs[0].shippingAddress, '123 Garden St')
   assert.deepEqual(adminOrder.jobSchedules.map((schedule: { jobRequestId: number }) => schedule.jobRequestId), [1])
   assert.equal(adminOrder.jobSchedules[0].jobName, 'Private Garden')
@@ -671,8 +681,14 @@ test('partner order sharing checks supplier access, ownership, closure and stand
 })
 
 test('a new order\'s additional details start as fields of the job\'s customer, address and contact, with no change log (0151)', () => {
-  assert.deepEqual(orderDetailsTemplate({ customer: { name: 'Jane Doe', company: 'Gardens Co', email: 'jane@example.com', phone: ' 555-0100 ' }, shippingAddress: '123 Garden St, Austin, TX' }), [
+  assert.deepEqual(orderDetailsTemplate({ customer: { name: 'Gardens Co', contacts: [{ name: 'Jane Doe', email: 'jane@example.com', phone: ' 555-0100 ', designation: null }] }, shippingAddress: '123 Garden St, Austin, TX' }), [
     { field: 'Customer', value: 'Gardens Co' }, { field: 'Delivery address', value: '123 Garden St, Austin, TX' },
     { field: 'Delivery contact', value: 'Jane Doe, jane@example.com, 555-0100' }], 'one field per contact: name, email, phone')
+  assert.deepEqual(orderDetailsTemplate({ customer: { name: 'Land Water Light', contacts: [
+    { name: 'Dior Goodwin', email: null, phone: '918-555-0133', designation: null },
+    { name: 'Nina Logan', email: 'nina@example.com', phone: null, designation: 'PM' }] }, shippingAddress: null }), [
+    { field: 'Customer', value: 'Land Water Light' },
+    { field: 'Delivery contact', value: 'Dior Goodwin, 918-555-0133' },
+    { field: 'Delivery contact', value: 'Nina Logan, nina@example.com' }], 'every contact the job is for, none chosen over another (0157)')
   assert.deepEqual(orderDetailsTemplate({ customer: null, shippingAddress: null }), [{ field: 'Customer', value: 'Not provided' }], 'missing facts are left out, not invented')
 })

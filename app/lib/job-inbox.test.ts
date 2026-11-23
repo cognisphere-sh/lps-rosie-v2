@@ -205,8 +205,9 @@ test('API query is bounded, complete, batched, active-only and privacy-scoped', 
   assert.match(query, /throw new JobInboxCapacityError/)
   assert.doesNotMatch(query, /shipping_(?:address|city|state|zip)/)
   assert.match(query, /\.select\('id, customer_id, name, status, expected_install_date, note_internal, note_for_customer, created_at, updated_at'\)/)
-  assert.match(query, /customerCompany: customer\?\.company \?\? null/)
-  assert.match(query, /customerContact: customer\?\.name \?\? null/)
+  assert.match(query, /customerCompany: customer\?\.name \?\? null/)
+  // The contacts this job is for (0157), not every person at the company.
+  assert.match(query, /customerContact: customer \? contactNames\(\{ name: customer\.name, contacts \}\) : null/)
   assert.doesNotMatch(query, /shipping:\s*\{/)
   assert.doesNotMatch(source('lib/job-inbox.ts'), /jobInboxIdentityLine[\s\S]{0,700}row\.customer(?:\W|$)/)
   assert.match(query, /\.eq\('is_active', true\)[\s\S]*\.in\('status', \[\.\.\.ACTIVE_JOB_STATUSES\]\)/)

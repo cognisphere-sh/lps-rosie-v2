@@ -13,7 +13,11 @@ SQL = """
 SELECT json_build_object(
  'job', (SELECT row_to_json(j) FROM (
     SELECT jr.id, jr.name, jr.status, jr.is_active, jr.customer_id,
-           coalesce(c.company, c.name) AS customer, jr.expected_install_date AS edd,
+           c.name AS customer,
+           (SELECT string_agg(coalesce(cc.name, cc.designation, cc.email, cc.phone), ', ' ORDER BY cc.id)
+            FROM job_request_contacts l JOIN customer_contacts cc ON cc.id = l.contact_id AND cc.is_active
+            WHERE l.job_request_id = jr.id) AS contacts,
+           jr.expected_install_date AS edd,
            jr.fulfillment_method AS method, jr.note_for_customer, jr.note_internal
     FROM job_requests jr LEFT JOIN customers c ON c.id = jr.customer_id
     WHERE jr.id = {job}) j),
@@ -80,6 +84,7 @@ def render(data):
     out = [f"JOB {job['id']} | {cell(job['name'])} | {job['status']}"
            + ("" if job["is_active"] else " | INACTIVE")
            + f" | customer {cell(job['customer_id'])} {cell(job['customer'])}"
+           + (f" ({job['contacts']})" if job.get("contacts") else "")
            + f" | EDD {cell(job['edd'])} | {cell(job['method'])}",
            f"  for customer: {cell(job['note_for_customer'])}",
            f"  internal: {cell(job['note_internal'])}"]

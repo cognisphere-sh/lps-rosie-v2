@@ -5,6 +5,15 @@ The current database contract is [the shared schema](../supabase-schema.md).
 
 ## Migrations (`migrations/`)
 
+- `0157_customer_companies_and_contacts.sql` — applied 2026-11-23. `customers` becomes the
+  company; new `customer_contacts` (the people: name, designation, email,
+  phone, notes) and `job_request_contacts` (a job's contacts, zero or many).
+  Rows sharing a company merge into the one with the most jobs; jobs are
+  repointed and keep their person as a linked contact; `company`, `email`,
+  `phone` drop. Rollback from `customers_pre_0157` and
+  `job_requests_customer_pre_0157`. Assertions:
+  `tests/0157_customer_companies_and_contacts.assert.sql`.
+
 - `0156_close_ar_on_order.sql` — applied 2026-11-05. `create_order` closes the supplier's AR for
   the same job and clears its public token atomically, including when adding
   lines to an existing order. No backfill or permission changes. Rollback:

@@ -100,7 +100,7 @@ test('mobile quick choices are text only, retain independent pressed state and k
   }
 })
 
-test('compact card is explicit mobile-only opt-in: title first, full facts between stage and Rosie; no per-card count', () => {
+test('compact card is explicit mobile-only opt-in: ref, stage, total and Rosie, then the title, then date and mode; no per-card count', () => {
   const request: JobRequestRow = { id: 900001, name: 'Synthetic long garden name', status: 'committed', customer: null,
     billing: { address: null, city: null, state: null, zip: null }, shipping: { address: null, city: null, state: null, zip: null },
     noteForCustomer: null, notes: [], noteInternal: null, itemCount: 78,
@@ -110,16 +110,22 @@ test('compact card is explicit mobile-only opt-in: title first, full facts betwe
   for (const expectedInstallDate of [null, '2026-11-19']) {
     const view = render(<RequestCardHeader {...props} request={{ ...request, expectedInstallDate }} mobile compactMobile />)
     const head = view.container.querySelector('[data-request-card-head]')!
-    assert.ok(head.firstElementChild!.querySelector('a[href="/jobs?jr=900001"]'))
-    assert.ok(head.firstElementChild!.querySelector('[data-job-name-editor]'))
-    const summary = head.querySelector('[data-job-compact-summary]')!
-    assert.ok(summary.firstElementChild!.textContent!.includes('Committed'))
-    assert.ok(summary.querySelector('[data-job-compact-facts] input[aria-label="Edit EDD"]'))
-    assert.ok(summary.querySelector('[data-job-compact-facts] select[aria-label="Pickup or delivery"]'))
+    const [summary, title, facts] = [...head.children] as HTMLElement[]
+    // Row 1: ref, stage, total, Rosie.
+    assert.ok(summary.hasAttribute('data-job-compact-summary'))
+    assert.equal(summary.firstElementChild!.textContent, 'JR-900001')
+    assert.ok(summary.textContent!.includes('Committed'))
     assert.match(summary.textContent!, /\$1,234,567\.89/)
-    assert.match(summary.textContent!, expectedInstallDate ? /Thu, 11\/19/ : /Set date/)
-    assert.match(summary.textContent!, /Set mode/)
-    assert.ok(within(summary as HTMLElement).getByRole('button', { name: 'Chat with Rosie about JR-900001' }))
+    assert.ok(within(summary).getByRole('button', { name: 'Chat with Rosie about JR-900001' }))
+    // Row 2: the name, opening the job, with its editor.
+    assert.ok(title.querySelector('a[href="/jobs?jr=900001"]'))
+    assert.ok(title.querySelector('[data-job-name-editor]'))
+    // Row 3: date and mode.
+    assert.ok(facts.hasAttribute('data-job-compact-facts'))
+    assert.ok(facts.querySelector('input[aria-label="Edit EDD"]'))
+    assert.ok(facts.querySelector('select[aria-label="Pickup or delivery"]'))
+    assert.match(facts.textContent!, expectedInstallDate ? /Thu, 11\/19/ : /Set date/)
+    assert.match(facts.textContent!, /Set mode/)
     assert.doesNotMatch(head.textContent!, /78 items/)
     view.unmount()
   }

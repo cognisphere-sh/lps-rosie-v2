@@ -85,7 +85,7 @@ export function jobRequestToHtmlQuote(request: JobRequestRow, options: QuoteTemp
 
   const quoteLines = lines as NonNullable<typeof lines[number]>[]
   const subtotal = quoteSubtotal(request.items)
-  const customer = request.customer?.company?.trim() || request.customer?.name?.trim() || 'Customer'
+  const customer = request.customer?.name?.trim() || 'Customer'
   const job = request.name?.trim() || `JR-${request.id}`
   const identity = jobNameIncludesCustomer(request) ? job : `${customer} · ${job}`
   const cell = 'border:1px solid #d1d5db;padding:0.25rem 0.35rem;vertical-align:top;'

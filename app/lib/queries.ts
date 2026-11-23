@@ -1080,9 +1080,11 @@ const WRITABLE: Record<string, string[]> = {
   // `notes` is durable facts about the customer, edited in place. There is no
   // contact-log column beside it any more: `communication_notes` was dropped by
   // migration 0073 and the customer's rosie thread carries that history.
-  customers: [
-    'name', 'company', 'type', 'email', 'phone', 'address', 'city', 'state', 'zip', 'notes',
-  ],
+  // A customer is the company (0157); its people are `customer_contacts`.
+  customers: ['name', 'type', 'address', 'city', 'state', 'zip', 'notes'],
+  // Same list as `CONTACT_FIELDS` in customer-queries. The DB CHECK keeps at
+  // least one of name, email and phone.
+  customer_contacts: ['name', 'designation', 'email', 'phone', 'notes'],
 }
 
 /**
@@ -1278,7 +1280,8 @@ export async function softDelete(table: string, id: string | number): Promise<vo
   // it neither retires anything nor is retired by anything. The object stays in
   // the bucket — the row still points at it, and deleting bytes is not
   // reversible.
-  if (table !== 'suppliers' && table !== 'inventory' && table !== 'plant_photos') {
+  // `customer_contacts` belong to one company, so retiring the row is enough.
+  if (table !== 'suppliers' && table !== 'inventory' && table !== 'plant_photos' && table !== 'customer_contacts') {
     throw new Error(`refusing to delete from ${table}`)
   }
   const { error } = await supabase.from(table).update({ is_active: false }).eq('id', id)

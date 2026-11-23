@@ -40,11 +40,9 @@ function request(name: string | null): JobRequestRow {
     customer: {
       type: null,
       id: 4,
-      name: 'Jamie Long',
-      company: 'Long Landscape',
-      email: null,
-      phone: null,
+      name: 'Long Landscape',
       rosieThreadId: null,
+      contacts: [{ id: 1, name: 'Jamie Long', email: null, phone: null, designation: null, notes: null }],
     },
     billing: { address: null, city: null, state: null, zip: null },
     shipping: { address: null, city: 'Austin', state: 'TX', zip: null },

@@ -1,3 +1,33 @@
+## 0157 — customers split into companies and contacts (2026-11-23)
+
+Bhoumik: "Separate out [customers] into company and contacts. One company can
+have multiple contacts with their email id, phone number, name, designation
+and notes etc." Decided with him: `customers` keeps its ids and becomes the
+company (name = company, or the person's own name when there is none); new
+`customer_contacts` (name, designation, email, phone, notes); new
+`job_request_contacts` (a job's contacts, zero or many, no primary). Rows
+sharing a company merge into the one with the most jobs, which keeps the
+busiest Rosie thread; `customers.company/email/phone` drop. Snapshots
+`customers_pre_0157` and `job_requests_customer_pre_0157` hold the rollback.
+
+Rehearsed 2026-11-23 against live data in one transaction ending in a forced
+error (nothing committed), with `tests/0157_customer_companies_and_contacts.assert.sql`:
+passed. 44 customers → 40 companies, 37 contacts, 67 job→contact links;
+Ground and Garden (Rene Maldonado, Cristina Romero, Eric Kocian), Land Water
+Light (Nina Logan, Dior Goodwin) and Urban Landscape Group (Johnathan,
+Christopher Joy) each merged into one company.
+
+Applied via the Supabase MCP (`apply_migration`, file text verbatim, file
+md5 a986fc56270397504b2b48026d1429a0) on 2026-11-23 at 11:54 UTC (version
+20261123115447), then the app and harness restarted on the matching code.
+Live: 40 companies, 37 contacts, 66 links (one fewer than the rehearsal: the
+job set moved in between). Trigger function md5(prosrc):
+`job_request_contacts_same_customer` 3494881818d003d517e3d65edc119673,
+`job_requests_drop_stale_contacts` b8dddddedc3bf5c6f6b362df85651740. The
+asserts re-ran live (test rows rolled back): passed. JR-142 is still unlinked
+(`customer_id` NULL); linking it to Land Water Light with both contacts is an
+operational step, not part of the migration.
+
 ## 0156 — placing an order closes its supplier's AR (2026-11-05)
 
 `create_order(job, supplier, lines, details)` closes the AR for that job and

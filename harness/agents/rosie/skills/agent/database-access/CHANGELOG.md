@@ -1,5 +1,9 @@
 # database-access — changelog
 
+## 2.11.0 — 2026-11-23
+
+- Migration 0157: data-model.md maps `customers` (company), `customer_contacts` and `job_request_contacts`. job-snapshot shows the company and the job's contacts.
+
 ## 2.10.1 — 2026-10-21
 
 - Migration 0152: data-model.md notes that `select_candidate` unhides a hidden candidate it selects.

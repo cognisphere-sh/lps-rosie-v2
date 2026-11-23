@@ -621,7 +621,8 @@ test('request cards show the requested identity and totals without a customer pi
   const user = userEvent.setup({ document })
   const request = { ...REQUEST, name: 'Courtyard', itemCount: 22,
     notes: [{ kind: 'customer' as const, stamp: null, text: 'Please deliver all plants to the rear entrance after calling ahead.' }],
-    customer: { ...REQUEST.customer!, company: 'Land Water Light', name: 'Dior Goodwin', type: 'Homeowner/Retail' as const } }
+    customer: { ...REQUEST.customer!, name: 'Land Water Light', type: 'Homeowner/Retail' as const,
+      contacts: [{ id: 7, name: 'Dior Goodwin', email: null, phone: null, designation: null, notes: null }] } }
   const view = render(<StaticCard request={request} mobile />)
   const identity = view.getByRole('link', { name: 'Open JR-27 — Land Water Light — Courtyard' })
   assert.equal(identity.textContent, 'JR-27 - Retail Land Water Light - Courtyard')

@@ -7,6 +7,7 @@
 
 import dynamic from 'next/dynamic'
 import { LineCard } from '@/components/workspace/line-card'
+import { NothingPending, PendingCountdown, PendingTabs, SetStatusLabel, setStatusButton, usePendingTab } from '@/components/workspace/pending-progress'
 import { JobLinePrice } from '@/components/workspace/job-line-price'
 import { DemandSummary, toggleStatus } from '@/components/workspace/demand-summary'
 import { LeafBurst } from '@/components/workspace/leaf-burst'
@@ -35,7 +36,7 @@ import {
 } from '@/lib/availability'
 import { availabilityRequestStatusChanged, openAvailabilityRequest, openChat } from '@/lib/chat-bus'
 import { CustomerChatButton } from '@/components/workspace/customer-chat-button'
-import { customerThreadId } from '@/lib/customers'
+import { contactNames, customerThreadId } from '@/lib/customers'
 import { formatWeekdayMonthDay, money, num } from '@/lib/format'
 import {
   ITEM_STATUS_OPTIONS,
@@ -190,10 +191,13 @@ export function StatusPill({
   compactLabel,
   accessibleLabel,
   touchTarget = false,
+  action = false,
 }: EditProps & {
   value: string
   label: string
   tone: Tone
+  /** A pending job line's wide Set status button (focused phone cards). */
+  action?: boolean
   options: { value: string; label: string }[]
   /** Optional 44px presentation; the picker and accessible name stay full. */
   compactLabel?: string
@@ -263,6 +267,8 @@ export function StatusPill({
   const shownLabel = pendingLabel ?? label
   const shownTone = pending == null ? tone : toneOf(pending)
   const fullLabel = pendingLabel ?? accessibleLabel ?? label
+  // Until a pick is saving: then the picked status shows, as anywhere else.
+  const setStatus = action && pending == null
 
   return (
     <span
@@ -295,13 +301,13 @@ export function StatusPill({
           e.stopPropagation()
           setOpen((v) => !v)
         }}
-        className={cn(
+        className={setStatus ? setStatusButton : cn(
           'cursor-pointer border-none bg-transparent p-0',
           touchTarget && 'min-h-11 min-w-11 outline-none focus-visible:ring-2 focus-visible:ring-ring',
           compactLabel && 'flex size-11 items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring',
         )}
       >
-        {compactLabel ? (
+        {setStatus ? <SetStatusLabel /> : compactLabel ? (
           <span
             data-compact-status-token
             aria-hidden="true"
@@ -1026,9 +1032,12 @@ function ItemRow({
   card = false,
   showHidden = false,
   supplierLinks = [],
+  pendingAction = false,
 }: {
   requestId: number
   item: JobRequestItem
+  /** Focused phone cards: a pending line's status is a wide Set status button. */
+  pendingAction?: boolean
   columns: readonly ColumnDef[]
   widthOf: (column: ColumnDef) => number
   selected: boolean
@@ -1086,6 +1095,7 @@ function ItemRow({
   }
 
   if (card) {
+    const setStatus = pendingAction && item.status === 'pending'
     const block = (key: string, label: string, boxed = true) => (
       <div data-line-card-section={key} className="flex min-w-0 flex-col gap-1">
         <span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">{label}</span>
@@ -1110,12 +1120,14 @@ function ItemRow({
           </button>
         )}
         cells={[['status', 'Status'], ['available_quantity', 'Avail'], ['unit_price', 'Price']]
-          .map(([key, label]) => ({ key, label, node: lineCell(key) }))}
+          .map(([key, label]) => ({ key, label, node: setStatus && key === 'status'
+            ? <div data-set-status className="flex justify-center px-0.5"><StatusPill {...edit} column="status" value={item.status} label={pill.label} tone={pill.tone} options={ITEM_STATUS_OPTIONS.filter((option) => option.value !== 'pending')} action /></div>
+            : lineCell(key) }))}
       >
         {/* Notes and candidates fold behind one toggle, so a phone scrolls
             through lines rather than notes. */}
         <button type="button" aria-expanded={more} onClick={() => setMore((open) => !open)}
-          className="flex min-h-6 w-full cursor-pointer items-center justify-start gap-1 rounded-md px-1 border-none bg-transparent text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground transition-colors duration-150 hover:bg-card/70">
+          className="-mx-1 flex min-h-6 cursor-pointer items-center justify-start gap-1 rounded-md px-1 border-none bg-transparent text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground transition-colors duration-150 hover:bg-card/70">
           <ChevronDown size={12} className={cn('transition-transform duration-150 ease-lps', !more && '-rotate-90')} />
           {more ? 'Less' : 'More'}
         </button>
@@ -1394,8 +1406,8 @@ export function RequestLinks({
     if (!ar) { toast(`No open availability request with ${link.name}`, 'error'); return }
     await addCandidateToAR(request.id, payload, ar, availabilityRecordName(ar), toast)
   }
-  const customerName = request.customer?.company || request.customer?.name
-  const contact = request.customer?.company && request.customer.name ? request.customer.name : null
+  const customerName = request.customer?.name
+  const contact = contactNames(request.customer)
   // Reuse the recorded thread. The chat button resolves missing threads on
   // the server before opening them.
   const customerThread = request.customer ? customerThreadId(request.customer) : null
@@ -1626,8 +1638,8 @@ function AddressCard({
 
 /** The screenshot's compact top summary, limited to fields this schema owns. */
 function RequestOverview({ request }: { request: JobRequestRow }) {
-  const customerName = request.customer?.company || request.customer?.name
-  const contactName = request.customer?.company ? request.customer.name : null
+  const customerName = request.customer?.name
+  const contactName = contactNames(request.customer)
   const shipping = addressLine(request.shipping)
   const billing = addressLine(request.billing)
 
@@ -1642,7 +1654,7 @@ function RequestOverview({ request }: { request: JobRequestRow }) {
       primary: customerName || 'No customer assigned',
       secondary: contactName,
       detail: request.customer
-        ? [request.customer.phone, request.customer.email].filter(Boolean).join(' · ')
+        ? request.customer.contacts.flatMap((c) => [c.phone, c.email]).filter(Boolean).join(' · ')
         : null,
     },
     {
@@ -1744,11 +1756,12 @@ function CompactJobDetails({
   /** The suppliers' ARs are the body's tabs, so Related keeps only the customer. */
   supplierTabs: boolean
 }) {
-  const contactValues = request.customer
-    ? [request.customer.name, request.customer.phone, request.customer.email]
-      .map((value) => value?.trim())
-      .filter((value): value is string => Boolean(value))
-    : []
+  // The people this job is for (0157), each with their own routes.
+  const contacts = (request.customer?.contacts ?? []).flatMap((c) => {
+    const routes = [c.phone?.trim(), c.email?.trim()].filter(Boolean).join(' · ')
+    const label = [c.name?.trim(), c.designation?.trim()].filter(Boolean).join(' · ')
+    return label || routes ? [{ id: c.id, label, routes }] : []
+  })
   const hasRelatedRoutes = Boolean(
     request.customer || (!supplierTabs && request.supplierLinks.length),
   )
@@ -1776,18 +1789,18 @@ function CompactJobDetails({
           // narrower than the viewport once the jobs rail and chat are open.
           className="grid grid-cols-1 gap-x-3 gap-y-4 bg-lps-tint px-3.5 pb-3.5 @[640px]:grid-cols-2 @[1180px]:grid-cols-4"
         >
-          {contactValues.length > 0 && (
-            <SignatureBlock label="Contact">
-              {request.customer?.name?.trim() && (
-                <span className="break-words text-[13px] font-semibold [overflow-wrap:anywhere]">
-                  {request.customer.name.trim()}
+          {contacts.length > 0 && (
+            <SignatureBlock label={contacts.length === 1 ? 'Contact' : 'Contacts'}>
+              {contacts.map((c) => (
+                <span key={c.id} className="flex flex-col">
+                  {c.label && (
+                    <span className="break-words text-[13px] font-semibold [overflow-wrap:anywhere]">{c.label}</span>
+                  )}
+                  {c.routes && (
+                    <span className="break-words text-[12px] text-muted-foreground [overflow-wrap:anywhere]">{c.routes}</span>
+                  )}
                 </span>
-              )}
-              {(request.customer?.phone?.trim() || request.customer?.email?.trim()) && (
-                <span className="break-words text-[12px] text-muted-foreground [overflow-wrap:anywhere]">
-                  {[request.customer.phone?.trim(), request.customer.email?.trim()].filter(Boolean).join(' · ')}
-                </span>
-              )}
+              ))}
             </SignatureBlock>
           )}
           <SignatureBlock label="Payment contact / billing">
@@ -2141,7 +2154,10 @@ export function RequestBody({
   const [statusFilter, setStatusFilter] = useState<string[]>([])
   const [statusesOpen, setStatusesOpen] = useState(false)
   const statusesId = useId()
-  const shownItems = statusFilter.length ? request.items.filter((item) => statusFilter.includes(item.status)) : request.items
+  // The focused phone's Pending / All tabs and countdown (2026-11-23).
+  const pendingTabs = focusedMobileStatusDisclosure && mobile
+  const lines = usePendingTab(request.items, (item) => item.status === 'pending', pendingTabs, request.id)
+  const shownItems = statusFilter.length ? lines.shown.filter((item) => statusFilter.includes(item.status)) : lines.shown
   // The Candidates header's eye: list candidates hidden from LPS (0124) too.
   const [showHidden, setShowHidden] = useState(false)
   const eye = (on: boolean, set: Dispatch<SetStateAction<boolean>>, what: string) => (
@@ -2237,6 +2253,7 @@ export function RequestBody({
       <div data-vt-panel>
       {openAR ? <SupplierARPanel key={openAR.ar.id} arId={openAR.ar.id} />
       : tab === 'orders' ? <JobOrders jobRequestId={request.id} onChanged={onSaved} version={version} /> : <>
+      {pendingTabs && <PendingTabs tab={lines.tab} onChange={lines.choose} pending={lines.pending} total={lines.total} className="border-t border-border p-2.5" />}
       {(!compactJobDetails || !summaryInHeader) && <div className={cn('flex flex-col gap-2 border-t border-border bg-lps-tint p-2.5 sm:p-3', focusedMobileStatusDisclosure && cn('[@media(max-width:899px)]:border-t-0 [@media(max-width:899px)]:py-0', !statusesOpen && '[@media(max-width:899px)]:hidden'))}>
         {!compactJobDetails && <RequestOverview request={request} />}
         {!summaryInHeader && <DemandSummary
@@ -2322,6 +2339,7 @@ export function RequestBody({
             <ItemRow
               key={item.id}
               card
+              pendingAction={pendingTabs}
               requestId={request.id}
               item={item}
               columns={lineColumns}
@@ -2334,7 +2352,7 @@ export function RequestBody({
               showHidden={showHidden}
               supplierLinks={request.supplierLinks}
             />
-          )) : (
+          )) : pendingTabs && lines.tab === 'pending' ? <NothingPending /> : (
             <div className="px-4 py-6 text-center text-[13px] text-muted-foreground min-[640px]:col-span-2">{emptyItemsCopy}</div>
           )}
         </div>
@@ -2404,6 +2422,10 @@ export function RequestBody({
       )}
 
       <ChangeHistory requestId={request.id} version={version} touchTarget={touchTargets} />
+      {/* Last in the panel, so it rides the foot of the screen while the Request tab is in view. */}
+      {pendingTabs && <div data-pending-countdown-bar className="sticky bottom-0 z-[3] border-t border-border bg-card pl-3 pr-16 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] min-[900px]:hidden print:hidden">
+        <PendingCountdown pending={lines.pending} total={lines.total} subtotal={request.lineTotal} />
+      </div>}
       </>}
       </div>
     </>

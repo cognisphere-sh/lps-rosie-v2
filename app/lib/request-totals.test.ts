@@ -50,6 +50,7 @@ test('filtered totals include every page and only matching active items, with ex
   const mocks: Record<string, unknown> = {
     'server-only': {}, '@/lib/supabase': { supabase: db }, '@/lib/notes': { parseEntries: () => [] },
     '@/lib/availability-queries': { supplierLinksByRequest: async () => ({}) },
+    '@/lib/customer-queries': { sharedCustomersOfJobs: async () => new Map(), contactsByJob: async () => new Map() },
   }
   new Function('require', 'module', 'exports', outputText)((name: string) => name in mocks ? mocks[name] : require(name), module, module.exports)
   const list = module.exports.listJobRequests

@@ -1,8 +1,11 @@
+import { contactNames } from '@/lib/customers'
+
 export const JOB_NAME_MAX_LENGTH = 160
 
 export interface StructuredJobIdentity {
   name: string | null
-  customer: { company: string | null; name: string | null } | null
+  /** The customer company and the contacts this job is for (0157). */
+  customer: { name: string; contacts: { name: string | null }[] } | null
 }
 
 export interface StoredJobIdentityComponents {
@@ -39,7 +42,7 @@ export function balancedHeaderGeometry(width: number, edge = 0): BalancedHeaderG
 export function jobNameIncludesCustomer(request: StructuredJobIdentity): boolean {
   const job = nonblankJobIdentity(request.name)
   if (!job) return false
-  return [request.customer?.company, request.customer?.name].some((value) => {
+  return [request.customer?.name, ...(request.customer?.contacts ?? []).map((c) => c.name)].some((value) => {
     const customer = nonblankJobIdentity(value)
     return customer !== null && (job === customer || job.startsWith(`${customer} | `))
   })
@@ -53,9 +56,9 @@ export function storedJobIdentityComponents(
     return { company: null, job: nonblankJobIdentity(request.name), contact: null }
   }
   return {
-    company: nonblankJobIdentity(request.customer?.company),
+    company: nonblankJobIdentity(request.customer?.name),
     job: nonblankJobIdentity(request.name),
-    contact: nonblankJobIdentity(request.customer?.name),
+    contact: request.customer ? contactNames({ ...request.customer, name: request.customer.name.trim() }) : null,
   }
 }
 

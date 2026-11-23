@@ -54,7 +54,7 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
   /** Focused mobile only: the active Request panel mounts its exact amount here. */
   onRequestAmountTarget?: (target: HTMLSpanElement | null) => void
 }) {
-  const customer = trimmedIdentity(request.customer?.company) ?? trimmedIdentity(request.customer?.name) ?? 'Unassigned customer'
+  const customer = trimmedIdentity(request.customer?.name) ?? 'Unassigned customer'
   const retail = request.customer?.type === 'Homeowner/Retail'
   const job = trimmedIdentity(request.name) ?? 'Unnamed job'
   const fullJobName = jobNameIncludesCustomer(request)
@@ -73,30 +73,34 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
     // header, not the viewport, so the Active jobs rail and chat column beside it
     // on a 1024px screen cannot squeeze date+mode under the actions.
     return <div data-job-card-mobile className={cn('grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 @min-[560px]:grid-cols-[auto_minmax(0,1fr)_auto]', onRequestAmountTarget && 'gap-x-1')}>
-      <div className={cn('col-start-1 row-start-1 flex min-w-0 items-center gap-2', onRequestAmountTarget && 'flex-wrap')}>
+      <div className="col-start-1 row-start-1 flex min-w-0 items-center gap-2">
         <Link href={`/jobs?jr=${request.id}`} title={`Created ${formatWeekdayMonthDay(request.createdAt) || '—'}`}
           data-vt-key={`job:${request.id}`} data-vt-kind="deeper"
           aria-label={`Open ${requestRef(request.id)} — ${fullJobName ? job : `${customer} — ${job}`}`}
           className="text-[13px] font-bold leading-none text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {requestRef(request.id)}
         </Link>
-        <span className={cn('flex items-center [&>[data-pop]]:flex', onRequestAmountTarget && 'min-w-0 flex-wrap gap-1')}>
+        <span className="flex items-center [&>[data-pop]]:flex">
           <StatusPill {...edit} column="status" value={request.status} label={requestStatusLabel(request.status)} accessibleLabel={requestStatusLabel(request.status)} tone={tone} options={REQUEST_STATUS_OPTIONS} />
-          {onRequestAmountTarget && <span ref={onRequestAmountTarget} data-focused-request-amount-target
-            className="min-w-0 max-w-full text-[13px] font-bold tabular-nums text-foreground empty:hidden [overflow-wrap:anywhere]" />}
         </span>
       </div>
       <div className="col-span-2 col-start-1 row-start-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 @min-[560px]:col-span-1 @min-[560px]:col-start-2 @min-[560px]:row-start-1 @min-[560px]:justify-self-start">
+        {/* Narrow: bare chips under the title, as the job list's cards; wide: with their icons. */}
         <span className="inline-flex items-center gap-1.5">
-          <CalendarDays size={14} aria-hidden="true" className="flex-none text-muted-foreground" />
+          <CalendarDays size={14} aria-hidden="true" className="flex-none text-muted-foreground @max-[560px]:hidden" />
           <JobMetadata request={request} onDateSaved={edit.onSaved} showFulfillment={false} tapToEdit className="grid-cols-[max-content]" />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Truck size={14} aria-hidden="true" className="flex-none text-muted-foreground" />
+          <Truck size={14} aria-hidden="true" className="flex-none text-muted-foreground @max-[560px]:hidden" />
           <EditableFulfillment request={request} onSaved={edit.onSaved} tapToEdit />
         </span>
+        {/* Focused phone: the Request amount ends the chips row, right-aligned
+            under the actions — row 1 has no room beside the ref, status and
+            three actions on a 360px phone (2026-11-23). */}
+        {onRequestAmountTarget && <span ref={onRequestAmountTarget} data-focused-request-amount-target
+          className="ml-auto whitespace-nowrap text-[15px] font-bold tabular-nums text-foreground empty:hidden" />}
       </div>
-      <div className="col-start-2 row-start-1 flex flex-none items-center gap-2 justify-self-end @min-[560px]:col-start-3 [&>*:last-child]:-ml-2">
+      <div className={cn('col-start-2 row-start-1 flex flex-none items-center justify-self-end @min-[560px]:col-start-3 [&>*:last-child]:-ml-2', onRequestAmountTarget ? 'gap-0' : 'gap-2')}>
         {rosieChat}
         {actions}
       </div>
@@ -118,7 +122,7 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
   // the actions at the end. A narrow card (a sidebar open) narrows the identity.
   const identity = `${requestRef(request.id)} - ${retail ? 'Retail ' : ''}${fullJobName ? '' : `${customer} - `}${job}`
   const identityLink = (
-    <span className={cn(compactMobile && "!col-span-full !col-start-1 !row-start-1", "group/job-name col-span-4 col-start-1 row-start-2 flex min-w-0 items-center gap-1 font-semibold min-[900px]:col-start-3 min-[900px]:col-end-4 min-[900px]:row-start-1 min-[900px]:pr-3")}>
+    <span className="group/job-name col-span-4 col-start-1 row-start-2 flex min-w-0 items-center gap-1 font-semibold min-[900px]:col-start-3 min-[900px]:col-end-4 min-[900px]:row-start-1 min-[900px]:pr-3">
       <Link href={`/jobs?jr=${request.id}`} title={`${identity}\nCreated ${formatWeekdayMonthDay(request.createdAt) || '—'}`}
         data-vt-kind="deeper"
         aria-label={`Open ${requestRef(request.id)} — ${fullJobName ? job : `${customer} — ${job}`}`}
@@ -134,16 +138,36 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
       </span>
     </span>
   )
+  // All jobs on a phone (2026-11-23): the focused header's order — ref, status
+  // and total with Rosie at the end, the name as the title, then date and mode
+  // as chips — every row starting on the same left edge.
   if (compactMobile) return <>
-    {identityLink}
-    <div data-job-compact-summary className="col-span-full row-start-2 grid min-w-0 grid-cols-[auto_minmax(0,1fr)_44px] items-center gap-x-1.5">
-      <StatusPill {...edit} column="status" value={request.status} label={requestStatusLabel(request.status)} accessibleLabel={requestStatusLabel(request.status)} tone={tone} options={REQUEST_STATUS_OPTIONS} />
-      <div data-job-compact-facts className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-1">
-        <JobMetadata request={request} onDateSaved={edit.onSaved} showFulfillment={false} className="grid-cols-[max-content]" />
-        <EditableFulfillment request={request} onSaved={edit.onSaved} />
-        <span className="max-w-full text-[12px] font-semibold tabular-nums text-foreground [overflow-wrap:anywhere]">{money(request.lineTotal) || '$0.00'}</span>
-      </div>
-      <div className="flex min-w-11 justify-end [&>button]:min-w-11">{rosieChat}</div>
+    <div data-job-compact-summary className="col-span-full row-start-1 flex min-w-0 items-center gap-x-1.5">
+      <span data-vt-key={`job:${request.id}`} className="flex-none text-[13px] font-bold leading-none text-primary">{requestRef(request.id)}</span>
+      <span className="flex flex-none items-center [&>[data-pop]]:flex">
+        <StatusPill {...edit} column="status" value={request.status} label={requestStatusLabel(request.status)} accessibleLabel={requestStatusLabel(request.status)} tone={tone} options={REQUEST_STATUS_OPTIONS} />
+      </span>
+      <span className="min-w-0 truncate text-[13px] font-bold tabular-nums text-foreground">{money(request.lineTotal) || '$0.00'}</span>
+      <div className="-my-1.5 ml-auto flex flex-none justify-end [&>button]:min-w-11 [&>button]:justify-center">{rosieChat}</div>
+    </div>
+    <span className="group/job-name col-span-full row-start-2 flex min-w-0 items-center gap-1">
+      <Link href={`/jobs?jr=${request.id}`} title={`${identity}\nCreated ${formatWeekdayMonthDay(request.createdAt) || '—'}`}
+        data-vt-kind="deeper"
+        aria-label={`Open ${requestRef(request.id)} — ${fullJobName ? job : `${customer} — ${job}`}`}
+        className="line-clamp-2 min-w-0 text-[15px] font-bold leading-5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        {retail ? 'Retail ' : ''}{!fullJobName && <>{customer} - </>}<span className="group-has-[input]/job-name:hidden">{job}</span>
+      </Link>
+      <span data-job-name-editor={request.id} className="contents">
+        <EditableText key={request.id} {...edit} column="name" value={trimmedIdentity(request.name)}
+          onSaved={() => onNameSaved ? onNameSaved(request.id) : edit.onSaved()}
+          placeholder="Add job name" title={`Edit job name for ${requestRef(request.id)}`}
+          triggerContent={<Pencil size={12} aria-hidden="true" />}
+          className="mr-2.5 size-6 w-auto shrink-0 cursor-pointer p-1" />
+      </span>
+    </span>
+    <div data-job-compact-facts className="col-span-full row-start-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+      <JobMetadata request={request} onDateSaved={edit.onSaved} showFulfillment={false} className="grid-cols-[max-content]" />
+      <EditableFulfillment request={request} onSaved={edit.onSaved} />
     </div>
   </>
   return <>

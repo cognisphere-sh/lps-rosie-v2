@@ -54,14 +54,18 @@ export function LineCard({
       style={style}
     >
       {/* Centred on one axis, so a plant name that wraps keeps Qty × Size
-          level with its middle; the quantity and size grow to fit rather than
-          wrap ("1 G or 4 in" stays one line). */}
+          level with its middle; the quantity and size are as wide as their
+          text, so `Qty × Size Name` reads as one phrase (2026-11-23), and
+          never wrap ("1 G or 4 in" stays one line). Each field carries a 7px
+          box (border + padding); without a leading control the row steps out
+          by that much so the quantity's text sits on the card's content edge,
+          over the cells below. */}
       <div className="flex min-w-0 items-center gap-1.5">
         {leading}
-        <div className="flex min-w-0 flex-1 items-center gap-x-1 px-0.5">
-          <span className="min-w-9 max-w-16 flex-none">{qty}</span>
+        <div className={cn('flex min-w-0 flex-1 items-center', !leading && '-ml-[7px]')}>
+          <span className="max-w-16 flex-none">{qty}</span>
           <span aria-hidden="true" className="text-[16px] leading-6 text-muted-foreground">×</span>
-          <span className="min-w-14 flex-none">{size}</span>
+          <span className="flex-none">{size}</span>
           <span className="min-w-0 flex-1">{name}</span>
         </div>
         {trailing}

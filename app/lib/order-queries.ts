@@ -2,6 +2,7 @@ import 'server-only'
 import { randomUUID } from 'node:crypto'
 
 import type { ARJobSchedule } from '@/lib/availability'
+import { sharedCustomersOfJobs } from '@/lib/customer-queries'
 import { orderDetailsTemplate, type CreateOrderInput, type OrderDetail, type Order, type OrderLineChoice, type OrderShareJob, type OrderItem, type OrderStatus, type FulfillmentMethod, type PartnerOrderUpdate, type OrderItemStatus } from '@/lib/orders'
 import { supabase } from '@/lib/supabase'
 
@@ -60,10 +61,7 @@ export async function listOrders(scope: { jobRequestId?: number; supplierId?: nu
     all<{ id: number; job_request_id: number; supplier_id: number; status: string; record_name?: string | null }>(supabase.from('availability_requests')
       .select('*').in('job_request_id', jobIds).in('supplier_id', supplierIds).order('id')),
   ])
-  const customerIds = unique(jobs.flatMap((job) => job.customer_id == null ? [] : [job.customer_id]))
-  const customers = customerIds.length ? await all<NonNullable<OrderShareJob['customer']> & { id: number }>(supabase.from('customers')
-    .select('id, name, company, email, phone').in('id', customerIds).order('id')) : []
-  const customerMap = new Map(customers.map(({ id, ...customer }) => [id, customer]))
+  const customerMap = await sharedCustomersOfJobs(jobs.map((job) => ({ id: job.id, customer_id: job.customer_id ?? null })))
   const supplierNames = new Map(suppliers.map((supplier) => [supplier.id, supplier.name]))
   const jobMap = new Map(jobs.map((job) => [job.id, job]))
   const requestFor = new Map(requests.filter((request) => !scope.forSupplier || request.status !== 'draft')
@@ -82,7 +80,7 @@ export async function listOrders(scope: { jobRequestId?: number; supplierId?: nu
   return records.map((order) => {
     const job = jobMap.get(order.job_request_id)
     const shareJob: OrderShareJob | null = job ? { jobRequestId: job.id, jobName: job.name, expectedInstallDate: job.expected_install_date ?? null,
-      customer: job.customer_id == null ? null : customerMap.get(job.customer_id) ?? null,
+      customer: customerMap.get(job.id) ?? null,
       shippingAddress: [job.shipping_address, job.shipping_city, job.shipping_state, job.shipping_zip].filter(Boolean).join(', ') || null } : null
     const schedule: ARJobSchedule | null = job ? { expectedInstallDate: job.expected_install_date ?? null, fulfillmentMethod: job.fulfillment_method ?? null,
       ...(!scope.forSupplier ? { jobRequestId: job.id, jobName: job.name } : {}) } : null
@@ -180,12 +178,7 @@ export async function newOrderDetails(jobRequestId: number): Promise<OrderDetail
     .select('customer_id, shipping_address, shipping_city, shipping_state, shipping_zip').eq('id', jobRequestId).maybeSingle()
   if (error) throw new Error(error.message)
   if (!job) return null
-  let customer: OrderShareJob['customer'] = null
-  if (job.customer_id != null) {
-    const { data, error: customerError } = await supabase.from('customers').select('name, company, email, phone').eq('id', job.customer_id).maybeSingle()
-    if (customerError) throw new Error(customerError.message)
-    customer = data
-  }
+  const customer = (await sharedCustomersOfJobs([{ id: jobRequestId, customer_id: job.customer_id }])).get(jobRequestId) ?? null
   return orderDetailsTemplate({ customer,
     shippingAddress: [job.shipping_address, job.shipping_city, job.shipping_state, job.shipping_zip].filter(Boolean).join(', ') || null })
 }

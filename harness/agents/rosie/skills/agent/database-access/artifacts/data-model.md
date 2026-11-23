@@ -126,6 +126,11 @@ candidates, order lines; on candidates only LPS's ask),
   `unit_price`, `internal_notes`). Price evidence, not stock. Daisy owns it.
 - `plant_aliases`: pairs of names for the same plant; search expands them, also misspelt or partly typed (`search_query_groups` shows which).
   Daisy adds them.
+- `customers`: the company (0157; a homeowner is named after themselves):
+  `name`, `type`, address, `notes`. No email/phone: those are on its people,
+  `customer_contacts` (`name`, `designation`, `email`, `phone`, `notes`,
+  `is_active`). `job_request_contacts` links a job to the contacts it is for
+  (zero or many, must be at the job's customer).
 - `customers` / `suppliers`: `rosie_thread_id` is each one's conversation (one
   chat transcript shared by all jobs; `thread_messages.job_request_id` tags a
   message's job).

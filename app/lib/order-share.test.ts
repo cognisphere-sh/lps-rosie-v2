@@ -10,7 +10,7 @@ const order = (): Order => ({
   additionalDetails: [{ field: 'Customer', value: 'Garden & Co' }, { field: 'Delivery address', value: '123 Garden St' }, { field: 'Delivery contact', value: 'Jane, jane@example.com, 555-0100' }],
   jobSchedules: [{ jobRequestId: 3, jobName: 'Garden', expectedInstallDate: '2026-11-02', fulfillmentMethod: 'delivery' }],
   shareJobs: [{ jobRequestId: 3, jobName: 'Garden', expectedInstallDate: '2026-11-02', shippingAddress: '123 Garden St',
-    customer: { name: 'Jane <Doe>', company: 'Garden & Co', email: 'jane@example.com', phone: '555-0100' } }],
+    customer: { name: 'Garden & Co', contacts: [{ name: 'Jane <Doe>', email: 'jane@example.com', phone: '555-0100', designation: null }] } }],
   items: [{ id: 1, name: '<img src=x onerror=alert(1)>', size: '5 gal', quantity: 2,
     unitPrice: 10, total: 20, status: 'available', noteForSupplier: 'Handle gently\nKeep shaded', noteFromSupplier: null }],
 })
