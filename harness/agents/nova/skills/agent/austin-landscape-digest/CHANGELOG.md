@@ -1,5 +1,9 @@
 # austin-landscape-digest — changelog
 
+## 1.5.2
+
+- Clarified the two internal reporting hops: Daisy sends the actively requested outcome non-silently to Nova's worker for timely reconciliation; that worker sends routine preparation/clear-acceptance FYI silently to Main. A result callback is not another send invocation. No provider/transport/guard, timer, approval or human-status behavior changed; no underlying delayed-delivery cause is inferred.
+
 ## 1.5.1
 
 - Clarified parent's reporting instruction after the first normal multipart acceptance: routine preparation and clear accepted results update owned notes/journal/daily and reach Main as silent FYI, without an every-edition Telegram status or renewed style/cadence approval. Unexpected failures/uncertainty/actionable quality decisions remain non-silent. No mail/transport/guard or code change.
