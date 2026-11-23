@@ -17,6 +17,10 @@ here).
 
 ## 2026-11-23
 
+- **App host comes only from `config`.** The artifacts plugin's per-agent `appBaseUrl` (`https://$DOMAIN/a/<agent>`) is now written by `scripts/app/secrets.sh` from `DOMAIN` on every secrets/start/restart, for each `ARTIFACTS_AGENTS` agent that has the plugin dir; the three `plugins/artifacts/config.json` files are gitignored instead of committed. Docs and the nginx upload-limit test fixture no longer name a real host. Moving domains is now a `config` edit plus `server.sh restart`.
+
+- **Lily can publish artifacts.** At Bhoumik's request her `artifacts` plugin is enabled (`harness/agents/lily/plugins/artifacts/`, kept by a `.gitkeep`; links under `https://$DOMAIN/a/lily`), reversing the earlier "no artifacts" setup; she was already on the app's `ARTIFACTS_AGENTS` allowlist. Her knowledge notes now write the app host as `$DOMAIN` instead of `plantsupply.app`.
+
 - **Visual-QA procedural memory.** Recorded native forced-colors proof with a retained current-page CDP session and actual MQL/focus checks, route-specific Frame host deductions, and explicit own-path commit hygiene. Existing one-reviewer release workflow and recovery permissions are unchanged; no app code, new gate/framework, build or restart.
 
 - **Focused mobile JR presentation.** Restored the complete scoped feature on the live AR base: Request tab, exact active-Request amount beside Opportunity stage, no visible aggregate item count/Subtotal or separate totals strip, and a far-right 9px Lucide funnel with 15px highlight/44px native target. The seven-status grid starts locally folded and preserves filters/data. Focused-mobile Copy quote omits only its arrow, keeps its compact painted control inside a transparent 44px native target, focuses its menu after visible placement and retains its existing menu/actions; desktop, shared callers, Orders data and business calculations are unchanged.

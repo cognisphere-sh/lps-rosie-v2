@@ -53,9 +53,9 @@ fi
 #
 # One secret value is shared by every publishing agent: it authenticates *the
 # app* to the harness, and there is only one app. Generated once, then reused
-# from secrets.json so existing sessions and links survive a restart. The
-# agents' config.json files are committed, not generated — they carry a
-# per-agent URL that no deploy variable can derive.
+# from secrets.json so existing sessions and links survive a restart. Each
+# agent's plugin config.json (its appBaseUrl) is generated below from DOMAIN,
+# so the app's host lives only in `config` — the files are gitignored.
 if [[ -n "${ARTIFACTS_AGENTS:-}" && -f "$ROOT/app/.env.local" ]]; then
   ROOT="$ROOT" ARTIFACTS_AGENTS="$ARTIFACTS_AGENTS" DOMAIN="${DOMAIN:-}" \
   node <<'NODE'
@@ -81,6 +81,18 @@ for (const agent of agents) {
 }
 fs.writeFileSync(secretsPath, JSON.stringify(secrets, null, 2) + "\n");
 fs.chmodSync(secretsPath, 0o600);
+
+// Share links are built as <appBaseUrl>/<public|private>/artifacts/<slug>.
+// Only agents that already have the plugin dir get a config: the dir is what
+// enables the plugin, and listing an agent above does not create it.
+const domain = process.env.DOMAIN;
+if (!domain) console.error(">> artifacts: DOMAIN is blank in config — plugin appBaseUrl not written");
+for (const agent of domain ? agents : []) {
+  const dir = path.join(root, "harness/agents", agent, "plugins/artifacts");
+  if (!fs.existsSync(dir)) continue;
+  fs.writeFileSync(path.join(dir, "config.json"),
+    JSON.stringify({ appBaseUrl: `https://${domain}/a/${agent}` }, null, 2) + "\n");
+}
 
 // The app resolves <agent> out of the URL, so it needs the allowlist, not one
 // agent name. Anything not on this list is a 404 before any fetch is made.

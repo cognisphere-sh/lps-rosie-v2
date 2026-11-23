@@ -50,7 +50,7 @@ Comparison:
 | `devAgent` | — | — | **true** | — |
 | `maxConcurrentSlots` | 10 | 10 | — | 5 |
 | `secretsSchema` | Supabase (4 keys) | Supabase (4 keys, same values) | — | — |
-| Plugins | admin, artifacts, gws, scheduler, telegram, **webchat** (+ core: agent-messaging) | admin, artifacts, **gws** (`chris@localplantsupply.com` — configured, polling off until sign-in), scheduler, supplier-events, telegram, **webchat** (+ core: agent-messaging) | admin, artifacts, scheduler, telegram, **webchat** (+ core: agent-messaging) | admin, scheduler, telegram (+ core: agent-messaging) — **no webchat, no gws, no artifacts** |
+| Plugins | admin, artifacts, gws, scheduler, telegram, **webchat** (+ core: agent-messaging) | admin, artifacts, **gws** (`chris@localplantsupply.com` — configured, polling off until sign-in), scheduler, supplier-events, telegram, **webchat** (+ core: agent-messaging) | admin, artifacts, scheduler, telegram, **webchat** (+ core: agent-messaging) | admin, artifacts, scheduler, telegram (+ core: agent-messaging) — **no webchat, no gws** |
 | Knowledge dir | `files/`: SCHEMA (symlink), suppliers, brand, credentials, plans, templates, plant-reference-photos; `memory.md` | `files/`: SCHEMA (symlink), templates; `memory.md` | `memory.md` only | `files/`: `feedback.md` (the log), `business/` (the picture), `requirements/` (the backlog); `memory.md` |
 | Migrations | 0001–0055 (the deployment's record; 0055's tables are rosie-owned) | — (recorded in daisy's dir) | — | — |
 | Skills | Task menus in [Daisy](agent-daisy.md), plus database-access/create-skill | Task menus in [Rosie](agent-rosie.md), plus database-access/create-skill | cognisphere-upgrade, create-plugin, create-skill | feedback-loop, create-skill |

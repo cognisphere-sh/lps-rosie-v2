@@ -26,3 +26,8 @@ __pycache__/
 **/harness/agents/*/plugins/webchat/state/**
 **/harness/agents/*/plugins/webchat/inbox/**
 
+
+# artifacts plugin config — generated from `config` (DOMAIN) by
+# scripts/app/secrets.sh on every secrets/start/restart, so the app's host is
+# never hardcoded in the repo.
+**/harness/agents/*/plugins/artifacts/config.json

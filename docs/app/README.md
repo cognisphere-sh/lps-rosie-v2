@@ -2575,15 +2575,18 @@ Each artifact carries a **public/private flag** that decides which of its two
 links works, and **no URL carries a token** — the slug is the whole path:
 
 ```
-https://plantsupply.app/a/<agent>/public/artifacts/<slug>    anyone, while flagged public
-https://plantsupply.app/a/<agent>/private/artifacts/<slug>   signed-in users, always
+https://$DOMAIN/a/<agent>/public/artifacts/<slug>    anyone, while flagged public
+https://$DOMAIN/a/<agent>/private/artifacts/<slug>   signed-in users, always
 ```
 
-**The agent is a path segment** because both agents publish. The plugin builds
+**The agent is a path segment** because several agents publish (Daisy, Nova, Rosie, Lily). The plugin builds
 its share links as `<appBaseUrl>/<public|private>/artifacts/<slug>`, so each
 agent's plugin config carries its own `appBaseUrl`
-(`https://plantsupply.app/a/daisy`, `.../a/nova`) and one route tree under
-`app/a/[agent]/` serves them both. `ARTIFACTS_AGENTS` is the allowlist: an
+(`https://$DOMAIN/a/daisy`, `.../a/nova`) and one route tree under
+`app/a/[agent]/` serves them all. `DOMAIN` is the app host from `config`;
+`scripts/app/secrets.sh` writes each agent's gitignored plugin `config.json`
+from it on every secrets/start/restart, so no host is hardcoded in the repo.
+`ARTIFACTS_AGENTS` is the allowlist: an
 agent not on it is a 404 before any request leaves the app, as is a slug
 outside the plugin's `[a-z0-9-]` charset.
 

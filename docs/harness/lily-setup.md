@@ -32,12 +32,20 @@
   Secret `lily.telegram.TELEGRAM_BOT_TOKEN`; without it the plugin logs
   `TELEGRAM_BOT_TOKEN not set; telegram plugin disabled` and the agent still
   starts. Outbound via `scripts/telegram/telegram-cli send-message`.
+- **artifacts** — publishes self-contained HTML pages on the app's domain.
+  Config `{"appBaseUrl": "https://$DOMAIN/a/lily"}` (generated from `config`
+  by `scripts/app/secrets.sh`; the tracked `.gitkeep` keeps the plugin dir,
+  which is what enables it). Secret `ARTIFACTS_APP_SECRET`, shared with the
+  other publishing agents and the app. Ships the plugin-owned
+  `publish-artifact` skill and `scripts/artifacts/artifact`. See
+  [`../app/README.md`](../app/README.md) § *Agent artifacts*. Enabled
+  2026-11-23 at Bhoumik's request.
 - **admin**, **scheduler**, **agent-messaging** — the core plugins,
   auto-installed on every agent. agent-messaging carries the handoffs both
   ways.
 
-**No `webchat`** and **no `gws`** (no mailbox) and **no `artifacts`** — by
-Chris's instruction. Having no webchat is why the app carries her as
+**No `webchat`** and **no `gws`** (no mailbox) — by Chris's instruction.
+Having no webchat is why the app carries her as
 `reachOn: 'Telegram'` in `app/lib/agents.ts`: she is listed on **Know your
 Agents** and gets her own **settings tab** (model, schedules, run state — all
 harness config), while the chat rail and selector show her disabled as "On
