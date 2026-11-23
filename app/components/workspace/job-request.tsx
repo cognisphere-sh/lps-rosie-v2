@@ -2228,7 +2228,7 @@ export function RequestBody({
           aria-expanded={statusesOpen} aria-controls={statusesId} onClick={() => setStatusesOpen(open => !open)}
           className="ml-auto flex size-11 flex-none cursor-pointer items-center justify-end rounded-lg border-none bg-transparent pr-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring min-[900px]:hidden">
           <span className={cn('flex size-[15px] items-center justify-center rounded border', statusesOpen
-            ? 'border-foreground bg-foreground text-background forced-colors:border-[3px]' : 'border-input bg-card text-foreground')}>
+            ? 'border-foreground bg-foreground text-background forced-colors:border-[3px]' : 'border-muted-foreground bg-card text-foreground')}>
             <Funnel aria-hidden="true" size={9} />
           </span>
         </button>}

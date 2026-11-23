@@ -72,7 +72,7 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
     // date+mode and actions share row 1; the name takes row 2. Sized by the
     // header, not the viewport, so the Active jobs rail and chat column beside it
     // on a 1024px screen cannot squeeze date+mode under the actions.
-    return <div data-job-card-mobile className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 @min-[560px]:grid-cols-[auto_minmax(0,1fr)_auto]">
+    return <div data-job-card-mobile className={cn('grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 @min-[560px]:grid-cols-[auto_minmax(0,1fr)_auto]', onRequestAmountTarget && 'gap-x-1')}>
       <div className={cn('col-start-1 row-start-1 flex min-w-0 items-center gap-2', onRequestAmountTarget && 'flex-wrap')}>
         <Link href={`/jobs?jr=${request.id}`} title={`Created ${formatWeekdayMonthDay(request.createdAt) || '—'}`}
           data-vt-key={`job:${request.id}`} data-vt-kind="deeper"
@@ -80,7 +80,7 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
           className="text-[13px] font-bold leading-none text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {requestRef(request.id)}
         </Link>
-        <span className={cn('flex items-center [&>[data-pop]]:flex', onRequestAmountTarget && 'min-w-0 flex-wrap gap-2')}>
+        <span className={cn('flex items-center [&>[data-pop]]:flex', onRequestAmountTarget && 'min-w-0 flex-wrap gap-1')}>
           <StatusPill {...edit} column="status" value={request.status} label={requestStatusLabel(request.status)} accessibleLabel={requestStatusLabel(request.status)} tone={tone} options={REQUEST_STATUS_OPTIONS} />
           {onRequestAmountTarget && <span ref={onRequestAmountTarget} data-focused-request-amount-target
             className="min-w-0 max-w-full text-[13px] font-bold tabular-nums text-foreground empty:hidden [overflow-wrap:anywhere]" />}
