@@ -1,9 +1,9 @@
 ---
 name: message-routing
-description: Route work between threads and keep approvals in the right chat. Includes inbound routing, supplier/customer threads and conversations, Gmail routes, the handoff contract, send-text, task threads, daily-note and index-add, and original-chat approvals. Use when a message belongs elsewhere, on a supplier-<slug> or customer-<slug> thread, or when a send needs Chris's approval. (v5.0.0)
+description: Route work between threads and keep approvals in the right chat. Includes inbound routing, supplier/customer threads and conversations, Gmail routes, the handoff contract, send-text, task threads, daily-note and index-add, and original-chat approvals. Use when a message belongs elsewhere, on a supplier-<slug> or customer-<slug> thread, or when a send needs Chris's approval. (v5.0.1)
 metadata:
   author: lps
-  version: "5.0.0"
+  version: "5.0.1"
 ---
 
 # Message routing

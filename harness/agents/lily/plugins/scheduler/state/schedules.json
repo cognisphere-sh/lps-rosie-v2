@@ -1,1 +1,36 @@
-{"schedules":[{"name":"supplier-request-buying-workflows-next-call-2026-09-01","cron":"0 9 1 9 *","text":"Reminder for Chris’s call with Bhoumik: discuss who handles supplier requests, and how availability-request and buying processes differ between wholesale suppliers and growers.","threadId":"main","channelId":"supplier-request-buying-workflows","onetime":true,"paused":true},{"name":"jr-alternative-size-owner-date-20261123-ist","cron":"0 22 22 11 *","text":"Internal follow-up for main: at Bhoumik Monday morning, check whether a target date or narrow save-contract response has arrived for Chris427/428 and jr-alternative-size-entry. Use current requirement/task notes first; do not repeat if already answered. If still pending, coordinate one concise owner-date follow-up, with no invented ETA, backend/UI implementation or unrelated reminder. This is a PM check-in only, not product activation or a promised deadline.","threadId":"main","onetime":true,"paused":true},{"name":"austin-digest-pm-readiness-check-20261123","cron":"30 7 23 11 *","text":"Internal PM observation only: after the Nov20 missed digest, check the existing Nova digest owner report for fresh Nov23 preparation/readiness before the normal approved 8am send. If not already documented, ask Nova MAIN for existing current status only. Do not add approval gates, probe mail/auth/backend/private records, alter product timers, send a test/extra email, restart anything, or duplicate owner work. Normal MWF automation proceeds unchanged; report a concrete blocker through its owner if needed.","threadId":"main","onetime":true},{"name":"jr-alternative-size-contract-check-20261124-ist","cron":"0 22 23 11 *","text":"Internal PM check only, Tue Nov24 09:30IST: first read current jr-alternative-size-entry requirement/task record for actual save/API contract or owner update after Pi430 contextual Nov23IST target. Do not repeat a date ask if answered or delivered. If actual contract arrived, coordinate only the approved UI dependency with its owner; do not assume API safety/runtime or clear unrelated UI969 STOP. If still missing after the target day, decide whether one concise remaining-artifact/blocker followup is needed. No invented overall ETA, backend implementation, automatic external message, source/API probe, new approval gate or product activation.","threadId":"main","onetime":true}]}
+{
+  "schedules": [
+    {
+      "name": "supplier-request-buying-workflows-next-call-2026-09-01",
+      "cron": "0 9 1 9 *",
+      "text": "Reminder for Chris’s call with Bhoumik: discuss who handles supplier requests, and how availability-request and buying processes differ between wholesale suppliers and growers.",
+      "threadId": "main",
+      "channelId": "supplier-request-buying-workflows",
+      "onetime": true,
+      "paused": true
+    },
+    {
+      "name": "jr-alternative-size-owner-date-20261123-ist",
+      "cron": "0 22 22 11 *",
+      "text": "Internal follow-up for main: at Bhoumik Monday morning, check whether a target date or narrow save-contract response has arrived for Chris427/428 and jr-alternative-size-entry. Use current requirement/task notes first; do not repeat if already answered. If still pending, coordinate one concise owner-date follow-up, with no invented ETA, backend/UI implementation or unrelated reminder. This is a PM check-in only, not product activation or a promised deadline.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
+    },
+    {
+      "name": "austin-digest-pm-readiness-check-20261123",
+      "cron": "30 7 23 11 *",
+      "text": "Internal PM observation only: after the Nov20 missed digest, check the existing Nova digest owner report for fresh Nov23 preparation/readiness before the normal approved 8am send. If not already documented, ask Nova MAIN for existing current status only. Do not add approval gates, probe mail/auth/backend/private records, alter product timers, send a test/extra email, restart anything, or duplicate owner work. Normal MWF automation proceeds unchanged; report a concrete blocker through its owner if needed.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
+    },
+    {
+      "name": "jr-alternative-size-contract-check-20261124-ist",
+      "cron": "0 22 23 11 *",
+      "text": "Internal PM check only, Tue Nov24 09:30IST: first read current jr-alternative-size-entry requirement/task record for actual save/API contract or owner update after Pi430 contextual Nov23IST target. Do not repeat a date ask if answered or delivered. If actual contract arrived, coordinate only the approved UI dependency with its owner; do not assume API safety/runtime or clear unrelated UI969 STOP. If still missing after the target day, decide whether one concise remaining-artifact/blocker followup is needed. No invented overall ETA, backend implementation, automatic external message, source/API probe, new approval gate or product activation.",
+      "threadId": "main",
+      "onetime": true
+    }
+  ]
+}

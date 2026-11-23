@@ -1,11 +1,16 @@
 # Austin M/W/F ranked news email; separate inspiration-page backlog
 
-- Status: **ACTIVE CONFIGURED / FORMAT SHIPPED — NOV20 MISSED/NO ATTEMPT; FRIDAY DRAFT ARCHIVED, LATE OFFER CLOSED; NORMAL MON23 STILL SCHEDULED**. Fresh preparation required from last acceptedNov18; no weekend/late email, no run/delivery guarantee. Cause unknown.
+- Status: **ACTIVE CONFIGURED / FORMAT SHIPPED — NORMAL MON23 8AM SCHEDULED; ACTUAL FRESH PREP/READINESS NOT YET DOCUMENTED HERE AT07:30**. One existing-owner status request sent; not proof prep failed or a PM approval gate. Nov20 stale archive/lateoffer closed, missing-prep cause unknown.
 - Owner: Nova’s existing stable Austin-news-digest task; Daisy verified selected sending identity and narrow generated-digest handling.
 - Current contract: **From `chris.r@localplantsupply.com` → To `chris@localplantsupply.com`; Monday/Wednesday/Friday8am America/Chicago**.
-- Updated: 2026-11-21 13:51:59 CST
+- Updated: 2026-11-23 07:30:51 CST
 
-## Current incident closure — Friday draft archived, next normal Monday planned
+## Nov23 one-shot PM observation — status request only
+
+- 2026-11-23 07:30:51 CST — Parent-owned INTERNAL one-shot07:30 fired. Read the current requirement and task’s latest owner reports: latest actual evidence remains Nov21 staleFridayarchive/lastaccepted18; **no actual freshNov23 preparation/stage/readiness documented here**. This is an evidence gap, not proof of failure or a scheduler/mail probe.
+- Sent **ONE internal status request successfully to existing Nova MAIN** (CLI delivered/ok), asking only already-existing freshNov23 prep/stage/readiness/evidence limits before normal8send. No new worker/preparation/research/audit assignment, timer or cadence change, pause/PM approval gate, extra/late/test send/archive reuse/restart/source/mail/auth/backend probe. Parent receives status report; actual owner readiness/provider/send reports remain authoritative. No new human question/Telegram or otherUI/QA activation.
+
+## Nov20 incident closure — Friday draft archived, next normal Monday planned
 
 - 2026-11-21 13:51:59 CST — Nova13:51:28 reports FridayNov20 public draft **ARCHIVED,398words/three reports +one official entry** (owner relay calls it “1officialform”; exact type not inferred as a firm). Research is datedNov20, now **STALE / NOT SEND READY**. Archival/drafting is not execution: **NO Nov20–21 claim, provider acceptance or mail**.
 - Nova main has **closed the late-Friday offer**. Questions918/919 are not a standing catch-up authorization or a reason to ask again. **No weekend mail, new cadence approval gate, late exception or invented catch-up approval**. Routine M/W/F automation remains active; **MondayNov23 normally scheduled, NOT guaranteed run/delivery**.

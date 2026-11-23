@@ -1,5 +1,9 @@
 # job-requests — changelog
 
+## 9.17.0 — 2026-11-23
+
+- Bhoumik: "No need to send them." A change to a placed order no longer gets a supplier message (the standing notice is gone); the order's log shows it in the portal. Message the supplier about one only when Chris asks.
+
 ## 9.16.0 — 2026-11-23
 
 - Migration 0157 (Bhoumik): a customer is the company and its people are `customer_contacts`; a job links the contacts it is for in `job_request_contacts` (zero or many, no primary). intake.md says how to match, create and link them.

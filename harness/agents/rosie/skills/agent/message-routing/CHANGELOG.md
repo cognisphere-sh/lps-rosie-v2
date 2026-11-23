@@ -1,5 +1,9 @@
 # message-routing — changelog
 
+## 5.0.1 — 2026-11-23
+
+- Order-change notices are no longer a standing permission (Bhoumik, "No need to send them"); approval.md drops them from the list.
+
 ## 5.0.0 — 2026-10-21
 
 - Bhoumik: "Let's remove router. One Rosie thread per supplier and one Rosie thread per customer. When Chris or Rosie want to message supplier/customer it goes on dedicated customer/supplier thread. When supplier customer responds the dedicated pi thread sends message to relevant job threads." Portal messages now wake the supplier's own `supplier-<slug>` thread (was `router-<conversation>`), which routes them as before; the router reference is now [party thread](artifacts/party-thread.md). A conversation shows only what the party sees, so messages written into it carry `--portal`; Chris's messages in a party's tab go to them as LPS and reach only the party's own thread, silently (not the job thread).

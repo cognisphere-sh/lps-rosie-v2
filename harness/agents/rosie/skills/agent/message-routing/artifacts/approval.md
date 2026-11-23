@@ -1,9 +1,9 @@
 # Getting Chris's approval for a send
 
 Which actions need approval is set in the system prompt ("What needs Chris's
-yes"). Standing permissions (order-change notices, routine portal
-clarifications, APS portal AR once its scope is approved, direct orders from
-a committed request) need no draft approval.
+yes"). Standing permissions (routine portal clarifications, APS portal AR
+once its scope is approved, direct orders from a committed request) need no
+draft approval.
 
 1. The job's thread (or main, for a send not about a job) prepares the
    exact draft: recipient, subject, full text, link, attachments.

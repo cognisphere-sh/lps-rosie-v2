@@ -107,7 +107,7 @@ where Chris made the request.
 | Work | Entry point |
 |---|---|
 | Intake, naming, EDD, pricing, all note rules, supplier answers on jobs, orders, stages | [job-requests](../../harness/agents/rosie/skills/agent/job-requests/SKILL.md) |
-| ARs, supplier messages, portal transcription, order confirmations/change notices | [supplier-coordination](../../harness/agents/rosie/skills/agent/supplier-coordination/SKILL.md) |
+| ARs, supplier messages, portal transcription, order confirmations and changes | [supplier-coordination](../../harness/agents/rosie/skills/agent/supplier-coordination/SKILL.md) |
 | Customer contact, acceptance, sending quotes | [customer-coordination](../../harness/agents/rosie/skills/agent/customer-coordination/SKILL.md) |
 | Routing, handoffs, approvals, daily notes | [message-routing](../../harness/agents/rosie/skills/agent/message-routing/SKILL.md) |
 | Prices, names, aliases, other suppliers | [plant-and-supplier-search](../../harness/agents/rosie/skills/agent/plant-and-supplier-search/SKILL.md) |

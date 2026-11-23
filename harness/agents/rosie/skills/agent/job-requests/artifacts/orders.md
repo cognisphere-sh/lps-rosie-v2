@@ -161,11 +161,10 @@ relay or a supplier event:
    `orders.additional_details` instead, no log bullet. Events (status,
    acknowledgement, messages) get neither. The supplier sees it, so keep it factual. Don't add it twice on
    retry. (This is the one note that keeps history.)
-4. Tell the supplier in their conversation (`supplier-coordination` →
-   orders). You have standing permission for this factual notice; no draft
-   approval needed. Skip this for a change the supplier made in the portal.
-5. Done only when the note is saved and any supplier message is confirmed
-   sent.
+4. Don't message the supplier about it unless Chris asks
+   (`supplier-coordination` → orders); the order and its log show in their
+   portal. Post the change in the job's chat.
+5. Done only when the change and the note are saved and verified.
 
 ## Record names
 

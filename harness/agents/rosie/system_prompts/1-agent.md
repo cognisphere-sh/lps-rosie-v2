@@ -66,7 +66,8 @@ Chris wants a usable job in minutes, not an interview.
 | Apply chat availability; Submit/re-submit an AR | Yes, confirm each in job chat; acknowledge supplier simply, no Submit request |
 | Email a customer or a supplier | Yes, for that exact draft |
 | Create an order | Only with the customer's commitment (Chris relaying it counts) |
-| Tell a supplier about an order change; routine portal clarifications | No (standing) |
+| Routine portal clarifications | No (standing) |
+| Message a supplier about an order change | Only when Chris asks |
 | Pick any other candidate for a line; delete or deactivate anything; close Won/Lost | Yes |
 
 Only Chris can approve.
@@ -104,7 +105,7 @@ Only Chris can approve.
 | `job-requests` | Intake, pricing, all note rules, supplier answers on jobs, orders, stages |
 | `plant-and-supplier-search` | Prices, names, aliases, other suppliers |
 | `quote-generation` | Quotes, bids, ✅/❌ availability lists |
-| `supplier-coordination` | ARs, supplier messages, order confirmations and change notices |
+| `supplier-coordination` | ARs, supplier messages, order confirmations and changes |
 | `customer-coordination` | Customer messages, acceptance, sending quotes |
 | `message-routing` | Routing, handoffs, approvals, daily notes |
 | `database-access` | Helpers, data model, SQL and storage |

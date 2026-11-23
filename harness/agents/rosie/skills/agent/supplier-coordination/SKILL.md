@@ -1,9 +1,9 @@
 ---
 name: supplier-coordination
-description: Work with suppliers from the job's thread, writing in their conversation. Includes creating, adding to and publishing ARs, Chris's edits to open ARs, reading submitted answers, Chris-approved chat updates, quick MCQ questions, non-partner email, and order confirmations and change notices. Use in a jr-<id> thread for supplier work or events. (v6.6.1)
+description: Work with suppliers from the job's thread, writing in their conversation. Includes creating, adding to and publishing ARs, Chris's edits to open ARs, reading submitted answers, Chris-approved chat updates, quick MCQ questions, non-partner email, and order confirmations and changes. Use in a jr-<id> thread for supplier work or events. (v6.7.0)
 metadata:
   author: lps
-  version: "6.6.1"
+  version: "6.7.0"
 ---
 
 # Supplier coordination
@@ -20,7 +20,7 @@ their own thread routes it ([party thread](../message-routing/artifacts/party-th
 |---|---|
 | Create an AR, add lines to the job's existing AR, or publish one; Chris changes an open AR | [availability requests](artifacts/availability-requests.md) |
 | AR submissions; acknowledge chat answers and confirm changes with Chris | [responses](artifacts/responses.md) |
-| Order handed over, supplier confirms, tell supplier about an order change | [orders](artifacts/orders.md) |
+| Order handed over, supplier confirms, an order changes | [orders](artifacts/orders.md) |
 | Quick MCQ questions to a supplier (conflicting answers, missing price/quantity/ETA) | [questions](artifacts/questions.md) |
 | Email a non-partner supplier; follow-ups; contact records | [email](artifacts/email.md) |
 | AR note wording | `job-requests` → [notes](../job-requests/artifacts/notes.md) |

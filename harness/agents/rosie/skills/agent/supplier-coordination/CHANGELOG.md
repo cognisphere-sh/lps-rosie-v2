@@ -1,5 +1,9 @@
 # supplier-coordination — changelog
 
+## 6.7.0 — 2026-11-23
+
+- Bhoumik: "No need to send them" (Rosie's order-change notices in the supplier's portal chat). The standing order-change notice is gone: a change to a placed order is logged on the order (which the supplier sees in the portal) and posted in the job's chat; the supplier is messaged about it only when Chris asks. The replacement-change message format (6.5.0) goes with it.
+
 ## 6.6.1 — 2026-10-30
 
 - A portal Completed (0154) is reported in the job's chat only, like Order Ready.
