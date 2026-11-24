@@ -142,6 +142,7 @@ export function MultiFilter({
   filterPlaceholder = 'Filter suppliers…',
   largeTargets = false,
   restoreFocusOnClose = false,
+  consumeOutsideClick = false,
   menuAlign = 'left',
   menuClassName,
   wrapOptionLabels = false,
@@ -164,6 +165,8 @@ export function MultiFilter({
   filterPlaceholder?: string
   largeTargets?: boolean
   restoreFocusOnClose?: boolean
+  /** Dismiss on the completed outside click, consuming it instead of activating the background. */
+  consumeOutsideClick?: boolean
   menuAlign?: 'left' | 'right'
   menuClassName?: string
   /** Lets cell-bounded menus wrap long options instead of creating horizontal overflow. */
@@ -194,7 +197,27 @@ export function MultiFilter({
     close()
   }, [close, controlled])
   // Its own Escape below restores focus, and ignores a hidden copy's trigger.
-  const pop = useOutsideClose(open, closeIfVisible, false)
+  const pop = useOutsideClose(open && !consumeOutsideClick, closeIfVisible, false)
+
+  useEffect(() => {
+    if (!open || !consumeOutsideClick) return
+    const consumeOutside = (event: Event) => {
+      if (pop.current?.contains(event.target as Node)) return
+      // Keep the menu mounted through pointer release: removing it on pointerdown
+      // can retarget the subsequent click to a photo or another background action.
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      if (event.type === 'click') closeIfVisible()
+    }
+    document.addEventListener('pointerdown', consumeOutside, true)
+    document.addEventListener('pointerup', consumeOutside, true)
+    document.addEventListener('click', consumeOutside, true)
+    return () => {
+      document.removeEventListener('pointerdown', consumeOutside, true)
+      document.removeEventListener('pointerup', consumeOutside, true)
+      document.removeEventListener('click', consumeOutside, true)
+    }
+  }, [closeIfVisible, consumeOutsideClick, open, pop])
 
   useEffect(() => {
     if (!open || !restoreFocusOnClose) return

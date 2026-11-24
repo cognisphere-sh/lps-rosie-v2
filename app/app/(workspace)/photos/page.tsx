@@ -804,6 +804,8 @@ export default function PhotoCataloguePage() {
               onChange={setSupplierPick}
               buttonClassName="h-9 px-2 text-[12px]"
               filterPlaceholder="Filter suppliers…"
+              consumeOutsideClick
+              restoreFocusOnClose
             />
           </div>
           <div className="w-[calc(50%-4px)] md:w-[160px]">
