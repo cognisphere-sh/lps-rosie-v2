@@ -3,11 +3,18 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ARDetail } from '@/lib/availability'
 import { AvailabilityRequestView } from './availability-request-view'
 import { Printer } from 'lucide-react'
+import { partnerRequestTitle } from '@/lib/partner-display'
+import { cn } from '@/lib/utils'
+import { ARViewToggle, useARView } from './ar-card-deck'
+import { headerIconButton, RecordPageHeader } from './record-page-header'
 
-export function PublicAvailability({ token }: { token: string }) {
+/**
+ * A public request's load, 30s/focus refresh and serialized writes — shared by
+ * the full public page and Quick AR (`quick-availability.tsx`).
+ */
+export function usePublicAvailability(token: string) {
   const [request, setRequest] = useState<ARDetail | null>(null)
   const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
   const tail = useRef<Promise<void>>(Promise.resolve())
   const endpoint = `/api/public/availability/${token}`
   const load = useCallback(async () => {
@@ -35,16 +42,21 @@ export function PublicAvailability({ token }: { token: string }) {
     tail.current = operation
     return operation
   }
-  return <main id="public-availability" className="mx-auto flex h-dvh max-w-[1600px] flex-col overflow-hidden bg-background">
-    <header className="grid flex-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-3 pb-3 pt-[max(12px,env(safe-area-inset-top))] pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] min-[900px]:flex min-[900px]:gap-3 md:px-4 print:hidden">
-      <span className="font-serif text-[18px] font-bold leading-tight tracking-[-0.01em]">{request?.supplierName ?? 'Availability request'}</span>
-      {request && <>
-        <span className="col-start-1 row-start-2 text-[11px] text-muted-foreground">{request.items.length} {request.items.length === 1 ? 'line' : 'lines'} · {request.items.length - request.answeredCount} pending</span>
-        <button type="button" aria-label="Print" title="Print" onClick={() => window.print()}
-          className="col-start-2 row-span-2 row-start-1 ml-auto flex size-11 items-center justify-center rounded-lg border border-border bg-card hover:bg-lps-tint"><Printer className="size-4" /></button>
-      </>}
-    </header>
-    <AvailabilityRequestView request={request} loading={!request && !error} error={error} saving={busy}
+  return { request, error, setError, write }
+}
+
+export function PublicAvailability({ token }: { token: string }) {
+  const { request, error, setError, write } = usePublicAvailability(token)
+  const [busy, setBusy] = useState(false)
+  const [view, setView] = useARView()
+  return <main id="public-availability" className="mx-auto flex h-dvh max-w-[1600px] flex-col overflow-hidden bg-background pt-[env(safe-area-inset-top)]">
+    {/* The order and AR pages' one header (2026-11-24): List / Cards on a phone, Print from 900px. */}
+    <RecordPageHeader title={request ? partnerRequestTitle(request) : 'Availability request'} supplier={request?.supplierName}
+      actions={request && <>
+        <ARViewToggle compact view={view} onChange={setView} className="min-[900px]:hidden" />
+        <button type="button" aria-label="Print" title="Print" onClick={() => window.print()} className={cn(headerIconButton, 'max-[899px]:hidden')}><Printer className="size-4" /></button>
+      </>} />
+    <AvailabilityRequestView request={request} loading={!request && !error} error={error} saving={busy} view={view}
       onPatch={async (itemId, changes) => {
         try { await write({ itemId, changes }) } catch (e) { setError((e as Error).message) }
       }}

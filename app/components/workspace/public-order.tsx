@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
 import type { Order } from '@/lib/orders'
-import { OrderCard } from './orders'
+import { OrderCard, orderTitle } from './orders'
+import { RecordPageHeader } from './record-page-header'
 
 export function PublicOrder({ token }: { token: string }) {
   const [order, setOrder] = useState<Order | null>(null)
@@ -23,7 +24,8 @@ export function PublicOrder({ token }: { token: string }) {
     return () => { active = false; window.clearInterval(timer); window.removeEventListener('focus', refresh) }
   }, [token])
   return <main className="mx-auto flex min-h-dvh max-w-5xl flex-col">
-    <header className="border-b border-border p-3 md:p-4"><h1 className="font-serif text-[20px] font-bold tracking-[-0.01em]">{order?.supplierName ?? 'Order'}</h1><p className="text-sm text-muted-foreground">Shared order · Read-only</p></header>
+    {/* The order and AR pages' one header (2026-11-24): the job over the supplier. */}
+    <RecordPageHeader className="pt-[max(8px,env(safe-area-inset-top))]" title={order ? orderTitle(order) : 'Order'} supplier={order?.supplierName} />
     {error ? <p role="alert" className="px-3 py-10 text-center md:px-4">{error}</p> : order ? <OrderCard order={order} supplierId={order.supplierId} /> : <p role="status" className="px-3 py-10 text-center md:px-4">Loading order…</p>}
   </main>
 }

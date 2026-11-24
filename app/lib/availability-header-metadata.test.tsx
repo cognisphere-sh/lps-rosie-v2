@@ -106,16 +106,17 @@ test('schedule metadata keeps missing values and obeys existing single-job custo
   assert.equal(request.jobSchedules[0].jobName, undefined)
 })
 
-test('single-job supplier headers keep fulfillment date and mode with the job title', async () => {
+test('single-job supplier job details keep fulfillment date and mode; the title is the page header\'s', async () => {
   const { queries } = fixture()
   const request: ARDetail = await queries.availabilityRequest(42, { forSupplierId: 7 })
   const html = renderToStaticMarkup(<AvailabilityRequestView request={request} loading={false} error="" saving={false}
     onPatch={async () => {}} onSubmit={async () => true} />)
   const dom = new JSDOM(html)
   try {
-    const header = dom.window.document.querySelector('header')!
-    assert.equal(header.querySelector('h1')?.textContent, 'Courtyard')
-    assert.match(header.textContent ?? '', /PickupSun, 09\/20/)
+    // The order page's row (2026-11-24): no name — `RecordPageHeader` above carries it.
+    const header = dom.window.document.querySelector('section[aria-label="Job details"] > header')!
+    assert.equal(header.querySelector('h1'), null)
+    assert.match(header.textContent ?? '', /Sun, 09\/20Pickup/)
     const schedules = dom.window.document.querySelector('[aria-label="Job schedules"]')!
     assert.equal(schedules.closest('header'), header)
     assert.equal(schedules.children.length, 1)

@@ -1,7 +1,7 @@
 'use client'
-import { Check, Copy, LoaderCircle, Share2 } from 'lucide-react'
+import { Check, Copy, LoaderCircle, Share2, Smartphone } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { publicLinkUrl } from '@/lib/public-link'
+import { publicLinkUrl, quickLinkUrl } from '@/lib/public-link'
 
 export function ARSharing({ id, token, closed, onChange, align = 'left', compact = false, endpoint = `/api/availability-requests/${id}` }: {
   id: number; token: string | null; closed: boolean; onChange: (token: string | null) => void
@@ -14,6 +14,8 @@ export function ARSharing({ id, token, closed, onChange, align = 'left', compact
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const [copyState, setCopyState] = useState<'idle' | 'copying' | 'copied'>('idle')
+  // Quick AR: the same public request as one card per line, for a phone.
+  const [quickCopied, setQuickCopied] = useState(false)
   const [error, setError] = useState('')
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -49,6 +51,22 @@ export function ARSharing({ id, token, closed, onChange, align = 'left', compact
     const timer = window.setTimeout(() => setCopyState('idle'), 2000)
     return () => window.clearTimeout(timer)
   }, [copyState])
+  useEffect(() => {
+    if (!quickCopied) return
+    const timer = window.setTimeout(() => setQuickCopied(false), 2000)
+    return () => window.clearTimeout(timer)
+  }, [quickCopied])
+  async function copyQuick(value: string) {
+    setNotice('')
+    try {
+      await navigator.clipboard.writeText(quickLinkUrl(value, window.location.origin))
+      setQuickCopied(true)
+      setNotice('Quick AR link copied')
+    } catch {
+      setQuickCopied(false)
+      setNotice('Could not copy automatically. Add /quick to the URL above.')
+    }
+  }
   async function copy(value: string) {
     setCopyState('copying')
     setNotice('')
@@ -98,6 +116,12 @@ export function ARSharing({ id, token, closed, onChange, align = 'left', compact
           onClick={() => void copy(token)}>
           {copyState === 'copied' ? <Check aria-hidden="true" className="size-4" /> : copyState === 'copying' ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <Copy aria-hidden="true" className="size-4" />}
           {copyState === 'copied' ? 'Copied!' : copyState === 'copying' ? 'Copying…' : 'Copy public URL'}
+        </button>
+        <button type="button" title="One card per line on a phone, to set statuses fast. No prices or Submit."
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 text-[13px] font-semibold transition-colors duration-150 ease-lps ${quickCopied ? 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]' : 'hover:bg-muted'}`}
+          onClick={() => void copyQuick(token)}>
+          {quickCopied ? <Check aria-hidden="true" className="size-4" /> : <Smartphone aria-hidden="true" className="size-4" />}
+          {quickCopied ? 'Quick AR copied!' : 'Copy Quick AR'}
         </button>
       </>}
       <button type="button" disabled={busy || (closed && !token)} className="min-h-11 rounded-lg border px-4 text-[13px] font-semibold transition-colors hover:bg-muted disabled:opacity-50"

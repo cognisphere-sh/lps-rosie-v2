@@ -146,7 +146,6 @@ test('desktop touch sizing selects only the direct Status trigger, never nested 
   // These assertions inspect actual mounted DOM structure; JSDOM does not prove CSS geometry.
   const dialogs: Array<[string, string[]]> = [
     ['Diff Sz/Sub', ['Cancel', 'Submit']],
-    ['Unavailable', ['No Sub', 'Cancel', 'Submit']],
     ['Can Order/Arriving Soon', ['Cancel', 'Save answer']],
     ['Partial Qty', ['Cancel', 'Save answer']],
   ]
@@ -276,10 +275,13 @@ test('320/390/480px keep stacked phone cards, a pending line\'s Set status butto
     const setStatus = view.getByRole('button', { name: `Line 1, ${item.name} status, Pending` })
     assert.equal(setStatus.textContent, 'Set status')
     assert.ok(setStatus.closest('[data-set-status]'))
-    assert.ok(setStatus.closest('label')!.textContent!.startsWith('Status'))
+    // Before a status the row is Set status alone, across the card; Avail and Price wait for it (2026-11-24).
+    assert.match(setStatus.className, /w-full/)
+    assert.doesNotMatch(view.getByRole('article', { name: `Line 1, ${item.name}` }).textContent!, /Avail|Price/)
     // Answered: its status stays the labelled Status cell's pill.
     fireEvent.click(view.getByRole('tab', { name: 'All 2' }))
     assert.ok(view.getByRole('button', { name: /Line 2, Answered elm status, Available/ }).closest('label')!.textContent!.includes('Status'))
+    assert.deepEqual([...view.getByRole('article', { name: 'Line 2, Answered elm' }).querySelectorAll('label > span:first-child')].map((cell) => cell.textContent), ['Status', 'Avail', 'Price'])
     const bar = view.getByRole('button', { name: 'Submit availability' }).parentElement!
     assert.ok(bar.className.includes('env(safe-area-inset-bottom)'))
     assert.match(bar.querySelector('[data-pending-countdown]')!.textContent!, /1 of 2 still pendingSubtotal so far \$72\.00/)

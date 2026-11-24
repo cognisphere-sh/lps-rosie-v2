@@ -18,7 +18,7 @@ import { orderEdd, orderRecordName, parseOrderDetails, isApsSupplier, ORDER_ITEM
 import { cn } from '@/lib/utils'
 import { itemPill, toneDot, toneTint } from '@/lib/job-requests'
 import { CopyOrderMenu } from './copy-order-menu'
-import { RecordLinkCard, RecordRow, recordCard } from './record-row'
+import { RecordDetailsRow, RecordLinkCard, RecordRow, recordCard } from './record-row'
 import { changeLogBullets, orderSheetDetails } from '@/lib/order-share'
 import { useIsMobile, useToast } from './frame'
 import { errorCopy } from '@/lib/error-copy'
@@ -59,9 +59,11 @@ function OrderRow({ order, leading, identity, actions, status }: { order: Order;
     schedules={[{ date: orderEdd(order), method: order.fulfillmentMethod }]} count={order.items.length} total={orderSubtotal(order)} leading={leading} actions={actions} />
 }
 
-/** The order's job: `Lake house`; its reference only when it has no job name. */
+/** The order's job: `Lake house`; its reference only when it has no job name. Also the order page's title. */
+export const orderTitle = (order: Order) => order.jobNames?.length ? order.jobNames.join(' · ') : orderRecordName(order)
+
 function OrderIdentity({ order }: { order: Order }) {
-  return <>{order.jobNames?.length ? order.jobNames.join(' · ') : orderRecordName(order)}</>
+  return <>{orderTitle(order)}</>
 }
 
 /** Additional details (0151): the field list, label over value, several to a row. The request page shows it too (2026-11-23). */
@@ -232,7 +234,8 @@ const itemColors: Record<string, string> = {
 
 function OrderItemStatus({ status, onChange, portal = false, pill = false, action = false }: { status: string; onChange?: (status: string) => void; portal?: boolean; pill?: boolean; action?: boolean }) {
   // `action`: a pending line's Set status button in place of its pill, a native select of the other statuses laid over it (2026-11-23).
-  if (action && onChange) return <span className={cn(setStatusButton, 'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring')}>
+  // It fills the phone card's row (2026-11-24), as the request page's does.
+  if (action && onChange) return <span className={cn(setStatusButton, 'h-11 w-full text-[14px] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring')}>
     <SetStatusLabel />
     <select aria-label="Set plant status" className="absolute inset-0 cursor-pointer opacity-0" value="" onChange={(event) => onChange(event.target.value)}>
       <option value="" disabled hidden>Set status</option>
@@ -253,51 +256,6 @@ function OrderItemStatus({ status, onChange, portal = false, pill = false, actio
     {ORDER_ITEM_STATUSES.map((value) => <option key={value} value={value}>{ORDER_ITEM_STATUS_LABELS[value]}</option>)}
   </select>
   return <span className={cn('inline-flex min-h-7 items-center rounded-full border border-current px-2.5 text-[12px] font-medium transition-colors duration-150 ease-lps', itemColors[status] ?? 'text-muted-foreground')}>{ORDER_ITEM_STATUS_LABELS[status] ?? status}</span>
-}
-
-function SupplierMobileOrderLine({ item, index, source, onStatusChange, onNoteChange }: {
-  item: OrderItem; index: number; source?: ReactNode
-  onStatusChange?: (item: OrderItem, status: string) => void
-  onNoteChange?: (item: OrderItem, note: string) => void
-}) {
-  const [expanded, setExpanded] = useState(false)
-  const detailsId = useId()
-  const lineName = `Line ${index + 1}, ${item.name}`
-  const setStatus = item.status === 'pending' && onStatusChange != null
-  const columns = [
-    { label: 'Qty', value: num(item.quantity), figure: true },
-    { label: 'Size', value: item.size, figure: true },
-    { label: 'Name', value: item.name, figure: false },
-    { label: 'Price', value: money(item.unitPrice), figure: true },
-  ]
-  return <article aria-label={lineName} className="min-w-0 overflow-hidden rounded-xl border border-border px-2 py-1.5" style={orderLineStyle(item.status)}>
-    {source && <div className="pb-1 text-[12px] text-muted-foreground">{source}</div>}
-    <div className="grid min-w-0 grid-cols-[3rem_3.5rem_minmax(0,1fr)_5.25rem] items-start gap-x-1" data-order-line-fields>
-      {columns.map(({ label, value, figure }) => <div key={label} className={cn('min-w-0', figure && 'text-center')}>
-        <span className="block text-[11px] font-bold uppercase leading-5 tracking-[.05em] text-muted-foreground">{label}</span>
-        <span className={cn('block whitespace-pre-wrap text-[14px] font-semibold leading-5 text-foreground [overflow-wrap:anywhere] tabular-nums',
-          (label === 'Qty' || label === 'Price') && 'whitespace-nowrap text-[13px] [overflow-wrap:normal]')}>{value || '—'}</span>
-      </div>)}
-    </div>
-    <button type="button" aria-label={`${expanded ? 'Collapse' : 'Expand'} status and note for ${lineName}`} aria-expanded={expanded} aria-controls={detailsId}
-      onClick={() => setExpanded(value => !value)} className="mt-1 flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-md border-none bg-transparent px-1 text-[12px] text-muted-foreground hover:bg-card/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      <span>Status &amp; note</span><span className="inline-flex items-center gap-2">{expanded ? 'Collapse' : 'Expand'}<ChevronDown aria-hidden="true" size={14} className={cn('transition-transform duration-150 ease-lps motion-reduce:transition-none', expanded && 'rotate-180')} /></span>
-    </button>
-    <div id={detailsId} hidden={!expanded} className="space-y-2 border-t border-border px-1 pt-2 pb-1">
-      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">Status</span>
-        {setStatus ? <span data-set-status><OrderItemStatus action status={item.status} onChange={status => onStatusChange(item, status)} /></span>
-          : <OrderItemStatus pill status={item.status} onChange={onStatusChange ? status => onStatusChange(item, status) : undefined} />}
-      </div>
-      {item.noteForSupplier && <div className="min-w-0"><span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">Note for supplier</span><p className="m-0 whitespace-pre-wrap text-[13px] leading-5 text-foreground [overflow-wrap:anywhere]">{item.noteForSupplier}</p></div>}
-      <div className="min-w-0">
-        <span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">Supplier reply</span>
-        {onNoteChange ? <EditableTextarea table="order_items" id={item.id} column="note_from_supplier" value={item.noteFromSupplier} onSaved={() => {}}
-          onCommit={async next => onNoteChange(item, next.trim())} placeholder="Substitute, ETA, conditions…" editLabel={`${lineName} supplier reply`} compact touchTarget tapToEdit />
-          : <p className="m-0 whitespace-pre-wrap text-[13px] leading-5 text-foreground [overflow-wrap:anywhere]">{item.noteFromSupplier || '—'}</p>}
-      </div>
-    </div>
-  </article>
 }
 
 function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDelete, onNoteChange, onEdit }: { onEdit?: OrderItemEditor; lines: OrderLine[]; supplierId?: number; showOrder?: boolean; onStatusChange?: (item: OrderItem, status: string) => void; onDelete?: (item: OrderItem) => void; onNoteChange?: (item: OrderItem, note: string) => void }) {
@@ -321,17 +279,12 @@ function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDe
   const askNote = (item: OrderItem) => item.noteForSupplier && <span className="mt-0.5 block whitespace-pre-wrap text-[12px] font-normal leading-4 text-muted-foreground [overflow-wrap:anywhere]">{item.noteForSupplier}</span>
   const supplierNote = (item: OrderItem) => <AnswerCell value={item.noteFromSupplier ?? ''} display={item.noteFromSupplier ?? ''} editable={!!onNoteChange} placeholder="Add note…" ariaLabel={`Your note for ${item.name}`} multiline plain clamp onCommit={(note) => onNoteChange?.(item, note)} />
 
-  // Supplier phone rows share fixed column widths, with a wrapping name and
-  // price on the first row. Status and both notes expand independently per line.
-  if (mobile && supplierId != null) return <div className="min-w-0 space-y-3" aria-label="Order plants" data-testid="order-mobile-lines">
-    {lines.map(({ order, item }, index) => <SupplierMobileOrderLine key={`${order.id}:${item.id}`} item={item} index={index}
-      source={source(order)} onStatusChange={onStatusChange} onNoteChange={onNoteChange} />)}
-  </div>
-
-  // Chris's and public phone cards use the shared line card
-  // (2026-10-27) — the availability request's and the job item's: Qty × Size
-  // Plant on top, our note under it, Status and Price, then the supplier's
-  // reply. Chris may edit every field; the supplier, the status and reply.
+  // Every phone card is the shared line card (2026-10-27; the supplier's too
+  // since 2026-11-24) — the availability request's and the job item's: Qty ×
+  // Size Plant on top, our note under it, Status and Price, then the
+  // supplier's reply. Chris may edit every field; the supplier, the status and
+  // reply. On the supplier's page a pending line's row is its status alone —
+  // Set status across it — as on the request page; Price comes with a status.
   if (mobile) {
     const cardText = cn(lineCardName, 'text-[16px] leading-6')
     const cardFigure = cn(cardText, 'whitespace-nowrap')
@@ -366,7 +319,9 @@ function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDe
             {onEdit ? note('note_for_supplier', item.noteForSupplier, 'note for supplier', 'Note for supplier…', (next) => onEdit(item, 'note_for_supplier', next))
               : item.noteForSupplier && <p className="m-0 w-full whitespace-pre-wrap px-1.5 text-[11px] italic text-muted-foreground">{item.noteForSupplier}</p>}
           </>}
-          cells={[
+          cells={supplierId != null && item.status === 'pending' ? [{ key: 'status', label: '', node: onStatusChange
+            ? <span data-set-status className="flex"><OrderItemStatus action status={item.status} onChange={(status) => onStatusChange(item, status)} /></span>
+            : <div className="relative flex justify-center"><OrderItemStatus pill status={item.status} /></div> }] : [
             { key: 'status', label: 'Status', node: <div className="relative flex justify-center"><OrderItemStatus pill status={item.status} onChange={onStatusChange ? (status) => onStatusChange(item, status) : undefined} /></div> },
             { key: 'price', label: 'Price', node: <div className="px-0.5">{field('unit_price', item.unitPrice, 'unit price', { render: (v) => money(v), numeric: true })}</div> },
           ]}
@@ -738,10 +693,14 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
   if (supplierId != null) return <div className="flex min-h-0 min-w-0 flex-1 flex-col">
     <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto p-3 pb-5 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] md:px-4 [&>*]:shrink-0">
       {error && !confirmOpen && <div role="alert" className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-[13px] text-destructive">{error}</div>}
-      {/* The list card's row (2026-10-21), then what the supplier needs beneath it;
-          customer, delivery address and contacts are in the Additional details (0149). */}
+      {/* The job details card, as the AR page's (2026-11-24): status, EDD and
+          mode — the name is the page header's, the count and total the pending
+          bar's — then what the
+          supplier needs beneath it; customer, delivery address and contacts are
+          in the Additional details (0149). */}
       <section aria-label="Job details" className={recordCard}>
-        <OrderRow order={order} identity={<h1 className="m-0 truncate text-[14px] font-semibold max-[899px]:whitespace-normal"><OrderIdentity order={order} /></h1>} />
+        <RecordDetailsRow id={order.id} status={<OrderStatusPill status={order.status} compact />}
+          schedules={[{ date: orderEdd(order), method: order.fulfillmentMethod }]} />
         {(order.noteFromSupplier || order.availabilityRequestId != null || (!canEdit && !closed) || order.confirmationDate) && <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border bg-lps-tint px-3.5 py-2 text-[12px] text-muted-foreground">
           {order.noteFromSupplier && <p className="m-0 whitespace-pre-wrap text-foreground [overflow-wrap:anywhere]"><span className="text-muted-foreground">Your note: </span>{order.noteFromSupplier}</p>}
           <OrderRequestLink order={order} supplierId={supplierId} />

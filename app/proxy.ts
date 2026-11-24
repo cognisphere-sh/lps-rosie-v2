@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server'
 
 import { resolveUser } from '@/lib/session'
 import { jobLoginReturn } from '@/lib/login-return'
-import { PUBLIC_LINK_PATH } from '@/lib/public-link'
+import { PUBLIC_LINK_PATH, QUICK_LINK_PATH } from '@/lib/public-link'
 
 // The app-wide gate. Since 2026-08-30 the app owns its own sign-in: a session
 // is the `app_sid` cookie minted by `/api/auth/login` against Supabase Auth,
@@ -67,6 +67,14 @@ export default async function proxy(req: NextRequest) {
   if (PUBLIC_LINK_PATH.test(pathname)) {
     const url = req.nextUrl.clone()
     url.pathname = `${SHORT_LINK_PAGE}${pathname}`
+    return NextResponse.rewrite(url)
+  }
+  // `/<code>/quick` is the same resolver, asked for Quick AR, which it renders
+  // in place so the address bar keeps the short link.
+  if (QUICK_LINK_PATH.test(pathname)) {
+    const url = req.nextUrl.clone()
+    url.pathname = `${SHORT_LINK_PAGE}${pathname.slice(0, -'/quick'.length)}`
+    url.searchParams.set('quick', '1')
     return NextResponse.rewrite(url)
   }
 

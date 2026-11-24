@@ -111,8 +111,10 @@ test('header and mobile detail actions keep a 44px target and honest row geometr
   assert.match(partner, /relative flex size-11 items-center justify-center rounded-full/)
   assert.match(chatButton, /labelled[\s\S]*flex min-h-11 min-w-11/)
 
-  // Icon-only back button (2026-10-07): still a 44px target, named for its destination.
-  assert.match(portalDetail, /aria-label=\{isClosed \? 'Back to closed requests'[\s\S]{0,200}inline-flex size-11/)
+  // Icon-only back button (2026-10-07): still a 44px target, named for its destination —
+  // the order and AR pages' shared header since 2026-11-24, Share an icon beside it.
+  assert.match(portalDetail, /<BackLink href=\{isClosed[\s\S]{0,200}'Back to closed requests'/)
+  assert.match(source('components/workspace/record-page-header.tsx'), /headerIconButton = 'inline-flex size-11/)
   assert.match(customer, /inline-flex min-h-11 min-w-11 w-fit items-center[\s\S]{0,300}All customers/)
   assert.match(supplier, /flex min-h-11 min-w-36 flex-1 items-center/)
   assert.match(supplier, /size="icon-sm"\s+className="size-11"/)
@@ -149,7 +151,8 @@ test('header metadata is relocated into existing toolbars or content', () => {
   assert.match(source('app/(workspace)/requests/page.tsx'), /summary=""/)
   assert.match(source('app/partner/[id]/page.tsx'), /<RequestBucketControls[\s\S]{0,200}counts=\{counts\}/)
   assert.match(source('app/partner/[id]/closed/page.tsx'), /closed\.length.*request/)
-  assert.match(source('app/partner/[id]/requests/[arId]/page.tsx'), /request\.items\.length.*pending/)
+  // The AR page's header carries no line counts (2026-11-24): the pending countdown under the lines has them.
+  assert.doesNotMatch(source('app/partner/[id]/requests/[arId]/page.tsx'), /request\.items\.length.*pending/)
 })
 
 test('purpose-built overlay headers remain separate from WorkspaceFrame', () => {

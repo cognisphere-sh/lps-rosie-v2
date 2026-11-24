@@ -48,7 +48,7 @@ test('partner order lifecycle and matching request layouts', async (t) => {
   configure({ asyncUtilTimeout: 5000 })
   const { AppRouterContext } = await import('next/dist/shared/lib/app-router-context.shared-runtime')
   const { PathParamsContext } = await import('next/dist/shared/lib/hooks-client-context.shared-runtime')
-  const { OrderCard, JobOrders } = await import('../components/workspace/orders')
+  const { OrderCard, JobOrders, orderTitle } = await import('../components/workspace/orders')
   const { PartnerOrdersView } = await import('../components/workspace/partner-orders')
   const { default: PartnerOrderPage } = await import('../app/partner/[id]/orders/[orderId]/page')
   const router = { back() {}, forward() {}, refresh() {}, hmrRefresh() {}, push() {}, replace() {}, prefetch: async () => undefined }
@@ -118,9 +118,10 @@ test('partner order lifecycle and matching request layouts', async (t) => {
       assert.ok(view.getByRole('contentinfo', { name: 'Order actions' }).contains(trigger))
       assert.equal(view.queryByText('This account has read-only access to this order.'), null)
       assert.equal(view.getByRole('region', { name: 'Job details' }).querySelector('[aria-label="Job schedules"]')?.children.length, 1, 'one job, one EDD')
-      // One row like the /requests job card: status, reference and job, EDD, mode, items, total (2026-10-21);
-      // the Additional details sit below it, no contact rows (0149).
-      assert.match(view.getByRole('region', { name: 'Job details' }).textContent ?? '', /^NewO-11EDDFri, 09\/25Delivery1 item\$60\.00/)
+      // One row as the AR page's job details card: status, EDD, mode — the name is the page header's,
+      // the count and total the pending bar's (2026-11-24); the Additional details sit below it, no contact rows (0149).
+      assert.match(view.getByRole('region', { name: 'Job details' }).textContent ?? '', /^NewEDDFri, 09\/25DeliveryAvailability request/)
+      assert.ok(view.getAllByRole('banner').some((header) => /^O-11APS/.test(header.textContent ?? '')), 'the page header: the record over the supplier')
       assert.equal(view.queryByText('Contact'), null)
       assert.match(view.getByRole('region', { name: 'Additional details' }).textContent ?? '', /CustomerGardensDelivery address12 Garden Lane/)
       const detailsToggle = within(view.getByRole('region', { name: 'Additional details' })).getByRole('button', { name: 'Additional details' })
@@ -401,7 +402,9 @@ test('partner order lifecycle and matching request layouts', async (t) => {
         return json({ ok: true })
       }) as typeof fetch
       const view = render(<OrderCard order={current} supplierId={7} canEdit />)
-      assert.ok(view.getByRole('heading', { name: 'Courtyard' }))
+      // The job's name is the page header's (2026-11-24), not the card's.
+      assert.equal(view.queryByRole('heading', { name: 'Courtyard' }), null)
+      assert.equal(orderTitle(current), 'Courtyard')
       assert.equal(view.queryByText('Delivery address'), null, 'no contact rows on the order card (2026-10-21)')
       assert.match(view.getByRole('region', { name: 'Additional details' }).textContent ?? '', /CustomerSamDelivery contactSam, sam@example.com/)
       // The request page's columns; our note sits under the plant it is about,
@@ -439,23 +442,17 @@ test('partner order lifecycle and matching request layouts', async (t) => {
         fireEvent.click(counts)
         assert.equal(counts.getAttribute('aria-expanded'), 'false')
         const lines = within(view.getByTestId('order-mobile-lines'))
-        const rose = within(lines.getByRole('article', { name: 'Line 1, Rose' }))
-        const firstRow = rose.getByText('Price').closest('[data-order-line-fields]')!
-        assert.deepEqual([...firstRow.children].map(cell => cell.firstChild?.textContent), ['Qty', 'Size', 'Name', 'Price'])
-        assert.match(firstRow.textContent!, /\$20\.00/)
-        const toggle = rose.getByRole('button', { name: 'Expand status and note for Line 1, Rose' })
-        const panel = document.getElementById(toggle.getAttribute('aria-controls')!)!
-        assert.equal(panel.hidden, true)
-        assert.ok(panel.contains(rose.getByText('Need to Order')))
-        assert.ok(panel.contains(rose.getByText('Keep shaded')))
-        assert.ok(panel.contains(rose.getByText('Ready Thursday')))
-        fireEvent.click(toggle)
-        assert.equal(toggle.getAttribute('aria-expanded'), 'true')
-        assert.equal(panel.hidden, false)
-        assert.equal(lines.getByRole('button', { name: 'Expand status and note for Line 2, Oak' }).getAttribute('aria-expanded'), 'false')
+        // The shared line card, the request page's (2026-11-24): Qty × Size Plant, our note,
+        // Status and Price, then the supplier's reply — all in view, nothing behind an Expand.
+        const roseCard = lines.getByRole('article', { name: 'Line 1, Rose' })
+        const rose = within(roseCard)
+        assert.deepEqual([...roseCard.querySelectorAll('label > span:first-child')].map((cell) => cell.textContent), ['Status', 'Price'])
+        assert.ok(rose.getByText('Need to Order'))
+        assert.ok(rose.getByText('$20.00'))
+        assert.ok(rose.getByText('Keep shaded'))
+        assert.ok(rose.getByText('Ready Thursday'))
+        assert.equal(roseCard.querySelector('[hidden]'), null)
         assert.equal(rose.queryByRole('combobox'), null, 'read-only order status stays read-only')
-        fireEvent.click(toggle)
-        assert.equal(panel.hidden, true)
         assert.equal(lines.queryByText(/total/i), null, 'no line total on the phone card')
         assert.equal(view.queryByRole('table'), null)
         assert.equal(view.queryByRole('combobox', { name: /Pickup or delivery/ }), null)
@@ -471,7 +468,7 @@ test('partner order lifecycle and matching request layouts', async (t) => {
       } finally { win.matchMedia = originalMatchMedia }
     })
 
-    await t.test('supplier phone row expands to edit status and save a note', async () => {
+    await t.test('supplier phone card edits the status and saves a note in place', async () => {
       const originalMatchMedia = win.matchMedia
       win.matchMedia = (query: string) => ({ matches: query.includes('max-width: 899px'), media: query, onchange: null,
         addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return true } })
@@ -484,16 +481,13 @@ test('partner order lifecycle and matching request layouts', async (t) => {
       try {
         const view = render(<OrderCard order={order(11)} supplierId={7} canEdit />)
         const line = within(view.getByRole('article', { name: 'Line 1, Rose' }))
-        assert.equal(line.queryByRole('combobox'), null, 'controls start hidden')
-        assert.equal(line.queryByRole('button', { name: 'Line 1, Rose supplier reply' }), null)
-        fireEvent.click(line.getByRole('button', { name: 'Expand status and note for Line 1, Rose' }))
+        // The shared line card (2026-11-24): the status picker and the reply are both in view.
         assert.ok(line.getByRole('combobox', { name: 'Update plant status' }))
         fireEvent.click(line.getByRole('button', { name: 'Line 1, Rose supplier reply' }))
         const note = line.getByRole('textbox', { name: 'Line 1, Rose supplier reply' })
         fireEvent.change(note, { target: { value: 'Ready Thursday' } })
         await act(async () => { fireEvent.blur(note) })
         assert.deepEqual(writes, [{ status: 'need_to_order', noteFromSupplier: 'Ready Thursday' }])
-        assert.equal(line.getByRole('button', { name: 'Collapse status and note for Line 1, Rose' }).getAttribute('aria-expanded'), 'true')
         fireEvent.change(line.getByRole('combobox', { name: 'Update plant status' }), { target: { value: 'available' } })
         assert.ok(view.getByRole('dialog'), 'status still opens the existing confirmation')
       } finally { win.matchMedia = originalMatchMedia }

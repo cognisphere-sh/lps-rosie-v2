@@ -1,24 +1,27 @@
 'use client'
 
-import { Check, ChevronDown, LoaderCircle, Share2 } from 'lucide-react'
+import { Check, LoaderCircle, Share2 } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import type { ARDetail } from '@/lib/availability'
 import { money, num } from '@/lib/format'
 import type { Order } from '@/lib/orders'
-import { publicLinkUrl } from '@/lib/public-link'
+import { publicLinkUrl, quickLinkUrl } from '@/lib/public-link'
+import { headerIconButton } from './record-page-header'
 
 type Props = ({ order: Order; request?: never } | { request: ARDetail; order?: never }) & {
   onPublicToken: (token: string) => void
 }
-/** The same three on the supplier's order and request pages: the lines with the public link under them, the link alone, and the printable sheet. */
-const options = ['Copy text', 'Copy URL', 'Print'] as const
+/** The same three on the supplier's order and request pages: the lines with the public link under them, the link alone, and the printable sheet. A request adds its Quick AR link (one card per line, for a phone). */
+const ORDER_OPTIONS = ['Copy text', 'Copy URL', 'Print'] as const
+const REQUEST_OPTIONS = ['Copy text', 'Copy URL', 'Copy Quick AR', 'Print'] as const
 
 export function PartnerShareMenu({ order, request, onPublicToken }: Props) {
   const record = order ?? request
   const closed = order ? Boolean(order.closed || ['closed_won', 'closed_lost'].includes(order.status)) : request.status === 'closed'
   const path = order ? `orders/${order.id}` : `requests/${request.id}`
+  const options = order ? ORDER_OPTIONS : REQUEST_OPTIONS
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
   const [message, setMessage] = useState('')
@@ -67,8 +70,8 @@ export function PartnerShareMenu({ order, request, onPublicToken }: Props) {
     trigger.current?.focus()
   }
 
-  /** The record's public link, made public on first use. */
-  async function publicUrl() {
+  /** The record's public link (or a request's Quick AR link), made public on first use. */
+  async function publicUrl(quick = false) {
     let token = record.publicToken
     if (!token) {
       const response = await fetch(`/api/partner/${record.supplierId}/${path}`, {
@@ -80,10 +83,10 @@ export function PartnerShareMenu({ order, request, onPublicToken }: Props) {
       token = body.publicToken as string
       onPublicToken(token)
     }
-    return publicLinkUrl(token, window.location.origin)
+    return (quick ? quickLinkUrl : publicLinkUrl)(token, window.location.origin)
   }
 
-  async function select(option: (typeof options)[number]) {
+  async function select(option: (typeof REQUEST_OPTIONS)[number]) {
     setError(''); setMessage('')
     if (option === 'Print') { finish(); window.print(); return }
     setBusy(option)
@@ -95,10 +98,10 @@ export function PartnerShareMenu({ order, request, onPublicToken }: Props) {
         // A closed record has no public link, so its text goes alone.
         if (!closed) value += `\n\n${await publicUrl()}`
       } else {
-        value = await publicUrl()
+        value = await publicUrl(option === 'Copy Quick AR')
       }
       await navigator.clipboard.writeText(value)
-      setMessage(option === 'Copy text' ? 'Text copied' : 'URL copied')
+      setMessage(option === 'Copy text' ? 'Text copied' : option === 'Copy Quick AR' ? 'Quick AR link copied' : 'URL copied')
       finish()
     } catch (error) {
       setError(error instanceof Error ? error.message : 'Could not copy. Please try again.')
@@ -121,15 +124,16 @@ export function PartnerShareMenu({ order, request, onPublicToken }: Props) {
     }
   }}>
     <button ref={trigger} type="button" aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined}
-      className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-semibold hover:bg-lps-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      // An icon in the page header (2026-11-24), as Back is.
+      aria-label="Share" title="Share" className={headerIconButton}
       onClick={() => { setError(''); setOpen(value => !value) }}>
-      {message ? <Check className="size-4" aria-hidden="true" /> : <Share2 className="size-4" aria-hidden="true" />}Share<ChevronDown className="size-3.5" aria-hidden="true" />
+      {message ? <Check className="size-4" aria-hidden="true" /> : <Share2 className="size-4" aria-hidden="true" />}
     </button>
     <span aria-live="polite" className="sr-only">{message}</span>
     {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Share" style={position ?? { visibility: 'hidden' }}
       className="lps-pop lps-pop-down fixed z-[100] w-56 max-w-[calc(100vw-16px)] rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-[var(--lps-shadow)] print:hidden">
-      {options.map(option => <button key={option} type="button" role="menuitem" disabled={busy != null || (option === 'Copy URL' && closed)}
-        title={option === 'Copy URL' && closed ? 'Closed records cannot be shared publicly' : undefined}
+      {options.map(option => <button key={option} type="button" role="menuitem" disabled={busy != null || ((option === 'Copy URL' || option === 'Copy Quick AR') && closed)}
+        title={(option === 'Copy URL' || option === 'Copy Quick AR') && closed ? 'Closed records cannot be shared publicly' : undefined}
         onClick={() => void select(option)}
         className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] outline-none hover:bg-muted focus-visible:bg-muted disabled:cursor-not-allowed disabled:opacity-60">
         {busy === option && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />}{option}

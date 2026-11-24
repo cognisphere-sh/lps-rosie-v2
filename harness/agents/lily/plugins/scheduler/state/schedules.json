@@ -30,7 +30,8 @@
       "cron": "0 22 23 11 *",
       "text": "Internal PM check only, Tue Nov24 09:30IST: first read current jr-alternative-size-entry requirement/task record for actual save/API contract or owner update after Pi430 contextual Nov23IST target. Do not repeat a date ask if answered or delivered. If actual contract arrived, coordinate only the approved UI dependency with its owner; do not assume API safety/runtime or clear unrelated UI969 STOP. If still missing after the target day, decide whether one concise remaining-artifact/blocker followup is needed. No invented overall ETA, backend implementation, automatic external message, source/API probe, new approval gate or product activation.",
       "threadId": "main",
-      "onetime": true
+      "onetime": true,
+      "paused": true
     }
   ]
 }

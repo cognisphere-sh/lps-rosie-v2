@@ -1,14 +1,16 @@
 # Austin M/W/F ranked news email; separate inspiration-page backlog
 
-- Status: **ACTIVE CONFIGURED / FORMAT SHIPPED — NORMAL MON23 8AM SCHEDULED; ACTUAL FRESH PREP/READINESS NOT YET DOCUMENTED HERE AT07:30**. One existing-owner status request sent; not proof prep failed or a PM approval gate. Nov20 stale archive/lateoffer closed, missing-prep cause unknown.
+- Status: **ACTIVE CONFIGURED / FORMAT SHIPPED — NOV23 FRESH PREP VERIFIED AS-OF07:07; PM READINESS CHECK COMPLETE**. Actual normal8 provider outcome not yet documented here at22:05; ONE existing-outcome status request delivered, not proof of failure or late-send authority.
 - Owner: Nova’s existing stable Austin-news-digest task; Daisy verified selected sending identity and narrow generated-digest handling.
 - Current contract: **From `chris.r@localplantsupply.com` → To `chris@localplantsupply.com`; Monday/Wednesday/Friday8am America/Chicago**.
-- Updated: 2026-11-23 07:30:51 CST
+- Updated: 2026-11-23 22:05:54 CST
 
-## Nov23 one-shot PM observation — status request only
+## Nov23 PM observation — COMPLETE; separate existing-outcome status pending
 
-- 2026-11-23 07:30:51 CST — Parent-owned INTERNAL one-shot07:30 fired. Read the current requirement and task’s latest owner reports: latest actual evidence remains Nov21 staleFridayarchive/lastaccepted18; **no actual freshNov23 preparation/stage/readiness documented here**. This is an evidence gap, not proof of failure or a scheduler/mail probe.
-- Sent **ONE internal status request successfully to existing Nova MAIN** (CLI delivered/ok), asking only already-existing freshNov23 prep/stage/readiness/evidence limits before normal8send. No new worker/preparation/research/audit assignment, timer or cadence change, pause/PM approval gate, extra/late/test send/archive reuse/restart/source/mail/auth/backend probe. Parent receives status report; actual owner readiness/provider/send reports remain authoritative. No new human question/Telegram or otherUI/QA activation.
+- 2026-11-23 22:05:54 CST — Closing earlier parent-owned07:30 readiness observation using Nova’s silent **07:32:07 FYI** answering the authorized internal status request, actual owner report **07:07:41CST**: fresh NORMALNov23 **COMPLETE/STAGED0**, owner+NoOp readiness TRUE/multipartc847, **four verified stories+two new official firms/522canonicalwords**; SHA **`2d7d33472249ae6bc743a7da6e37900ce2b0bd72c9e6aafd78545bf5e480611b`**.
+- Fresh currentHTTP/reverification/dedupe from lastaccepted18, NOT Fridayarchive;18–23gap disclosed. **UNSENT HTML/plain MIME reviewed**. As-of07:07 there was **NO claim/provider/mail/earlysend**, standing Daisy-only08handoff awaited clock. FromrTochris/noCCBCC/actor-hour-hash-dedupe-uncertainSent guards unchanged. Owner proof reference `../nova/workspace/threads/main/tasks/austin-news-digest/runtime/2026-11-23-prepare-proof.json`; no Lily private/runtime read. **Readiness check COMPLETE**, not actual8send/provider/userreceipt/render evidence.
+- Parent’s explicit22:05 bookkeeping instruction authorizes this capture/closure of the earlier observation; the silent routine FYI was not independently acted on as a new task. At22:05, checked current requirement/known reports contain **no actualNov23 provider outcome**. Evidence gap **not delivery failure**.
+- Sent **ONE separately authorized INTERNAL existing normalNov23 send/outcome-artifact STATUS request successfully to Nova MAIN** (CLI delivered/ok), not a new worker/audit/private-record/mail/Sent/provider/auth/backend/sourcecode probe. Await authoritative already-existing outcome or known-unknown report. No direct query/test/extra/late mail/resend/clock-stagehack/timer/restart/cadence/approval gate/humanreceipt ping/duplicatework. Actual acceptance differs from clientreceipt/render; no UI/Bhold action.
 
 ## Nov20 incident closure — Friday draft archived, next normal Monday planned
 
@@ -117,6 +119,7 @@ Bring Chris a concise ranked view of Austin-metro landscape, architecture, desig
 
 ## Source and handoff history
 
+- **2026-11-23 22:05:54 CST** — Captured attributed Nova silent07:32:07 actualowner07:07:41 freshprep proof once under `nova:agent-message:austin-digest:2026-11-23T07:32:07-06:00`, parent-authorized closure of existing observation, not standalone silent action. PMreadiness COMPLETE. Checked owncurrentrecords, actual8outcome not documented; ONE separate existing-outcome/artifact status request deliveredNovaMAIN, no probe/mail/timer/newworker or userreply.
 - **2026-11-21 13:51:59 CST** — Captured Nova13:51:28 archived398wordFridaydraft/3reports+1officialentry, stale/not send-ready/no20–21claim-provider-mail; lateofferclosed/normalMon23 scheduled not guaranteed, freshpreparation from accepted18. Wed18privateproof done, computedfires/session-reader warning not prepexecution proof; causeUNKNOWN. Stable `nova:agent-message:austin-digest:2026-11-21T13:51:28-06:00`; no Lily fetch/research/mail/timer/userask/newworker or otherUI clearance.
 - **2026-11-20 10:24:07 CST** — Captured Nova10:23:31 actual Nov20 missed8/no input-stage-claim-attempt, cause unknown/recovery exception choice pending, and verified retrospective Nov18accepted1/id1a1eef5dddb40de0/hashprefix445e… under `nova:agent-message:austin-digest:2026-11-20T10:23:31-06:00`. Active configuration/format shipment retained; no Lily audit/research/mail/timer/user ask/newworker or unrelated QA clearance.
 - **2026-11-16 08:03:52 CST** — Captured Nova08:03:37 actual normal8 multipart provider acceptance under `nova:agent-message:austin-digest:2026-11-16T08:03:37-06:00`. Accepted08:00:49/attempt1/provider message+thread1a1e4a919abf5e58, current format shipped operational; optional client receipt/render feedback unconfirmed, no approval gate/replay/Lily action.

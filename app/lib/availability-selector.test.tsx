@@ -515,7 +515,7 @@ test('admins edit the ask through details; supplier replies go through answers',
 })
 
 for (const portal of [false, true]) {
-  test(`unavailable opens the same substitute dialog as Diff Sz/Sub (portal=${portal})`, async () => {
+  test(`unavailable saves at once, with no pop-up (portal=${portal})`, async () => {
     const user = userEvent.setup({ document })
     const patches: Array<[number, Record<string, string>]> = []
     const view = render(<LineStatusPicker item={item({ availableQuantity: 12, noteFromSupplier: 'Existing note' })}
@@ -526,23 +526,20 @@ for (const portal of [false, true]) {
     } else {
       await user.selectOptions(view.getByRole('combobox'), 'unavailable')
     }
-    // Nothing is saved until the dialog is answered.
-    assert.deepEqual(patches, [])
-    assert.ok(view.getByText('Diff Sz / Sub'))
-    await user.click(view.getByRole('button', { name: 'No Sub' }))
+    assert.equal(view.queryByRole('dialog'), null)
+    assert.equal(view.queryByText('Diff Sz / Sub'), null)
     assert.deepEqual(patches, [[19, { status: 'unavailable', offered_candidate_id: '', offer_description: '' }]])
   })
 }
 
-test('unavailable on a Diff Sz/Sub line reopens the dialog; No Sub drops the substitute', async () => {
+test('unavailable on a Diff Sz/Sub line drops the substitute at once', async () => {
   const user = userEvent.setup({ document })
   const patches: Array<Record<string, string>> = []
   const view = render(<LineStatusPicker item={item({ status: 'unavailable', offeredCandidateId: 41, noteFromSupplier: '30 G NA, 45 G Live Oak only' })}
     editable onPatch={async (_id, changes) => { patches.push(changes) }} />)
   assert.equal((view.getByRole('combobox') as HTMLSelectElement).value, 'diff_size_sub')
   await user.selectOptions(view.getByRole('combobox'), 'unavailable')
-  assert.deepEqual(patches, [])
-  await user.click(view.getByRole('button', { name: 'No Sub' }))
+  assert.equal(view.queryByRole('dialog'), null)
   assert.deepEqual(patches, [{ status: 'unavailable', offered_candidate_id: '', offer_description: '' }])
 })
 
@@ -565,18 +562,6 @@ for (const portal of [false, true]) {
     assert.equal((view.getByRole('button', { name: 'Submit' }) as HTMLButtonElement).disabled, true)
   })
 }
-
-test('unavailable: the red No Sub button saves plain Unavailable at once', async () => {
-  const user = userEvent.setup({ document })
-  const patches: Array<Record<string, string>> = []
-  const view = render(<LineStatusPicker item={item({ noteFromSupplier: 'Existing note' })} editable onPatch={async (_id, changes) => { patches.push(changes) }} />)
-  await user.selectOptions(view.getByRole('combobox'), 'unavailable')
-  const noSub = view.getByRole('button', { name: 'No Sub' })
-  assert.equal(document.activeElement, noSub)
-  assert.match(noSub.className, /bg-\[var\(--lps-tone-red-dot\)\]/)
-  await user.click(noSub)
-  assert.deepEqual(patches, [{ status: 'unavailable', offered_candidate_id: '', offer_description: '' }])
-})
 
 test('diff sz/sub: picking a candidate enables Submit and writes the note', async () => {
   const user = userEvent.setup({ document })

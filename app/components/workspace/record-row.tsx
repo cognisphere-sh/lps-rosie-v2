@@ -53,6 +53,27 @@ export function RecordRow({ id, status, identity, createdAt, schedules, count, t
   </header>
 }
 
+/**
+ * A record page's job details row (2026-11-24), the same for an order and an
+ * AR: status, then each job's EDD and pickup/delivery, wrapping on a phone. No
+ * name (the page header carries it) and no count or total (the pending bar at
+ * the foot of the page has them).
+ */
+export function RecordDetailsRow({ id, status, schedules }: {
+  id: number; status: ReactNode
+  schedules: { date: string | null; method: 'pickup' | 'delivery' | null | undefined }[]
+}) {
+  return <header className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 px-3.5 py-2.5">
+    <span className="flex flex-none items-center">{status}</span>
+    <div aria-label="Job schedules" className="flex min-w-0 flex-col gap-1">
+      {schedules.map((schedule, index) => <span key={index} className="flex items-center gap-2">
+        <JobMetadata request={{ id, expectedInstallDate: schedule.date, fulfillmentMethod: null }} showFulfillment={false} className="grid-cols-[max-content]" />
+        <MethodPill method={schedule.method} />
+      </span>)}
+    </div>
+  </header>
+}
+
 /** A row card that opens its page: the whole card is a stretched link over the row. */
 export function RecordLinkCard({ href, label, data, children }: { href: string; label: string; data?: Record<string, string>; children: ReactNode }) {
   return <article {...data} className={cn(recordCard, 'relative transition-[background-color,box-shadow] hover:bg-lps-tint has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring')}>

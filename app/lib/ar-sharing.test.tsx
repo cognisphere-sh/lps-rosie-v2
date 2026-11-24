@@ -41,6 +41,9 @@ test(`Share menu publishes, copies, and revokes through ${endpoint}`, async () =
     assert.equal((view.getByRole('button', { name: 'Copying…' }) as HTMLButtonElement).disabled, true)
     await waitFor(() => assert.ok(view.getByRole('button', { name: 'Copied!' })))
     assert.equal(copied.length, 2)
+    fireEvent.click(view.getByRole('button', { name: 'Copy Quick AR' }))
+    await waitFor(() => assert.equal(copied.at(-1), 'https://lps.example/8W2QxgH75F/quick'))
+    copied.pop()
     clipboardFails = true
     fireEvent.click(view.getByRole('button', { name: 'Copied!' }))
     await waitFor(() => assert.match(view.getByRole('status').textContent ?? '', /Could not copy automatically/))

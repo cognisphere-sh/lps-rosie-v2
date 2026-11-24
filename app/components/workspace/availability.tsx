@@ -328,13 +328,13 @@ function PortalResponseSelect({
   }
 
   const choose = (next: string) => {
-    // Unavailable and Diff Sz/Sub reopen the substitute dialog, so a
-    // substitute can be added or changed; Can Order/Arriving Soon, so the
-    // other of the two can be picked.
-    if ((next || null) !== value || next === 'unavailable' || next === 'diff_size_sub' || next === 'can_order') onChange(next)
+    // Diff Sz/Sub reopens the substitute dialog, so a substitute can be
+    // added or changed; Can Order/Arriving Soon, so the other of the two can
+    // be picked.
+    if ((next || null) !== value || next === 'diff_size_sub' || next === 'can_order') onChange(next)
     // Follow-up answers mount an autofocus dialog; do not steal focus back
     // from it. The direct actions return focus to the line trigger.
-    close(next === '' || next === 'available')
+    close(next === '' || next === 'available' || next === 'unavailable')
   }
 
   useEffect(() => {
@@ -462,7 +462,8 @@ function PortalResponseSelect({
           else show()
         }}
         onKeyDown={onTriggerKeyDown}
-        className={action ? setStatusButton : cn(
+        // A pending phone card's Set status fills its row (2026-11-24).
+        className={action ? cn(setStatusButton, touch && 'h-11 w-full text-[14px]') : cn(
           pill
             ? 'inline-flex min-h-11 max-w-full min-w-0 cursor-pointer items-center justify-center border-none bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-ring'
             : 'inline-flex max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-secondary/60 px-3 font-medium text-muted-foreground outline-none transition-colors duration-150 ease-lps hover:bg-secondary focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
@@ -605,7 +606,7 @@ function ResponseSelect({
  *
  * `available` is deliberately absent: it needs nothing asked, so picking it
  * writes straight through with the demand as the available quantity (see
- * `LineRow`), and neither does `unavailable`. Diff Sz/Sub collects only a
+ * `LineRow`), and neither does `unavailable`, which saves at once too. Diff Sz/Sub collects only a
  * substitute — one of this line's other candidates (a radio) or "Something
  * else" typed, which is also its note; the substitute carries its own price and quantity. Price is
  * corrected in the table's own Price cell.
@@ -653,6 +654,9 @@ const ANSWER_FIELDS: Record<
   },
 }
 
+/** Unavailable as picked: no pop-up, and any earlier substitute dropped. */
+export const UNAVAILABLE = { status: 'unavailable', offered_candidate_id: '', offer_description: '' }
+
 /** Answers picked under one option; the dialog asks which (radios). */
 const ANSWER_CHOICES: Record<string, { value: string; label: string }[]> = {
   can_order: [{ value: 'can_order', label: 'Can Order' }, { value: 'arriving_soon', label: 'Arriving Soon' }],
@@ -663,13 +667,13 @@ ANSWER_CHOICES.arriving_soon = ANSWER_CHOICES.can_order
  * Collect notes and any supply quantity for a status answer. Diff Sz/Sub
  * asks for a substitute: pick one of the line's other candidates, or
  * "Something else" and type it (the text is the note; there is no separate
- * note field). When opened from Unavailable, **No Sub** is a red button that
- * saves plain Unavailable at once; Submit is enabled once a substitute is chosen. On save the line
+ * note field); Submit is enabled once a substitute is chosen. Unavailable asks
+ * nothing (2026-11-24): it saves at once, without this pop-up. On save the line
  * reads Diff Sz/Sub (the asked candidate is stored Unavailable) and the
  * substitute is its own Diff Sz/Sub candidate, whose answer the row then shows
  * (a typed one is created unpriced, for Rosie to enrich).
  */
-function StatusAnswerDialog({
+export function StatusAnswerDialog({
   item,
   status,
   onCancel,
@@ -686,7 +690,7 @@ function StatusAnswerDialog({
   // Can Order/Arriving Soon: which of the two, starting from the one picked.
   const [chosen, setChosen] = useState(status)
   const choices = ANSWER_CHOICES[status]
-  const spec = ANSWER_FIELDS[chosen === 'unavailable' ? 'diff_size_sub' : chosen]
+  const spec = ANSWER_FIELDS[chosen]
   // Demand is the prefill: a short quantity is the common shape of this answer,
   // and correcting a number beats typing one.
   const [qty, setQty] = useState(
@@ -734,10 +738,6 @@ function StatusAnswerDialog({
       vv.removeEventListener('scroll', update)
     }
   }, [])
-
-  // Unavailable's No Sub: plain Unavailable (the database zeroes the
-  // quantity and keeps the price), dropping any earlier substitute.
-  const noSub = () => onSave({ status: 'unavailable', offered_candidate_id: '', offer_description: '' })
 
   const save = () => {
     if (substituting && hasSubstitute) {
@@ -831,20 +831,6 @@ function StatusAnswerDialog({
             ))}
           </div>
         )}
-        {status === 'unavailable' && (
-          <button
-            type="button"
-            onClick={noSub}
-            autoFocus
-            className={cn(
-              // The tone red, not --destructive: the dark theme's destructive is a brown-orange.
-              'cursor-pointer self-start rounded-full bg-[var(--lps-tone-red-dot)] px-4 py-1.5 text-[12px] font-bold text-white transition-[opacity,transform,scale] duration-100 ease-lps hover:opacity-90 active:scale-[.97]',
-              drawerModal && 'max-[899px]:min-h-11',
-            )}
-          >
-            No Sub
-          </button>
-        )}
         {substituting && (
           <div role="group" aria-label="Substitute" className="flex flex-col gap-1">
             <span className={label}>Can you offer a substitute?</span>
@@ -934,7 +920,7 @@ function StatusAnswerDialog({
           >
             Cancel
           </button>
-          {/* Submit once a substitute is chosen; Unavailable's No Sub saves on its own. */}
+          {/* Submit once a substitute is chosen. */}
           <button
             type="button"
             onClick={save}
@@ -1026,7 +1012,9 @@ export function LineStatusPicker({
         if (!next) void onPatch?.(item.id, { status: '' })
         // The database sets an Available line's quantity to its demand.
         else if (next === 'available') void onPatch?.(item.id, { status: 'available' })
-        // Keep the selected status so only Unavailable offers No Sub.
+        // Unavailable asks nothing (2026-11-24): plain Unavailable (the database
+        // zeroes the quantity and keeps the price), dropping any earlier substitute.
+        else if (next === 'unavailable') void onPatch?.(item.id, UNAVAILABLE)
         else setAnswering(next === 'can_order' && item.status === 'arriving_soon' ? item.status : next)
       }}
     />
@@ -1219,6 +1207,7 @@ export function ARLineTable<T extends ARItem>({
   mobileCards = false,
   drawerModal = false,
   centerStatus = false,
+  quick = false,
 }: {
   items: T[]
   editable: boolean
@@ -1235,6 +1224,8 @@ export function ARLineTable<T extends ARItem>({
   drawerModal?: boolean
   /** Supplier shared detail only: center desktop Status; other callers keep their drawing. */
   centerStatus?: boolean
+  /** Quick AR's list (phone cards only): the status alone is answered here — no price, the qty and note read-only. */
+  quick?: boolean
   /**
    * One extra column in front of Need. Both parts go together — the header
    * names it, the renderer fills it per row. The By-item view uses it for the
@@ -1315,6 +1306,12 @@ export function ARLineTable<T extends ARItem>({
                 onCommit={async (next) => { void save?.(item.id, { [column]: next.trim() }) }}
                 placeholder={placeholder} editLabel={`${lineName} ${label}`} compact tapToEdit />
             )
+            const statusCell = (
+              <div className="relative flex justify-center" data-set-status={setStatus || undefined}>
+                <LineStatusPicker item={item} editable={editable} onPatch={onPatch} ariaLabel={`${lineName} status`}
+                  touch portal={portal} drawerModal={drawerModal} pill={!setStatus} action={setStatus} />
+              </div>
+            )
             return (
               <LineCard
                 as="article"
@@ -1334,27 +1331,24 @@ export function ARLineTable<T extends ARItem>({
                   {editDetails ? note('note_for_supplier', item.noteForSupplier, 'note for supplier', 'Note for supplier…', onPatchDetails)
                     : askNote && <p className="m-0 w-full whitespace-pre-wrap px-1.5 text-[11px] italic text-muted-foreground">{askNote}</p>}
                 </>}
-                cells={[
-                  { key: 'status', label: 'Status', node: (
-                    <div className="relative flex justify-center" data-set-status={setStatus || undefined}>
-                      <LineStatusPicker item={item} editable={editable} onPatch={onPatch} ariaLabel={`${lineName} status`}
-                        touch portal={portal} drawerModal={drawerModal} pill={!setStatus} action={setStatus} />
-                    </div>
-                  ) },
+                // Before a status (2026-11-24) the card's whole row is the status — Set
+                // status, or Pending once closed — and Avail and Price wait for it.
+                cells={portal && arShownStatus(item) == null ? [{ key: 'status', label: '', node: statusCell }] : [
+                  { key: 'status', label: 'Status', node: statusCell },
                   { key: 'avail', label: 'Avail', node: (
-                    <div className="px-0.5">{field({ column: 'available_quantity', value: item.availableQuantity, canEdit: editable, save: onPatch,
+                    <div className="px-0.5">{field({ column: 'available_quantity', value: item.availableQuantity, canEdit: editable && !quick, save: onPatch,
                       label: 'available quantity', render: (v) => num(v), numeric: true })}</div>
                   ) },
-                  { key: 'price', label: 'Price', node: (
+                  ...(quick ? [] : [{ key: 'price', label: 'Price', node: (
                     <div className="px-0.5">{field({ column: 'unit_price', value: isUnpriced(item) ? null : item.unitPrice, canEdit: editable, save: onPatch,
                       label: 'price per unit', render: (v) => money(v), numeric: true })}</div>
-                  ) },
+                  ) }]),
                 ]}
               >
-                {(editable || item.noteFromSupplier) && (
+                {((editable && !quick) || item.noteFromSupplier) && (
                   <div className="flex min-w-0 items-start gap-2 px-0.5">
                     <span className="flex-none pt-1 text-[11px] font-bold uppercase leading-4 tracking-[.05em] text-muted-foreground">Note</span>
-                    {editable ? note('note_from_supplier', item.noteFromSupplier, 'supplier reply', 'Substitute, ETA, conditions…', onPatch)
+                    {editable && !quick ? note('note_from_supplier', item.noteFromSupplier, 'supplier reply', 'Substitute, ETA, conditions…', onPatch)
                       : <p className="m-0 min-w-0 flex-1 whitespace-pre-wrap px-1.5 py-0.5 text-[11px] italic text-muted-foreground">{item.noteFromSupplier}</p>}
                   </div>
                 )}

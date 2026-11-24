@@ -54,7 +54,7 @@ for (const kind of ['order', 'request'] as const) {
       const select = (name: string) => fireEvent.click(view.getByRole('menuitem', { name }))
       open()
       assert.equal(writes.length, 0, 'Opening Share must not publish')
-      assert.deepEqual(view.getAllByRole('menuitem').map(item => item.textContent), ['Copy text', 'Copy URL', 'Print'])
+      assert.deepEqual(view.getAllByRole('menuitem').map(item => item.textContent), kind === 'order' ? ['Copy text', 'Copy URL', 'Print'] : ['Copy text', 'Copy URL', 'Copy Quick AR', 'Print'])
       assert.equal(view.getByRole('menu').parentElement, document.body, 'Menu escapes the header clipping')
       assert.equal(document.activeElement, view.getByRole('menuitem', { name: 'Copy text' }))
       fireEvent.keyDown(view.getByRole('menu'), { key: 'End' })
@@ -69,6 +69,11 @@ for (const kind of ['order', 'request'] as const) {
       await waitFor(() => assert.ok(view.queryByRole('menu') === null))
       assert.equal(writes.length, 1, 'Reuse an existing public URL')
       assert.equal(copies.at(-1), `https://lps.example/2q0oJtQN1k`)
+      if (kind === 'request') {
+        open(); select('Copy Quick AR')
+        await waitFor(() => assert.ok(view.queryByRole('menu') === null))
+        assert.equal(copies.at(-1), `https://lps.example/2q0oJtQN1k/quick`)
+      }
       open(); select('Print')
       assert.equal(prints, 1)
       assert.equal(view.queryByRole('menu'), null)
@@ -91,6 +96,7 @@ for (const kind of ['order', 'request'] as const) {
       const closed = render(<Fixture closed />)
       fireEvent.click(closed.getByRole('button', { name: 'Share' }))
       assert.equal((closed.getByRole('menuitem', { name: 'Copy URL' }) as HTMLButtonElement).disabled, true)
+      if (kind === 'request') assert.equal((closed.getByRole('menuitem', { name: 'Copy Quick AR' }) as HTMLButtonElement).disabled, true)
       assert.equal((closed.getByRole('menuitem', { name: 'Print' }) as HTMLButtonElement).disabled, false)
       fireEvent.click(closed.getByRole('menuitem', { name: 'Copy text' }))
       await waitFor(() => assert.ok(closed.queryByRole('menu') === null))

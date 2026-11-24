@@ -1,13 +1,12 @@
 'use client'
 
-import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { ChevronLeft } from '@/components/workspace/icons'
-import { OrderCard } from '@/components/workspace/orders'
+import { OrderCard, orderTitle } from '@/components/workspace/orders'
 import { PartnerFrame, type PartnerAlert } from '@/components/workspace/partner'
 import { PartnerShareMenu } from '@/components/workspace/partner-share-menu'
+import { BackLink, RecordPageHeader } from '@/components/workspace/record-page-header'
 import { orderRecordName, type Order } from '@/lib/orders'
 import { redactPartnerRequestRefs } from '@/lib/partner-display'
 import { usePartnerUpdates } from '@/lib/use-partner-updates'
@@ -81,12 +80,12 @@ export default function PartnerOrderPage() {
 
   return <PartnerFrame supplierId={supplierId} supplierName={order?.supplierName ?? null} tab={closed ? 'closed-orders' : 'orders'} title={order ? `Order ${orderRecordName(order)}` : 'Order'} hideHeaderOnDesktop
     alerts={alerts} onAgentReply={load} onOpenAlert={(id) => { window.location.href = `/partner/${supplierId}/requests/${id}` }}
-    toolbar={(rightActions) => <div className="flex items-center gap-2.5 px-3 py-3 md:px-4">
-      <Link href={`/partner/${supplierId}/${closed ? 'closed-orders' : 'orders'}`} aria-label={closed ? 'Back to closed orders' : 'Back to orders'} title={closed ? 'Back to closed orders' : 'Back to orders'} className="inline-flex size-11 flex-none items-center justify-center rounded-full border border-border bg-card text-foreground no-underline hover:bg-lps-tint"><span className="flex size-4"><ChevronLeft /></span></Link>
-      {order && <span className="min-w-0 truncate text-[12px] tabular-nums text-muted-foreground">{order.items.length} {order.items.length === 1 ? 'line' : 'lines'}</span>}
-      <div className="ml-auto flex flex-none items-center gap-2.5 print:hidden">{order && <PartnerShareMenu key={order.id} order={order}
-        onPublicToken={publicToken => setOrder(current => current?.id === order.id ? { ...current, publicToken } : current)} />}{rightActions}</div>
-    </div>}>
+    // The AR pages' header (2026-11-24): Back, the job over the supplier, Share and the bell; no List / Cards.
+    toolbar={(rightActions) => <RecordPageHeader className="py-3"
+      back={<BackLink href={`/partner/${supplierId}/${closed ? 'closed-orders' : 'orders'}`} label={closed ? 'Back to closed orders' : 'Back to orders'} />}
+      title={order ? orderTitle(order) : 'Order'} supplier={order?.supplierName}
+      actions={<>{order && <PartnerShareMenu key={order.id} order={order}
+        onPublicToken={publicToken => setOrder(current => current?.id === order.id ? { ...current, publicToken } : current)} />}{rightActions}</>} />}>
       {loading && <p className="py-16 text-center text-[13px] text-muted-foreground">Loading order…</p>}
       {error && <p role="alert" className="mx-3 rounded-xl border md:mx-4 border-destructive/40 bg-destructive/10 px-4 py-3 text-[13px] text-destructive">{error}{order && ' The last loaded order is still shown.'}</p>}
       {order && <OrderCard key={order.id} order={order} supplierId={supplierId} canEdit={canEdit} onChanged={load} />}

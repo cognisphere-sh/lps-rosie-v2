@@ -5,7 +5,7 @@ import { NextRequest } from 'next/server'
 
 import proxy from '../proxy.ts'
 import { createSession, SESSION_COOKIE } from './session.ts'
-import { PUBLIC_LINK_PATH, publicLinkCode, publicLinkUrl } from './public-link.ts'
+import { PUBLIC_LINK_PATH, publicLinkCode, publicLinkUrl, quickLinkUrl } from './public-link.ts'
 
 test('the short code matches public.public_link_code (migration 0158 asserts share these vectors)', () => {
   assert.equal(publicLinkCode('00000000-0000-4000-8000-000000000000'), '0000000000')
@@ -41,4 +41,14 @@ test('no top-level app route has the short-link shape, so none is shadowed', () 
       : [entry.name])
   assert.ok(routes.includes('suppliers'))
   assert.deepEqual(routes.filter((route) => PUBLIC_LINK_PATH.test(`/${route}`)), [])
+})
+
+test('a Quick AR link is the short link plus /quick, rewritten to the resolver before the gate', async () => {
+  assert.equal(quickLinkUrl('a1b2c3d4-e5f6-4789-8abc-def012345678', 'https://plantsupply.app'), 'https://plantsupply.app/QtdXWdL3g4/quick')
+  const rewrite = new URL((await proxy(new NextRequest('https://lps.example/QtdXWdL3g4/quick'))).headers.get('x-middleware-rewrite')!)
+  assert.equal(rewrite.pathname, '/public/link/QtdXWdL3g4')
+  assert.equal(rewrite.searchParams.get('quick'), '1')
+  // Quick AR is served at the short link itself; paths under a long token stay gated.
+  const long = await proxy(new NextRequest('https://lps.example/public/availability/a1b2c3d4-e5f6-4789-8abc-def012345678/quick'))
+  assert.equal(new URL(long.headers.get('location')!).pathname, '/login')
 })

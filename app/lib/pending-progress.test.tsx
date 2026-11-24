@@ -79,9 +79,11 @@ test('supplier order phone: tabs replace the strip row, pending lines get Set st
     const lines = within(view.getByTestId('order-mobile-lines'))
     assert.deepEqual(lines.getAllByRole('article').map((card) => card.getAttribute('aria-label')), ['Line 1, Sage'])
     assert.ok(view.container.querySelector('[data-demand-summary] > div')!.classList.contains('max-[899px]:hidden'))
-    fireEvent.click(lines.getByRole('button', { name: 'Expand status and note for Line 1, Sage' }))
+    // A pending line's row is its Set status alone, across the card (2026-11-24); Price comes with a status.
+    assert.equal(within(lines.getByRole('article', { name: 'Line 1, Sage' })).queryByText('Price'), null)
     const set = lines.getByRole('combobox', { name: 'Set plant status' })
     assert.ok(set.closest('[data-set-status]'))
+    assert.match(set.closest('[data-set-status]')!.firstElementChild!.className, /w-full/)
     assert.ok(![...set.querySelectorAll('option')].some((option) => !option.hidden && option.value === 'pending'))
     assert.match(view.container.querySelector('[data-pending-countdown]')!.textContent!, /1 of 2 still pendingSubtotal so far \$40\.00/)
     // Picking stages through the status dialog, as the pill does.

@@ -25,3 +25,13 @@ export function publicLinkCode(token: string): string {
 
 /** The short URL anyone with it can open: `<origin>/<code>`. */
 export const publicLinkUrl = (token: string, origin: string) => new URL(`/${publicLinkCode(token)}`, origin).href
+
+/** The path shape of a Quick AR link: a short link with `/quick` after it. */
+export const QUICK_LINK_PATH = /^\/[0-9A-Za-z]{10}\/quick$/
+
+/**
+ * Quick AR (2026-11-23): `<origin>/<code>/quick` opens a public availability
+ * request as one card per line on a phone, for someone on the ground to set
+ * statuses fast; prices, the note and Submit stay on the full form.
+ */
+export const quickLinkUrl = (token: string, origin: string) => `${publicLinkUrl(token, origin)}/quick`

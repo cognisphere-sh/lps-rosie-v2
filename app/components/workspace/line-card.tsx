@@ -76,12 +76,12 @@ export function LineCard({
           anywhere-wrapping stops here, and the Price cell grows to fit. A
           phone card carries no line total (2026-10-26). An order line has no
           Avail, so its two cells drop the middle column. */}
-      <div className={cn('grid min-w-0 gap-0.5 rounded-lg bg-card/70 py-1.5 [overflow-wrap:normal]', cells.length === 2
+      <div className={cn('grid min-w-0 gap-0.5 rounded-lg bg-card/70 py-1.5 [overflow-wrap:normal]', cells.length === 1 ? 'grid-cols-1 px-1' : cells.length === 2
         ? 'grid-cols-[minmax(0,1.5fr)_minmax(max-content,1fr)]'
         : 'grid-cols-[minmax(0,1.5fr)_minmax(0,0.75fr)_minmax(max-content,1fr)]')}>
         {cells.map((cell) => (
           <label key={cell.key} className="flex min-w-0 flex-col gap-0.5">
-            <span className="text-center text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">{cell.label}</span>
+            {cell.label && <span className="text-center text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">{cell.label}</span>}
             <div className="flex min-h-11 min-w-0 items-center justify-center [&>*]:w-full">{cell.node}</div>
           </label>
         ))}
@@ -116,3 +116,4 @@ export function LineStatusPill({ tone, label, chevron }: { tone: Tone; label: st
     </span>
   )
 }
+

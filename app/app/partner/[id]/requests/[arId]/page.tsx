@@ -10,18 +10,19 @@
 // embedded) rather than the single-request route: one fetch feeds the request,
 // the supplier's name and the header bell, which is on every portal page.
 
-import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { ARViewToggle, useARView } from '@/components/workspace/ar-card-deck'
 import { AvailabilityRequestView } from '@/components/workspace/availability-request-view'
 import { PartnerShareMenu } from '@/components/workspace/partner-share-menu'
-import { ChevronLeft } from '@/components/workspace/icons'
 import {
   PartnerFrame,
   partnerRequestName as requestName,
   type PartnerAlert,
 } from '@/components/workspace/partner'
+import { BackLink, RecordPageHeader } from '@/components/workspace/record-page-header'
+import { partnerRequestTitle } from '@/lib/partner-display'
 import { withLineChanges, type ARDetail } from '@/lib/availability'
 import { usePartnerUpdates } from '@/lib/use-partner-updates'
 
@@ -34,6 +35,8 @@ export default function PartnerRequestPage() {
   const [state, setState] = useState<'loading' | 'ready' | 'missing'>('loading')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  // Phones: List or Cards, switched in the header (2026-11-24).
+  const [view, setView] = useARView()
   const answerTail = useRef<Promise<void>>(Promise.resolve())
   const [optimisticSubmission, setOptimisticSubmission] = useState<{
     supplierId: number; arId: number; submittedAt: string
@@ -170,32 +173,19 @@ export default function PartnerRequestPage() {
   // A closed request was reached from the Closed page and belongs to it, so
   // both the back link and the rail's highlight follow it there.
   const isClosed = request?.status === 'closed'
-  const pending = request ? request.items.length - request.answeredCount : 0
   const back = (rightActions: React.ReactNode = null) => (
-    /* Request navigation, sharing, printing, and the frame's bell. */
-    <div className="flex flex-none items-center gap-2.5 px-3 py-3 md:px-4">
-      {/* One row on every width: the back button is an icon, named for where it goes. */}
-      <Link
-        href={isClosed ? `/partner/${supplierId}/closed` : `/partner/${supplierId}`}
-        aria-label={isClosed ? 'Back to closed requests' : 'Back to availability requests'}
-        title={isClosed ? 'Back to closed requests' : 'Back to availability requests'}
-        className="inline-flex size-11 flex-none items-center justify-center rounded-full border border-border bg-card text-foreground no-underline hover:bg-lps-tint"
-      >
-        <span className="flex size-4"><ChevronLeft /></span>
-      </Link>
-      {request && (
-        <span className="min-w-0 truncate text-[12px] tabular-nums text-muted-foreground">
-          {request.items.length} {request.items.length === 1 ? 'line' : 'lines'} · {pending} pending
-        </span>
-      )}
-      {request && (
-        <div className="ml-auto flex flex-none items-center gap-2.5 print:hidden">
-          <PartnerShareMenu key={request.id} request={request}
-            onPublicToken={publicToken => setRequests(current => current.map(row => row.id === request.id ? { ...row, publicToken } : row))} />
-          {rightActions}
-        </div>
-      )}
-    </div>
+    /* The order and AR pages' one header (2026-11-24): Back, the job over the
+       supplier, then List / Cards (phones), Share and the frame's bell. */
+    <RecordPageHeader className="py-3"
+      back={<BackLink href={isClosed ? `/partner/${supplierId}/closed` : `/partner/${supplierId}`}
+        label={isClosed ? 'Back to closed requests' : 'Back to availability requests'} />}
+      title={request ? partnerRequestTitle(request) : 'Availability request'} supplier={request?.supplierName ?? supplierName}
+      actions={<>
+        {request && <ARViewToggle compact view={view} onChange={setView} className="min-[900px]:hidden" />}
+        {request && <PartnerShareMenu key={request.id} request={request}
+          onPublicToken={publicToken => setRequests(current => current.map(row => row.id === request.id ? { ...row, publicToken } : row))} />}
+        {rightActions}
+      </>} />
   )
 
   if (state === 'missing' || (state === 'ready' && !request)) {
@@ -232,7 +222,7 @@ export default function PartnerRequestPage() {
       toolbar={(rightActions) => back(rightActions)}
     >
       <AvailabilityRequestView key={`${supplierId}/${arId}`} request={request} loading={state === 'loading'} error={error}
-        saving={saving} onPatch={patchItem} onSubmit={submit} />
+        saving={saving} onPatch={patchItem} onSubmit={submit} view={view} />
     </PartnerFrame>
   )
 }

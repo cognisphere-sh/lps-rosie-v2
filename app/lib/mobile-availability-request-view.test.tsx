@@ -329,7 +329,8 @@ test('supplier request cards edit quantities, multiline notes and complete answe
     await user.click(view.getByRole('tab', { name: /^All/ }))
     assert.equal(within(mobileSurface(view.container)).getAllByRole('article').length, 2)
     assert.equal(view.container.querySelector('[style*="min-width: 960px"]'), null)
-    assert.ok(view.getByRole('heading', { name: props.request.jobName! }))
+    // The phone's job details card is the order page's (2026-11-24): no name — the page header carries it.
+    assert.doesNotMatch(view.getByRole('region', { name: 'Job details' }).textContent!, /Courtyard/)
   }
 
   // Avail and Price read as formatted text on the supplier's card; a tap opens the field, no hold.

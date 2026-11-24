@@ -57,7 +57,9 @@ export function PendingTabs({ tab, onChange, pending, total, className }: {
 }
 
 /** "N of M still pending · Subtotal so far $X" over a progress bar of the lines answered. */
-export function PendingCountdown({ pending, total, subtotal, className }: { pending: number; total: number; subtotal: number | null; className?: string }) {
+export function PendingCountdown({ pending, total, subtotal, className }: { pending: number; total: number
+  /** Left out where no money is shown (Quick AR). */
+  subtotal?: number | null; className?: string }) {
   const done = total ? ((total - pending) / total) * 100 : 0
   return (
     <div data-pending-countdown className={cn('flex w-full flex-col gap-2', className)}>
@@ -65,7 +67,7 @@ export function PendingCountdown({ pending, total, subtotal, className }: { pend
         <span role="status" className="whitespace-nowrap">{pending
           ? <><b className="font-bold tabular-nums text-foreground">{pending} of {total}</b> still pending</>
           : <><b className="font-bold tabular-nums text-foreground">All {total}</b> have a status</>}</span>
-        <span className="whitespace-nowrap">Subtotal so far <b className="font-bold tabular-nums text-foreground">{subtotal == null ? '—' : money(subtotal) || '$0.00'}</b></span>
+        {subtotal !== undefined && <span className="whitespace-nowrap">Subtotal so far <b className="font-bold tabular-nums text-foreground">{subtotal == null ? '—' : money(subtotal) || '$0.00'}</b></span>}
       </div>
       <div role="progressbar" aria-label="Lines with a status" aria-valuemin={0} aria-valuemax={total} aria-valuenow={total - pending}
         className="h-1.5 w-full overflow-hidden rounded-full bg-muted">

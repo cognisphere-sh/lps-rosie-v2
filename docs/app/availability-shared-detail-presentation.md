@@ -7,42 +7,30 @@ card, note card and submit bar are exported (`ARRequestHeader`,
 supplier/public response body; admin/job summaries have their own header
 presentation (see [all-jobs.md](all-jobs.md)).
 
-## Desktop AR header
+## Job details card
 
-`ARRequestHeader` alone opts into `PartnerDetailHeader.desktopARSummary` and
-`PartnerFulfillment.desktopGrouped`. On screen at viewport widths of 900px
-and up, the existing read-only status sits left, existing contractor/job
-display is centered, and mode plus a prominent date sit right. Side tracks are equal,
-so centering does not depend on status or schedule text width. Long content
-wraps without ellipsis. `app/app/ar-summary.css` scopes all changes to this
-opt-in and screen media: generic helper defaults, Order controls and printing
-are unchanged.
+Since 2026-11-24 `ARRequestHeader` is the order page's job details card at
+every width, replacing the desktop three-zone summary (`PartnerDetailHeader`,
+`ar-summary.css`): `RecordDetailsRow` (`record-row.tsx`) — the request's status
+pill in its tone, then each linked job's EDD and pickup/delivery — wrapping on
+a phone. It has no name (the page header, `RecordPageHeader`, carries the job
+name over the supplier) and no count or total (the pending bar has them).
 
-A named container query requires 44rem of actual header-content width for the
-three-zone layout. Narrow desktop columns use a readable stacked fallback:
-status left / grouped mode-date right near the top, then centered identity.
-It does not fake a mobile viewport or shrink text to force three columns.
-Below 900px the existing markup/layout remains.
+The card closes with the order page's **Additional details** section
+(`OrderSection` + `DetailsList`, fields from `orderDetailsTemplate`: Customer,
+Delivery address, one Delivery contact per contact), so a request and an order
+show them identically — open on desktop, collapsed on phones
+(`detailsOpen={!mobile}`), contacts as plain text.
 
-Since 2026-11-23 the shared customer details are not header zones: the card
-closes with the order page's **Additional details** section (`OrderSection` +
-`DetailsList`, fields from `orderDetailsTemplate`: Customer, Delivery address,
-one Delivery contact per contact), so a request and an order show them
-identically — open on desktop, collapsed on phones (`detailsOpen={!mobile}`),
-contacts as plain text.
-
-The date still comes from `jobSchedules[].expectedInstallDate` through
-`formatWeekdayMonthDay`; each linked job keeps its own mode/date pair.
-Unknown values keep the existing confirmation wording. Customer/contact/address
+The date still comes from `jobSchedules[].expectedInstallDate`. Unknown values
+read `—` (date) or nothing (mode), as on the order card. Customer/contact/address
 inclusion still uses `shareCustomerDetails` plus the existing available-data
-predicate. There is no new ETA, date mapping, canonical company/contact repair,
-field/default, action, workflow, permission or disclosure-policy change. Public
-availability remains forced dark; the authenticated theme remains inherited.
+predicate. Public availability remains forced dark; the authenticated theme
+remains inherited.
 
-`lib/ar-desktop-summary.test.tsx` checks opt-in/default boundaries, normalized
-legacy phone markup, privacy-off absence, missing details, multi-job schedules,
-the Additional details fields and open/collapsed state, long content, read-only
-supplied status and screen/container scoping.
+`lib/ar-job-details.test.tsx` checks the row, the absent name, count and
+total, multi-job schedules, read-only status, privacy-off absence,
+missing details and the Additional details fields and open/collapsed state.
 Actual browser evidence is separate from these DOM/source assertions.
 
 ## Existing table and footer presentation
@@ -56,7 +44,7 @@ matches each row's accent border so their track centers coincide. The existing
 column order, saved reorder/resize widths, content, horizontal overflow and
 picker semantics are unchanged; only the immediate desktop Status trigger button
 has a minimum 44px height, via `[&>button]:min-h-11`. Nested in-cell answer-dialog
-buttons (No Sub, Cancel, Submit and Save answer) retain their existing sizing.
+buttons (Cancel, Submit and Save answer) retain their existing sizing.
 The trigger's labels/options and font size are unchanged. Below 900px,
 the shared view still mounts the existing stacked phone cards and labelled
 Status controls instead of the desktop table.

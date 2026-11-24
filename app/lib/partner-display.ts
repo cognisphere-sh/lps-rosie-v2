@@ -10,3 +10,7 @@ export function redactPartnerRequestRefs(text: string): string {
 /** What a request reads as when it has no job name of its own. */
 export const partnerRequestName = (r: ARDetail) =>
   r.recordName || (r.jobName ? redactPartnerRequestRefs(r.jobName) : 'Availability request')
+
+/** A request's page title (the header, 2026-11-24): its job name, else its record name. */
+export const partnerRequestTitle = (r: ARDetail) =>
+  r.jobName ? redactPartnerRequestRefs(r.jobName) : partnerRequestName(r)
