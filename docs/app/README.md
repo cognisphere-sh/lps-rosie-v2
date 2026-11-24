@@ -3507,8 +3507,10 @@ purchasing units and meaningful availability/ETA. Spacing, layout, installation
 instructions, project headings and unrelated details are excluded. Updates
 preserve still-relevant requirements and supported outcomes in the same field.
 
-Request-card **Copy quote**, order-card **Copy order** and AR-card **Copy
-availability** actions use the same compact 32px outline button. The quote template picker renders in a body portal
+Request-card, order-card and AR-card copy menus open from the same compact
+outline button — a **Share** icon since 2026-11-24 (`Share quote`, `Share order
+<ref>`, `Share availability <ref>`), the menus unchanged; a public AR's menu
+adds **Copy Quick AR** (its `/<code>/quick` link). The quote template picker renders in a body portal
 so rounded cards cannot clip it; it opens above the trigger when needed and
 closes on outside click, Escape, or page scroll. A copied quote prints each
 line's requested size and name (the customer's ask, as the table shows it, even

@@ -93,3 +93,15 @@ test('supplier order phone: tabs replace the strip row, pending lines get Set st
     assert.equal(within(view.getByTestId('order-mobile-lines')).getAllByRole('article').length, 2)
   } finally { cleanup(); dom.window.close() }
 })
+
+test('compact countdown: one row of N of M pending and the subtotal, for the job page\'s narrow AR and request bars', async () => {
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const { PendingCountdown } = await import('../components/workspace/pending-progress')
+  const dom = new JSDOM(renderToStaticMarkup(<PendingCountdown compact pending={12} total={33} subtotal={13929.2} />))
+  try {
+    const row = dom.window.document.querySelector('[data-pending-countdown] > div')!
+    assert.equal(row.textContent, '12 of 33 pendingSubtotal $13,929.20')
+    assert.match(row.className, /flex-nowrap/)
+    assert.doesNotMatch(row.className, /flex-wrap/)
+  } finally { dom.window.close() }
+})

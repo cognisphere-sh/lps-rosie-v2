@@ -223,7 +223,7 @@ test('Closed is noneditable, draft is only a preference; summary drawer has no n
   assert.equal(invalid.queryByRole('switch', { name: /^Share customer info/ }), null)
 })
 
-test('the AR card carries status and Copy availability; Public/Private sets the link; no Share or Print row', async () => {
+test('the AR card carries status and its Share menu; Public/Private sets the link; no Share or Print row', async () => {
   patch = async body => { saved = { ...saved, publicToken: body.isPublic ? '22222222-2222-4222-8222-222222222222' : null }; return Response.json({ publicToken: saved.publicToken }) }
   const copied: string[] = []
   const user = userEvent.setup({ document: dom.window.document })
@@ -233,12 +233,12 @@ test('the AR card carries status and Copy availability; Public/Private sets the 
   const card = view.getByRole('region', { name: /^Customer info for AR-84/ })
   const row = toggle(view).parentElement!
   assert.ok(row.querySelector('select[aria-label="Request status"]'), 'status, Copy and the switch share one row')
-  assert.ok(row.querySelector('button[aria-label="Copy availability AR-84"]'))
+  assert.ok(row.querySelector('button[aria-label="Share availability AR-84"]'))
   assert.equal(row.parentElement, card)
   assert.equal(view.queryByRole('button', { name: 'Share' }), null)
   assert.equal(view.queryByRole('button', { name: 'Print' }), null)
   assert.equal(view.container.querySelector('[data-ar-tab-header]'), null)
-  const open = () => fireEvent.click(view.getByRole('button', { name: 'Copy availability AR-84' }))
+  const open = () => fireEvent.click(view.getByRole('button', { name: 'Share availability AR-84' }))
   open()
   const publicLink = () => view.getByRole('switch', { name: 'Public request link' })
   assert.equal(publicLink().getAttribute('aria-checked'), 'false')
@@ -253,6 +253,11 @@ test('the AR card carries status and Copy availability; Public/Private sets the 
   fireEvent.click(view.getByRole('menuitem', { name: 'Copy link' }))
   await waitFor(() => assert.equal(copied.length, 2))
   assert.equal(copied[1], 'http://localhost/5g1cdmqk3V')
+  // A public request's menu also copies its Quick AR link (2026-11-24).
+  open()
+  fireEvent.click(view.getByRole('menuitem', { name: 'Copy Quick AR' }))
+  await waitFor(() => assert.equal(copied.length, 3))
+  assert.equal(copied[2], 'http://localhost/5g1cdmqk3V/quick')
   let printed = 0
   window.print = () => { printed += 1 }
   open()
@@ -264,7 +269,9 @@ test('the AR card carries status and Copy availability; Public/Private sets the 
   await user.keyboard('{Enter}')
   await waitFor(() => assert.equal(publicLink().getAttribute('aria-checked'), 'false'))
   assert.deepEqual(writes().map(call => call.body), [{ isPublic: true }, { isPublic: false }])
+  // Private again: no Quick AR item, and the link is the portal's.
+  assert.equal(view.queryByRole('menuitem', { name: 'Copy Quick AR' }), null)
   fireEvent.click(view.getByRole('menuitem', { name: 'Copy link' }))
-  await waitFor(() => assert.equal(copied.length, 3))
-  assert.equal(copied[2], 'http://localhost/partner/7/requests/84')
+  await waitFor(() => assert.equal(copied.length, 4))
+  assert.equal(copied[3], 'http://localhost/partner/7/requests/84')
 })

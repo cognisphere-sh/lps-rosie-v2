@@ -1,12 +1,13 @@
 'use client'
 
-import { Check, ChevronDown, Copy, LoaderCircle } from 'lucide-react'
+import { Check, LoaderCircle, Share2 } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CopyButton } from '@/components/workspace/copy-button'
 
 import { availabilityShareContent } from '@/lib/availability-share'
 import { availabilityRecordName, type ARDetail } from '@/lib/availability'
+import { quickLinkUrl } from '@/lib/public-link'
 import { errorCopy } from '@/lib/error-copy'
 import { cn } from '@/lib/utils'
 import { useToast } from '@/components/workspace/frame'
@@ -19,6 +20,9 @@ const menuItem = 'flex min-h-8 w-full cursor-pointer items-center gap-2 rounded-
  * Print buttons: Public/Private sets the request's public link — the old
  * Share panel's Make public / Make private — and the copies link to whichever
  * is set; Copy link copies just that link. Print prints the AR's sheet.
+ * Since 2026-11-24 its trigger is a Share icon (as the job's and order's), and
+ * a public request adds Copy Quick AR: the short link's `/quick`, one card per
+ * line on a phone for statuses only.
  */
 export function CopyAvailabilityMenu({ ar, onPublicToken, onPrint }: {
   ar: ARDetail; onPublicToken: (token: string | null) => void; onPrint: () => void
@@ -94,6 +98,21 @@ export function CopyAvailabilityMenu({ ar, onPublicToken, onPrint }: {
     }
   }
 
+  async function copyQuick() {
+    if (!token) return
+    setBusy('Copy Quick AR')
+    try {
+      await navigator.clipboard.writeText(quickLinkUrl(token, window.location.origin))
+      setCopied(true)
+      setOpen(false)
+      toast('Quick AR link copied')
+    } catch (error) {
+      toast(errorCopy(error, 'Could not copy the Quick AR link'), 'error')
+    } finally {
+      setBusy(null)
+    }
+  }
+
   async function copy(format: (typeof FORMATS)[number]) {
     setBusy(format.label)
     try {
@@ -130,12 +149,11 @@ export function CopyAvailabilityMenu({ ar, onPublicToken, onPrint }: {
     }
   }}>
     <CopyButton aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined}
-      title="Copy availability" aria-label={`Copy availability ${availabilityRecordName(ar)}`} onClick={() => setOpen((value) => !value)}
-      className={`relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 gap-1 px-2 py-0 text-[12px] has-[>svg]:px-2 ${copied ? 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]' : ''}`}>
-      {copied ? <Check aria-hidden="true" className="size-3" /> : <Copy aria-hidden="true" className="size-3" />}
-      {copied ? 'Copied!' : 'Copy'} <ChevronDown aria-hidden="true" className="size-3" />
+      title="Share" aria-label={`Share availability ${availabilityRecordName(ar)}`} onClick={() => setOpen((value) => !value)}
+      className={`relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 px-1.5 py-0 text-[12px] has-[>svg]:px-1.5 ${copied ? 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]' : ''}`}>
+      {copied ? <Check aria-hidden="true" className="size-3.5" /> : <Share2 aria-hidden="true" className="size-3.5" />}
     </CopyButton>
-    {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Copy availability" style={position ? { top: position.top, left: position.left, maxHeight: position.maxHeight } : { visibility: 'hidden' }} className={`lps-pop ${position?.upwards ? 'lps-pop-up' : 'lps-pop-down'} fixed z-[100] w-56 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--lps-shadow)]`}>
+    {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Share availability" style={position ? { top: position.top, left: position.left, maxHeight: position.maxHeight } : { visibility: 'hidden' }} className={`lps-pop ${position?.upwards ? 'lps-pop-up' : 'lps-pop-down'} fixed z-[100] w-56 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--lps-shadow)]`}>
       <button type="button" role="switch" aria-label="Public request link" aria-checked={token != null}
         aria-describedby={`${menuId}-visibility`} aria-busy={changingVisibility}
         disabled={busy != null || draft || (closed && !token)} onClick={() => void setPublic(token == null)}
@@ -158,6 +176,11 @@ export function CopyAvailabilityMenu({ ar, onPublicToken, onPrint }: {
         {busy === format.label && <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />}
         {busy === format.label ? 'Copying…' : format.label}
       </button>)}
+      {token && <button type="button" role="menuitem" disabled={busy != null} onClick={() => void copyQuick()} className={menuItem}
+        title="One card per line on a phone, to set statuses fast. No prices or Submit.">
+        {busy === 'Copy Quick AR' && <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />}
+        {busy === 'Copy Quick AR' ? 'Copying…' : 'Copy Quick AR'}
+      </button>}
       <button type="button" role="menuitem" disabled={busy != null} onClick={() => { setOpen(false); onPrint() }}
         className={menuItem}>Print</button>
     </div>, document.body)}

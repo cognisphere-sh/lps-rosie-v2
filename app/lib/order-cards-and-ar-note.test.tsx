@@ -29,7 +29,7 @@ test('admin order cards expand independently and AR notes submit with the respon
     // One row, the /requests job card's: status, identity, EDD, mode, items, total, actions — no supplier (2026-10-21).
     const card = view.getByRole('article', { name: 'Order JR-42:Order-1' })
     const header = card.querySelector('header')!
-    assert.equal(header.textContent, 'NewGardenCopy order EDDMon, 10/12Pickup0 items$0.00')
+    assert.equal(header.textContent, 'NewGardenEDDMon, 10/12Pickup0 items$0.00')
     // Below the row, collapsed until opened (2026-10-21).
     const toggle = within(within(card).getByRole('region', { name: 'Additional details' })).getByRole('button', { name: 'Additional details' })
     assert.equal(toggle.getAttribute('aria-expanded'), 'false')
@@ -55,14 +55,14 @@ test('admin order cards expand independently and AR notes submit with the respon
       constructor(data: Record<string, Blob>) { clipboard = data }
     } })
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { write: async () => {} } })
-    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Copy order JR-42:Order-1' })) })
+    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Share order JR-42:Order-1' })) })
     await act(async () => { fireEvent.click(view.getByRole('menuitem', { name: 'Copy HTML' })) })
     assert.equal(panel.hidden, true, 'Sharing works without expanding the order')
     assert.match(await clipboard!['text/html'].text(), /<table/)
     assert.match(await clipboard!['text/plain'].text(), /^Garden: http:\/\/localhost\/partner\/7\/orders\/1\n/, 'titled with the job, linked to the portal')
     assert.ok(view.getByRole('status').textContent?.includes('Order copied'))
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { write: async () => { throw new Error('Denied') } } })
-    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Copy order JR-42:Order-1' })) })
+    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Share order JR-42:Order-1' })) })
     await act(async () => { fireEvent.click(view.getByRole('menuitem', { name: 'Copy HTML' })) })
     assert.match(view.getByRole('alert').textContent!, /Could not copy order/)
     fireEvent.click(first)
@@ -152,7 +152,7 @@ test('copy order toggles public access, copies each format using that visibility
   try {
     const order = { id: 42, supplierId: 7, supplierName: 'APS', items: [], publicToken: null, status: 'new', availabilityRequestId: null, createdAt: '' } as unknown as Order
     const view = render(<OrderCard order={order} canEdit />)
-    const open = () => fireEvent.click(view.getByRole('button', { name: /Copy order/ }))
+    const open = () => fireEvent.click(view.getByRole('button', { name: /Share order/ }))
     const visibility = () => view.getByRole('switch', { name: 'Public order link' })
     open()
     assert.equal(calls.length, 0, 'opening the menu does not publish')

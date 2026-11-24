@@ -176,7 +176,8 @@ straight away.
 
 ## Public order links
 
-Chris's job order card has the **Copy order** dropdown (`CopyOrderMenu`): a
+Chris's job order card has the order's **Share** dropdown (`CopyOrderMenu`; a
+Share icon since 2026-11-24, formerly *Copy order*): a
 **Private / Public** switch followed by **Copy HTML**, **Copy text**, **Copy link**
 and **Print**. The switch publishes or revokes access through
 `PATCH /api/orders/:orderId` with `{ isPublic: boolean }`. Opening the menu and

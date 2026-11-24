@@ -498,7 +498,9 @@ test('focused mobile status disclosure retains every filter, totals and shown it
   assert.ok(pendingCards[0].querySelector('[data-set-status]')!.closest('label')!.textContent!.startsWith('Status'))
   const countdownBar = view.container.querySelector<HTMLElement>('[data-pending-countdown-bar]')!
   assert.ok(countdownBar.classList.contains('sticky') && countdownBar.classList.contains('bottom-0'))
-  assert.match(countdownBar.textContent!, /1 of 7 still pendingSubtotal so far \$8,820\.25/)
+  // One row, compact (2026-11-24): the bar clears /jobs' New job button.
+  assert.match(countdownBar.textContent!, /^1 of 7 pendingSubtotal \$8,820\.25$/)
+  assert.match(countdownBar.querySelector("[data-pending-countdown] > div")!.className, /flex-nowrap/)
   // Every line, not only Pending's.
   fireEvent.click(view.getByRole('tab', { name: `All ${items.length}` }))
   const summary = view.container.querySelector<HTMLElement>('[data-demand-summary]')!
@@ -575,7 +577,7 @@ test('focused mobile header amount uses the current DTO only while Request is ac
   assert.equal(target().textContent, 'Subtotal $9,876.54')
   // It ends the date / mode chips row (2026-11-23); row 1 has no room beside the status and actions on a phone.
   assert.ok(within(target().parentElement!).getByRole('combobox', { name: 'Pickup or delivery' }))
-  const copy = view.getByRole('button', { name: 'Copy quote' })
+  const copy = view.getByRole('button', { name: 'Share quote' })
   assert.equal(copy.querySelector('.lucide-chevron-down') === null, true)
   assert.equal(copy.classList.contains('h-11') && copy.classList.contains('w-11'), true)
   assert.equal(view.container.querySelector('[data-vt-tabs]')?.textContent?.includes('$9,876.54'), false)
@@ -600,7 +602,8 @@ test('focused mobile header amount uses the current DTO only while Request is ac
   view.rerender(<FocusedJobRecord {...props} mobile={false} request={value} />)
   assert.equal(view.container.querySelector('[data-focused-request-amount-target]'), null)
   assert.ok(view.getByRole('tab', { name: 'Request items' }))
-  assert.equal(view.getByRole('button', { name: 'Copy quote' }).querySelector('.lucide-chevron-down') !== null, true)
+  // A Share icon (2026-11-24), no chevron.
+  assert.equal(view.getByRole('button', { name: 'Share quote' }).querySelector('.lucide-chevron-down'), null)
 })
 
 test('shared summaries keep visible Subtotal and their legacy disclosure/default without focused opt-in', () => {

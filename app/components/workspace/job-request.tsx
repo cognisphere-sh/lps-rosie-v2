@@ -2424,7 +2424,7 @@ export function RequestBody({
       <ChangeHistory requestId={request.id} version={version} touchTarget={touchTargets} />
       {/* Last in the panel, so it rides the foot of the screen while the Request tab is in view. */}
       {pendingTabs && <div data-pending-countdown-bar className="sticky bottom-0 z-[3] border-t border-border bg-card pl-3 pr-16 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] min-[900px]:hidden print:hidden">
-        <PendingCountdown pending={lines.pending} total={lines.total} subtotal={request.lineTotal} />
+        <PendingCountdown compact pending={lines.pending} total={lines.total} subtotal={request.lineTotal} />
       </div>}
       </>}
       </div>

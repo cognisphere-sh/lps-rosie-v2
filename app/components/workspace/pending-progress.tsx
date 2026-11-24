@@ -57,17 +57,24 @@ export function PendingTabs({ tab, onChange, pending, total, className }: {
 }
 
 /** "N of M still pending · Subtotal so far $X" over a progress bar of the lines answered. */
-export function PendingCountdown({ pending, total, subtotal, className }: { pending: number; total: number
+export function PendingCountdown({ pending, total, subtotal, compact = false, className }: { pending: number; total: number
   /** Left out where no money is shown (Quick AR). */
-  subtotal?: number | null; className?: string }) {
+  subtotal?: number | null
+  /**
+   * One row, never wrapping (2026-11-24), for a narrow bar — the job page's AR
+   * tab, whose footer clears /jobs' New job button: `N of M pending` and
+   * `Subtotal $X`, without "still" and "so far".
+   */
+  compact?: boolean
+  className?: string }) {
   const done = total ? ((total - pending) / total) * 100 : 0
   return (
     <div data-pending-countdown className={cn('flex w-full flex-col gap-2', className)}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[13px] text-muted-foreground">
-        <span role="status" className="whitespace-nowrap">{pending
-          ? <><b className="font-bold tabular-nums text-foreground">{pending} of {total}</b> still pending</>
+      <div className={cn('flex items-baseline justify-between text-muted-foreground', compact ? 'flex-nowrap gap-x-2 text-[12px]' : 'flex-wrap gap-x-3 gap-y-0.5 text-[13px]')}>
+        <span role="status" className={compact ? 'min-w-0 truncate' : 'whitespace-nowrap'}>{pending
+          ? <><b className="font-bold tabular-nums text-foreground">{pending} of {total}</b> {compact ? 'pending' : 'still pending'}</>
           : <><b className="font-bold tabular-nums text-foreground">All {total}</b> have a status</>}</span>
-        {subtotal !== undefined && <span className="whitespace-nowrap">Subtotal so far <b className="font-bold tabular-nums text-foreground">{subtotal == null ? '—' : money(subtotal) || '$0.00'}</b></span>}
+        {subtotal !== undefined && <span className="flex-none whitespace-nowrap">{compact ? 'Subtotal' : 'Subtotal so far'} <b className="font-bold tabular-nums text-foreground">{subtotal == null ? '—' : money(subtotal) || '$0.00'}</b></span>}
       </div>
       <div role="progressbar" aria-label="Lines with a status" aria-valuemin={0} aria-valuemax={total} aria-valuenow={total - pending}
         className="h-1.5 w-full overflow-hidden rounded-full bg-muted">

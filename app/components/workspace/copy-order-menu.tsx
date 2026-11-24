@@ -1,6 +1,6 @@
 'use client'
 
-import { Check, ChevronDown, Copy, LoaderCircle } from 'lucide-react'
+import { Check, LoaderCircle, Share2 } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CopyButton } from '@/components/workspace/copy-button'
@@ -159,13 +159,13 @@ export function CopyOrderMenu({ order, canShare, closed, supplierId, onPublicTok
     }
   }}>
     <CopyButton aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined}
-      title="Copy order" aria-label={`Copy order ${orderRecordName(order)}`} onClick={() => setOpen((value) => !value)}
-      className={cn(supplierId == null ? "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 gap-1 px-2 py-0 text-[12px] has-[>svg]:px-2" : 'min-h-11 gap-2 rounded-lg px-3 text-sm font-semibold', copied && 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]')}>
-      {copied ? <Check aria-hidden="true" className="size-3" /> : <Copy aria-hidden="true" className="size-3" />}
-      {copied ? 'Copied!' : 'Copy order'} <ChevronDown aria-hidden="true" className="size-3" />
+      // A Share icon since 2026-11-24, as the job's and the AR's; the menu is unchanged.
+      title="Share" aria-label={`Share order ${orderRecordName(order)}`} onClick={() => setOpen((value) => !value)}
+      className={cn(supplierId == null ? "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] h-6 px-1.5 py-0 text-[12px] has-[>svg]:px-1.5" : 'min-h-11 rounded-lg px-3 text-sm font-semibold', copied && 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]')}>
+      {copied ? <Check aria-hidden="true" className="size-3.5" /> : <Share2 aria-hidden="true" className="size-3.5" />}
     </CopyButton>
     {message && <span role={failed ? 'alert' : 'status'} className={failed ? 'block text-[11px] text-destructive' : 'sr-only'}>{message}</span>}
-    {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Copy order" style={position ? { top: position.top, left: position.left, maxHeight: position.maxHeight } : { visibility: 'hidden' }} className={`lps-pop ${position?.upwards ? 'lps-pop-up' : 'lps-pop-down'} fixed z-[100] w-56 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--lps-shadow)]`}>
+    {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Share order" style={position ? { top: position.top, left: position.left, maxHeight: position.maxHeight } : { visibility: 'hidden' }} className={`lps-pop ${position?.upwards ? 'lps-pop-up' : 'lps-pop-down'} fixed z-[100] w-56 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--lps-shadow)]`}>
       <button type="button" role="switch" aria-label="Public order link" aria-checked={token != null}
         aria-describedby={`${menuId}-visibility`} aria-busy={changingVisibility}
         disabled={copying != null || !canShare || closed} onClick={() => void setPublic(token == null)}

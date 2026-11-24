@@ -14,9 +14,9 @@ test('quote templates escape card clipping and dismiss from the portal', async (
   const { CopyQuoteMenu } = await import('../components/workspace/copy-quote-menu')
   try {
     const view = render(<div style={{ overflow: 'hidden', height: 40 }}><CopyQuoteMenu request={{} as JobRequestRow} /></div>)
-    const trigger = view.getByRole('button', { name: 'Copy quote' })
+    const trigger = view.getByRole('button', { name: 'Share quote' })
     fireEvent.click(trigger)
-    const menu = view.getByRole('menu', { name: 'Copy quote template' })
+    const menu = view.getByRole('menu', { name: 'Share quote' })
     assert.equal(menu.parentElement, document.body, 'Menu must escape the clipping card')
     assert.equal(view.getAllByRole('menuitem').length, 4)
     fireEvent.pointerDown(view.getByRole('menuitem', { name: 'HTML Quote' }))
@@ -55,7 +55,7 @@ test('focused-mobile quote menu waits for visible placement before keyboard focu
   const { CopyQuoteMenu } = await import('../components/workspace/copy-quote-menu')
   try {
     const view = render(<CopyQuoteMenu request={{} as JobRequestRow} focusedMobile />)
-    const trigger = view.getByRole('button', { name: 'Copy quote' })
+    const trigger = view.getByRole('button', { name: 'Share quote' })
     fireEvent.click(trigger)
     assert.deepEqual(placements, [true])
     assert.equal(document.activeElement === view.getByRole('menuitem', { name: 'Text Quote' }), true)

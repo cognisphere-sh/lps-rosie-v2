@@ -45,7 +45,7 @@ for (const supplierId of [undefined, 7]) {
     }
     try {
       const view = render(<Fixture />)
-      const trigger = view.getByRole('button', { name: 'Copy order O-42' })
+      const trigger = view.getByRole('button', { name: 'Share order O-42' })
       const open = () => fireEvent.click(trigger)
       const visibility = () => view.getByRole('switch', { name: 'Public order link' }) as HTMLButtonElement
       open()

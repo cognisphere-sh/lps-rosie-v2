@@ -530,7 +530,8 @@ export function AREditorFooter({ editor, className, portal = false, countdown: s
 } & Record<`data-${string}`, string>) {
   const { ar, saving, saveNotice } = editor
   if (!ar || ar.status === 'closed') return null
-  const countdown = showCountdown && <PendingCountdown pending={ar.items.filter((item) => arShownStatus(item) == null).length} total={ar.items.length} subtotal={arSubtotal(ar.items)} />
+  // One row (2026-11-24): the job page's footer is narrowed by its New job button's clearance.
+  const countdown = showCountdown && <PendingCountdown compact pending={ar.items.filter((item) => arShownStatus(item) == null).length} total={ar.items.length} subtotal={arSubtotal(ar.items)} />
   if (portal) return (
     <ARSubmitBar onSubmit={() => void editor.submit()} disabled={saving} className={className} countdown={countdown}
       label={saving ? ar.status === 'draft' ? 'Publishing…' : 'Submitting…' : ar.status === 'draft' ? 'Publish' : ar.submittedAt ? 'Submit again' : 'Submit request'} />
