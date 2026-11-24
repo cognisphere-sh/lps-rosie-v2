@@ -25,7 +25,7 @@ export function PublicOrder({ token }: { token: string }) {
   }, [token])
   return <main className="mx-auto flex min-h-dvh max-w-5xl flex-col">
     {/* The order and AR pages' one header (2026-11-24): the job over the supplier. */}
-    <RecordPageHeader className="pt-[max(8px,env(safe-area-inset-top))]" title={order ? orderTitle(order) : 'Order'} supplier={order?.supplierName} />
+    <RecordPageHeader className="pt-[max(8px,env(safe-area-inset-top))]" title={order ? orderTitle(order) : 'Order'} />
     {error ? <p role="alert" className="px-3 py-10 text-center md:px-4">{error}</p> : order ? <OrderCard order={order} supplierId={order.supplierId} /> : <p role="status" className="px-3 py-10 text-center md:px-4">Loading order…</p>}
   </main>
 }

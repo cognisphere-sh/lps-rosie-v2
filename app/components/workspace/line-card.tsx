@@ -74,11 +74,11 @@ export function LineCard({
       {/* Sized to what the cells hold at phone width: the widest status pill,
           a short count, and money that must not break mid-figure — the card's
           anywhere-wrapping stops here, and the Price cell grows to fit. A
-          phone card carries no line total (2026-10-26). An order line has no
-          Avail, so its two cells drop the middle column. */}
-      <div className={cn('grid min-w-0 gap-0.5 rounded-lg bg-card/70 py-1.5 [overflow-wrap:normal]', cells.length === 1 ? 'grid-cols-1 px-1' : cells.length === 2
-        ? 'grid-cols-[minmax(0,1.5fr)_minmax(max-content,1fr)]'
-        : 'grid-cols-[minmax(0,1.5fr)_minmax(0,0.75fr)_minmax(max-content,1fr)]')}>
+          phone card carries no line total (2026-10-26). Each column is sized
+          by what it holds, in whatever order the cells come (an AR puts
+          Status after Avail, 2026-11-24). */}
+      <div className={cn('grid min-w-0 gap-0.5 rounded-lg bg-card/70 py-1.5 [overflow-wrap:normal]', cells.length === 1 && 'grid-cols-1 px-1')}
+        style={cells.length > 1 ? { gridTemplateColumns: cells.map((cell) => cellWidth(cell.key)).join(' ') } : undefined}>
         {cells.map((cell) => (
           <label key={cell.key} className="flex min-w-0 flex-col gap-0.5">
             {cell.label && <span className="text-center text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">{cell.label}</span>}
@@ -90,6 +90,9 @@ export function LineCard({
     </Tag>
   )
 }
+
+/** A cell's column: the status pill widest, a count narrow, money never narrower than its figure. */
+const cellWidth = (key: string) => key === 'status' ? 'minmax(0,1.5fr)' : key === 'price' ? 'minmax(max-content,1fr)' : 'minmax(0,0.75fr)'
 
 /** A card's read-only value: the same box an editable one has, so a line reads alike either way. */
 export function LineCardValue({ align = 'center', wrap = false, className, children }: {

@@ -28,8 +28,18 @@ test('shared request line tracks match the exact visible column order', () => {
   assert.doesNotMatch(component, /Add a note for customer/)
 
   assert.match(component, /<LineColumnHeader[\s\S]*?onMove=\{lineTable\.moveColumn\}[\s\S]*?onResize=/)
-  assert.match(component, /draggable[\s\S]*?drag to reorder/)
-  assert.match(component, /aria-label=\{`Resize \$\{column\.label\}`\}/)
+  // The header is shared with the order line grid (table-parts.tsx).
+  const header = source('components/workspace/table-parts.tsx')
+  assert.match(header, /draggable=\{!!onMove\}[\s\S]*?drag to reorder/)
+  assert.match(header, /aria-label=\{`Resize \$\{column\.label\}`\}/)
+})
+
+test('LPS order lines resize like the request lines and clip to one line', () => {
+  const orders = source('components/workspace/orders.tsx')
+  assert.match(orders, /useTableConfig\('orderItems'\)/)
+  assert.match(orders, /<LineColumnHeader[\s\S]*?onResize=\{\(width\) => orderTable\.resizeColumn\(column\.key, width\)\}/)
+  assert.match(orders, /'note_from_supplier'[\s\S]*?\{ multiline: true, clamp: true \}/)
+  assert.doesNotMatch(orders, /'Size', \{ wrap: true/)
 })
 
 test('row fields and behavior move with their headers without changing semantics', () => {

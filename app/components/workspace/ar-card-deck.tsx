@@ -15,13 +15,17 @@ const SWIPE_PX = 70
 /** How long a card shows its new status before the next one comes. */
 const SETTLE_MS = 800
 
-/** The picker's answers as round buttons (the owner's mock order). No Pending. */
+/**
+ * The picker's answers as round buttons. No Pending. Unavailable at the left and
+ * Available at the right, both larger (72px against 48px); the other three
+ * between (2026-11-24).
+ */
 const ACTIONS = [
-  { value: 'unavailable', label: 'Unavailable', short: 'Unavailable', Icon: X },
-  { value: 'can_order', label: 'Can Order/Arriving Soon', short: 'Can Order', Icon: Truck },
-  { value: 'available', label: 'Available', short: 'Available', Icon: Check },
-  { value: 'partial_qty', label: 'Partial Qty', short: 'Partial Qty', Icon: ChartPie },
-  { value: 'diff_size_sub', label: 'Diff Sz/Sub', short: 'Diff Sz/Sub', Icon: ArrowLeftRight },
+  { value: 'unavailable', label: 'Unavailable', short: 'Unavailable', Icon: X, big: true },
+  { value: 'can_order', label: 'Can Order/Arriving Soon', short: 'Can Order', Icon: Truck, big: false },
+  { value: 'partial_qty', label: 'Partial Qty', short: 'Partial Qty', Icon: ChartPie, big: false },
+  { value: 'diff_size_sub', label: 'Diff Sz/Sub', short: 'Diff Sz/Sub', Icon: ArrowLeftRight, big: false },
+  { value: 'available', label: 'Available', short: 'Available', Icon: Check, big: true },
 ] as const
 
 /** Qty and Size: one size for both, fitted to the card. */
@@ -40,7 +44,7 @@ const pickerOption = (status: string | null) => (status === 'arriving_soon' ? 'c
  * available quantity, price and note and shows the line total (the full
  * form). Without it there is no price at all (Quick AR).
  */
-export function ARCardDeck({ items, editable, onPatch, pricing = false, displayText = (text) => text, doneHint }: {
+export function ARCardDeck({ items, editable, onPatch, pricing = false, displayText = (text) => text, doneHint, submit }: {
   items: ARItem[]
   editable: boolean
   /** Settles after the saved request has been re-read (or failed). */
@@ -49,6 +53,8 @@ export function ARCardDeck({ items, editable, onPatch, pricing = false, displayT
   displayText?: (text: string) => string
   /** The closing card's line under its count. */
   doneHint: ReactNode
+  /** Quick AR: the closing card's Submit, with Make changes beside it (2026-11-24). */
+  submit?: ReactNode
 }) {
   // Statuses picked here but not yet re-read, so the card and strip show them at once.
   const [picked, setPicked] = useState<Record<number, string>>({})
@@ -179,19 +185,20 @@ export function ARCardDeck({ items, editable, onPatch, pricing = false, displayT
           <section key={item.id} aria-roledescription="card" aria-label={`Line ${at + 1} of ${items.length}`}
             onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd}
             style={{ ...(dx ? { transform: `translateX(${dx}px) rotate(${dx / 30}deg)` } : {}), borderColor: status == null ? undefined : toneDot(tone) }}
-            className={cn('lps-pop absolute inset-0 [container-type:size] flex touch-pan-y flex-col gap-3 overflow-y-auto rounded-3xl border-2 border-border bg-card p-4 shadow-[var(--lps-shadow)] transition-[border-color] duration-150 ease-lps',
+            className={cn('lps-pop absolute inset-0 [container-type:size] flex touch-pan-y flex-col gap-3 overflow-hidden rounded-3xl border-2 border-border bg-card p-4 shadow-[var(--lps-shadow)] transition-[border-color] duration-150 ease-lps',
               !dx && 'transition-[transform,border-color] duration-200')}>
             {/* One card design for both (2026-11-24): the status as one prominent
                 row, Qty and Size side by side at the same size, the name, then
                 the answer panel — read-only in Quick AR, editable with the price
-                in the full form. Sized to the card (width and height); a card
-                too short for it scrolls rather than overlapping. */}
+                in the full form. Sized to the card (width and height). The card
+                never scrolls (2026-11-24): on a short card the name and request
+                note are clipped, the status row and answer panel always show. */}
             <div key={status ?? ''} className={cn('flex min-h-12 flex-none items-center gap-2.5 rounded-2xl px-4 text-[18px] font-bold', settling === item.id && 'lps-pop')}
               style={{ background: `var(--lps-tone-${tone}-bg)`, color: `var(--lps-tone-${tone}-fg)` }}>
               <span aria-hidden="true" className="size-3 flex-none rounded-full" style={{ background: toneDot(tone) }} />
               <span className="min-w-0 truncate">{arResponseLabel(status)}</span>
             </div>
-            <div className="flex flex-none flex-col gap-3">
+            <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
               <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-end gap-x-6">
                 <span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">Qty</span>
                 <span className="text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground">Size</span>
@@ -204,33 +211,38 @@ export function ARCardDeck({ items, editable, onPatch, pricing = false, displayT
             </div>
             {pricing
               ? <CardFields key={item.id} item={item} editable={editable} onSave={(changes) => save(item, changes)} />
-              : <AnswerDetails item={item} status={status} />}
+              : <AnswerDetails key={item.id} item={item} status={status} editable={editable} onSave={(changes) => save(item, changes)} />}
           </section>
         ) : (
           <section aria-label="All lines" className="lps-pop absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-y-auto rounded-3xl border border-border bg-card px-5 py-8 text-center">
             <EmptyArtwork art={firstPending < 0 ? 'bloom' : 'seed'} />
             <h2 className="m-0 font-serif text-[20px] font-bold">{firstPending < 0 ? `All ${items.length} lines have a status` : `${items.length - answered} ${items.length - answered === 1 ? 'line is' : 'lines are'} still pending`}</h2>
             <p className="m-0 max-w-prose text-[14px] text-muted-foreground">{doneHint}</p>
-            {firstPending >= 0 && <button type="button" onClick={() => go(firstPending)}
+            {submit ? <div className="flex w-full max-w-xs flex-col gap-2">
+              {submit}
+              <button type="button" onClick={() => go(Math.max(0, firstPending))}
+                className="min-h-12 cursor-pointer rounded-xl border border-border bg-card px-5 text-[16px] font-semibold transition-[background-color,scale] duration-100 ease-lps hover:bg-muted active:scale-[.97]">Make changes</button>
+            </div> : firstPending >= 0 && <button type="button" onClick={() => go(firstPending)}
               className="min-h-12 cursor-pointer rounded-xl bg-primary px-5 text-[16px] font-semibold text-primary-foreground transition-[opacity,scale] duration-100 ease-lps hover:opacity-90 active:scale-[.97]">Go to the first pending line</button>}
           </section>
         )}
       </div>
 
       <div className="flex flex-none flex-col gap-3">
-        {item && <div role="group" aria-label="Status" className="grid grid-cols-5 gap-1">
-          {ACTIONS.map(({ value, label, short, Icon }) => {
+        {item && <div role="group" aria-label="Status" className="grid grid-cols-[4fr_3fr_3fr_3fr_4fr] items-start gap-1">
+          {ACTIONS.map(({ value, label, short, Icon, big }) => {
             const actionTone = arResponseTone(value)
             const selected = chosen === value
             return (
               <button key={value} type="button" aria-label={label} aria-pressed={selected} disabled={!editable || settling != null} onClick={() => pick(value)}
                 className="group flex min-w-0 cursor-pointer flex-col items-center gap-1 disabled:cursor-not-allowed focus-visible:outline-none">
-                <span aria-hidden="true" style={{ color: selected ? '#fff' : toneDot(actionTone), background: selected ? toneDot(actionTone) : undefined }}
-                  className={cn('flex size-14 items-center justify-center rounded-full bg-muted shadow-[var(--lps-shadow)] transition-[background-color,color,scale,opacity] duration-150 ease-lps group-enabled:group-active:scale-90 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring',
-                    !editable && 'opacity-50')}>
-                  <Icon className="size-7" strokeWidth={2.5} />
-                </span>
-                <span aria-hidden="true" className="text-center text-[11px] font-semibold leading-tight">{short}</span>
+                {/* Every circle centred on one line, whatever its size or label. */}
+                <span className="flex h-18 items-center"><span aria-hidden="true" style={{ color: selected ? '#fff' : toneDot(actionTone), background: selected ? toneDot(actionTone) : undefined }}
+                  className={cn('flex items-center justify-center rounded-full bg-muted shadow-[var(--lps-shadow)] transition-[background-color,color,scale,opacity] duration-150 ease-lps group-enabled:group-active:scale-90 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring',
+                    big ? 'size-18' : 'size-12', !editable && 'opacity-50')}>
+                  <Icon className={big ? 'size-9' : 'size-6'} strokeWidth={2.5} />
+                </span></span>
+                <span aria-hidden="true" className={cn('text-center font-semibold leading-tight', big ? 'text-[14px]' : 'text-[11px]')}>{short}</span>
               </button>
             )
           })}
@@ -257,6 +269,9 @@ export function ARCardDeck({ items, editable, onPatch, pricing = false, displayT
 
 const panelLabel = 'flex min-w-0 flex-col gap-1 text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground'
 const panelBox = 'flex h-11 w-full min-w-0 items-center rounded-lg border px-3 text-[16px] font-semibold normal-case tracking-normal text-foreground'
+const panelField = cn(panelBox, 'border-input bg-background font-normal outline-none focus-visible:border-ring disabled:opacity-60')
+/** The supplier's note: never truncated, it grows a row at a time (scrolling inside past ~4). */
+const noteField = cn(panelField, 'h-auto min-h-11 max-h-28 resize-none py-2 [field-sizing:content] [overflow-wrap:anywhere]')
 
 /** The answer panel's frame, shared by both cards: a row of figures, then the note. */
 function Panel({ figures, note }: { figures: ReactNode; note?: ReactNode }) {
@@ -268,42 +283,45 @@ function Panel({ figures, note }: { figures: ReactNode; note?: ReactNode }) {
   )
 }
 
-/** Quick AR: the line's answer, read-only, where the full form's fields are — available qty, the substitute and note. No price. */
-function AnswerDetails({ item, status }: { item: ARItem; status: string | null }) {
-  const sub = status === 'diff_size_sub'
-    ? item.offerDescription?.trim() || item.alternatives?.find((alternative) => alternative.id === item.offeredCandidateId)?.description
-    : null
-  const note = item.noteFromSupplier?.trim() && item.noteFromSupplier.trim() !== sub ? item.noteFromSupplier.trim() : null
-  const shown = cn(panelBox, 'border-transparent bg-muted/60')
+/**
+ * Quick AR: nothing while the line is pending; once it has a status, the
+ * available qty as plain read-only text, and the note as an editable field
+ * saved on blur (2026-11-24). A substitute has no field of its own: it is in
+ * the note, as in List. No price.
+ */
+function AnswerDetails({ item, status, editable, onSave }: { item: ARItem; status: string | null; editable: boolean; onSave: (changes: Record<string, string>) => void }) {
+  if (status == null) return null
+  const shown = 'min-w-0 py-1 text-[16px] font-semibold normal-case tracking-normal text-foreground'
   return (
     <Panel
       figures={<>
-        <div className={panelLabel}>Avail qty<span className={cn(shown, 'justify-end tabular-nums')}>{(status != null && num(item.availableQuantity)) || '—'}</span></div>
-        {sub && <div className={cn(panelLabel, 'col-span-2')}>Substitute<span className={cn(shown, 'truncate')}>{sub}</span></div>}
+        <div className={panelLabel}>Avail qty<span className={cn(shown, 'tabular-nums')}>{num(item.availableQuantity) || '—'}</span></div>
       </>}
-      note={<div className={panelLabel}>Note<span className={cn(shown, 'h-auto min-h-11 whitespace-pre-wrap py-2 font-normal [overflow-wrap:anywhere]', !note && 'text-muted-foreground')}>{note ?? '—'}</span></div>} />
+      note={<label className={panelLabel}>Note
+        <Draft value={item.noteFromSupplier ?? ''} disabled={!editable} onCommit={(value) => onSave({ note_from_supplier: value })}
+          render={(props) => <textarea {...props} rows={1} placeholder="Substitute, ETA, conditions…" className={noteField} />} />
+      </label>} />
   )
 }
 
 /** The full form: available qty and unit price (saved on blur) beside the line total, then the note. */
 function CardFields({ item, editable, onSave }: { item: ARItem; editable: boolean; onSave: (changes: Record<string, string>) => void }) {
-  const field = cn(panelBox, 'border-input bg-background font-normal outline-none focus-visible:border-ring disabled:opacity-60')
   return (
     <Panel
       figures={<>
         <label className={panelLabel}>Avail qty
           <Draft value={item.availableQuantity == null ? '' : String(item.availableQuantity)} disabled={!editable} onCommit={(value) => onSave({ available_quantity: value })}
-            render={(props) => <input {...props} inputMode="decimal" placeholder="—" className={cn(field, 'text-right tabular-nums')} />} />
+            render={(props) => <input {...props} inputMode="decimal" placeholder="—" className={cn(panelField, 'text-right tabular-nums')} />} />
         </label>
         <label className={panelLabel}>Unit price
           <Draft value={item.unitPrice == null ? '' : String(item.unitPrice)} disabled={!editable} onCommit={(value) => onSave({ unit_price: value })}
-            render={(props) => <input {...props} inputMode="decimal" placeholder="$" className={cn(field, 'text-right tabular-nums')} />} />
+            render={(props) => <input {...props} inputMode="decimal" placeholder="$" className={cn(panelField, 'text-right tabular-nums')} />} />
         </label>
         <div className={panelLabel}>Line total<span className={cn(panelBox, 'justify-end border-transparent bg-muted/60 tabular-nums')}>{money(arLineTotal(item)) || '—'}</span></div>
       </>}
       note={<label className={panelLabel}>Note
         <Draft value={item.noteFromSupplier ?? ''} disabled={!editable} onCommit={(value) => onSave({ note_from_supplier: value })}
-          render={(props) => <input {...props} placeholder="Substitute, ETA, conditions…" className={field} />} />
+          render={(props) => <textarea {...props} rows={1} placeholder="Substitute, ETA, conditions…" className={noteField} />} />
       </label>} />
   )
 }
@@ -329,20 +347,20 @@ function Draft({ value, disabled, onCommit, render }: {
 export type ARView = 'list' | 'cards'
 
 /**
- * Phones: List or Cards, kept per browser (a convenience). The full form opens
- * on List, Quick AR (its own key) on Cards.
+ * Phones: List or Cards for the full form, kept per browser (a convenience);
+ * opens on List. Quick AR keeps no choice and always opens on Cards.
  */
-export function useARView(key = 'lps.ar.view', fallback: ARView = 'list') {
-  const [view, setView] = useState<ARView>(fallback)
+export function useARView() {
+  const [view, setView] = useState<ARView>('list')
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(key)
+      const saved = window.localStorage.getItem('lps.ar.view')
       if (saved === 'list' || saved === 'cards') setView(saved)
     } catch {}
-  }, [key])
+  }, [])
   const choose = (next: ARView) => {
     setView(next)
-    try { window.localStorage.setItem(key, next) } catch {}
+    try { window.localStorage.setItem('lps.ar.view', next) } catch {}
   }
   return [view, choose] as const
 }

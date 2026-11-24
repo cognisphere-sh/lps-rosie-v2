@@ -670,8 +670,9 @@ ANSWER_CHOICES.arriving_soon = ANSWER_CHOICES.can_order
  * note field); Submit is enabled once a substitute is chosen. Unavailable asks
  * nothing (2026-11-24): it saves at once, without this pop-up. On save the line
  * reads Diff Sz/Sub (the asked candidate is stored Unavailable) and the
- * substitute is its own Diff Sz/Sub candidate, whose answer the row then shows
- * (a typed one is created unpriced, for Rosie to enrich).
+ * substitute is its own Diff Sz/Sub candidate, whose answer the row then shows.
+ * A typed one opens a Unit price field (2026-11-24) that prices the candidate
+ * made for it; left blank, it is created unpriced, for Rosie to enrich.
  */
 export function StatusAnswerDialog({
   item,
@@ -691,14 +692,10 @@ export function StatusAnswerDialog({
   const [chosen, setChosen] = useState(status)
   const choices = ANSWER_CHOICES[status]
   const spec = ANSWER_FIELDS[chosen]
-  // Demand is the prefill: a short quantity is the common shape of this answer,
-  // and correcting a number beats typing one.
+  // Blank unless the line is already Partial Qty (then its saved quantity):
+  // the demanded qty is never prefilled (2026-11-24).
   const [qty, setQty] = useState(
-    item.availableQuantity != null
-      ? String(item.availableQuantity)
-      : item.demandedQuantity != null
-        ? String(item.demandedQuantity)
-        : '',
+    item.status === 'partial_qty' && item.availableQuantity != null ? String(item.availableQuantity) : '',
   )
   const alternatives = item.alternatives ?? []
   const substituting = !!spec.offer
@@ -707,6 +704,8 @@ export function StatusAnswerDialog({
   const [offerId, setOfferId] = useState<number | null>(item.offerDescription ? null : item.offeredCandidateId ?? null)
   const [typing, setTyping] = useState(!!item.offerDescription)
   const [offerText, setOfferText] = useState(item.offerDescription ?? '')
+  // A typed substitute's own price (2026-11-24); the row shows the substitute's, so it reopens on it.
+  const [offerPrice, setOfferPrice] = useState(item.offerDescription && item.unitPrice != null ? String(item.unitPrice) : '')
   const [notes, setNotes] = useState(item.noteFromSupplier ?? '')
   const hasSubstitute = offerId != null || (typing && !!offerText.trim())
   const choiceName = useId()
@@ -746,7 +745,7 @@ export function StatusAnswerDialog({
       // note goes to the substitute.
       onSave(offerId != null
         ? { status: 'diff_size_sub', offered_candidate_id: String(offerId), note_from_supplier: notes.trim() }
-        : { status: 'diff_size_sub', offered_candidate_id: '', offer_description: offerText.trim(), note_from_supplier: offerText.trim() })
+        : { status: 'diff_size_sub', offered_candidate_id: '', offer_description: offerText.trim(), note_from_supplier: offerText.trim(), unit_price: offerPrice.trim() })
       return
     }
     const changes: Record<string, string> = { status: chosen, note_from_supplier: notes.trim() }
@@ -875,8 +874,20 @@ export function StatusAnswerDialog({
                 />
               </div>
               <span id={`${choiceName}-hint`} className="pl-6 text-[11px] text-muted-foreground">
-                Plant and size you can supply, plus anything we should know — e.g. Muskogee Crape Myrtle 30 G, ready in 2 weeks
+                Plant, size, any notes — e.g. Crape Myrtle 30 G, ready in 2 wks
               </span>
+              {typing && (
+                <label className="flex items-center gap-2 pl-6">
+                  <span className={label}>Unit price <span className="font-normal normal-case tracking-normal">(optional)</span></span>
+                  <input
+                    value={offerPrice}
+                    onChange={(e) => setOfferPrice(e.target.value)}
+                    inputMode="decimal"
+                    placeholder="$"
+                    className={cn(field, 'w-28 text-right tabular-nums')}
+                  />
+                </label>
+              )}
             </div>
           </div>
         )}
@@ -1333,8 +1344,8 @@ export function ARLineTable<T extends ARItem>({
                 </>}
                 // Before a status (2026-11-24) the card's whole row is the status — Set
                 // status, or Pending once closed — and Avail and Price wait for it.
+                // Status last (2026-11-24): at the right edge, for the right hand.
                 cells={portal && arShownStatus(item) == null ? [{ key: 'status', label: '', node: statusCell }] : [
-                  { key: 'status', label: 'Status', node: statusCell },
                   { key: 'avail', label: 'Avail', node: (
                     <div className="px-0.5">{field({ column: 'available_quantity', value: item.availableQuantity, canEdit: editable && !quick, save: onPatch,
                       label: 'available quantity', render: (v) => num(v), numeric: true })}</div>
@@ -1343,6 +1354,7 @@ export function ARLineTable<T extends ARItem>({
                     <div className="px-0.5">{field({ column: 'unit_price', value: isUnpriced(item) ? null : item.unitPrice, canEdit: editable, save: onPatch,
                       label: 'price per unit', render: (v) => money(v), numeric: true })}</div>
                   ) }]),
+                  { key: 'status', label: 'Status', node: statusCell },
                 ]}
               >
                 {((editable && !quick) || item.noteFromSupplier) && (

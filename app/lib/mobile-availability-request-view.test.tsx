@@ -376,7 +376,7 @@ test('supplier request cards edit quantities, multiline notes and complete answe
   view.rerender(<AvailabilityRequestView {...props} request={request({ status: 'closed' })} />)
   assert.equal(view.container.querySelector('input:not([readonly]), textarea:not([readonly]), select:not([disabled])'), null)
   assert.equal((view.getByRole('textbox', { name: 'Note for this request' }) as HTMLTextAreaElement).readOnly, true)
-  assert.equal(view.queryByRole('button', { name: /Submit availability/i }), null)
+  assert.equal(view.queryByRole('button', { name: /^Complete/ }), null)
 })
 
 test('actual 320/390/480/899 phone DOM fits one scroller and reachable footer, then 900 renders only the content-sized table', async () => {

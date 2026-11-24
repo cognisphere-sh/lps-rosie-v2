@@ -55,21 +55,26 @@ export function RecordRow({ id, status, identity, createdAt, schedules, count, t
 
 /**
  * A record page's job details row (2026-11-24), the same for an order and an
- * AR: status, then each job's EDD and pickup/delivery, wrapping on a phone. No
- * name (the page header carries it) and no count or total (the pending bar at
- * the foot of the page has them).
+ * AR: status at the left, each job's EDD centred and its pickup/delivery at the
+ * right (one row per job), a blank shown as `—`. No name (the page header
+ * carries it) and no count or total (the pending bar at the foot of the page
+ * has them).
  */
 export function RecordDetailsRow({ id, status, schedules }: {
   id: number; status: ReactNode
   schedules: { date: string | null; method: 'pickup' | 'delivery' | null | undefined }[]
 }) {
-  return <header className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 px-3.5 py-2.5">
-    <span className="flex flex-none items-center">{status}</span>
-    <div aria-label="Job schedules" className="flex min-w-0 flex-col gap-1">
-      {schedules.map((schedule, index) => <span key={index} className="flex items-center gap-2">
-        <JobMetadata request={{ id, expectedInstallDate: schedule.date, fulfillmentMethod: null }} showFulfillment={false} className="grid-cols-[max-content]" />
-        <MethodPill method={schedule.method} />
-      </span>)}
+  return <header className="grid min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-x-3 gap-y-1.5 px-3.5 py-2.5">
+    <span className="col-start-1 row-start-1 flex items-center justify-self-start" style={{ gridRowEnd: `span ${schedules.length || 1}` }}>{status}</span>
+    <div aria-label="Job schedules" className="contents">
+      {schedules.map((schedule, index) => <div key={index} className="contents">
+        <span className="col-start-2 justify-self-center" style={{ gridRowStart: index + 1 }}>
+          <JobMetadata request={{ id, expectedInstallDate: schedule.date, fulfillmentMethod: null }} showFulfillment={false} className="grid-cols-[max-content]" />
+        </span>
+        <span className="col-start-3 justify-self-end" style={{ gridRowStart: index + 1 }}>
+          {schedule.method ? <MethodPill method={schedule.method} /> : <span className="text-[11px] font-semibold text-muted-foreground">—</span>}
+        </span>
+      </div>)}
     </div>
   </header>
 }

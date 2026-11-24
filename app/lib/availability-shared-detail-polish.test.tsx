@@ -173,21 +173,21 @@ test('button alone is centered, decoration is inert and existing submission/note
   const props = { request: request(), loading: false, error: '', saving: false,
     onPatch: async () => {}, onSubmit: async (note: string) => { submissions.push(note); return accepted } }
   const view = render(<AvailabilityRequestView {...props} />)
-  const button = view.getByRole('button', { name: 'Submit availability' })
+  const button = view.getByRole('button', { name: 'Complete' })
   assert.ok(button.parentElement!.classList.contains('flex-col'))
   assert.ok(button.parentElement!.classList.contains('items-center'))
   assert.ok(button.classList.contains('w-full') && button.classList.contains('max-w-sm'))
   // The app's primary theme colour, not the old desert-night artwork.
   assert.ok(button.classList.contains('bg-primary') && button.classList.contains('text-primary-foreground'))
   assert.equal(button.querySelector('[aria-hidden="true"]'), null)
-  assert.equal(button.textContent?.trim(), 'Submit availability')
+  assert.equal(button.textContent?.trim(), 'Complete')
   // No explanation under the button (removed 2026-10-07).
   assert.equal(button.parentElement!.children.length, 1)
   assert.deepEqual(submissions, [])
   // The fixture has unanswered lines: the first press names them and asks.
   fireEvent.click(button)
   assert.deepEqual(submissions, [])
-  assert.equal(button.textContent?.trim(), 'Submit anyway')
+  assert.equal(button.textContent?.trim(), 'Complete anyway')
   fireEvent.click(button)
   await waitFor(() => assert.equal(submissions.length, 1))
   assert.equal(view.queryByText('Availability received'), null)
@@ -197,10 +197,10 @@ test('button alone is centered, decoration is inert and existing submission/note
   assert.deepEqual(submissions, ['Synthetic whole-request note', 'Synthetic whole-request note'])
   fireEvent.click(view.getByText('Availability received'))
   view.rerender(<AvailabilityRequestView {...props} request={request({ submittedAt: '2026-10-02T12:00:00Z' })} saving />)
-  assert.equal((view.getByRole('button', { name: 'Submitting…' }) as HTMLButtonElement).disabled, true)
+  assert.equal((view.getByRole('button', { name: 'Completing…' }) as HTMLButtonElement).disabled, true)
   view.rerender(<AvailabilityRequestView {...props} request={request({ submittedAt: '2026-10-02T12:00:00Z' })} />)
-  fireEvent.click(view.getByRole('button', { name: 'Re-Submit availability' }))
-  fireEvent.click(view.getByRole('button', { name: 'Submit anyway' }))
+  fireEvent.click(view.getByRole('button', { name: 'Complete' }))
+  fireEvent.click(view.getByRole('button', { name: 'Complete anyway' }))
   await waitFor(() => assert.ok(view.getByText('Update received')))
 })
 
@@ -231,10 +231,10 @@ test('New priced requests omit the reminder but preserve prices, notes, editing 
   assert.equal(fixture.items[0].unitPrice, 12)
   await user.clear(note)
   await user.type(note, 'Synthetic supplier response')
-  await user.click(view.getByRole('button', { name: 'Submit availability' }))
+  await user.click(view.getByRole('button', { name: 'Complete' }))
   assert.deepEqual(submissions, [])
   assert.ok(view.getByRole('status').textContent?.includes('1 line still has no answer'))
-  await user.click(view.getByRole('button', { name: 'Submit anyway' }))
+  await user.click(view.getByRole('button', { name: 'Complete anyway' }))
   await waitFor(() => assert.deepEqual(submissions, ['Synthetic supplier response']))
   assert.deepEqual(patches, [[1, { unit_price: '14.75' }]])
 })
@@ -245,23 +245,23 @@ test('unpriced and saving shared requests keep their existing controls without t
   const view = render(<AvailabilityRequestView {...props} request={fixture} />)
   assert.equal(view.queryByText(/Prices we already have on file/), null)
   assert.equal((view.getByRole('textbox', { name: 'Line 1 price per unit' }) as HTMLInputElement).value, '')
-  assert.ok(view.getByRole('button', { name: 'Submit availability' }))
+  assert.ok(view.getByRole('button', { name: 'Complete' }))
   view.rerender(<AvailabilityRequestView {...props} request={request()} saving />)
   assert.equal(view.queryByText(/Prices we already have on file/), null)
-  assert.equal((view.getByRole('button', { name: 'Submitting…' }) as HTMLButtonElement).disabled, true)
+  assert.equal((view.getByRole('button', { name: 'Completing…' }) as HTMLButtonElement).disabled, true)
   assert.equal((view.getByRole('textbox', { name: 'Note for this request' }) as HTMLTextAreaElement).disabled, true)
 })
 
 test('closed, loading and error views keep the existing submit gates and accessible content', () => {
   const props = { loading: false, error: '', saving: false, onPatch: async () => {}, onSubmit: async () => false }
   const view = render(<AvailabilityRequestView {...props} request={request({ status: 'closed' })} />)
-  assert.equal(view.queryByRole('button', { name: /Submit availability/i }), null)
+  assert.equal(view.queryByRole('button', { name: /^Complete/ }), null)
   assert.ok(view.getByText('This request is closed — the lines are read-only.'))
   assert.equal((view.getByRole('textbox', { name: 'Note for this request' }) as HTMLTextAreaElement).readOnly, true)
   view.rerender(<AvailabilityRequestView {...props} request={null} loading error="Synthetic load failure" />)
   assert.ok(view.getByText('Loading…'))
   assert.equal(view.getByRole('alert').textContent, 'Synthetic load failure')
-  assert.equal(view.queryByRole('button', { name: /Submit availability/i }), null)
+  assert.equal(view.queryByRole('button', { name: /^Complete/ }), null)
 })
 
 test('320/390/480px keep stacked phone cards, a pending line\'s Set status button and the safe-area submit bar with its countdown', () => {
@@ -281,8 +281,8 @@ test('320/390/480px keep stacked phone cards, a pending line\'s Set status butto
     // Answered: its status stays the labelled Status cell's pill.
     fireEvent.click(view.getByRole('tab', { name: 'All 2' }))
     assert.ok(view.getByRole('button', { name: /Line 2, Answered elm status, Available/ }).closest('label')!.textContent!.includes('Status'))
-    assert.deepEqual([...view.getByRole('article', { name: 'Line 2, Answered elm' }).querySelectorAll('label > span:first-child')].map((cell) => cell.textContent), ['Status', 'Avail', 'Price'])
-    const bar = view.getByRole('button', { name: 'Submit availability' }).parentElement!
+    assert.deepEqual([...view.getByRole('article', { name: 'Line 2, Answered elm' }).querySelectorAll('label > span:first-child')].map((cell) => cell.textContent), ['Avail', 'Price', 'Status'])
+    const bar = view.getByRole('button', { name: 'Complete' }).parentElement!
     assert.ok(bar.className.includes('env(safe-area-inset-bottom)'))
     assert.match(bar.querySelector('[data-pending-countdown]')!.textContent!, /1 of 2 still pendingSubtotal so far \$72\.00/)
     cleanup()

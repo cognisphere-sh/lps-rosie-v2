@@ -89,7 +89,7 @@ export const ITEM_STATUS_META: Record<ItemStatus, { label: string; tone: Tone }>
   diff_size_sub: { label: 'Diff Sz/Sub', tone: 'purple' },
   unavailable: { label: 'Unavailable', tone: 'red' },
   need_to_order: { label: 'Can Order', tone: 'orange' },
-  arriving_soon: { label: 'Arriving Soon', tone: 'lime' },
+  arriving_soon: { label: 'Arriving Soon', tone: 'orange' },
 }
 
 /** Read compatibility for saved job filters/rows from before migration 0093. */

@@ -9,6 +9,8 @@ const item: ARItem = {
 
 test('status sets the optimistic quantity as the database does', () => {
   assert.equal(withLineChanges(item, { status: 'available' }).availableQuantity, 10)
+  assert.equal(withLineChanges(item, { status: 'arriving_soon' }).availableQuantity, 10)
+  assert.equal(withLineChanges(item, { status: 'can_order' }).availableQuantity, 4)
   assert.equal(withLineChanges(item, { status: '' }).availableQuantity, null)
   assert.equal(withLineChanges(item, { status: '' }).status, null)
   assert.equal(withLineChanges(item, { status: '', available_quantity: '4' }).availableQuantity, null)

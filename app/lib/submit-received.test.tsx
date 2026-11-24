@@ -49,7 +49,7 @@ test('the shared request view plays it only after an accepted submit', async () 
   let accept = false
   const view = render(<AvailabilityRequestView request={request} loading={false} error="" saving={false}
     onPatch={async () => {}} onSubmit={async () => accept} />)
-  const button = view.getByRole('button', { name: 'Submit availability' })
+  const button = view.getByRole('button', { name: 'Complete' })
   await act(async () => { fireEvent.click(button) })
   assert.equal(view.queryByText('Availability received'), null)
   accept = true

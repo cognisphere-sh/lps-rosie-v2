@@ -151,7 +151,15 @@ LPS's note beneath it), Status, Note, Unit price and Line total, with the same
 padding, hairlines and tone bar and tint. Qty and Unit price are read-only. The
 Note cell is the supplier's own `note_from_supplier`, typed in place (one line
 until focused) and saved on blur with the row's saved status; it sends no Rosie
-event. On phones (below 900px), supplier portal order lines use aligned columns:
+event. On desktop, LPS's order grid (the job page's Orders tab, Orders list and
+supplier page) resizes like the job's Request items table (2026-11-24): drag a
+header's right edge (`LineColumnHeader` in `table-parts.tsx`; no drag-to-reorder
+here). Widths persist per browser as the `orderItems` layout (`ORDER_ITEM_COLS`
+in `lib/columns.ts`), and Note takes any spare width. Every value keeps to one
+line and clips with an ellipsis: Size and LPS's note under the plant no longer
+wrap, and a note opens in full while it is edited. The supplier's own order
+table is unchanged.
+On phones (below 900px), supplier portal order lines use aligned columns:
 **Qty · Size · Name · Price**, with fixed quantity, size and price widths and a
 name that wraps in the remaining width (2026-11-03). Each line's **Status & note**
 button expands or collapses its status, LPS note and supplier reply, starting

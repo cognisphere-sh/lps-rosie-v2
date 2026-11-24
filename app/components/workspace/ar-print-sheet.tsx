@@ -3,8 +3,9 @@
 // The printable availability request — what the portal's Print button puts on
 // paper (or in a PDF, through the browser's print dialog), laid out as the
 // availability-request PDF LPS already sends by email: a title and request
-// number, one bordered row per line with a status checklist (five boxes, two
-// to a row, sized to tick by hand; 2026-11-23), then an
+// number, one bordered row per line with a status checklist (Available and
+// Unavailable as two large boxes, the other four answers smaller beneath,
+// two to a row; 2026-11-24), then an
 // Additional Comments box and a Submitted by line, with the quotation
 // disclaimer in the footer. The **AR number** heads it and repeats in the
 // table's footer on every page: the portal never shows it on screen, but a
@@ -18,12 +19,14 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 
-import { arAnswerOption, availabilityRecordName, AR_ANSWER_OPTIONS, type ARDetail } from '@/lib/availability'
+import { arShownStatus, availabilityRecordName, AR_RESPONSE_META, type ARDetail, type ARResponse } from '@/lib/availability'
 import { money, num } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
-/** The printed answers, two to a row with Can Order/Arriving Soon last; Pending is not a choice on paper. */
-const PRINT_CHOICES = ['available', 'unavailable', 'diff_size_sub', 'partial_qty', 'can_order']
+/** The two answers most lines get, printed large; Pending is not a choice on paper. */
+const PRIMARY_CHOICES: ARResponse[] = ['available', 'unavailable']
+/** The rest, printed smaller beneath, two to a row; Can Order and Arriving Soon are separate boxes on paper. */
+const SECONDARY_CHOICES: ARResponse[] = ['diff_size_sub', 'partial_qty', 'can_order', 'arriving_soon']
 
 export function ARPrintSheet({
   request,
@@ -66,7 +69,7 @@ export function ARPrintSheet({
         </thead>
         <tbody>
           {request.items.map((item) => {
-            const answer = arAnswerOption(item) ?? ''
+            const answer = arShownStatus(item)
             return (
               <tr key={item.id} style={{ breakInside: 'avoid' }}>
                 <td className="text-right tabular-nums" style={cell()}>{num(item.demandedQuantity)}</td>
@@ -77,22 +80,19 @@ export function ARPrintSheet({
                   {item.noteForSupplier && <span className="block whitespace-pre-wrap text-[10px] leading-[13px]">{displayText(item.noteForSupplier)}</span>}
                 </td>
                 <td style={cell()}>
-                  {/* The five answers two to a row (2026-11-23), Can Order/Arriving
-                      Soon across the last; no Pending box — an unanswered line has
-                      none ticked. The saved answer is ticked and bold, not just filled. */}
-                  <span className="grid grid-cols-2 gap-x-2 gap-y-1">
-                    {PRINT_CHOICES.map((status) => {
-                      const ticked = answer === status
-                      return (
-                        <span key={status} className={cn('flex items-center gap-1.5', status === 'can_order' && 'col-span-2', ticked && 'font-bold')}>
-                          <span className="inline-flex size-3 flex-none items-center justify-center text-[10px] font-bold leading-none"
-                            style={{ border: '1.5px solid #000' }}>
-                            {ticked ? '✓' : ''}
-                          </span>
-                          {AR_ANSWER_OPTIONS.find((option) => option.value === status)!.label}
-                        </span>
-                      )
-                    })}
+                  {/* Available and Unavailable large across the top, the other
+                      four smaller and lighter beneath, two to a row (2026-11-24); no Pending
+                      box — an unanswered line has none ticked. The saved answer
+                      is ticked and bold, not just filled. */}
+                  <span className="grid grid-cols-2 gap-x-2">
+                    {PRIMARY_CHOICES.map((status) => (
+                      <PrintChoice key={status} status={status} ticked={answer === status} primary />
+                    ))}
+                  </span>
+                  <span className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[9.5px] leading-[13px] text-neutral-700">
+                    {SECONDARY_CHOICES.map((status) => (
+                      <PrintChoice key={status} status={status} ticked={answer === status} />
+                    ))}
                   </span>
                 </td>
                 <td className="text-right tabular-nums" style={cell()}>{num(item.availableQuantity)}</td>
@@ -125,5 +125,19 @@ export function ARPrintSheet({
       </p>
     </div>,
     node,
+  )
+}
+
+/** One tick box and its label; the primary pair is larger, to mark at a glance. */
+function PrintChoice({ status, ticked, primary = false }: { status: ARResponse; ticked: boolean; primary?: boolean }) {
+  return (
+    <span className={cn('flex items-center', primary ? 'gap-1.5 text-[12px] font-semibold' : 'gap-1', ticked && 'font-bold text-black')}>
+      <span className={cn('inline-flex flex-none items-center justify-center font-bold leading-none',
+        primary ? 'size-4 text-[12px]' : 'size-2.5 text-[8px]')}
+        style={{ border: `${primary ? 2 : 1}px solid #000` }}>
+        {ticked ? '✓' : ''}
+      </span>
+      {AR_RESPONSE_META[status].label}
+    </span>
   )
 }

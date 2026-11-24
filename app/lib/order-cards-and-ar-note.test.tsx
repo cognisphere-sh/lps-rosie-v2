@@ -120,12 +120,12 @@ test('admin order cards expand independently and AR notes submit with the respon
     const note = view.getByRole('textbox', { name: 'Note for this request' }) as HTMLTextAreaElement
     assert.equal(note.value, 'Morning only')
     fireEvent.change(note, { target: { value: 'Please call before pickup' } })
-    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Submit availability' })) })
+    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Complete' })) })
     assert.deepEqual(submissions, ['Please call before pickup'])
     view.rerender(<AvailabilityRequestView request={{ ...request, status: 'closed' }} loading={false} saving={false} error=""
       onPatch={async () => {}} onSubmit={async () => true} />)
     assert.equal(note.readOnly, true)
-    assert.equal(view.queryByRole('button', { name: 'Submit availability' }), null)
+    assert.equal(view.queryByRole('button', { name: 'Complete' }), null)
   } finally { cleanup(); dom.window.close() }
 })
 

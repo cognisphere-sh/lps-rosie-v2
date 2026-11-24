@@ -180,7 +180,7 @@ for (const shared of [false, true]) {
       assert.equal(header.textContent?.includes('customer@example.com'), shared)
       assert.equal((dom.window.document.querySelector('textarea[aria-label="Note for this request"]') as HTMLTextAreaElement).value, 'Keep shaded')
       // Open as rendered on the server; a phone collapses it once mounted, as on the order page.
-      assert.equal(header.querySelector('button[aria-expanded]')?.getAttribute('aria-expanded') ?? null, shared ? 'true' : null)
+      assert.equal(header.querySelector('button[aria-expanded]')?.getAttribute('aria-expanded') ?? null, shared ? 'false' : null, 'collapsed by default (2026-11-24)')
     } finally { dom.window.close() }
   })
 }

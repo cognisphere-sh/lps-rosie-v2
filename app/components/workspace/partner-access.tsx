@@ -51,7 +51,7 @@ function handoverText(m: Minted, supplierName: string): string {
     `Username: ${m.username}`,
     `Password: ${m.password}`,
     '',
-    'Availability requests from us arrive here; answer them and press Submit availability.',
+    'Availability requests from us arrive here; answer them and press Complete.',
   ].join('\n')
 }
 

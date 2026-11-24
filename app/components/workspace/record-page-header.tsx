@@ -11,14 +11,12 @@ export const headerIconButton = 'inline-flex size-11 flex-none cursor-pointer it
  * The one header of an order or AR page (2026-11-24), the same in every view:
  * the full AR form (List and Cards), Quick AR (List and Cards), the order page
  * and their public links. Back at the left where there is somewhere to go, the
- * job name over the supplier in the middle, and the page's controls at the
- * right: the List / Cards switch on an AR, and Share where the page shares.
+ * job name in the middle (no supplier name under it, 2026-11-24), and the
+ * page's controls at the right: the List / Cards switch on an AR, and Share where the page shares.
  */
-export function RecordPageHeader({ back, title, supplier, actions, className }: {
+export function RecordPageHeader({ back, title, actions, className }: {
   back?: ReactNode
   title: string
-  /** Under the title: the supplier's name. */
-  supplier?: string | null
   actions?: ReactNode
   className?: string
 }) {
@@ -29,10 +27,7 @@ export function RecordPageHeader({ back, title, supplier, actions, className }: 
     // title stays centred while there is room, and only it gives way (truncates).
     <header className={cn('flex flex-none items-center gap-2 px-3 py-2 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] md:px-4 print:hidden', className)}>
       <div className="flex min-w-max flex-1 basis-0 items-center">{back}</div>
-      <div className="flex min-w-0 flex-col items-center text-center">
-        <h1 className="m-0 max-w-full truncate text-[16px] font-semibold leading-tight">{title}</h1>
-        {supplier && <span className="max-w-full truncate text-[12px] text-muted-foreground">{supplier}</span>}
-      </div>
+      <h1 className="m-0 min-w-0 truncate text-center text-[16px] font-semibold leading-tight">{title}</h1>
       <div className="flex min-w-max flex-1 basis-0 items-center justify-end gap-2">{actions}</div>
     </header>
   )

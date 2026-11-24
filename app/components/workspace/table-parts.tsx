@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
 
 import { Badge } from '@/components/ui/badge'
 import {
@@ -845,6 +845,75 @@ export function Cell({
           <PencilIcon size={11} />
         </span>
       )}
+    </div>
+  )
+}
+
+/** A compact version of the inventory-table header: drag its label to move it,
+ * and drag its trailing edge to resize it. Without `onMove` the label stays put. */
+export function LineColumnHeader({
+  column,
+  width,
+  onMove,
+  onResize,
+  action,
+}: {
+  column: ColumnDef
+  width: number
+  onMove?: (from: string, to: string) => void
+  onResize: (width: number) => void
+  /** A control beside the label. */
+  action?: ReactNode
+}) {
+  const startResize = (event: ReactMouseEvent<HTMLDivElement>) => {
+    event.preventDefault()
+    event.stopPropagation()
+    const startX = event.clientX
+    const startWidth = width
+    const move = (next: MouseEvent) => onResize(startWidth + next.clientX - startX)
+    const stop = () => {
+      document.removeEventListener('mousemove', move)
+      document.removeEventListener('mouseup', stop)
+    }
+    document.addEventListener('mousemove', move)
+    document.addEventListener('mouseup', stop)
+  }
+
+  return (
+    <div
+      className="relative min-w-0 px-1 py-1.5"
+      onDragOver={onMove && ((event) => { event.preventDefault(); event.dataTransfer.dropEffect = 'move' })}
+      onDrop={onMove && ((event) => {
+        event.preventDefault()
+        const from = event.dataTransfer.getData('text/plain')
+        if (from && from !== column.key) onMove(from, column.key)
+      })}
+    >
+      <span className="flex min-w-0 items-center justify-center gap-1">
+        <span
+          draggable={!!onMove}
+          onDragStart={onMove && ((event) => {
+            event.dataTransfer.setData('text/plain', column.key)
+            event.dataTransfer.effectAllowed = 'move'
+          })}
+          title={onMove ? `${column.label} — drag to reorder` : column.label}
+          className={cn('block min-w-0 flex-1 truncate', onMove && 'cursor-grab active:cursor-grabbing', column.key === 'name' ? 'text-left' : 'text-center')}
+        >
+          {column.label}
+        </span>
+        {action}
+      </span>
+      <div
+        role="separator"
+        aria-label={`Resize ${column.label}`}
+        aria-orientation="vertical"
+        title={`Drag to resize ${column.label}`}
+        onMouseDown={startResize}
+        className="group absolute -right-1.5 top-0 z-10 flex h-full w-3 cursor-col-resize select-none justify-center"
+      >
+        {/* Always-visible divider; it thickens on hover so the handle is findable. */}
+        <span className="h-full w-px bg-lps-edge group-hover:w-0.5 group-hover:bg-primary" />
+      </div>
     </div>
   )
 }

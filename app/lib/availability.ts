@@ -74,7 +74,7 @@ export const AR_RESPONSE_META: Record<ARResponse, { label: string; tone: Tone }>
   partial_qty: { label: 'Partial Qty', tone: 'yellow' },
   can_order: { label: 'Can Order', tone: 'orange' },
   diff_size_sub: { label: 'Diff Sz/Sub', tone: 'purple' },
-  arriving_soon: { label: 'Arriving Soon', tone: 'lime' },
+  arriving_soon: { label: 'Arriving Soon', tone: 'orange' },
   unavailable: { label: 'Unavailable', tone: 'red' },
 }
 
@@ -151,8 +151,8 @@ export function withLineChanges<T extends ARItem>(item: T, changes: Record<strin
     const numeric = /_(quantity|price|id)$/.test(column)
     next[key] = raw === '' && key !== 'name' ? null : numeric ? Number(raw) : raw
   }
-  // Available is sent without a quantity: the database sets it to the demand.
-  if (changes.status === 'available' && !('available_quantity' in changes)) next.availableQuantity = item.demandedQuantity
+  // Available and Arriving Soon are sent without a quantity: the database sets it to the demand (0159).
+  if ((changes.status === 'available' || changes.status === 'arriving_soon') && !('available_quantity' in changes)) next.availableQuantity = item.demandedQuantity
   // Back to unanswered (pending): the database clears the quantity (0132).
   if (changes.status === '') next.availableQuantity = null
   return next as unknown as T

@@ -83,7 +83,7 @@ export default function PartnerOrderPage() {
     // The AR pages' header (2026-11-24): Back, the job over the supplier, Share and the bell; no List / Cards.
     toolbar={(rightActions) => <RecordPageHeader className="py-3"
       back={<BackLink href={`/partner/${supplierId}/${closed ? 'closed-orders' : 'orders'}`} label={closed ? 'Back to closed orders' : 'Back to orders'} />}
-      title={order ? orderTitle(order) : 'Order'} supplier={order?.supplierName}
+      title={order ? orderTitle(order) : 'Order'}
       actions={<>{order && <PartnerShareMenu key={order.id} order={order}
         onPublicToken={publicToken => setOrder(current => current?.id === order.id ? { ...current, publicToken } : current)} />}{rightActions}</>} />}>
       {loading && <p className="py-16 text-center text-[13px] text-muted-foreground">Loading order…</p>}

@@ -179,7 +179,7 @@ export default function PartnerRequestPage() {
     <RecordPageHeader className="py-3"
       back={<BackLink href={isClosed ? `/partner/${supplierId}/closed` : `/partner/${supplierId}`}
         label={isClosed ? 'Back to closed requests' : 'Back to availability requests'} />}
-      title={request ? partnerRequestTitle(request) : 'Availability request'} supplier={request?.supplierName ?? supplierName}
+      title={request ? partnerRequestTitle(request) : 'Availability request'}
       actions={<>
         {request && <ARViewToggle compact view={view} onChange={setView} className="min-[900px]:hidden" />}
         {request && <PartnerShareMenu key={request.id} request={request}

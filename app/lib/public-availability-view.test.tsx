@@ -47,14 +47,14 @@ test('public request uses the partner summary, print sheet and submit flow, then
     assert.deepEqual(writes, [])
     assert.ok(view.getByRole('button', { name: 'Print' }))
     await waitFor(() => assert.ok(document.querySelector('#ar-print-sheet')))
-    fireEvent.click(view.getByRole('button', { name: 'Submit availability' }))
+    fireEvent.click(view.getByRole('button', { name: 'Complete' }))
     await waitFor(() => assert.ok(view.getByText('Completed')))
     assert.deepEqual(writes, [{ submit: true, supplierNote: 'Deliver Friday' }])
-    assert.ok(view.getByRole('button', { name: 'Re-Submit availability' }))
+    assert.ok(view.getByRole('button', { name: 'Complete' }))
     request.status = 'closed'
     fireEvent.focus(window)
     await waitFor(() => assert.ok(view.getByText('This request is closed — the lines are read-only.')))
-    assert.equal(view.queryByRole('button', { name: /Submit availability/i }), null)
+    assert.equal(view.queryByRole('button', { name: /^Complete/ }), null)
     assert.equal(view.container.querySelector('input:not([readonly]), textarea:not([readonly]), select'), null)
     assert.deepEqual(writes, [{ submit: true, supplierNote: 'Deliver Friday' }])
     revoked = true

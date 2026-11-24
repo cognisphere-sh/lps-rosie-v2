@@ -19,18 +19,18 @@ import { cn } from '@/lib/utils'
  * The request's job details card — the order page's (2026-11-24), at every
  * width and in every view: one row of status, EDD and pickup/delivery, then —
  * where the request shares them — the customer, delivery address and contacts
- * as the order page's collapsible Additional details (the same fields), open
- * unless `detailsOpen` is false. No name (the page header carries it), count
+ * as the order page's collapsible Additional details (the same fields),
+ * collapsed in every view (2026-11-24). No name (the page header carries it), count
  * or total (the pending bar at the foot of the page has them).
  */
-export function ARRequestHeader({ request, detailsOpen = true }: { request: ARDetail; detailsOpen?: boolean }) {
+export function ARRequestHeader({ request }: { request: ARDetail }) {
   const details = request.shareCustomerDetails && (request.customer || request.shipping?.address) ? orderDetailsTemplate({ customer: request.customer ?? null,
     shippingAddress: [request.shipping?.address, request.shipping?.city, request.shipping?.state, request.shipping?.zip].filter(Boolean).join(', ') || null }) : []
   return (
     <section aria-label="Job details" className={recordCard}>
       <RecordDetailsRow id={request.id} status={<ARStatusPill status={request.status} />}
         schedules={(request.jobSchedules?.length ? request.jobSchedules : [{ fulfillmentMethod: null, expectedInstallDate: null }]).map((schedule) => ({ date: schedule.expectedInstallDate, method: schedule.fulfillmentMethod }))} />
-      {details.length > 0 && <OrderSection label="Additional details" defaultOpen={detailsOpen} className="rounded-none border-x-0 border-b-0">
+      {details.length > 0 && <OrderSection label="Additional details" className="rounded-none border-x-0 border-b-0">
         <DetailsList details={details} />
       </OrderSection>}
     </section>
@@ -95,8 +95,9 @@ export function AvailabilityRequestView({ request, loading, error, saving, onPat
   /** Phones: List or Cards — the page's header holds the switch (2026-11-24). */
   view?: ARView
   /**
-   * Quick AR (2026-11-23): statuses only — no price anywhere, the qty and note
-   * read-only outside the answer pop-ups, no request note and no Submit.
+   * Quick AR (2026-11-23): statuses only — no price anywhere, the qty
+   * read-only outside the answer pop-ups, no request note. Complete is on the
+   * deck's closing card and under the List (2026-11-24).
    */
   quick?: boolean
 }) {
@@ -128,6 +129,8 @@ export function AvailabilityRequestView({ request, loading, error, saving, onPat
   const pending = request ? request.items.length - request.answeredCount : 0
   const [confirmPending, setConfirmPending] = useState(false)
   useEffect(() => setConfirmPending(false), [pending])
+  // One label whether or not it was submitted before: Complete (2026-11-24, was Submit / Re-Submit availability).
+  const submitLabel = saving ? 'Completing…' : confirmPending ? 'Complete anyway' : 'Complete'
   const submit = async () => {
     if (pending > 0 && !confirmPending) { setConfirmPending(true); return }
     const resubmit = !!request?.submittedAt
@@ -142,12 +145,15 @@ export function AvailabilityRequestView({ request, loading, error, saving, onPat
         // The deck: Quick AR's card, and in the full form the price, qty and note editable on it.
         <div className="flex min-h-0 min-w-0 flex-1 flex-col px-4 pt-1 pb-[max(12px,env(safe-area-inset-bottom))] pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] print:hidden">
           {error && <div role="alert" className="mb-2 flex-none break-words rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-[13px] text-destructive">{error}</div>}
-          {/* The job details card heads every view (2026-11-24); Additional details start collapsed here. */}
-          <div className="mb-2 flex-none"><ARRequestHeader request={request} detailsOpen={false} /></div>
+          {/* The job details card heads every view (2026-11-24). */}
+          <div className="mb-2 flex-none"><ARRequestHeader request={request} /></div>
           {!editable && <p className="m-0 mb-2 flex-none rounded-xl border border-border bg-card px-4 py-3 text-[13px] text-muted-foreground">This request is closed — the lines are read-only.</p>}
           <ARCardDeck items={request.items} editable={editable && !saving} pricing={!quick} onPatch={onPatch} displayText={redactPartnerRequestRefs}
-            doneHint={quick ? 'Thanks! The office will add prices and send the request back.'
-              : editable ? 'Switch to List to add a note for the whole request and submit.' : 'This request is closed — the lines are read-only.'} />
+            doneHint={!editable ? 'This request is closed — the lines are read-only.'
+              : quick ? 'Submit to send your answers to the office, or make changes first.'
+              : 'Switch to List to add a note for the whole request and submit.'}
+            submit={quick && editable ? <button type="button" onClick={() => void submit()} disabled={saving}
+              className="min-h-12 cursor-pointer rounded-xl bg-primary px-5 text-[16px] font-semibold text-primary-foreground transition-[opacity,scale] duration-100 ease-lps hover:opacity-90 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-60">{submitLabel}</button> : undefined} />
         </div>
       ) : (
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto p-3 pb-5 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] md:px-4 [&>*]:shrink-0">
@@ -164,7 +170,7 @@ export function AvailabilityRequestView({ request, loading, error, saving, onPat
         {request && (
           <>
             {/* The job details card, the order page's: status, schedules, items and total, then the shared customer details. */}
-            <ARRequestHeader request={request} detailsOpen={!mobile} />
+            <ARRequestHeader request={request} />
 
             {!quick && <ARPrintSheet request={request} name={requestName(request)} displayText={redactPartnerRequestRefs} />}
 
@@ -204,21 +210,20 @@ export function AvailabilityRequestView({ request, loading, error, saving, onPat
       </div>
       )}
 
-      {/* The submit bar is pinned under the list, the button wide: Submit, or
-          Re-Submit once the request has been handed back before — including
-          after we reopened it as New. */}
-      {/* Cards is for answering lines: Submit (and the page's Share) are in List. */}
-      {request && editable && !cards && !quick && (
+      {/* The submit bar is pinned under the list, the button wide: Complete,
+          the same before and after a first submit. */}
+      {/* List has the bar, Quick AR's List too (2026-11-24); Cards submits from its closing card. */}
+      {request && editable && !cards && (
         <ARSubmitBar onSubmit={() => void submit()} disabled={saving} countdown={countdown}
-          label={saving ? 'Submitting…' : confirmPending ? 'Submit anyway' : request.submittedAt ? 'Re-Submit availability' : 'Submit availability'}>
+          label={submitLabel}>
           {confirmPending && (
             <span role="status" className="font-semibold text-foreground">
-              {pending} {pending === 1 ? 'line still has' : 'lines still have'} no answer. Submit anyway, or answer {pending === 1 ? 'it' : 'them'} first.
+              {pending} {pending === 1 ? 'line still has' : 'lines still have'} no answer. Complete anyway, or answer {pending === 1 ? 'it' : 'them'} first.
             </span>
           )}
         </ARSubmitBar>
       )}
-      {request && (!editable || quick) && countdown && <PendingCountdownBar pending={lines.pending} total={lines.total} subtotal={subtotal} />}
+      {request && !editable && countdown && <PendingCountdownBar pending={lines.pending} total={lines.total} subtotal={subtotal} />}
       {received !== null && <SubmitReceived title={received ? 'Update received' : 'Availability received'} message="Thanks! Chris has your answers." onDone={dismissReceived} />}
       </div>
   )

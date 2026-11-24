@@ -579,21 +579,24 @@ test('diff sz/sub: picking a candidate enables Submit and writes the note', asyn
   assert.deepEqual(patches, [{ status: 'diff_size_sub', offered_candidate_id: '42', note_from_supplier: '30 G NA, 15 G Live Oak only' }])
 })
 
-test('diff sz/sub: Something else is the substitute and its note', async () => {
+test('diff sz/sub: Something else is the substitute and its note, with its own price', async () => {
   const user = userEvent.setup({ document })
   const patches: Array<Record<string, string>> = []
   const alternatives = [{ id: 41, description: '45 G Live Oak', unitPrice: 40 }]
   const view = render(<LineStatusPicker item={item({ alternatives })} editable onPatch={async (_id, changes) => { patches.push(changes) }} />)
   await user.selectOptions(view.getByRole('combobox'), 'diff_size_sub')
   await user.click(view.getByRole('radio', { name: /45 G Live Oak/ }))
+  assert.equal(view.queryByRole('textbox', { name: 'Unit price (optional)' }), null, 'No price for a picked plant')
   const text = view.getByRole('textbox', { name: 'Something else' })
   assert.match(text.getAttribute('aria-describedby') ?? '', /hint/)
   await user.type(text, 'Red Oak, 30 G')
   assert.equal((view.getByRole('radio', { name: 'Something else' }) as HTMLInputElement).checked, true)
   assert.equal((view.getByRole('radio', { name: /45 G Live Oak/ }) as HTMLInputElement).checked, false)
+  // Typing opens a price field for the substitute it creates (2026-11-24).
+  await user.type(view.getByRole('textbox', { name: 'Unit price (optional)' }), '55')
   await user.click(view.getByRole('button', { name: 'Submit' }))
   assert.deepEqual(patches, [{
-    status: 'diff_size_sub', offered_candidate_id: '', offer_description: 'Red Oak, 30 G', note_from_supplier: 'Red Oak, 30 G',
+    status: 'diff_size_sub', offered_candidate_id: '', offer_description: 'Red Oak, 30 G', note_from_supplier: 'Red Oak, 30 G', unit_price: '55',
   }])
 })
 
@@ -601,14 +604,15 @@ test('diff sz/sub: a typed substitute reopens with its text and saves it again',
   const user = userEvent.setup({ document })
   const patches: Array<Record<string, string>> = []
   const view = render(<LineStatusPicker item={item({ status: 'diff_size_sub', offeredCandidateId: 77, offerDescription: 'Red Oak, 30 G',
-    noteFromSupplier: 'Red Oak, 30 G', unitPrice: null })} editable onPatch={async (_id, changes) => { patches.push(changes) }} />)
+    noteFromSupplier: 'Red Oak, 30 G', unitPrice: 48 })} editable onPatch={async (_id, changes) => { patches.push(changes) }} />)
   assert.equal((view.getByRole('combobox') as HTMLSelectElement).value, 'diff_size_sub')
   await user.selectOptions(view.getByRole('combobox'), 'diff_size_sub')
   assert.equal((view.getByRole('radio', { name: 'Something else' }) as HTMLInputElement).checked, true)
   assert.equal((view.getByRole('textbox', { name: 'Something else' }) as HTMLInputElement).value, 'Red Oak, 30 G')
+  assert.equal((view.getByRole('textbox', { name: 'Unit price (optional)' }) as HTMLInputElement).value, '48', 'Reopens on its price')
   await user.click(view.getByRole('button', { name: 'Submit' }))
   assert.deepEqual(patches, [{
-    status: 'diff_size_sub', offered_candidate_id: '', offer_description: 'Red Oak, 30 G', note_from_supplier: 'Red Oak, 30 G',
+    status: 'diff_size_sub', offered_candidate_id: '', offer_description: 'Red Oak, 30 G', note_from_supplier: 'Red Oak, 30 G', unit_price: '48',
   }])
 })
 

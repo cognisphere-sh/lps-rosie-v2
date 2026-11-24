@@ -11,7 +11,7 @@ import { NothingPending, PendingCountdown, PendingTabs, SetStatusLabel, setStatu
 import { JobLinePrice } from '@/components/workspace/job-line-price'
 import { DemandSummary, toggleStatus } from '@/components/workspace/demand-summary'
 import { LeafBurst } from '@/components/workspace/leaf-burst'
-import { useEffect, useId, useLayoutEffect, useRef, useState, type Dispatch, type DragEvent, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode, type SetStateAction } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type Dispatch, type DragEvent, type KeyboardEvent, type ReactNode, type SetStateAction } from 'react'
 import { createPortal } from 'react-dom'
 import { CircleAlert, Funnel, MessagesSquare } from 'lucide-react'
 
@@ -23,7 +23,7 @@ import {
   CheckIcon, ChevronDown, EyeIcon, EyeOffIcon, MapPinIcon, SuppliersIcon, TrashIcon,
 } from '@/components/workspace/icons'
 import { useToast, type ShowToast } from '@/components/workspace/frame'
-import { useOutsideClose } from '@/components/workspace/table-parts'
+import { LineColumnHeader, useOutsideClose } from '@/components/workspace/table-parts'
 import {
   availabilityRecordName,
   availabilityRequestLinkLabel,
@@ -1174,75 +1174,6 @@ function ItemRow({
           </button>
         </div>
       )}
-    </div>
-  )
-}
-
-/** A compact version of the inventory-table header: drag its label to move it,
- * and drag its trailing edge to resize it. */
-function LineColumnHeader({
-  column,
-  width,
-  onMove,
-  onResize,
-  action,
-}: {
-  column: ColumnDef
-  width: number
-  onMove: (from: string, to: string) => void
-  onResize: (width: number) => void
-  /** A control beside the label. */
-  action?: ReactNode
-}) {
-  const startResize = (event: ReactMouseEvent<HTMLDivElement>) => {
-    event.preventDefault()
-    event.stopPropagation()
-    const startX = event.clientX
-    const startWidth = width
-    const move = (next: MouseEvent) => onResize(startWidth + next.clientX - startX)
-    const stop = () => {
-      document.removeEventListener('mousemove', move)
-      document.removeEventListener('mouseup', stop)
-    }
-    document.addEventListener('mousemove', move)
-    document.addEventListener('mouseup', stop)
-  }
-
-  return (
-    <div
-      className="relative min-w-0 px-1 py-1.5"
-      onDragOver={(event) => { event.preventDefault(); event.dataTransfer.dropEffect = 'move' }}
-      onDrop={(event) => {
-        event.preventDefault()
-        const from = event.dataTransfer.getData('text/plain')
-        if (from && from !== column.key) onMove(from, column.key)
-      }}
-    >
-      <span className="flex min-w-0 items-center justify-center gap-1">
-        <span
-          draggable
-          onDragStart={(event) => {
-            event.dataTransfer.setData('text/plain', column.key)
-            event.dataTransfer.effectAllowed = 'move'
-          }}
-          title={`${column.label} — drag to reorder`}
-          className={cn('block min-w-0 flex-1 cursor-grab truncate active:cursor-grabbing', column.key === 'name' ? 'text-left' : 'text-center')}
-        >
-          {column.label}
-        </span>
-        {action}
-      </span>
-      <div
-        role="separator"
-        aria-label={`Resize ${column.label}`}
-        aria-orientation="vertical"
-        title={`Drag to resize ${column.label}`}
-        onMouseDown={startResize}
-        className="group absolute -right-1.5 top-0 z-10 flex h-full w-3 cursor-col-resize select-none justify-center"
-      >
-        {/* Always-visible divider; it thickens on hover so the handle is findable. */}
-        <span className="h-full w-px bg-lps-edge group-hover:w-0.5 group-hover:bg-primary" />
-      </div>
     </div>
   )
 }

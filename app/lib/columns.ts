@@ -296,7 +296,19 @@ export const REQUEST_ITEM_COLS: ColumnDef[] = [
   { key: 'note_internal', label: 'Internal note', width: 170, minWidth: 110 },
 ]
 
-export type TableId = 'suppliers' | 'plantMaster' | 'plants' | 'customers' | 'requestItems'
+/** LPS's order line grid (job page Orders tab, Orders list, supplier page); every column resizes. */
+export const ORDER_ITEM_COLS: ColumnDef[] = [
+  { key: 'quantity', label: 'Qty', width: 56, minWidth: 48 },
+  { key: 'size', label: 'Size', width: 82, minWidth: 48 },
+  { key: 'name', label: 'Plant', width: 220, minWidth: 110 },
+  { key: 'status', label: 'Status', width: 140, minWidth: 110 },
+  // Takes the spare width, as Internal note does on the job's lines.
+  { key: 'note_from_supplier', label: 'Note', width: 200, minWidth: 100 },
+  { key: 'unit_price', label: 'Unit price', width: 90, minWidth: 64 },
+  { key: 'total', label: 'Line total', width: 100, minWidth: 64 },
+]
+
+export type TableId = 'suppliers' | 'plantMaster' | 'plants' | 'customers' | 'requestItems' | 'orderItems'
 
 export const TABLE_COLS: Record<TableId, ColumnDef[]> = {
   suppliers: SUPPLIER_COLS,
@@ -304,6 +316,7 @@ export const TABLE_COLS: Record<TableId, ColumnDef[]> = {
   plants: PLANT_COLS,
   customers: CUSTOMER_COLS,
   requestItems: REQUEST_ITEM_COLS,
+  orderItems: ORDER_ITEM_COLS,
 }
 
 export const DEFAULT_HIDDEN: Record<TableId, string[]> = {
@@ -312,4 +325,5 @@ export const DEFAULT_HIDDEN: Record<TableId, string[]> = {
   plants: PLANT_HIDDEN,
   customers: CUSTOMER_HIDDEN,
   requestItems: [],
+  orderItems: [],
 }

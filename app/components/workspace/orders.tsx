@@ -25,6 +25,8 @@ import { errorCopy } from '@/lib/error-copy'
 import { confirmDialog } from './confirm-dialog'
 import { SubmitReceived } from './submit-received'
 import { EmptyState } from '@/components/workspace/empty-state'
+import { LineColumnHeader } from './table-parts'
+import { useTableConfig } from '@/lib/table-config'
 
 const field = 'h-10 rounded-md border border-input bg-background px-2 text-[12px] outline-none focus-visible:border-ring'
 const button = 'inline-flex min-h-10 items-center justify-center rounded-md border border-border px-3 text-[12px] font-semibold transition-colors duration-150 hover:bg-muted disabled:opacity-50'
@@ -119,7 +121,7 @@ export function OrderSection({ label, defaultOpen = false, className, children }
     <button type="button" aria-expanded={open} aria-controls={contentId} onClick={() => setOpen(!open)}
       className="flex min-h-11 w-full cursor-pointer items-center gap-1.5 rounded-md border-none bg-transparent p-0 text-left text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring min-[900px]:min-h-8">
       <ChevronDown aria-hidden="true" size={14} className={cn('transition-transform duration-150 ease-lps', !open && '-rotate-90')} />{label}
-      <span aria-hidden="true" className="ml-auto text-[12px] font-medium normal-case tracking-normal min-[900px]:hidden">{open ? 'Collapse' : 'Expand'}</span>
+      <span aria-hidden="true" className="ml-auto text-[12px] font-medium normal-case tracking-normal">{open ? 'Collapse' : 'Expand'}</span>
     </button>
     <div id={contentId} hidden={!open} className="pb-1">{children}</div>
   </section>
@@ -228,7 +230,7 @@ const orderLineStyle = (status: string): CSSProperties & { '--order-line-accent'
 }
 const itemColors: Record<string, string> = {
   available: 'text-[var(--lps-tone-green-fg)]', partial_qty: 'text-[var(--lps-tone-yellow-fg)]', need_to_order: 'text-[var(--lps-tone-orange-fg)]',
-  arriving_soon: 'text-[var(--lps-tone-lime-fg)]', diff_size_sub: 'text-[var(--lps-tone-purple-fg)]',
+  arriving_soon: 'text-[var(--lps-tone-orange-fg)]', diff_size_sub: 'text-[var(--lps-tone-purple-fg)]',
   unavailable: 'text-[var(--lps-tone-red-fg)]', pending: 'text-muted-foreground',
 }
 
@@ -260,6 +262,7 @@ function OrderItemStatus({ status, onChange, portal = false, pill = false, actio
 
 function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDelete, onNoteChange, onEdit }: { onEdit?: OrderItemEditor; lines: OrderLine[]; supplierId?: number; showOrder?: boolean; onStatusChange?: (item: OrderItem, status: string) => void; onDelete?: (item: OrderItem) => void; onNoteChange?: (item: OrderItem, note: string) => void }) {
   const toast = useToast()
+  const orderTable = useTableConfig('orderItems')
   const [mobile, setMobile] = useState(false)
   useEffect(() => {
     if (!window.matchMedia) return
@@ -360,30 +363,40 @@ function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDe
   // focused-job drawing — no head-row fill, roomy rows with the tone bar and
   // tint, values that read as text and turn into a field when clicked, our
   // note under the plant name and the supplier's reply in Note.
-  const columns = [...(showOrder ? ['120px'] : []), '56px', '82px', '220px', '140px', 'minmax(200px,1fr)', '90px', '100px', ...(onDelete ? ['40px'] : [])].join(' ')
-  const minWidth = 56 + 82 + 220 + 140 + 200 + 90 + 100 + (showOrder ? 120 : 0) + (onDelete ? 40 : 0) + 8 * 7 + 32
+  const columns = [...(showOrder ? ['120px'] : []), ...orderTable.visible.map((column) => column.key === 'note_from_supplier'
+    ? `minmax(${orderTable.widthOf(column)}px,1fr)` : `${orderTable.widthOf(column)}px`), ...(onDelete ? ['40px'] : [])].join(' ')
+  const minWidth = orderTable.visible.reduce((sum, column) => sum + orderTable.widthOf(column), 0) + (showOrder ? 120 : 0) + (onDelete ? 40 : 0) + 8 * orderTable.visible.length + 32
   const answer = (item: OrderItem, column: string, value: string, display: string, placeholder: string, options: Partial<Parameters<typeof AnswerCell>[0]> = {}) =>
     <AnswerCell value={value} display={display} editable={!!onEdit} placeholder={placeholder} ariaLabel={`${item.name} ${column.replaceAll('_', ' ')}`} plain
       onCommit={(next) => { if (next.trim() !== value) void onEdit?.(item, column, next).catch((error: Error) => toast(errorCopy(error, 'Could not save'), 'error')) }} {...options} />
+  // Every value keeps to one line and clips to its column (a note opens in
+  // full while it is being edited), as on the job's Request items table.
+  const cell = (item: OrderItem, key: string) => {
+    switch (key) {
+      case 'quantity': return <Fragment key={key}>{answer(item, 'quantity', String(item.quantity), num(item.quantity), 'Qty', { align: 'center', inputMode: 'decimal', className: 'font-semibold text-foreground' })}</Fragment>
+      case 'size': return <Fragment key={key}>{answer(item, 'size', item.size ?? '', item.size ?? '', 'Size', { className: 'text-[12px]' })}</Fragment>
+      case 'name': return <span key={key} className="flex min-w-0 flex-col px-1" title={item.name}>
+        {answer(item, 'name', item.name, item.name, 'Plant name', { className: 'truncate text-[13px] font-semibold text-foreground' })}
+        {(onEdit || item.noteForSupplier) && <span className="mt-0.5 flex min-w-0 flex-col">{answer(item, 'note_for_supplier', item.noteForSupplier ?? '', item.noteForSupplier ?? '', 'Note for supplier…', { multiline: true, clamp: true, className: 'text-[12px] leading-4' })}</span>}
+      </span>
+      case 'status': return <div key={key} className="flex min-w-0 px-1 [&>*]:max-w-full [&>*]:truncate"><OrderItemStatus portal status={item.status} onChange={onStatusChange ? (status) => onStatusChange(item, status) : undefined} /></div>
+      case 'note_from_supplier': return <div key={key} className="flex min-w-0 flex-col">{answer(item, 'note_from_supplier', item.noteFromSupplier ?? '', item.noteFromSupplier ?? '', 'Add note…', { multiline: true, clamp: true })}</div>
+      case 'unit_price': return <Fragment key={key}>{answer(item, 'unit_price', item.unitPrice == null ? '' : String(item.unitPrice), money(item.unitPrice), '-', { align: 'right', format: money, inputMode: 'decimal' })}</Fragment>
+      case 'total': return <span key={key} className="min-w-0 truncate px-1 text-right text-[13px] font-semibold tabular-nums text-foreground">{money(item.total) || '—'}</span>
+      default: return null
+    }
+  }
   return <div className="w-full min-w-0 max-w-full overflow-x-auto rounded-xl border border-border bg-card">
-    <div className="grid items-center gap-x-2 border-b border-border text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground" style={{ gridTemplateColumns: columns, minWidth, padding: '16px 16px 14px' }}>
+    <div className="grid items-center gap-x-2 border-b border-border text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground" style={{ gridTemplateColumns: columns, minWidth, padding: '10px 16px 8px' }}>
       {showOrder && <span className="px-1">Order</span>}
-      {['Qty', 'Size', 'Plant', 'Status', 'Note', 'Unit price', 'Line total'].map((label) => <span key={label} className={cn('min-w-0 px-1', label === 'Qty' && 'text-center', ['Unit price', 'Line total'].includes(label) && 'text-right')}>{label}</span>)}
+      {orderTable.visible.map((column) => <LineColumnHeader key={column.key} column={column} width={orderTable.widthOf(column)}
+        onResize={(width) => orderTable.resizeColumn(column.key, width)} />)}
       {onDelete && <span aria-label="Actions" />}
     </div>
     {lines.map(({ order, item }) => { const tone = itemPill(item.status, null, null).tone; return <div key={`${order.id}:${item.id}`} className="grid items-center gap-x-2 border-b border-lps-hair last:border-b-0"
       style={{ gridTemplateColumns: columns, minWidth, minHeight: 72, padding: '14px 16px', borderLeft: `3px solid ${toneDot(tone)}`, background: toneTint(tone) }}>
-      {showOrder && <span className="px-1">{source(order)}</span>}
-      {answer(item, 'quantity', String(item.quantity), num(item.quantity), 'Qty', { align: 'center', inputMode: 'decimal', className: 'font-semibold text-foreground' })}
-      {answer(item, 'size', item.size ?? '', item.size ?? '', 'Size', { wrap: true, className: 'text-[12px]' })}
-      <span className="min-w-0 px-1" title={item.name}>
-        {answer(item, 'name', item.name, item.name, 'Plant name', { className: 'truncate text-[13px] font-semibold text-foreground' })}
-        {(onEdit || item.noteForSupplier) && <span className="mt-0.5 block">{answer(item, 'note_for_supplier', item.noteForSupplier ?? '', item.noteForSupplier ?? '', 'Note for supplier…', { multiline: true, className: 'text-[12px] leading-4' })}</span>}
-      </span>
-      <div className="px-1"><OrderItemStatus portal status={item.status} onChange={onStatusChange ? (status) => onStatusChange(item, status) : undefined} /></div>
-      <div className="flex min-w-0 flex-col">{answer(item, 'note_from_supplier', item.noteFromSupplier ?? '', item.noteFromSupplier ?? '', 'Add note…', { multiline: true, clamp: true })}</div>
-      {answer(item, 'unit_price', item.unitPrice == null ? '' : String(item.unitPrice), money(item.unitPrice), '-', { align: 'right', format: money, inputMode: 'decimal' })}
-      <span className="px-1 text-right text-[13px] font-semibold tabular-nums text-foreground">{money(item.total) || '—'}</span>
+      {showOrder && <span className="truncate px-1">{source(order)}</span>}
+      {orderTable.visible.map((column) => cell(item, column.key))}
       {onDelete && <button type="button" aria-label={`Delete ${item.name} from order`} title="Delete order row" onClick={() => onDelete(item)} className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-destructive/10 hover:text-destructive"><Trash2 size={16} /></button>}
     </div> })}
   </div>
@@ -721,7 +734,7 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
     </div>
     {supplierPhone && <PendingCountdownBar pending={lines.pending} total={lines.total} subtotal={orderSubtotal(order)}
       className={cn(((editable && actions) || (editable && Object.keys(stagedStatuses).length > 0)) && 'pb-2')} />}
-    {/* Centred and wide, as the request page's Submit availability bar. */}
+    {/* Centred and wide, as the request page's Complete bar. */}
     {/* No bar once the supplier has nothing left to press (Completed). */}
     {editable && actions && <footer aria-label="Order actions" className="flex flex-none justify-center border-t border-border bg-card px-3 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:px-4 print:hidden">
       <div className="flex w-full max-w-sm flex-wrap items-center justify-center gap-2 [&>button]:min-h-12 [&>button]:flex-1 [&>button]:rounded-lg [&>button]:text-[16px]">{actions}</div>

@@ -121,7 +121,7 @@ test('partner order lifecycle and matching request layouts', async (t) => {
       // One row as the AR page's job details card: status, EDD, mode — the name is the page header's,
       // the count and total the pending bar's (2026-11-24); the Additional details sit below it, no contact rows (0149).
       assert.match(view.getByRole('region', { name: 'Job details' }).textContent ?? '', /^NewEDDFri, 09\/25DeliveryAvailability request/)
-      assert.ok(view.getAllByRole('banner').some((header) => /^O-11APS/.test(header.textContent ?? '')), 'the page header: the record over the supplier')
+      assert.ok(view.getAllByRole('banner').some((header) => /^O-11/.test(header.textContent ?? '') && !/APS/.test(header.textContent ?? '')), 'the page header: the record name, no supplier under it')
       assert.equal(view.queryByText('Contact'), null)
       assert.match(view.getByRole('region', { name: 'Additional details' }).textContent ?? '', /CustomerGardensDelivery address12 Garden Lane/)
       const detailsToggle = within(view.getByRole('region', { name: 'Additional details' })).getByRole('button', { name: 'Additional details' })

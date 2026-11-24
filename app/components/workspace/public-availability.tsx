@@ -51,7 +51,7 @@ export function PublicAvailability({ token }: { token: string }) {
   const [view, setView] = useARView()
   return <main id="public-availability" className="mx-auto flex h-dvh max-w-[1600px] flex-col overflow-hidden bg-background pt-[env(safe-area-inset-top)]">
     {/* The order and AR pages' one header (2026-11-24): List / Cards on a phone, Print from 900px. */}
-    <RecordPageHeader title={request ? partnerRequestTitle(request) : 'Availability request'} supplier={request?.supplierName}
+    <RecordPageHeader title={request ? partnerRequestTitle(request) : 'Availability request'}
       actions={request && <>
         <ARViewToggle compact view={view} onChange={setView} className="min-[900px]:hidden" />
         <button type="button" aria-label="Print" title="Print" onClick={() => window.print()} className={cn(headerIconButton, 'max-[899px]:hidden')}><Printer className="size-4" /></button>

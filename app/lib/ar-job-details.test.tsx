@@ -16,8 +16,8 @@ const request = (changes: Partial<ARDetail> = {}) => ({
   jobSchedules: [{ fulfillmentMethod: 'delivery', expectedInstallDate: '2026-11-16' }],
   ...changes,
 } as ARDetail)
-function render(request: ARDetail, props: { detailsOpen?: boolean } = {}) {
-  return new JSDOM(renderToStaticMarkup(<ARRequestHeader request={request} {...props} />))
+function render(request: ARDetail) {
+  return new JSDOM(renderToStaticMarkup(<ARRequestHeader request={request} />))
 }
 const card = (dom: JSDOM) => dom.window.document.querySelector('section[aria-label="Job details"]')!
 const additionalDetails = (dom: JSDOM) => dom.window.document.querySelector('section[aria-label="Additional details"]')
@@ -43,22 +43,22 @@ test('each linked job has its own date and mode; a closed request reads Closed, 
   } finally { dom.window.close() }
 })
 
-test('shared details are the order page\'s Additional details: same fields, list and section', () => {
-  const open = render(request())
-  const closed = render(request(), { detailsOpen: false })
+test('shared details are the order page\'s Additional details: same fields, list and section, collapsed', () => {
+  const dom = render(request())
   try {
-    const section = additionalDetails(open)!
+    const section = additionalDetails(dom)!
     const fields = [...section.querySelectorAll('dl > div')].map((row) => [row.querySelector('dt')!.textContent, row.querySelector('dd')!.textContent])
     assert.deepEqual(fields, [
       ['Customer', 'Aster Studio'],
       ['Delivery address', '24 Demo Lane, Sampletown, TX, 00000'],
       ['Delivery contact', 'Casey Reed, casey@example.invalid, 202-555-0148'],
     ])
-    assert.equal(section.querySelector('button')!.getAttribute('aria-expanded'), 'true')
-    const toggle = additionalDetails(closed)!.querySelector('button')!
+    // Collapsed in every view, with a visible Expand (2026-11-24).
+    const toggle = section.querySelector('button')!
     assert.equal(toggle.getAttribute('aria-expanded'), 'false')
-    assert.ok(closed.window.document.getElementById(toggle.getAttribute('aria-controls')!)!.hidden)
-  } finally { open.window.close(); closed.window.close() }
+    assert.match(toggle.textContent!, /Expand$/)
+    assert.ok(dom.window.document.getElementById(toggle.getAttribute('aria-controls')!)!.hidden)
+  } finally { dom.window.close() }
 })
 
 test('privacy off omits the customer, address and contacts, even if a caller holds those values', () => {
