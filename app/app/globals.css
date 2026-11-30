@@ -564,6 +564,46 @@ body:has([data-workspace-shell]) {
   .lps-received-leaf { display: none; }
 }
 
+/* Only the focused Job's active supplier AR phone tab. Removing the FAB
+   reservation must not change shared portal/drawer/Request-tab controls. */
+@media (max-width: 899px) {
+  [data-vt-page]:has([data-supplier-ar-panel]) > #jobs-new-trigger {
+    display: none;
+  }
+
+  [data-supplier-ar-panel] > .supplier-ar-submit > button {
+    width: fit-content;
+    min-width: min(62.5%, 18rem);
+    max-width: 100%;
+    padding-inline: 1rem;
+  }
+
+  [data-supplier-ar-panel] [data-set-status] > button {
+    width: fit-content;
+    min-width: 75%;
+    max-width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--muted-foreground);
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: none;
+  }
+
+  /* The button itself already owns 44px; no enlarged invisible overlap. */
+  [data-supplier-ar-panel] [data-set-status] > button::after {
+    content: none;
+  }
+}
+
+@media (max-width: 899px) and (forced-colors: active) {
+  [data-supplier-ar-panel] > .supplier-ar-submit > button {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border: 1px solid Highlight;
+  }
+}
+
 /* The portal's printable availability request and order sheets: on
    paper only the sheet exists — the app's fixed, overflow-hidden frame would
    otherwise be printed clipped, on top of it. */

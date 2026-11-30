@@ -82,6 +82,21 @@ pinned footer (`PendingCountdownBar`). Chris's portal-drawing AR (focused job
 tab and drawer) uses the same tabs, button and countdown through
 `AREditorBody` / `AREditorFooter countdown`. Desktop is unchanged.
 
+## Internal Job phone AR action opt-in (2026-11-30)
+
+The internal Job supplier tab is an exception to the shared full-width phone
+controls, not a supplier-portal redesign. `SupplierARPanel` gives its footer the
+local `supplier-ar-submit` class and balanced insets; phone-only CSS under that
+panel makes the filled Publish/current submit variant compact and centers its
+own bounds. Pending-line Set status becomes a narrower neutral outline, keeping
+its existing readable label, native 44px button, menu and answer behavior. The
+shell mobile New-job FAB is hidden only while this panel is present in that page
+column and returns when the panel is removed. Desktop and every other shared
+caller retain their existing styling. The countdown remains separate above the
+48px primary action. See [All jobs](all-jobs.md#job-page-tabs-and-the-ar-tab) for
+the local sizing and scope; `lib/supplier-ar-actions.test.tsx` covers DOM/source
+scope and unchanged gates, not browser geometry.
+
 ## Verification boundary
 
 `app/lib/availability-shared-detail-polish.test.tsx` adds offline DOM regression
