@@ -19,7 +19,7 @@ const ar: ARDetail = { id: 1, jobRequestId: 1, jobName: 'Synthetic courtyard', s
 let dom: JSDOM
 let previous: PropertyDescriptorMap
 const keys = ['window', 'document', 'navigator', 'HTMLElement', 'Node', 'getComputedStyle',
-  'requestAnimationFrame', 'cancelAnimationFrame', 'IS_REACT_ACT_ENVIRONMENT', 'fetch']
+  'requestAnimationFrame', 'cancelAnimationFrame', 'IS_REACT_ACT_ENVIRONMENT', 'fetch', 'ResizeObserver']
 beforeEach(() => {
   previous = Object.getOwnPropertyDescriptors(globalThis)
   dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://synthetic.example/' })
@@ -64,6 +64,31 @@ test('only the active Job AR panel owns balanced compact footer; opening and dis
   await waitFor(() => assert.ok(document.activeElement === status))
   assert.equal(status.getAttribute('aria-expanded'), 'false')
   assert.deepEqual(calls, ['GET /api/availability-requests/1'])
+})
+
+test('phone AR measures the real footer for native focus clearance and restores its scroller on exit', async () => {
+  let resize = () => {}
+  let disconnected = false
+  globalThis.ResizeObserver = class {
+    constructor(callback: () => void) { resize = callback }
+    observe() {}
+    disconnect() { disconnected = true }
+  } as unknown as typeof ResizeObserver
+  globalThis.fetch = async () => new Response(JSON.stringify({ request: ar }), { headers: { 'content-type': 'application/json' } })
+  const view = render(<main aria-label="Selected job" style={{ scrollPaddingBottom: '7px' }}><SupplierARPanel arId={1} /></main>)
+  await waitFor(() => assert.ok(view.getByRole('button', { name: 'Publish' })))
+  const scroller = view.getByRole('main', { name: 'Selected job' })
+  const footer = view.container.querySelector<HTMLElement>('.supplier-ar-submit')!
+  let height = 114
+  footer.getBoundingClientRect = () => ({ height } as DOMRect)
+  resize()
+  assert.equal(scroller.style.scrollPaddingBottom, '126px')
+  height = 178
+  resize()
+  assert.equal(scroller.style.scrollPaddingBottom, '190px')
+  view.rerender(<main aria-label="Selected job" style={{ scrollPaddingBottom: '7px' }} />)
+  assert.ok(disconnected)
+  assert.equal(scroller.style.scrollPaddingBottom, '7px')
 })
 
 test('shared portal controls remain unscoped; unchanged admin action labels, disabled and closed gates', () => {

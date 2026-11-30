@@ -93,7 +93,9 @@ its existing readable label, native 44px button, menu and answer behavior. The
 shell mobile New-job FAB is hidden only while this panel is present in that page
 column and returns when the panel is removed. Desktop and every other shared
 caller retain their existing styling. The countdown remains separate above the
-48px primary action. See [All jobs](all-jobs.md#job-page-tabs-and-the-ar-tab) for
+48px primary action. Only the phone Job panel measures that footer to reserve
+native focus-scroll clearance on its actual Selected-job scroller; it restores
+the previous padding when the panel leaves or changes to desktop. See [All jobs](all-jobs.md#job-page-tabs-and-the-ar-tab) for
 the local sizing and scope; `lib/supplier-ar-actions.test.tsx` covers DOM/source
 scope and unchanged gates, not browser geometry.
 
