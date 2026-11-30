@@ -589,6 +589,11 @@ body:has([data-workspace-shell]) {
     box-shadow: none;
   }
 
+  [data-supplier-ar-panel] [data-set-status] > button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
   /* The button itself already owns 44px; no enlarged invisible overlap. */
   [data-supplier-ar-panel] [data-set-status] > button::after {
     content: none;
@@ -601,6 +606,10 @@ body:has([data-workspace-shell]) {
     background: Highlight;
     color: HighlightText;
     border: 1px solid Highlight;
+  }
+
+  [data-supplier-ar-panel] [data-set-status] > button:focus-visible {
+    outline-color: Highlight;
   }
 }
 

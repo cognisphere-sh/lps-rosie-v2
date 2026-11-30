@@ -122,6 +122,7 @@ test('phone-only styles require the active AR ancestry and never globally change
   assert.match(scoped, /\[data-supplier-ar-panel\] > \.supplier-ar-submit > button/)
   assert.match(scoped, /\[data-supplier-ar-panel\] \[data-set-status\] > button/)
   assert.match(scoped, /min-height: 44px/)
+  assert.match(scoped, /button:focus-visible\s*\{\s*outline: 2px solid var\(--ring\)/)
   assert.match(scoped, /forced-colors: active/)
   assert.equal(/font-size:|transform:|zoom:/.test(scoped), false)
   const shell = readFileSync(new URL('../components/workspace/shell.tsx', import.meta.url), 'utf8')
