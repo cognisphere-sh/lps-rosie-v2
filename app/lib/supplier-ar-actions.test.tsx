@@ -79,13 +79,19 @@ test('phone AR measures the real footer for native focus clearance and restores 
   await waitFor(() => assert.ok(view.getByRole('button', { name: 'Publish' })))
   const scroller = view.getByRole('main', { name: 'Selected job' })
   const footer = view.container.querySelector<HTMLElement>('.supplier-ar-submit')!
+  const note = view.getByRole('textbox', { name: 'Note for this request' })
   let height = 114
+  let noteHeight = 90
   footer.getBoundingClientRect = () => ({ height } as DOMRect)
+  note.getBoundingClientRect = () => ({ height: noteHeight } as DOMRect)
   resize()
-  assert.equal(scroller.style.scrollPaddingBottom, '126px')
+  assert.equal(scroller.style.scrollPaddingBottom, '171px')
   height = 178
   resize()
-  assert.equal(scroller.style.scrollPaddingBottom, '190px')
+  assert.equal(scroller.style.scrollPaddingBottom, '235px')
+  noteHeight = 354
+  resize()
+  assert.equal(scroller.style.scrollPaddingBottom, '367px')
   view.rerender(<main aria-label="Selected job" style={{ scrollPaddingBottom: '7px' }} />)
   assert.ok(disconnected)
   assert.equal(scroller.style.scrollPaddingBottom, '7px')

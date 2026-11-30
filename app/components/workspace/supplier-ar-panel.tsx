@@ -19,11 +19,19 @@ export function SupplierARPanel({ arId }: { arId: number }) {
     const scroller = panel.current?.closest<HTMLElement>('main[aria-label="Selected job"]')
     const footer = panel.current?.querySelector<HTMLElement>('.supplier-ar-submit')
     if (!scroller || !footer) return
+    const note = panel.current?.querySelector<HTMLTextAreaElement>('textarea[aria-label="Note for this request"]')
     const previous = scroller.style.scrollPaddingBottom
-    const update = () => { scroller.style.scrollPaddingBottom = `${Math.ceil(footer.getBoundingClientRect().height) + 12}px` }
+    const update = () => {
+      // Native textarea focus may accept a visible caret/centre without moving
+      // its lower edge above the sticky footer. Reserve its measured half-box,
+      // not a fixed padding guess; text/placeholder wrapping can change it.
+      const noteClearance = note ? note.getBoundingClientRect().height / 2 : 0
+      scroller.style.scrollPaddingBottom = `${Math.ceil(footer.getBoundingClientRect().height + noteClearance) + 12}px`
+    }
     update()
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
     observer?.observe(footer)
+    if (note) observer?.observe(note)
     return () => {
       observer?.disconnect()
       scroller.style.scrollPaddingBottom = previous
