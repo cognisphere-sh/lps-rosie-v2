@@ -126,6 +126,7 @@ test('phone-only styles require the active AR ancestry and never globally change
   assert.match(scoped, /@media \(max-width: 899px\)/)
   assert.match(scoped, /\[data-vt-page\]:has\(\[data-supplier-ar-panel\]\) > #jobs-new-trigger\s*\{\s*display: none/)
   assert.match(scoped, /\[data-supplier-ar-panel\] > \.supplier-ar-submit > button/)
+  assert.match(scoped, /\.supplier-ar-submit\s*\{\s*position: sticky;\s*bottom: 0/)
   assert.match(scoped, /\[data-supplier-ar-panel\] \[data-set-status\] > button/)
   assert.match(scoped, /min-height: 44px/)
   assert.match(scoped, /button:focus-visible\s*\{\s*outline: 2px solid var\(--ring\)/)
