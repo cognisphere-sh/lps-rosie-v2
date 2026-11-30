@@ -163,7 +163,7 @@ Constraints:
   removed 0129's promotion and reverted its 27 promotions).
 - Candidate status is the supplier's answer. Status sets the quantity for
   every writer (`candidates_status_quantity`, only when the status changes):
-  `available` = demand (the candidate's, else the line's), `unavailable` = 0,
+  `available` and `arriving_soon` (0159) = the line's demand, `unavailable` = 0,
   `diff_size_sub` = demand unless given; `partial_qty` keeps the given
   quantity; a change back to pending (NULL) clears it (0132). `unit_price` NULL means "price not found" and 0 is a $0 price (0143); no status changes a price
   (0122).

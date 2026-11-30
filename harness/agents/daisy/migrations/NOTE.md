@@ -1,3 +1,24 @@
+## 0159 — Arriving Soon sets the available quantity to the demand (2026-11-24)
+
+Bhoumik: "when arriving soon status is selected, make available qty = demand
+qty [same as selecting available]." `candidate_status_quantity` now handles
+`arriving_soon` in its `available` branch: a change to either sets
+`available_quantity` to the line's demand, for every writer.
+`update_job_line` (LPS's line edit) already did this since 0134; the supplier
+path (`answer_availability_request`, which leaves the quantity to the
+trigger) did not. Can Order is unchanged. No backfill: the trigger fires on
+a status change only, so the 3 active Arriving Soon candidates with a blank
+quantity at apply time keep it (the other 4 already held their demand).
+Before apply the live function was 0132's with 0139's demand read
+(`md5(prosrc)` `f31b20ddef04167606914dd423fc1829`). Rehearsed 2026-11-24
+against live data in one transaction ending in a forced error (nothing
+committed), with `tests/0159_arriving_soon_sets_demand.assert.sql`: passed.
+Applied via the Supabase MCP (`apply_migration`, file text verbatim, file md5
+f6127426bfd2c72cb0e65b25eb0f7954) on 2026-11-24 (version 20261124171359);
+live `md5(prosrc)` is `49400dc9c6afe678c9a2e0d2063d3a66`. The RPC assert
+re-ran live (rolled back): passed. Rollback: re-create 0132's body with the
+`IN ('available', 'arriving_soon')` back to `= 'available'`.
+
 ## 0158 — short public links (2026-11-23)
 
 Bhoumik: "When creating public url for AR, orders, use url shortner. i.e:

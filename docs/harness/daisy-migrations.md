@@ -5,6 +5,11 @@ The current database contract is [the shared schema](../supabase-schema.md).
 
 ## Migrations (`migrations/`)
 
+- `0159_arriving_soon_sets_demand.sql` — applied 2026-11-24. `candidate_status_quantity`
+  treats a change to `arriving_soon` as it treats `available`: the quantity
+  becomes the line's demand, for every writer. No backfill. Rollback: restore
+  the 0132/0139 body. Assertions: `tests/0159_arriving_soon_sets_demand.assert.sql`.
+
 - `0157_customer_companies_and_contacts.sql` — applied 2026-11-23. `customers` becomes the
   company; new `customer_contacts` (the people: name, designation, email,
   phone, notes) and `job_request_contacts` (a job's contacts, zero or many).

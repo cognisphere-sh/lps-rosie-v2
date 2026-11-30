@@ -1,6 +1,13 @@
 # Big-specimen plant photos and sharing
 
-Updated: 2026-09-17T09:23:07-05:00.
+Updated: 2026-11-24 13:27:34 CST.
+
+## Safe photo catalogue filtering
+
+- 2026-11-24 13:27:34 CST — Photos-only opt-in candidate4c60ae9 COMMITTED on actual OWNERbaselineb9dd7e0, current typecheck+28 tests PASS owner-reported. Controlled native DEFAULT touch→photo callback leak genuinely reproduced, not authenticated production/Lily test; CANDIDATE full native matrix UNQUALIFIED. Two SETUP failures: missing Frame height/root1872vs940 corrected, then driver overrode read-only VERIFIED tile hit with viewportWidth-20→scrollgutterx300/tileends294; neither is candidate product-defect proof. NEW STOP2, actual QA1008 reply/permission PENDING for one bounded coordinate correction+remaining native validation, no thirdrun/reviewer/build/restart/shipped. Own3186+staticNext3100 closed/free, foreignChrome untouched. Captured Nova13:25:47 once as labeled parent relay. Source disposition1005/b9 already RESOLVED, not oldpause/newsourceUIgo; 35path owner ASIS baseline is not Nova model/API/workflow QA grant, excluded Daisy/Lily/private state preserved/noDB. Await qualified current matrix/ONEreview/APP release; no secondbuilder/helperframework/Lily retries/questions/execution/independent repro or ETA. Results Lily main/433 origin/no duplicate Nova bugACK.
+
+- 2026-11-24 13:07:29 CST — Chris reports that getting out of supplier selection by tapping elsewhere opens underlying tiles (`telegram:-1004474937526:432`, exact words in feedback). His private screenshot was inspected in place, not copied/published. Current narrow source/docs identification supports **Photos `/photos`**, with supplier multiselect over photo cards and in-page lightbox, not the generic Plant Search caller. This is user-reported behavior, not independently reproduced runtime evidence.
+- 2026-11-24 13:07:29 CST — `../requirements/supplier-filter-safe-dismissal.md` routed in full successfully to Nova MAIN, same owner as parent's immediate heads-up. Desired outcome is one outside gesture that only dismisses the list, retaining suppliers/count/results; explicit clear, checkbox multiselect and later intentional photo opening stay intact. UI-only explicit bug, no Apply/Done stage/new mock gate or DB/workflow project. Full current specification successfully delivered to ONE existing builder, not another worker. Parent433 already sent; Nova results Lily main/no duplicate user send. Source ownership disposition above supersedes previous overlap pause; no independent native reproduction or Lily app code/data/browser/tests/probes/shipment/ETA claim.
 
 ## Current direction
 
