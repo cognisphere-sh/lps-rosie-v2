@@ -15,9 +15,12 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-12-01
+
+- **Keep held phone AR actions out of the mobile Share safety release.** Parked the cumulative unshipped AR changes from `ddb1563..5ae758d`, preserved at `held/ar-actions-20261130-5ae758d`. The app source returns exactly to the prior owner baseline; the Photos hold remains parked separately. This parking commit does not change the running app or resolve either QA hold.
+
 ## 2026-11-30
 
-- **Phone Job AR: centered compact Publish, secondary Set status.** The selected supplier AR hides the unrelated New-job FAB and reclaims its right-side reservation. Publish stays a filled, centered primary action; pending-line Set status is narrower and neutral/outlined. Both retain their readable labels and native touch heights. The active phone AR also measures its pinned footer and note box for native focus-scroll clearance, restoring the scroller on exit, keeps the local status trigger's keyboard outline explicit, and includes the 899px sticky-footer endpoint. Desktop, other tabs, drawers, supplier response pages and all existing actions/save/confirmation semantics stay unchanged.
 - **Keep the held Photos supplier-menu change out of unrelated releases.** Parked the unshipped outside-gesture opt-in from `4c60ae9` separately; its source and tests remain at `held/photos-dismissal-20261124-4c60ae9`. The current app returns to the owner baseline without changing the running app. Photos QA recovery remains a separate hold.
 
 ## 2026-11-24
