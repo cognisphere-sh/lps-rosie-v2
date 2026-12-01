@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test, { afterEach, beforeEach } from 'node:test'
 import React from 'react'
 import { cleanup, fireEvent, render } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { JSDOM } from 'jsdom'
 
 import { RequestLinks } from '../components/workspace/job-request.tsx'
@@ -58,6 +59,81 @@ function request(name: string | null): JobRequestRow {
     updatedAt: '2026-08-31T12:00:00Z',
   }
 }
+
+test('only focused mobile actions opt into separated native targets and wrapping context', () => {
+  for (const [mobile, stacked] of [[true, true], [false, true], [false, false], [true, false]]) {
+    const focused = mobile && stacked
+    const view = render(<RequestCardHeader request={request('Courtyard')} mobile={mobile} stacked={stacked}
+      expanded showActions onToggle={() => undefined} onDelete={() => undefined} onSaved={() => undefined}
+      onRequestAmountTarget={focused ? () => undefined : undefined} />)
+    const more = view.getByRole('button', { name: 'More actions for JR-27' })
+    const share = view.getByRole('button', { name: 'Share quote' })
+    if (focused) {
+      assert.match(more.className, /size-11/)
+      assert.doesNotMatch(more.className, /after:|-inset/)
+      assert.match(share.className, /h-11 w-11/)
+      assert.doesNotMatch(share.className, /after:|-inset/)
+      const actions = more.parentElement!
+      assert.match(actions.className, /gap-2/)
+      assert.doesNotMatch(actions.className, /-ml-|gap-0/)
+      assert.match(actions.className, /min-w-11/)
+      assert.match(view.container.querySelector('[data-job-card-mobile]')!.className, /flex flex-wrap/)
+      assert.ok(view.container.querySelector('[data-focused-request-amount-target]'))
+    } else {
+      assert.match(more.className, /size-8/)
+      assert.match(more.className, /pointer-coarse:after:-inset-2.5/)
+      assert.match(share.className, /h-6/)
+    }
+    view.unmount()
+  }
+})
+
+test('focused mobile Share keeps exactly the four existing choices without copying or deleting on open', async () => {
+  let deletions = 0
+  const view = render(<RequestCardHeader request={request('Courtyard')} mobile stacked expanded showActions
+    onToggle={() => undefined} onDelete={() => { deletions += 1 }} onSaved={() => undefined}
+    onRequestAmountTarget={() => undefined} />)
+  const share = view.getByRole('button', { name: 'Share quote' })
+  const user = userEvent.setup({ document })
+  await user.click(share)
+  assert.equal(share.getAttribute('aria-expanded'), 'true')
+  assert.deepEqual(view.getAllByRole('menuitem').map((item) => item.textContent), [
+    'Text Quote', 'HTML Quote', 'Text Availability', 'HTML Availability',
+  ])
+  for (const item of view.getAllByRole('menuitem')) assert.match(item.className, /min-h-11/)
+  assert.equal(deletions, 0)
+  assert.equal(view.getByRole('button', { name: 'More actions for JR-27' }).getAttribute('aria-expanded'), 'false')
+  await user.keyboard('{Escape}')
+  assert.equal(view.queryByRole('menu'), null)
+  assert.ok(document.activeElement === share)
+})
+
+test('focused mobile More opening click, Enter and Space require a separate Delete activation', async () => {
+  for (const opening of ['click', '{Enter}', ' ']) {
+    let deletions = 0
+    const view = render(<RequestCardHeader request={request('Courtyard')} mobile stacked expanded showActions
+      onToggle={() => undefined} onDelete={() => { deletions += 1 }} onSaved={() => undefined}
+      onRequestAmountTarget={() => undefined} />)
+    const user = userEvent.setup({ document })
+    const more = view.getByRole('button', { name: 'More actions for JR-27' })
+    if (opening === 'click') await user.click(more)
+    else { more.focus(); await user.keyboard(opening) }
+    assert.equal(deletions, 0)
+    assert.equal(more.getAttribute('aria-expanded'), 'true')
+    assert.equal(view.getAllByRole('menuitem').length, 1)
+    const choice = view.getByRole('menuitem', { name: 'Delete JR-27' })
+    assert.match(choice.className, /min-h-11/)
+    assert.ok(document.activeElement === choice)
+    await user.keyboard('{Escape}')
+    assert.equal(deletions, 0)
+    assert.ok(document.activeElement === more)
+    await user.click(more)
+    await user.click(view.getByRole('menuitem', { name: 'Delete JR-27' }))
+    assert.equal(deletions, 1)
+    assert.equal(view.queryByRole('menu'), null)
+    view.unmount()
+  }
+})
 
 /** The live focused Job header: the stacked request card head /jobs renders. */
 function stackedHeader(value: JobRequestRow, mobile: boolean) {

@@ -123,7 +123,9 @@ export function CopyQuoteMenu({ request, focusedMobile = false }: { request: Job
     </CopyButton>
     {open && createPortal(<div ref={menu} id={menuId} role="menu" aria-label="Share quote" style={position ? { top: position.top, left: position.left, maxHeight: position.maxHeight } : { visibility: 'hidden' }} className={`lps-pop ${position?.upwards ? 'lps-pop-up' : 'lps-pop-down'} fixed z-[100] w-48 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--lps-shadow)]`}>
       {TEMPLATES.map((template) => <button key={template.label} type="button" role="menuitem" disabled={copying != null}
-        onClick={() => void copy(template)} className="flex min-h-8 w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] text-foreground outline-none hover:bg-muted focus-visible:bg-muted disabled:opacity-60">
+        onClick={() => void copy(template)} className={cn('flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] text-foreground hover:bg-muted focus-visible:bg-muted disabled:opacity-60', focusedMobile
+          ? 'min-h-11 focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring'
+          : 'min-h-8 outline-none')}>
         {copying === template.label && <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />}
         {copying === template.label ? 'Copying…' : template.label}
       </button>)}

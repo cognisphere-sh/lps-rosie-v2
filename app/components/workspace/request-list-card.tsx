@@ -72,8 +72,12 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
     // date+mode and actions share row 1; the name takes row 2. Sized by the
     // header, not the viewport, so the Active jobs rail and chat column beside it
     // on a 1024px screen cannot squeeze date+mode under the actions.
-    return <div data-job-card-mobile className={cn('grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 @min-[560px]:grid-cols-[auto_minmax(0,1fr)_auto]', onRequestAmountTarget && 'gap-x-1')}>
-      <div className="col-start-1 row-start-1 flex min-w-0 items-center gap-2">
+    // The focused phone keeps whole ref/status and action groups; when they
+    // cannot share a line, they wrap instead of squeezing their native targets.
+    return <div data-job-card-mobile className={cn('min-w-0 flex-1 items-center gap-y-1', onRequestAmountTarget
+      ? 'flex flex-wrap gap-x-2'
+      : 'grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 @min-[560px]:grid-cols-[auto_minmax(0,1fr)_auto]')}>
+      <div className={cn('col-start-1 row-start-1 flex min-w-0 items-center gap-2', onRequestAmountTarget && 'flex-none flex-wrap max-w-full')}>
         <Link href={`/jobs?jr=${request.id}`} title={`Created ${formatWeekdayMonthDay(request.createdAt) || '—'}`}
           data-vt-key={`job:${request.id}`} data-vt-kind="deeper"
           aria-label={`Open ${requestRef(request.id)} — ${fullJobName ? job : `${customer} — ${job}`}`}
@@ -84,7 +88,7 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
           <StatusPill {...edit} column="status" value={request.status} label={requestStatusLabel(request.status)} accessibleLabel={requestStatusLabel(request.status)} tone={tone} options={REQUEST_STATUS_OPTIONS} />
         </span>
       </div>
-      <div className="col-span-2 col-start-1 row-start-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 @min-[560px]:col-span-1 @min-[560px]:col-start-2 @min-[560px]:row-start-1 @min-[560px]:justify-self-start">
+      <div className={cn('col-span-2 col-start-1 row-start-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 @min-[560px]:col-span-1 @min-[560px]:col-start-2 @min-[560px]:row-start-1 @min-[560px]:justify-self-start', onRequestAmountTarget && 'order-3 w-full')}>
         {/* Narrow: bare chips under the title, as the job list's cards; wide: with their icons. */}
         <span className="inline-flex items-center gap-1.5">
           <CalendarDays size={14} aria-hidden="true" className="flex-none text-muted-foreground @max-[560px]:hidden" />
@@ -100,11 +104,13 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
         {onRequestAmountTarget && <span ref={onRequestAmountTarget} data-focused-request-amount-target
           className="ml-auto whitespace-nowrap text-[15px] font-bold tabular-nums text-foreground empty:hidden" />}
       </div>
-      <div className={cn('col-start-2 row-start-1 flex flex-none items-center justify-self-end @min-[560px]:col-start-3 [&>*:last-child]:-ml-2', onRequestAmountTarget ? 'gap-0' : 'gap-2')}>
+      <div className={cn('col-start-2 row-start-1 flex flex-none items-center justify-self-end @min-[560px]:col-start-3', onRequestAmountTarget
+        ? 'ml-auto gap-2 [&>button]:min-w-11 [&>button]:justify-center'
+        : 'gap-2 [&>*:last-child]:-ml-2')}>
         {rosieChat}
         {actions}
       </div>
-      <div className="col-span-2 col-start-1 row-start-2 min-w-0 @min-[560px]:col-span-3">
+      <div className={cn('col-span-2 col-start-1 row-start-2 min-w-0 @min-[560px]:col-span-3', onRequestAmountTarget && 'order-2 w-full')}>
         <span data-job-name-editor={request.id} className="block min-w-0">
           <EditableText key={request.id} {...edit} column="name" value={trimmedIdentity(request.name)} wrap labelled
             onSaved={() => onNameSaved ? onNameSaved(request.id) : edit.onSaved()}
@@ -211,7 +217,7 @@ export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelet
   const edit = { table: 'job_requests' as const, id: request.id, onSaved }
   const actions = showActions && <>
     <CopyQuoteMenu request={request} focusedMobile={mobile === true && !!onRequestAmountTarget} />
-    <JobActionsMenu requestId={request.id} onDelete={onDelete} />
+    <JobActionsMenu requestId={request.id} onDelete={onDelete} focusedMobile={mobile === true && !!onRequestAmountTarget} />
   </>
 
   if (stacked) return (

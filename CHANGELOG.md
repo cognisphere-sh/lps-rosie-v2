@@ -17,6 +17,8 @@ here).
 
 ## 2026-12-01
 
+- **Focused phone Job: separate Share from More.** The existing Share and secondary More controls now have their own 44px native targets and visible breathing room, without overlapping transparent enlargement or negative spacing. Long/narrow headers wrap their existing context naturally. Phone menu items retain the same four Share choices and single Delete choice with larger touch heights and explicit focus outlines; the permanent-deletion confirmation and all business behavior stay unchanged. Desktop, All Jobs, Order Share and line trash retain their presentation.
+
 - **Keep held phone AR actions out of the mobile Share safety release.** Parked the cumulative unshipped AR changes from `ddb1563..5ae758d`, preserved at `held/ar-actions-20261130-5ae758d`. The app source returns exactly to the prior owner baseline; the Photos hold remains parked separately. This parking commit does not change the running app or resolve either QA hold.
 
 ## 2026-11-30
