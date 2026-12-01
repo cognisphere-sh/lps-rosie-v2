@@ -131,6 +131,31 @@ test('focused mobile rare deletion lives at the bottom of existing details and e
   }
 })
 
+test('focused responsive deletion removes an orphan menu and keeps Cancel focus on a mounted Job control', async () => {
+  const user = userEvent.setup({ document })
+  const element = (mobile: boolean) => <FocusedJobRecord request={request('Courtyard')} mobile={mobile} version={0} onSaved={() => undefined} />
+  const view = render(element(false))
+  await user.click(view.getByRole('button', { name: 'More actions for JR-27' }))
+  assert.ok(view.getByRole('menuitem', { name: 'Delete JR-27' }))
+  view.rerender(element(true))
+  assert.ok(!view.queryByRole('menu'))
+  assert.ok(!view.queryByRole('button', { name: 'More actions for JR-27' }))
+  await user.click(view.getByRole('button', { name: 'Job details & notes' }))
+  await user.click(view.getByRole('button', { name: 'Delete job request' }))
+  view.rerender(element(false))
+  assert.equal(document.activeElement?.textContent, 'Cancel')
+  await user.click(view.getByRole('button', { name: 'Cancel' }))
+  await new Promise((resolve) => setTimeout(resolve, 10))
+  assert.ok(document.activeElement === view.getByRole('button', { name: 'More actions for JR-27' }))
+  await user.click(view.getByRole('button', { name: 'More actions for JR-27' }))
+  await user.click(view.getByRole('menuitem', { name: 'Delete JR-27' }))
+  view.rerender(element(true))
+  assert.equal(document.activeElement?.textContent, 'Cancel')
+  await user.keyboard('{Escape}')
+  await new Promise((resolve) => setTimeout(resolve, 10))
+  assert.ok(document.activeElement === view.getByRole('button', { name: 'Job details & notes' }))
+})
+
 /** The live focused Job header: the stacked request card head /jobs renders. */
 function stackedHeader(value: JobRequestRow, mobile: boolean) {
   return <RequestCardHeader request={value} mobile={mobile} expanded onToggle={() => undefined}

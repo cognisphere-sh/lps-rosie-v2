@@ -1779,7 +1779,7 @@ function CompactJobDetails({
           </SignatureBlock>
           {onDeleteRequest && <div className="col-span-full border-t border-border pt-3">
             <button type="button" onClick={(event) => onDeleteRequest(event.currentTarget)}
-              className="min-h-11 rounded-md px-3 py-2 text-left text-[13px] font-semibold text-destructive underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring">
+              className="min-h-11 rounded-md px-3 py-2 text-left text-[13px] font-semibold text-[var(--lps-tone-red-fg)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring">
               Delete job request
             </button>
           </div>}
