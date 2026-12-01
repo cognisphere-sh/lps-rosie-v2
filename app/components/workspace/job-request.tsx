@@ -1678,6 +1678,7 @@ function CompactJobDetails({
   onToggle,
   lastUpdated,
   supplierTabs,
+  onDeleteRequest,
 }: {
   request: JobRequestRow
   edit: Omit<EditProps, 'column'>
@@ -1686,6 +1687,7 @@ function CompactJobDetails({
   lastUpdated: string
   /** The suppliers' ARs are the body's tabs, so Related keeps only the customer. */
   supplierTabs: boolean
+  onDeleteRequest?: (returnFocus: HTMLElement | null) => void
 }) {
   // The people this job is for (0157), each with their own routes.
   const contacts = (request.customer?.contacts ?? []).flatMap((c) => {
@@ -1775,6 +1777,12 @@ function CompactJobDetails({
               </>
             )}
           </SignatureBlock>
+          {onDeleteRequest && <div className="col-span-full border-t border-border pt-3">
+            <button type="button" onClick={(event) => onDeleteRequest(event.currentTarget)}
+              className="min-h-11 rounded-md px-3 py-2 text-left text-[13px] font-semibold text-destructive underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring">
+              Delete job request
+            </button>
+          </div>}
         </div>
       )}
     </div>
@@ -2032,6 +2040,7 @@ export function RequestBody({
   detailsOpen,
   onToggleDetails,
   compactJobDetails = false,
+  onDeleteRequest,
   summaryInHeader = false,
   focusedMobileStatusDisclosure = false,
   mobileRequestAmountTarget,
@@ -2054,6 +2063,8 @@ export function RequestBody({
   onToggleDetails: () => void
   /** Focused Job on both breakpoints plus expanded desktop All Jobs. */
   compactJobDetails?: boolean
+  /** Focused mobile only: request confirmation from the existing details tray. */
+  onDeleteRequest?: (returnFocus: HTMLElement | null) => void
   /** The focused job already shows its rollup beside the header actions. */
   summaryInHeader?: boolean
   /** Explicit focused JR-only mobile status-grid disclosure; shared callers keep their existing strip. */
@@ -2349,6 +2360,7 @@ export function RequestBody({
           onToggle={onToggleDetails}
           lastUpdated={lastUpdated}
           supplierTabs={supplierTabs}
+          onDeleteRequest={onDeleteRequest}
         />
       )}
 

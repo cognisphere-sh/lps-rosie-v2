@@ -733,16 +733,17 @@ test('focused compact Delete keeps the permanent confirmation, focus return and 
   const user = userEvent.setup({ document })
   let deleted = 0
   const view = render(<FocusedJobRecord request={request()} mobile version={0} onSaved={() => undefined} onDeleted={() => { deleted += 1 }} />)
-  let trigger = view.getByRole('button', { name: 'More actions for JR-19' })
+  assert.ok(!view.queryByRole('button', { name: 'More actions for JR-19' }))
+  await user.click(view.getByRole('button', { name: 'Job details & notes' }))
+  let trigger = view.getByRole('button', { name: 'Delete job request' })
   await user.click(trigger)
-  await user.click(view.getByRole('menuitem', { name: 'Delete JR-19' }))
   let dialog = view.getByRole('dialog', { name: /Permanently delete JR-19/ })
   assert.match(dialog.textContent ?? '', /change history/i)
   assert.match(dialog.textContent ?? '', /Rosie chat, availability requests and orders are also permanently deleted/)
   await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
   await new Promise((resolve) => setTimeout(resolve, 0))
-  trigger = view.getByRole('button', { name: 'More actions for JR-19' })
-  assert.equal(document.activeElement, trigger)
+  trigger = view.getByRole('button', { name: 'Delete job request' })
+  assert.ok(document.activeElement === trigger)
 
   Object.defineProperty(globalThis, 'fetch', {
     configurable: true,
@@ -754,7 +755,6 @@ test('focused compact Delete keeps the permanent confirmation, focus return and 
     },
   })
   await user.click(trigger)
-  await user.click(view.getByRole('menuitem', { name: 'Delete JR-19' }))
   dialog = view.getByRole('dialog', { name: /Permanently delete JR-19/ })
   await user.click(within(dialog).getByRole('button', { name: /Delete permanently/ }))
   await waitFor(() => assert.equal(deleted, 1))
@@ -768,8 +768,8 @@ test('focused Delete rejects network, 403, malformed and duplicate confirms, the
 
   Object.defineProperty(globalThis, 'fetch', { configurable: true, writable: true, value: async () => { throw new Error('offline') } })
   let view = render(<FocusedJobRecord request={request()} mobile version={0} onSaved={() => undefined} onDeleted={() => { navigations += 1 }} />)
-  await user.click(view.getByRole('button', { name: 'More actions for JR-19' }))
-  await user.click(view.getByRole('menuitem', { name: 'Delete JR-19' }))
+  await user.click(view.getByRole('button', { name: 'Job details & notes' }))
+  await user.click(view.getByRole('button', { name: 'Delete job request' }))
   await user.click(view.getByRole('button', { name: 'Delete permanently' }))
   await waitFor(() => assert.match(view.getByRole('alert').textContent ?? '', /check your connection/))
   assert.equal(navigations, 0)
@@ -777,8 +777,8 @@ test('focused Delete rejects network, 403, malformed and duplicate confirms, the
 
   Object.defineProperty(globalThis, 'fetch', { configurable: true, writable: true, value: async () => response(false, 403, { error: 'Forbidden' }) })
   view = render(<FocusedJobRecord request={request()} mobile version={0} onSaved={() => undefined} onDeleted={() => { navigations += 1 }} />)
-  await user.click(view.getByRole('button', { name: 'More actions for JR-19' }))
-  await user.click(view.getByRole('menuitem', { name: 'Delete JR-19' }))
+  await user.click(view.getByRole('button', { name: 'Job details & notes' }))
+  await user.click(view.getByRole('button', { name: 'Delete job request' }))
   await user.click(view.getByRole('button', { name: 'Delete permanently' }))
   await waitFor(() => assert.equal(view.getByRole('alert').textContent, 'Could not delete JR-19 — Forbidden'))
   assert.equal(navigations, 0)
@@ -786,8 +786,8 @@ test('focused Delete rejects network, 403, malformed and duplicate confirms, the
 
   Object.defineProperty(globalThis, 'fetch', { configurable: true, writable: true, value: async () => response(true, 200, { ok: true, deleted: { items: '2' } }) })
   view = render(<FocusedJobRecord request={request()} mobile version={0} onSaved={() => undefined} onDeleted={() => { navigations += 1 }} />)
-  await user.click(view.getByRole('button', { name: 'More actions for JR-19' }))
-  await user.click(view.getByRole('menuitem', { name: 'Delete JR-19' }))
+  await user.click(view.getByRole('button', { name: 'Job details & notes' }))
+  await user.click(view.getByRole('button', { name: 'Delete job request' }))
   await user.click(view.getByRole('button', { name: 'Delete permanently' }))
   await waitFor(() => assert.match(view.getByRole('alert').textContent ?? '', /invalid response/))
   assert.equal(navigations, 0)
@@ -800,8 +800,8 @@ test('focused Delete rejects network, 403, malformed and duplicate confirms, the
     return new Promise((resolve) => { resolveDelete = resolve })
   } })
   view = render(<FocusedJobRecord request={request()} mobile version={0} onSaved={() => undefined} onDeleted={() => { navigations += 1 }} />)
-  await user.click(view.getByRole('button', { name: 'More actions for JR-19' }))
-  await user.click(view.getByRole('menuitem', { name: 'Delete JR-19' }))
+  await user.click(view.getByRole('button', { name: 'Job details & notes' }))
+  await user.click(view.getByRole('button', { name: 'Delete job request' }))
   const confirm = view.getByRole('button', { name: 'Delete permanently' })
   fireEvent.click(confirm)
   fireEvent.click(confirm)

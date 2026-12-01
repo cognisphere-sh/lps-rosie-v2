@@ -43,6 +43,12 @@ export function FocusedJobRecord({
     deleteSubmitting.current = false
   }, [request.id])
 
+  const requestDelete = (returnFocus: HTMLElement | null) => {
+    deleteReturnFocus.current = returnFocus
+    setDeleteError('')
+    setDeleteOpen(true)
+  }
+
   return (
     <div data-focused-job-record={request.id} className="m-3 overflow-hidden max-[899px]:overflow-clip rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
       <RequestCardHeader
@@ -53,13 +59,10 @@ export function FocusedJobRecord({
         onSaved={onSaved}
         onNameSaved={onNameSaved}
         showActions
+        showMore={!mobile}
         stacked
         onRequestAmountTarget={mobile ? setAmountTarget : undefined}
-        onDelete={(returnFocus) => {
-          deleteReturnFocus.current = returnFocus
-          setDeleteError('')
-          setDeleteOpen(true)
-        }}
+        onDelete={requestDelete}
       />
       <div id={`request-body-${request.id}`}>
         {expanded && <RequestBody
@@ -68,6 +71,7 @@ export function FocusedJobRecord({
           detailsOpen={detailsOpen}
           onToggleDetails={() => setDetailsOpen((open) => !open)}
           compactJobDetails
+          onDeleteRequest={mobile ? requestDelete : undefined}
           focusedMobileStatusDisclosure
           mobileRequestAmountTarget={amountTarget}
           touchTargets

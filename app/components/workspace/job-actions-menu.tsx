@@ -4,9 +4,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { EllipsisVertical, Trash2 } from 'lucide-react'
 
-export function JobActionsMenu({ requestId, onDelete, focusedMobile = false }: {
+export function JobActionsMenu({ requestId, onDelete }: {
   requestId: number
-  focusedMobile?: boolean
   onDelete: (returnFocus: HTMLElement | null) => void
 }) {
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null)
@@ -34,9 +33,7 @@ export function JobActionsMenu({ requestId, onDelete, focusedMobile = false }: {
   return <>
     <button ref={trigger} type="button" aria-label={`More actions for JR-${requestId}`}
       aria-haspopup="menu" aria-expanded={!!position} aria-controls={position ? menuId : undefined}
-      className={focusedMobile
-        ? 'relative flex size-11 flex-none cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:aria-expanded:outline forced-colors:aria-expanded:outline-1'
-        : "relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] flex size-8 flex-none cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"}
+      className="relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[''] flex size-8 flex-none cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
       onClick={() => {
         if (position) { setPosition(null); return }
         const rect = trigger.current!.getBoundingClientRect()
@@ -55,7 +52,7 @@ export function JobActionsMenu({ requestId, onDelete, focusedMobile = false }: {
         }
       }}>
       <button type="button" role="menuitem" aria-label={`Delete JR-${requestId}`}
-        className={`flex ${focusedMobile ? 'min-h-11 focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring' : 'min-h-9 outline-none'} w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] text-destructive hover:bg-destructive/10 focus:bg-destructive/10`}
+        className="flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] text-destructive outline-none hover:bg-destructive/10 focus:bg-destructive/10"
         onClick={() => { setPosition(null); onDelete(trigger.current) }}>
         <Trash2 size={14} aria-hidden="true" />Delete
       </button>

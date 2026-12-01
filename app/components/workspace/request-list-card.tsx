@@ -198,7 +198,7 @@ function RequestCardOverview({ request, edit, tone, onNameSaved, stacked = false
   </>
 }
 
-export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelete, onSaved, onNameSaved, showActions = mobile === false, stacked = false, compactMobile = false, onRequestAmountTarget }: {
+export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelete, onSaved, onNameSaved, showActions = mobile === false, showMore = true, stacked = false, compactMobile = false, onRequestAmountTarget }: {
   request: JobRequestRow
   mobile: boolean | null
   expanded: boolean
@@ -207,6 +207,8 @@ export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelet
   onSaved: () => void
   onNameSaved?: (requestId: number) => void
   showActions?: boolean
+  /** Focused phones move rare deletion into the existing Job details tray. */
+  showMore?: boolean
   /** All Jobs alone opts into the compact phone summary. */
   compactMobile?: boolean
   /** The focused Job's layout on every breakpoint: actions join the top row of the stacked overview. */
@@ -217,7 +219,7 @@ export function RequestCardHeader({ request, mobile, expanded, onToggle, onDelet
   const edit = { table: 'job_requests' as const, id: request.id, onSaved }
   const actions = showActions && <>
     <CopyQuoteMenu request={request} focusedMobile={mobile === true && !!onRequestAmountTarget} />
-    <JobActionsMenu requestId={request.id} onDelete={onDelete} focusedMobile={mobile === true && !!onRequestAmountTarget} />
+    {showMore && <JobActionsMenu requestId={request.id} onDelete={onDelete} />}
   </>
 
   if (stacked) return (
