@@ -2,12 +2,10 @@ import assert from 'node:assert/strict'
 import test, { afterEach, beforeEach } from 'node:test'
 import React from 'react'
 import { cleanup, fireEvent, render } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { JSDOM } from 'jsdom'
 
 import { RequestLinks } from '../components/workspace/job-request.tsx'
 import { RequestCardHeader } from '../components/workspace/request-list-card.tsx'
-import { FocusedJobRecord } from '../components/workspace/focused-job-record.tsx'
 import type { JobRequestRow } from './rows.ts'
 
 let dom: JSDOM
@@ -60,101 +58,6 @@ function request(name: string | null): JobRequestRow {
     updatedAt: '2026-08-31T12:00:00Z',
   }
 }
-
-test('only focused mobile actions opt into separated native targets and wrapping context', () => {
-  for (const [mobile, stacked] of [[true, true], [false, true], [false, false], [true, false]]) {
-    const focused = mobile && stacked
-    const view = render(<RequestCardHeader request={request('Courtyard')} mobile={mobile} stacked={stacked}
-      expanded showActions showMore={!focused} onToggle={() => undefined} onDelete={() => undefined} onSaved={() => undefined}
-      onRequestAmountTarget={focused ? () => undefined : undefined} />)
-    const more = view.queryByRole('button', { name: 'More actions for JR-27' })
-    const share = view.getByRole('button', { name: 'Share quote' })
-    if (focused) {
-      assert.ok(!more)
-      assert.match(share.className, /h-11 w-11/)
-      assert.doesNotMatch(share.className, /after:|-inset/)
-      const actions = share.parentElement!.parentElement!
-      assert.match(actions.className, /gap-2/)
-      assert.doesNotMatch(actions.className, /-ml-|gap-0/)
-      assert.match(actions.className, /min-w-11/)
-      assert.match(view.container.querySelector('[data-job-card-mobile]')!.className, /flex flex-wrap/)
-      assert.ok(view.container.querySelector('[data-focused-request-amount-target]'))
-    } else {
-      assert.match(more!.className, /size-8/)
-      assert.match(more!.className, /pointer-coarse:after:-inset-2.5/)
-      assert.match(share.className, /h-6/)
-    }
-    view.unmount()
-  }
-})
-
-test('focused mobile Share keeps exactly the four existing choices without copying or deleting on open', async () => {
-  let deletions = 0
-  const view = render(<RequestCardHeader request={request('Courtyard')} mobile stacked expanded showActions showMore={false}
-    onToggle={() => undefined} onDelete={() => { deletions += 1 }} onSaved={() => undefined}
-    onRequestAmountTarget={() => undefined} />)
-  const share = view.getByRole('button', { name: 'Share quote' })
-  const user = userEvent.setup({ document })
-  await user.click(share)
-  assert.equal(share.getAttribute('aria-expanded'), 'true')
-  assert.deepEqual(view.getAllByRole('menuitem').map((item) => item.textContent), [
-    'Text Quote', 'HTML Quote', 'Text Availability', 'HTML Availability',
-  ])
-  for (const item of view.getAllByRole('menuitem')) assert.match(item.className, /min-h-11/)
-  assert.equal(deletions, 0)
-  assert.ok(!view.queryByRole('button', { name: 'More actions for JR-27' }))
-  await user.keyboard('{Escape}')
-  assert.equal(view.queryByRole('menu'), null)
-  assert.ok(document.activeElement === share)
-})
-
-test('focused mobile rare deletion lives at the bottom of existing details and each opening gesture only requests confirmation', async () => {
-  for (const opening of ['click', '{Enter}', ' ']) {
-    const view = render(<FocusedJobRecord request={request('Courtyard')} mobile version={0} onSaved={() => undefined} />)
-    const user = userEvent.setup({ document })
-    assert.ok(!view.queryByRole('button', { name: 'More actions for JR-27' }))
-    assert.ok(!view.queryByRole('button', { name: 'Delete job request' }))
-    await user.click(view.getByRole('button', { name: 'Job details & notes' }))
-    const action = view.getByRole('button', { name: 'Delete job request' })
-    assert.ok(action.closest('[data-compact-job-details]'))
-    assert.ok(action.parentElement === action.closest('[data-compact-job-details]')?.lastElementChild)
-    assert.match(action.className, /min-h-11/)
-    if (opening === 'click') await user.click(action)
-    else { action.focus(); await user.keyboard(opening) }
-    assert.ok(view.getByRole('dialog', { name: 'Permanently delete JR-27 — Courtyard?' }))
-    assert.equal(document.activeElement?.textContent, 'Cancel')
-    await user.keyboard('{Escape}')
-    await new Promise((resolve) => setTimeout(resolve, 10))
-    assert.ok(!view.queryByRole('dialog'))
-    assert.ok(document.activeElement === action)
-    view.unmount()
-  }
-})
-
-test('focused responsive deletion removes an orphan menu and keeps Cancel focus on a mounted Job control', async () => {
-  const user = userEvent.setup({ document })
-  const element = (mobile: boolean) => <FocusedJobRecord request={request('Courtyard')} mobile={mobile} version={0} onSaved={() => undefined} />
-  const view = render(element(false))
-  await user.click(view.getByRole('button', { name: 'More actions for JR-27' }))
-  assert.ok(view.getByRole('menuitem', { name: 'Delete JR-27' }))
-  view.rerender(element(true))
-  assert.ok(!view.queryByRole('menu'))
-  assert.ok(!view.queryByRole('button', { name: 'More actions for JR-27' }))
-  await user.click(view.getByRole('button', { name: 'Job details & notes' }))
-  await user.click(view.getByRole('button', { name: 'Delete job request' }))
-  view.rerender(element(false))
-  assert.equal(document.activeElement?.textContent, 'Cancel')
-  await user.click(view.getByRole('button', { name: 'Cancel' }))
-  await new Promise((resolve) => setTimeout(resolve, 10))
-  assert.ok(document.activeElement === view.getByRole('button', { name: 'More actions for JR-27' }))
-  await user.click(view.getByRole('button', { name: 'More actions for JR-27' }))
-  await user.click(view.getByRole('menuitem', { name: 'Delete JR-27' }))
-  view.rerender(element(true))
-  assert.equal(document.activeElement?.textContent, 'Cancel')
-  await user.keyboard('{Escape}')
-  await new Promise((resolve) => setTimeout(resolve, 10))
-  assert.ok(document.activeElement === view.getByRole('button', { name: 'Job details & notes' }))
-})
 
 /** The live focused Job header: the stacked request card head /jobs renders. */
 function stackedHeader(value: JobRequestRow, mobile: boolean) {

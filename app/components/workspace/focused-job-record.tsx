@@ -32,7 +32,6 @@ export function FocusedJobRecord({
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [deleteBusy, setDeleteBusy] = useState(false)
   const [deleteError, setDeleteError] = useState('')
-  const record = useRef<HTMLDivElement>(null)
   const deleteReturnFocus = useRef<HTMLElement | null>(null)
   const deleteSubmitting = useRef(false)
   useEffect(() => {
@@ -44,25 +43,8 @@ export function FocusedJobRecord({
     deleteSubmitting.current = false
   }, [request.id])
 
-  // A breakpoint can remove the originating control while confirmation stays
-  // open. Keep Cancel's destination on this Job, without moving dialog focus.
-  useEffect(() => {
-    if (!deleteOpen || deleteReturnFocus.current?.isConnected) return
-    deleteReturnFocus.current = record.current?.querySelector<HTMLElement>(mobile
-      ? '[data-compact-job-details-disclosure] > button'
-      : '[data-request-card-head] [aria-label^="More actions for"]')
-      ?? record.current?.querySelector<HTMLElement>('[data-request-card-head] [aria-label="Share quote"]')
-      ?? null
-  }, [mobile, deleteOpen])
-
-  const requestDelete = (returnFocus: HTMLElement | null) => {
-    deleteReturnFocus.current = returnFocus
-    setDeleteError('')
-    setDeleteOpen(true)
-  }
-
   return (
-    <div ref={record} data-focused-job-record={request.id} className="m-3 overflow-hidden max-[899px]:overflow-clip rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+    <div data-focused-job-record={request.id} className="m-3 overflow-hidden max-[899px]:overflow-clip rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
       <RequestCardHeader
         request={request}
         mobile={mobile}
@@ -71,10 +53,13 @@ export function FocusedJobRecord({
         onSaved={onSaved}
         onNameSaved={onNameSaved}
         showActions
-        showMore={!mobile}
         stacked
         onRequestAmountTarget={mobile ? setAmountTarget : undefined}
-        onDelete={requestDelete}
+        onDelete={(returnFocus) => {
+          deleteReturnFocus.current = returnFocus
+          setDeleteError('')
+          setDeleteOpen(true)
+        }}
       />
       <div id={`request-body-${request.id}`}>
         {expanded && <RequestBody
@@ -83,7 +68,6 @@ export function FocusedJobRecord({
           detailsOpen={detailsOpen}
           onToggleDetails={() => setDetailsOpen((open) => !open)}
           compactJobDetails
-          onDeleteRequest={mobile ? requestDelete : undefined}
           focusedMobileStatusDisclosure
           mobileRequestAmountTarget={amountTarget}
           touchTargets
