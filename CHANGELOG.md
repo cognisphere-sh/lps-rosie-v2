@@ -17,6 +17,10 @@ here).
 
 ## 2026-12-01
 
+- **Print from an existing public Order link.** Added a labelled, phone-and-desktop Print action that revalidates the same uncached public read and commits the freshly permitted Order to the existing print sheet before opening browser/system print. Failed reads clear stale output; superseded requests and token changes cannot print the old Order. The existing document, row selection scope, public audience and read-only behavior stay unchanged. Save as PDF is a browser/system option where supported, not a new download service.
+
+- **Park unreleased mobile Delete placement for the separate public Print slice.** The cumulative phone Share/Delete feature is preserved at `held/mobile-delete-placement-20261201-2721268`; only its own app/tests/docs changes were removed before this build. It was not deployed, and its human hold remains separate. Existing AR and Photos parking stays intact.
+
 - **Keep held phone AR actions out of the mobile Share safety release.** Parked the cumulative unshipped AR changes from `ddb1563..5ae758d`, preserved at `held/ar-actions-20261130-5ae758d`. The app source returns exactly to the prior owner baseline; the Photos hold remains parked separately. This parking commit does not change the running app or resolve either QA hold.
 
 ## 2026-11-30
