@@ -60,4 +60,9 @@ if [ -z "$bin" ]; then
   exit 127
 fi
 
+# Use the local interpreter when a copied venv retains another agent's shebang.
+if [ "$bin" = "$agent_dir/.venv/bin/ddgs" ] && [ -x "$agent_dir/.venv/bin/python" ]; then
+  exec "$agent_dir/.venv/bin/python" "$bin" "$@"
+fi
+
 exec "$bin" "$@"

@@ -15,6 +15,10 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-12-02
+
+- **Lily's web-search helper repaired; local Python repair procedure captured.** Her ddgs wrapper now runs the selected existing local console entrypoint through its own venv Python, bypassing a copied stale interpreter shebang while preserving binary selection, arguments and fallbacks. Added identical `repair-local-python-cli-wrappers` skills to Nova and Lily, with bounded diagnosis, offline checks and ownership/commit limits. No package install, app change or restart.
+
 ## 2026-12-01
 
 - **Print from an existing public Order link.** Added a labelled, phone-and-desktop Print action that revalidates the same uncached public read and commits the freshly permitted Order to the existing print sheet before opening browser/system print. Failed reads clear stale output; superseded requests and token changes cannot print the old Order. The existing document, row selection scope, public audience and read-only behavior stay unchanged. Save as PDF is a browser/system option where supported, not a new download service.

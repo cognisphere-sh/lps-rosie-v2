@@ -106,6 +106,14 @@ the four shared ones.
   (minimal `hello` interval plugin).
 - **create-skill** — authors or updates a versioned agent skill, and
   migrates a procedure out of a prompt file or `knowledge/` into one.
+- [**repair-local-python-cli-wrappers**](../../harness/agents/nova/skills/agent/repair-local-python-cli-wrappers/SKILL.md)
+  — bounded stale-interpreter diagnosis and local Python CLI dispatch repair,
+  preserving selection, arguments and fallbacks; includes offline verification,
+  ownership and scoped documentation/commit/report limits. Identical copies live
+  in Nova's and Lily's `skills/agent/`; scripts apply on invocation and skills
+  are discovered at session spawn, without installation or restart. See
+  [Lily's local research helpers](agent-lily.md#local-research-helpers) for the
+  repaired ddgs entrypoint and existing markitdown module behavior.
 - **austin-landscape-digest** — Chris's personal Monday/Wednesday/Friday
   Austin-local landscape/project news and public-business firm leads, with
   Nova preparing and Daisy executing the explicitly selected From chris.r@

@@ -29,6 +29,20 @@ Split mixed scopes. Requirements contain evidence and checkable behavior; routed
 means successful delivery, shipped needs builder confirmation, dropped needs
 Chris's decision. Operational status questions return to Rosie or Daisy.
 
+## Local research helpers
+
+Lily's `scripts/agent/ddgs` runs its selected local venv console entrypoint
+through the existing local Python interpreter, bypassing a copied launcher's
+stale interpreter shebang. Her `scripts/agent/markitdown` uses the same guarded
+local-interpreter pattern with its supported `-m markitdown` CLI. Both retain
+their existing binary selection, argument forwarding and direct-exec fallbacks;
+no installed package or venv launcher is changed.
+
+[repair-local-python-cli-wrappers](../../harness/agents/lily/skills/agent/repair-local-python-cli-wrappers/SKILL.md)
+records the bounded diagnosis, repair and verification procedure. Nova has an
+identical copy. Scripts apply on the next invocation and skills are discoverable
+at the next session spawn; no install or restart is needed.
+
 ## Design skill
 
 [mobile-ui-design](../../harness/agents/lily/skills/agent/mobile-ui-design/SKILL.md)
