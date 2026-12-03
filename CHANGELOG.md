@@ -17,11 +17,11 @@ here).
 
 ## 2026-12-02
 
+- **Park unreleased public Order Print before Text Availability formatting.** Preserved the untouched Print change at `held/public-order-print-20261202-13607a6` and removed only its app/tests/docs delta. Fresh local/public login assets and running-build metadata confirmed it had not shipped; the app source is exactly the pre-Print `a6d446d` baseline. This does not restart the app or release Print, mobile Delete, AR or Photos holds.
+
 - **Lily's web-search helper repaired; local Python repair procedure captured.** Her ddgs wrapper now runs the selected existing local console entrypoint through its own venv Python, bypassing a copied stale interpreter shebang while preserving binary selection, arguments and fallbacks. Added identical `repair-local-python-cli-wrappers` skills to Nova and Lily, with bounded diagnosis, offline checks and ownership/commit limits. No package install, app change or restart.
 
 ## 2026-12-01
-
-- **Print from an existing public Order link.** Added a labelled, phone-and-desktop Print action that revalidates the same uncached public read and commits the freshly permitted Order to the existing print sheet before opening browser/system print. Failed reads clear stale output; superseded requests and token changes cannot print the old Order. The existing document, row selection scope, public audience and read-only behavior stay unchanged. Save as PDF is a browser/system option where supported, not a new download service.
 
 - **Park unreleased mobile Delete placement for the separate public Print slice.** The cumulative phone Share/Delete feature is preserved at `held/mobile-delete-placement-20261201-2721268`; only its own app/tests/docs changes were removed before this build. It was not deployed, and its human hold remains separate. Existing AR and Photos parking stays intact.
 

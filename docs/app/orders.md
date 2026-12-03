@@ -215,15 +215,6 @@ plants, quantities, prices, statuses, supplier notes, schedules and the
 Additional details already visible in the supplier portal. It excludes the
 availability request link and the sharing token.
 The page refreshes every 30 seconds and on focus; unavailable links clear the view.
-Its labelled **Print** action is available on phones and desktop and uses the
-existing supplier Order print sheet, including all saved rows (not only the
-screen's pending/completed selection). Each click first re-reads the same
-uncached public endpoint and commits that permitted Order's current sheet before
-opening browser/system print. Failed, malformed or unavailable reads clear the
-old sheet instead of printing it; superseded requests and a changed token cannot
-print the previous Order. Print does not publish, copy, send or edit anything.
-The browser/system may offer **Save as PDF** where supported; this is not a
-server-generated download, and revoking a link cannot recall a saved PDF.
 No public write endpoints exist.
 
 Admin `PATCH /api/orders/[orderId]` accepts `{ isPublic: boolean }` as a standalone
