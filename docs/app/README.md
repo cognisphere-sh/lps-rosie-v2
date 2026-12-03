@@ -132,6 +132,31 @@ customer's additional requests and other internal context, never suppliers or
 prices; they stay out of customer messages and quotes. Note for customer is
 information for the customer.
 
+### Text Availability clipboard format
+
+The job's existing Share menu still offers Text Quote, HTML Quote, Text Availability
+and HTML Availability in that order. Only **Text Availability** uses
+`lib/job-request-text-availability.ts`: one quantity-first row with the saved
+selected candidate's structured size/name, status and current selling unit price,
+then `|` and the effective customer note when present. Manual/unselected rows keep
+their own structured identity; a missing active selected candidate is a technical
+reload error, never a requested-name or first-candidate fallback. Selected size
+inherits requested size only when null; empty/missing size prints no placeholder.
+
+Statuses retain meaningful words: ✅ Available, ◐ known available/requested counts,
+🔄 Diff Sz/Sub, 🗓️ Can Order and 🚚 Arriving Soon; Pending and Unavailable keep their
+words. Explicit partials with unknown counts say so rather than inventing stock.
+A known Available shortfall can show the partial count, but never replaces another
+status. Can Order remains procurability, not confirmed availability or an arrival date.
+
+The passed item list/order and existing quote quantity, completeness guard and
+subtotal math are unchanged: Unavailable is zero, otherwise finite availability
+(including zero), then demand fallback. Only displayed extended line totals are
+omitted; a blank line and the current quantity×unit **Subtotal** remain last.
+Existing charge rows stay in place; only customer notes are included. Text Quote,
+both HTML templates and their plain-text/raw-HTML fallbacks are unchanged. This
+changes clipboard strings only, not menu DOM/layout or send/publish/data behavior.
+
 The Active Jobs sidebar has an instant search across job references and names,
 customers, plant names and sizes, and job/item notes. It filters the complete
 active list while retaining the selected job and live updates. See

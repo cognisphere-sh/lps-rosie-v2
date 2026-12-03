@@ -8,6 +8,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 import { jobRequestToHtmlQuote, type QuoteTemplateOptions } from '@/lib/job-request-html-quote'
+import { jobRequestToTextAvailability } from '@/lib/job-request-text-availability'
 import type { JobRequestRow } from '@/lib/rows'
 import { errorCopy } from '@/lib/error-copy'
 import { useToast } from '@/components/workspace/frame'
@@ -16,13 +17,14 @@ type Template = {
   label: string
   html: boolean
   options?: QuoteTemplateOptions
+  textAvailability?: boolean
 }
 
 // Add future quote templates here; the menu and clipboard handling stay shared.
 const TEMPLATES: readonly Template[] = [
   { label: 'Text Quote', html: false },
   { label: 'HTML Quote', html: true },
-  { label: 'Text Availability', html: false, options: { includeAvailabilityStatus: true } },
+  { label: 'Text Availability', html: false, textAvailability: true },
   { label: 'HTML Availability', html: true, options: { includeAvailabilityStatus: true } },
 ]
 
@@ -83,7 +85,9 @@ export function CopyQuoteMenu({ request, focusedMobile = false }: { request: Job
   async function copy(template: Template) {
     setCopying(template.label)
     try {
-      const quote = jobRequestToHtmlQuote(request, template.options)
+      const quote = template.textAvailability
+        ? { text: jobRequestToTextAvailability(request), html: '' }
+        : jobRequestToHtmlQuote(request, template.options)
       if (template.html && navigator.clipboard?.write && typeof ClipboardItem !== 'undefined') {
         await navigator.clipboard.write([new ClipboardItem({
           'text/html': new Blob([quote.html], { type: 'text/html' }),
@@ -102,7 +106,7 @@ export function CopyQuoteMenu({ request, focusedMobile = false }: { request: Job
     }
   }
 
-  // A Share icon since 2026-11-24, as the AR's and the order's; the templates are unchanged.
+  // A Share icon since 2026-11-24, as the AR's and the order's.
   const mark = copied ? <Check aria-hidden="true" className="size-3.5" /> : <Share2 aria-hidden="true" className="size-3.5" />
   const copiedStyle = copied ? 'border-[var(--lps-tone-green-dot)] bg-[var(--lps-tone-green-bg)] text-[var(--lps-tone-green-fg)]' : ''
   return <div ref={root} className="relative flex-none" onKeyDown={(event) => {

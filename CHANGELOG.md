@@ -17,6 +17,8 @@ here).
 
 ## 2026-12-02
 
+- **Readable Text Availability clipboard rows.** Only Text Availability now copies quantity-first saved-selected plant/size, meaningful status symbols (◐ known partial counts, 🗓️ Can Order, 🚚 Arriving Soon), selling unit price and optional customer note. Extended line amounts are hidden, not removed from the existing quantity×unit Subtotal, which remains last. Passed rows/order, zero/unknown/completeness rules, menu UI and all three other templates including HTML/plain-text fallbacks remain unchanged; no business writes or sending behavior.
+
 - **Park unreleased public Order Print before Text Availability formatting.** Preserved the untouched Print change at `held/public-order-print-20261202-13607a6` and removed only its app/tests/docs delta. Fresh local/public login assets and running-build metadata confirmed it had not shipped; the app source is exactly the pre-Print `a6d446d` baseline. This does not restart the app or release Print, mobile Delete, AR or Photos holds.
 
 - **Lily's web-search helper repaired; local Python repair procedure captured.** Her ddgs wrapper now runs the selected existing local console entrypoint through its own venv Python, bypassing a copied stale interpreter shebang while preserving binary selection, arguments and fallbacks. Added identical `repair-local-python-cli-wrappers` skills to Nova and Lily, with bounded diagnosis, offline checks and ownership/commit limits. No package install, app change or restart.
