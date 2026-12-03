@@ -17,6 +17,8 @@ here).
 
 ## 2026-12-02
 
+- **Photos detail returns to its originating search.** A locally opened viewer now has one browser Back boundary over the mounted results, preserving query, filters, loaded batches, ordering and grid scroll. Close/Escape and browser Back return to that search first; gallery movement stays within one entry, and ordinary preceding history remains reachable. Next/chat history metadata is preserved and stale Forward entries cannot reopen a photo against another search or remount. The existing viewer composition now uses a named native modal for focus containment/return and 44px dismissal/gallery controls. No global gesture policy, photo content/backend/workflow change or held Photos filter-menu release.
+
 - **Readable Text Availability clipboard rows.** Only Text Availability now copies quantity-first saved-selected plant/size, meaningful status symbols (◐ known partial counts, 🗓️ Can Order, 🚚 Arriving Soon), selling unit price and optional customer note. Extended line amounts are hidden, not removed from the existing quantity×unit Subtotal, which remains last. Passed rows/order, zero/unknown/completeness rules, menu UI and all three other templates including HTML/plain-text fallbacks remain unchanged; no business writes or sending behavior.
 
 - **Park unreleased public Order Print before Text Availability formatting.** Preserved the untouched Print change at `held/public-order-print-20261202-13607a6` and removed only its app/tests/docs delta. Fresh local/public login assets and running-build metadata confirmed it had not shipped; the app source is exactly the pre-Print `a6d446d` baseline. This does not restart the app or release Print, mobile Delete, AR or Photos holds.

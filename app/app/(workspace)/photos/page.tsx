@@ -20,6 +20,7 @@ import { useDebouncedSearch } from '@/lib/use-debounced'
 import { EmptyState } from '@/components/workspace/empty-state'
 import { confirmDialog } from '@/components/workspace/confirm-dialog'
 import { errorCopy } from '@/lib/error-copy'
+import { usePhotoViewer } from '@/lib/use-photo-viewer'
 
 const EMPTY_FACETS: PhotoFacets = { size: [], tag: [], cultivar: [], supplier: [] }
 
@@ -268,6 +269,9 @@ function Lightbox({
   onSave: (photo: PhotoCard, draft: Record<string, string>) => Promise<boolean>
 }) {
   const router = useRouter()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const titleId = useId()
   const photo = photos[index]
   const supplier = photo?.supplier ?? null
   const [draft, setDraft] = useState<Record<string, string> | null>(null)
@@ -276,20 +280,11 @@ function Lightbox({
     draft != null && PHOTO_FIELDS.some((f) => draft[f.column] !== (f.of(photo) ?? ''))
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      // While editing, Esc backs out of the form and the arrows belong to the
-      // text fields — stepping to the next photo would discard the draft.
-      if (draft) {
-        if (e.key === 'Escape') setDraft(null)
-        return
-      }
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowLeft' && index > 0) onIndex(index - 1)
-      if (e.key === 'ArrowRight' && index < photos.length - 1) onIndex(index + 1)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [draft, index, onClose, onIndex, photos.length])
+    const node = dialog.current
+    node?.showModal()
+    closeButton.current?.focus({ preventScroll: true })
+    return () => node?.close()
+  }, [])
 
   // Moving to another photo abandons an unstarted edit rather than carrying one
   // photo's draft onto the next.
@@ -310,7 +305,22 @@ function Lightbox({
   }
 
   return (
-    <div className="lps-scrim fixed inset-0 z-[120] flex flex-col bg-background/95 backdrop-blur-sm md:flex-row">
+    <dialog
+      ref={dialog}
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault()
+        // Escape still backs out of an edit before dismissing the photo.
+        if (draft) setDraft(null)
+        else onClose()
+      }}
+      onKeyDown={(event) => {
+        if (draft) return
+        if (event.key === 'ArrowLeft' && index > 0) onIndex(index - 1)
+        if (event.key === 'ArrowRight' && index < photos.length - 1) onIndex(index + 1)
+      }}
+      className="lps-scrim fixed inset-0 z-[120] m-0 flex h-full max-h-none w-full max-w-none flex-col border-0 bg-background/95 p-0 text-foreground backdrop-blur-sm md:flex-row"
+    >
       <div className="relative flex min-h-0 flex-1 items-center justify-center p-3">
         {/* A plain <img>, not next/image: the bytes come from our own
             signed-redirect route rather than a host the optimizer can be
@@ -325,7 +335,7 @@ function Lightbox({
             type="button"
             onClick={() => onIndex(index - 1)}
             aria-label="Previous photo"
-            className="absolute left-3 flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-[var(--lps-shadow)]"
+            className="absolute left-3 flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-[var(--lps-shadow)]"
           >
             <ChevronLeft size={16} />
           </button>
@@ -335,7 +345,7 @@ function Lightbox({
             type="button"
             onClick={() => onIndex(index + 1)}
             aria-label="Next photo"
-            className="absolute right-3 flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-[var(--lps-shadow)]"
+            className="absolute right-3 flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-[var(--lps-shadow)]"
           >
             <ChevronRight size={16} />
           </button>
@@ -345,23 +355,24 @@ function Lightbox({
       <div className="flex max-h-[52%] flex-none flex-col gap-3 overflow-auto border-t border-border bg-card p-4 md:max-h-none md:w-[340px] md:border-l md:border-t-0">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-start gap-2">
-            <h2 className="m-0 min-w-0 flex-1 font-serif text-[18px] font-semibold">{photo.name}</h2>
+            <h2 id={titleId} className="m-0 min-w-0 flex-1 font-serif text-[18px] font-semibold">{photo.name}</h2>
             {!draft && (
               <button
                 type="button"
                 onClick={() => setDraft(draftOf(photo))}
                 title="Edit details"
                 aria-label="Edit details"
-                className="-my-1 flex size-9 flex-none items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="-my-1 flex size-11 flex-none items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 <PencilIcon size={14} />
               </button>
             )}
             <button
+              ref={closeButton}
               type="button"
               onClick={onClose}
-              aria-label="Close"
-              className="-my-1 flex size-9 flex-none items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+              aria-label="Close photo"
+              className="-my-1 flex size-11 flex-none items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
             >
               <CloseIcon size={16} />
             </button>
@@ -481,7 +492,7 @@ function Lightbox({
           />
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }
 
@@ -499,13 +510,13 @@ export default function PhotoCataloguePage() {
   const [tags, setTags] = useState<string[]>([])
   const [cultivars, setCultivars] = useState<string[]>([])
   const [supplierPick, setSupplierPick] = useState<string[]>([])
-  const [lightbox, setLightbox] = useState<number | null>(null)
   const [sendingPhotos, setSendingPhotos] = useState(false)
   const [pickedPhotos, setPickedPhotos] = useState<File[] | null>(null)
   // Bumped to refetch the first batch after the Photos page adds photos.
   const [reloadKey, setReloadKey] = useState(0)
   const galleryInput = useRef<HTMLInputElement>(null)
   const cameraInput = useRef<HTMLInputElement>(null)
+  const results = useRef<HTMLDivElement>(null)
 
   const labelToSupplier = useMemo(() => supplierLabels(facets.supplier), [facets.supplier])
   const supplierOptions = useMemo(() => [...labelToSupplier.keys()], [labelToSupplier])
@@ -531,6 +542,8 @@ export default function PhotoCataloguePage() {
     query: debouncedQuery, filters: debouncedFilterQuery, settled,
   } = useDebouncedSearch(query, serverFilterQuery)
   const searching = hydrated && (loading || !settled)
+  const viewer = usePhotoViewer(`${query}\n${serverFilterQuery}\n${reloadKey}`, photos.map((photo) => photo.id), results)
+  const lightbox = viewer.id == null ? -1 : photos.findIndex((photo) => photo.id === viewer.id)
 
   useEffect(() => {
     const url = new URL(window.location.href)
@@ -861,7 +874,7 @@ export default function PhotoCataloguePage() {
     >
       {/* Bottom padding keeps the last row and Load more clear of the
           camera/attach buttons. */}
-      <div className="min-h-0 flex-1 overflow-auto p-3 pb-20 md:p-4 md:pb-20">
+      <div ref={results} tabIndex={-1} aria-label="Photo results" className="min-h-0 flex-1 overflow-auto p-3 pb-20 md:p-4 md:pb-20">
         {!hydrated ? null : error && photos.length === 0 ? (
           <div role="alert" className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-[13px] text-destructive">{error}</div>
         ) : photos.length === 0 && !searching ? (
@@ -875,7 +888,7 @@ export default function PhotoCataloguePage() {
           />
         ) : (
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            {photos.map((photo, i) => (
+            {photos.map((photo) => (
               // A div, not a button: the delete control lives inside the card,
               // and a button cannot contain another button.
               <div
@@ -884,7 +897,7 @@ export default function PhotoCataloguePage() {
               >
                 <button
                   type="button"
-                  onClick={() => setLightbox(i)}
+                  onClick={(event) => viewer.open(photo.id, event.currentTarget)}
                   className="flex flex-1 flex-col text-left"
                 >
                   {/* Plain <img> — see the note in Lightbox. */}
@@ -982,12 +995,12 @@ export default function PhotoCataloguePage() {
         />
       )}
 
-      {lightbox != null && (
+      {lightbox >= 0 && (
         <Lightbox
           photos={photos}
           index={lightbox}
-          onIndex={setLightbox}
-          onClose={() => setLightbox(null)}
+          onIndex={(next) => viewer.change(photos[next].id)}
+          onClose={viewer.close}
           onSave={savePhoto}
         />
       )}
