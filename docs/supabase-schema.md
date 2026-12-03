@@ -23,7 +23,16 @@ supplier_id bigint
 created_at timestamptz NOT NULL DEFAULT now()
 updated_at timestamptz NOT NULL DEFAULT now()
 must_change_password boolean NOT NULL DEFAULT false
+terms_accepted_at timestamptz
+sms_phone text
+sms_consent_at timestamptz
+sms_marketing_consent_at timestamptz
 ```
+
+The last four (0160) are written by `/change-password` with the flag: when the
+Terms of Service and Privacy Policy were accepted, the US mobile number (E.164)
+the account opted in to texts at, and the separate transactional and marketing
+text opt-ins (NULL = not given; the latest choice replaces any earlier one).
 
 Constraints:
 - `app_users_id_fkey`: `FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE`
@@ -31,6 +40,8 @@ Constraints:
 - `app_users_role_check`: `CHECK ((role = ANY (ARRAY['admin'::text, 'partner'::text])))`
 - `app_users_role_scope`: `CHECK ((((role = 'partner'::text) AND (supplier_id IS NOT NULL)) OR ((role = 'admin'::text) AND (supplier_id IS NULL))))`
 - `app_users_supplier_id_fkey`: `FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE CASCADE`
+- `app_users_sms_phone_format`: `CHECK ((sms_phone ~ '^\+1[2-9][0-9]{2}[2-9][0-9]{6}$'::text))`
+- `app_users_sms_consent_phone`: `CHECK ((((sms_consent_at IS NULL) AND (sms_marketing_consent_at IS NULL)) OR (sms_phone IS NOT NULL)))`
 
 Unique indexes: `app_users_username_key` on `lower(username)`.
 

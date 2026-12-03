@@ -6,6 +6,7 @@ import { createClient } from '@supabase/supabase-js'
 
 import { supabase } from '@/lib/supabase'
 import type { Role, SessionUser } from '@/lib/session'
+import type { AccountConsent } from '@/lib/sms-consent'
 
 /**
  * The Supabase-Auth half of sign-in — everything `lib/session.ts` deliberately
@@ -380,6 +381,7 @@ export async function changeOwnPassword(
   user: SessionUser,
   currentPassword: string,
   newPassword: string,
+  consent: AccountConsent | null = null,
 ): Promise<SessionUser> {
   if (newPassword.length < MIN_PASSWORD_LENGTH) {
     throw new Error(`the new password must be at least ${MIN_PASSWORD_LENGTH} characters`)
@@ -408,9 +410,20 @@ export async function changeOwnPassword(
   })
   if (updErr) throw new Error(`auth.admin.updateUserById: ${updErr.message}`)
 
+  // Consent from `/change-password` (0160) rides on the same write: the latest
+  // choice replaces any earlier one, and an unticked box clears its opt-in.
+  const now = new Date().toISOString()
   const { error: flagErr } = await supabase
     .from('app_users')
-    .update({ must_change_password: false })
+    .update({
+      must_change_password: false,
+      ...(consent && {
+        terms_accepted_at: now,
+        sms_phone: consent.phone,
+        sms_consent_at: consent.sms ? now : null,
+        sms_marketing_consent_at: consent.marketing ? now : null,
+      }),
+    })
     .eq('id', row.id)
   if (flagErr) throw new Error(`app_users: ${flagErr.message}`)
 

@@ -1,3 +1,21 @@
+## 0160 — Terms acceptance and text-message consent on accounts (2026-12-03)
+
+Bhoumik asked for an accept-Terms-and-Privacy checkbox on the password page,
+then a website opt-in for the Twilio 10DLC A2P campaign. Adds nullable
+`app_users.terms_accepted_at`, `sms_phone` (E.164 US, CHECKed),
+`sms_consent_at` and `sms_marketing_consent_at`, plus a CHECK that an opt-in
+names a number. `/change-password` writes them with `must_change_password`
+(`app/lib/auth.ts` `changeOwnPassword`, validated by `app/lib/sms-consent.ts`).
+Additive, no backfill. Rollback: drop the two constraints and four columns
+(the app must be rolled back first, or its password write fails).
+
+Rehearsed 2026-12-03 against live data in one transaction ending in a forced
+error (nothing committed), with `tests/0160_account_terms_sms_consent.assert.sql`:
+passed; the columns were confirmed absent afterwards. Applied via the Supabase
+MCP (`apply_migration`, file text verbatim, file md5
+3773900fa22d6b77d23cee71330d2a42) on 2026-12-03 (version 20261203230450);
+verified live: four columns, both constraints, no account carrying a value.
+
 ## 0159 — Arriving Soon sets the available quantity to the demand (2026-11-24)
 
 Bhoumik: "when arriving soon status is selected, make available qty = demand

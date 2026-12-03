@@ -39,6 +39,7 @@ export default function ChangePasswordPage() {
       <CardContent>
         <ChangePasswordForm
           submitLabel="Save and continue"
+          requireTerms
           onDone={(next) => {
             // The cookie the reply set no longer carries the flag, so this
             // navigation is the first one the gate lets through.

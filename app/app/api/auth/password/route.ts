@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { changeOwnPassword } from '@/lib/auth'
+import { parseAccountConsent } from '@/lib/sms-consent'
 import {
   SESSION_COOKIE,
   SESSION_MAX_AGE,
@@ -25,7 +26,7 @@ export async function POST(req: Request) {
   const user = await resolveUser(req.headers.get('cookie') ?? '')
   if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
 
-  let body: { currentPassword?: unknown; newPassword?: unknown }
+  let body: { currentPassword?: unknown; newPassword?: unknown; consent?: unknown }
   try {
     body = (await req.json()) as typeof body
   } catch {
@@ -37,10 +38,14 @@ export async function POST(req: Request) {
   if (!currentPassword || !newPassword) {
     return NextResponse.json({ error: 'both passwords are required' }, { status: 400 })
   }
+  // An account held on `/change-password` must accept the Terms and Privacy
+  // Policy; its optional text-message opt-ins are recorded with the change.
+  const parsed = parseAccountConsent(body.consent, user.mustChangePassword)
+  if ('error' in parsed) return NextResponse.json({ error: parsed.error }, { status: 400 })
 
   let updated
   try {
-    updated = await changeOwnPassword(user, currentPassword, newPassword)
+    updated = await changeOwnPassword(user, currentPassword, newPassword, parsed.consent)
   } catch (e) {
     // Everything `changeOwnPassword` throws is something the person can act on
     // — a wrong current password, a new one that is too short or unchanged — so
