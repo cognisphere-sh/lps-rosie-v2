@@ -14,6 +14,16 @@
 > nine narrated videos of the supplier portal (files in `app/public/docs/onboarding/`). They are
 > built by [`video/partner-onboarding/`](../../video/partner-onboarding/README.md);
 > re-record the affected chapter when a portal screen changes.
+>
+> **Terms and Privacy:** `/terms` (Terms of Service) and `/privacy` (Privacy
+> Policy) are public static pages (`app/terms`, `app/privacy`, framed by
+> `components/legal-page.tsx`; exempt in `proxy.ts` as `PUBLIC_PAGES`). They are
+> the URLs given to Twilio for the 10DLC A2P campaign: `/terms#sms` holds the SMS
+> program terms (program name, message types, opt-in, frequency, rates,
+> STOP/HELP, carrier liability), `/privacy#sms` the no-sharing statement for
+> mobile numbers and opt-in data. The business identity (Local Plant Supply LLC,
+> address, email, phone) lives once in `legal-page.tsx` and must match the
+> registered brand. `lib/legal-pages.test.tsx` asserts the required disclosures.
 
 The user-facing web app (`app/`). Owned by whoever changes the code — the
 developer agent (`nova`) or a human — and updated **after every change** under

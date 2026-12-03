@@ -15,6 +15,10 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-12-03
+
+- **Public Terms of Service and Privacy Policy for Twilio 10DLC A2P.** New signed-out pages `/terms` and `/privacy` for Local Plant Supply LLC cover consent to texts from its Twilio numbers: customer job updates, supplier requests, account codes and separately-consented marketing, with frequency, rates, STOP/HELP, carrier liability and the no-sharing statement for mobile opt-in data. A test guards those disclosures and the two exact public paths in `proxy.ts`. No opt-in capture or sending behavior changes.
+
 ## 2026-12-02
 
 - **Photos detail returns to its originating search.** A locally opened viewer now has one browser Back boundary over the mounted results, preserving query, filters, loaded batches, ordering and grid scroll. Close/Escape and browser Back return to that search first; gallery movement stays within one entry, and ordinary preceding history remains reachable. Next/chat history metadata is preserved and stale Forward entries cannot reopen a photo against another search or remount. The existing viewer composition now uses a named native modal for focus containment/return and 44px dismissal/gallery controls. No global gesture policy, photo content/backend/workflow change or held Photos filter-menu release.

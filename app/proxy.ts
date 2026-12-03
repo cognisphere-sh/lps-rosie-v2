@@ -51,7 +51,10 @@ const PUBLIC_ARTIFACT = /^\/a\/[a-z0-9][a-z0-9-]*\/public\/artifacts\/[a-z0-9][a
 // The partner onboarding page (a static handbook file, rewritten in
 // next.config.ts) is sent to suppliers before they have a login. Exact path
 // only: it is not a prefix, and `/partner/...` stays a partner-only area.
-const PUBLIC_PAGES = new Set(['/partner-onboarding'])
+// `/terms` and `/privacy` are the Terms of Service and Privacy Policy that the
+// Twilio 10DLC A2P campaign links to; carriers and text recipients read them
+// signed out.
+const PUBLIC_PAGES = new Set(['/partner-onboarding', '/terms', '/privacy'])
 
 // The handbook (`public/docs`) is admin-only: the matcher below pulls `/docs`
 // into the gate despite its file extensions. Its `onboarding/` videos are the
