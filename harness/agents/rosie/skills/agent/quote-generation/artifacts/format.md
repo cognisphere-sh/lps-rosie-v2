@@ -58,6 +58,8 @@ The examples are formats, not prices.
 | Some lines only | `--items 748,754` | same |
 | Grouped by project or phase (only when asked) | one `--items` run per group, group name above each | same; never merge groups |
 
+For Partial Qty, show compact available/requested counts, e.g. `3/5` (`3 of 5` is also acceptable); if the available quantity is missing, say `Partial Qty — quantity unknown`, never invent it. Keep requested quantity for line math.
+
 In the availability list the subtotal covers priced lines only. It uses the
 job lines' current statuses; Chris's own
 status edits in the app are the truth.

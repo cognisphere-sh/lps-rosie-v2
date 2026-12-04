@@ -36,6 +36,10 @@ On a collapsed mobile Job Requests card, move permanent request deletion out of 
 ## Open questions
 - None.
 
+## Related later feedback — not a reopening
+
+2026-12-01 11:08:31 CST — Chris1032 now reports mistapping a focused JR header's one-Delete More when reaching adjacent Share (JR182/Orders photo), not the old collapsed JR19/avatar direct-trash case. New narrow `mobile-jr-share-delete-separation` routed to Nova MAIN; this shipped historical fix stays closed. Open Lost-for-Delete policy suggestion is staged inside existing `lps-ops-job-request-statuses`, not an approved substitute or deletion incident.
+
 ## Handoff log
 - 2026-08-26 — Routed to Nova with the requested mobile-safe actions-menu and confirmation behavior.
 - 2026-08-26 — Shipped live by Nova in `c90a8d3`. Collapsed mobile cards now use a separate 44px Actions → Delete request path and accessible confirmation; live JR-19 QA passed without deleting data. Nova confirmed expanded mobile/desktop request delete, line-item delete, DemandSummary and server behavior are unchanged.

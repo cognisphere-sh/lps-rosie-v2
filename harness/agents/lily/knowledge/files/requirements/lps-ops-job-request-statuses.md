@@ -1,10 +1,28 @@
 # Use Chris’s LPS Ops Job Request sales lifecycle and history
 
-- Status: staged — current Job stages recorded; separate history follow-through remains
+- Status: staged — current Job stages/history follow-through; Dec1 Delete-versus-Lost policy suggestion open, not approved
 - Route: bhoumik
 - Priority: Existing lifecycle/history follow-through; Lost reason capture remains deferred
 - Raised: 2026-08-27 by Chris (via nova handoff, then Chris clarification)
-- Updated: 2026-09-16T14:47:43-05:00
+- Updated: 2026-12-01 11:08:31 CST
+
+## December1 open suggestion: Lost is not permanent Delete
+
+2026-12-01 11:08:31 CST — Chris1032 (Telegram -1004330045748, original11:04:55 CST, Nova MAIN relay11:06:10) asks whether changing status to closed lost is effective enough instead of a mobile menu that only contains Delete. Exact raw feedback `telegram:-1004330045748:1032`; actual private photo is **focused JR-182, Committed, Orders tab**, not AR recovery. This is an **open business suggestion**, not approval to remove Delete, rename statuses, close this Job or change model/API/permissions. Owner **Bhoumik**; parent/Nova own any human notification, not yet claimed delivered.
+
+**Current bounded source/docs interpretation, not deployed proof:** Job's current displayed terminal label is **Lost**, stored closed_lost; an Order's Closed Lost is distinct. Closing a genuinely lost Job retains the Job, related records/history and Rosie transcript, but closes its ARs/revokes public links, hides its chat from picker/bell and removes it from Active Jobs/customer active totals. Linked Orders are treated as closed/read-only. All Jobs Lost filters can expose retained Jobs; historical reporting completeness has not been audited. Reopening Job does not reopen ARs or restore revoked links. Permanent Delete instead removes the Job, lines/candidates/history, ARs/Orders and JR chat; no undo. Source comments describing old shared-retention/soft-delete behavior are not current policy proof. Evidence `workspace/threads/main/tasks/mobile-delete-share-safety/source-check-2026-12-01.md` (HEAD5ae758d/read-only app+0127/0080/0146/0097 migrations; actual deployed/apply versions unverified).
+
+**Preserved earlier business distinction:** August27 Chris's raw “No archived requests” directed bad/duplicate Jobs to deletion and genuine outcomes to Won/Lost retained for reports. Do not silently count mistakes/duplicates as lost sales. Old September no-AR/relationship details below are dated historical audits, not December capability assertions; this new bounded check does not resolve other workflow gaps or mandate new history architecture.
+
+**What B should settle only if taking the replacement suggestion forward:** state whether Lost is sufficient for genuinely abandoned business and whether bad/duplicate cleanup still needs permanent Delete; decide whether Delete stays discoverable as a separate deliberate action, is relocated only on mobile, or has another explicitly approved disposition. Explain retained history, active-list/report treatment, related AR/Order/chat/public-link effects and reopening limits. Do not assume notifications, soft delete, undo or universal Lost=Delete. Existing role/explicit-Chris authorization remains; source admin access is not permission for agents to close anything.
+
+**Checkable contract before any substitution/removal is built:**
+- Genuine lost sales and erroneous/duplicate records have an explicitly agreed disposition, without falsifying sales reporting/history.
+- Retained versus permanently removed Job/lines/candidates/history/chat/AR/Orders and public access are explicit; no unrelated Job/supplier/customer work is closed by assumption.
+- Closure/open-list visibility, allowed future work, public-link revocation and reopen limitations are understood; no unintended supplier/customer send is inferred.
+- A chosen policy is recorded by B/Chris before any implementation/permission change. No new schema/API/model work is presumed necessary; owner can confirm existing behavior is sufficient.
+
+The **independent UI safety correction** is `mobile-jr-share-delete-separation` → Nova; CURRENT Chris1035 removes the focused MOBILE header single-Delete More and moves clearly labelled Delete job request into existing Request→Job details & notes (after Related/before Change history), retaining SAME confirmation/admin-API authorization/data behavior. No new canDelete permission or Orders/AR disclosure. This UI relocation need not wait for the B policy answer; Lost suggestion remains OPEN/unapproved/no human notification. New1032 reports mistap risk, not a proven accidental deletion. No clarifier is needed to identify the pictured surface; no real status change, contact, app replay or recovery is authorized.
 
 ## Problem
 
@@ -61,6 +79,7 @@ Capture the possible direct-to-order business outcome without inventing customer
 
 ## Handoff log
 
+- 2026-12-01 11:08:31 CST — Added1032 replacement suggestion to this existing B-owned lifecycle/history slice, not a duplicate feature. Current source/doc distinction and retained bad/duplicate policy recorded above; Full Dec1 decision slice delivered Nova MAIN alongside the UI requirement (actual CLI delivered/ok:true); this is internal FYI, not B human notification/decision or workflow build routing. UI slice independently routed to Nova MAIN ownership/safe scheduling, no new builder or policy implementation/operations authorized.
 - 2026-08-27 — staged for Bhoumik; workflow/data rather than Nova UI work.
 - 2026-08-28 — Archived retirement, history/reporting and deferred Lost reasons captured; customer commitment and terminal completion distinguished.
 - 2026-08-29 — Chris discussed pricing and availability phases and recurring deliveries; retained as historical evidence.

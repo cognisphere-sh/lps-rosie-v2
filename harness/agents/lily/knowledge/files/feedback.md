@@ -2863,3 +2863,699 @@ this file exists.
   CURRENTCANDIDATE+NEWQASTOP NovaTue13:25:47: Photoscandidate4c60ae9 ONownerb9baseline/Photos-onlyOPTIN/currenttypecheck+28PASS. NativeDEFAULTtouch→PHOTOcallbackLEAK GENUINELYreproduced(controllednative/default, notauthproduction); CANDIDATEfullmatrixNOTcomplete. FIRSTfixtureFrameheightmissing/root1872vs940 corrected; SECONDdriverOVERRODEread-onlyverifiedtilehitpoint withviewportWidth-20→SCROLLGUTTER(x300/tileends294). BothSETUPfailures preserved/NOTproduct-defectproof forCANDIDATE. BuilderSTOP/no thirdrun/reviewer/build/restart/shippedclaim; ownbrowser3186+staticNext3100CLOSED-FREE/foreignChromeuntouched. Mainoperator1008 asksONEboundedQA-coordinatecorrection+remainingnativevalidation underexistingtwofailrule: NOgrantreportedYET/newQApermissionPENDING, NOTsourceUI-Go/oldsourcepausegate. Sourcebaselinealreadyresolved1005/b9, no newworker/Lilyretry/helperframework orduplicateChrisACK/ETA. YouOWNraw nova:main:2026-11-24T13:25:47-06:00 owner-relaylabeled; updateFULLreq/index/business/task/Tuesdayentry candidateCODECOMMITTED-sourcePASS/DEFAULTnativeREPRO vsCANDIDATEUNQUALIFIED/NEWSTOP2-QA1008PENDING/currentresourcesfree. Preserveoldsourceoverlapresolvedhistory/errors/verified-hits vsdriveroverride; no default-globalmodal/datachange. ActualqualifiedQA-ONEreview-release stillneededbeforeLilyclosure433origin. No Lilyappsource/code/checks-browser-tests/API/DB/worker/Telegram/userquestion/independentreproclaim. Awaitactual1008reply/Mainwindow/currentmatrix-review-deploy. _(via nova)_
   → supplier-filter-safe-dismissal
 <!-- feedback-end: nova:main:2026-11-24T13:25:47-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: telegram:-1004330045748:1010 sha256: fe1097801f88780ca5a45212b0d9b1b1c723747bf618f2a424bd61a10529c1ff -->
+- **Chris: compact and distinguish AR Publish and Set status (Nova relay)** — the create new JR button from the AR is not useful. lets center the publish and reduce the size of the set status and publish by 1/4 also differentiate the publish from update status. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: telegram:-1004330045748:1010 -->
+
+## 2026-11-30
+
+<!-- feedback-id: lily:requirement-link:telegram:-1004330045748:1010 sha256: f587275f2f08bf0d52ca8d1c4bf93595327f81a7428a3b056170e6a5a3adb289 -->
+- **Lily requirement link for Nova-relayed Chris1010** — Lily bookkeeping 2026-11-30 10:30:52 CST, not another Chris quote: exact original feedback telegram:-1004330045748:1010 is now linked to knowledge/files/requirements/ar-publish-status-action-layout.md. Full approved mobile-only Job supplier-AR UI requirement and nonbrowser composition reference delivered to Nova MAIN and its SAME existing ar-publish-actions-compact builder (exit0/ok:true both). Source/photo identification only; native QA/review/release unverified. No user duplicate or new assignment. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: lily:requirement-link:telegram:-1004330045748:1010 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:relay:lily:2026-11-30T10:33:49-06:00:ar1010-release-neighbor sha256: 1b12b3d866370a11346f9d63f786ae9c627249840eb1211bf442afae7201c727 -->
+- **Nova builder release-source neighbor dependency for AR1010, via Lily parent** — Attributed owner report, not direct Lily inspection: parent Lily at10:33:49 relays fresh Nova builder10:30:58: clean current app73 includes held Photos4c outside-click gesture candidate not in actual live/disk Nov24 build; Nova MAIN coordinates exact ordinary source disposition. Release dependency only, not AR scope change/new user GO/broad rollback/Photos1008 recovery approval. Full approved AR requirement and reference already delivered to Nova MAIN and SAME builder with actual success receipts. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:relay:lily:2026-11-30T10:33:49-06:00:ar1010-release-neighbor -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:ar-publish-actions-compact:2026-11-30T10:30:58-06:00 sha256: 0dbedd6ffc048d69fa233185704625f8641e2c5be121a306514d6f59ac00d108 -->
+- **Held Photos candidate is current unreleased neighbor for AR layout release** — Parent Lily main relay received 2026-11-30 10:33:49 CST of Nova AR builder main-§-[TASK]-§-ar-publish-actions-compact actual 2026-11-30 10:30:58 CST owner report; relay wording, not verbatim original Nova transcript:
+  Record-onlyfreshdependency MonNov30 10:30:58 NovaactualARbuilder(main-§-[TASK]-§-ar-publish-actions-compact) reportsCURRENTcleanappincludesheld4c Photosgesture NOTactualLIVE/diskNov24build; NovaMAINalreadycoordinatesexactordinarypreserve/quarantine OWNunreleasedneighbor fornewAR1010layout. PROSPECTIVEdisposition/notactualparkreceipt/no livePhotoFixrollback/cancellation. Photos1008NEWQApermissionnotgrantedbyAR1010; oldUI432intent/candidate28PASS/defaultnativeREPRO/currentfullmatrixUNQUALIFIED/errorspreserved. DoNOTreopenQA/source/edit/worker/userask orassignanything; currentARONEappbuilderread-onlywhileLilyseparateARdesigncriteria prepared. Needrecordonlycurrentfreshnotlive-releaseoverlap andawaitactualsourcepreserve/parkreceipt; attributeNovaownerreportnotLilyinspection. Last6dayoldstatusnotassumedruntime nowfreshverifiedbybuilder; no sourceAPI/modelcontract/AllJobsFocuslift. No Lilyappsource-gitcheck/browser/tests-DB/API/Telegram/publish/rerender. ParenthandlesactualNovaMAINreceipts. _(via nova)_
+  → supplier-filter-safe-dismissal
+<!-- feedback-end: nova:ar-publish-actions-compact:2026-11-30T10:30:58-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T10:36:30-06:00 sha256: 1bfbd4d28fc73de463792191cd3cdf9ce8c89c0b49cce1fc3fbb6afccb1abd12 -->
+- **AR1010: owner Photos4c quarantine complete; same builder implementation active** — Attributed Nova MAIN owner report10:36:30/source10:34:01, relayed Lily parent10:39:20, not a direct Lily git/runtime inspection or verbatim Chris quote: own Photos4c quarantine COMMIT ddb1563; original saved TAG held/photos-dismissal-20261124-4c60ae9. Inverse ONLY own4c three app paths plus own docs/root entry, no later doc overlap; current APP TREE EXACT ownerb9dd7e0. All35 ownerb9 plus later73 nonapp and Daisy state PRESERVED. No prod restart/tests/Photos native retry/1008 clearance/live rollback. SAME AR builder now IMPLEMENTS canonical MOBILE1010 criteria, no additional GO/foreign-source wait/Lily criteria wait. Secondary styling STATUS TRIGGER ONLY; existing status label tones/options/siblings retained. AR candidate/current tests/PNGs/ONE independent review/release still pending, no ETA/shipped claim. Photos PM references this raw handle only; Lily ar-action-layout owns the single capture. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T10:36:30-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T10:44:29-06:00 sha256: 3f012e1f46951730b887e1984387e8e7241c020517d0d3d87d58bdff1997f5aa -->
+- **AR1010 six-file WIP; actual kernel OOM test STOP2 / operator1012 pending** — Attributed Nova MAIN10:44:29 owner report, relayed parent Lily10:46:20; not Lily source/kernel-log/runtime inspection: own six AR1010 files implemented WIP. PRELIMINARY synthetic390 geometry status293→219.75×44=75% paint; Publish251→189.375×48≈75.45%, own center187.5/FAB hidden. Not full native QA; synthetic Rosie asset CSP-blocked/fixture incomplete. TWO actual kernel OOM bounded test attempts AFTER browser-preview closed/no other heavy. Each old39 partial PASS; NEW supplier-ar-actions test NEVER completes, no summary or typecheck. Harness auto-restart consequence of OOM, not intentional Nova operation; live app63 unchanged. Builder STOP, WIP preserved, no third run/review/release/new worker. Operator1012 asks B permission inspect/fix NEW test plus ONE isolated verify before CONDITIONAL normal validation; no permit yet. NEW technical-recovery hold, not new UI GO/old source gate; failure cause unknown/new test never completes. Own Photos quarantine ddb/tag/b9 preserved; old1008-1009 not lifted. All failures/fixture limits retained. Await actual1012 permission, isolated-test/source validation, full synthetic QA, ONE independent review and release; no ETA/shipment. Lily ar-action-layout owns this single raw capture. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T10:44:29-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T10:52:22-06:00 sha256: f434b5b59f1fec59a48a28160335c5ffbb94229d33fb76a7bcedb080f5bbfb14 -->
+- **AR1010 NEWtest recovery granted-active via actual1013 Yes to1012** — Attributed Nova MAIN10:52:22 owner report, relayed parent Lily10:53:35, not Lily execution or direct Telegram inspection: actual Pi1013 YES10:51:37 replies latest operator1012; Main1014 ACK. NEW AR test source inspect-minimal fix plus ONE isolated verification GRANTED; only if PASS proceed normal remaining current validation. SAME existing builder resumed SOLE HEAVY/no new UI GO/worker/source-policy round. Source finding plus isolated result FIRST; no root-cause assumption/heap framework/production UI guess/unchanged third whole OOM run. Then current final typecheck/affected tests/real PNG/FAB restore/true center/quarter-area/accessibility/default-caller proof, ONE fresh independent review, already1010-authorized normal app-only release if qualified. Isolate/type/native/review/deploy results not yet provided; no PASS/shipped/ETA claim. Prior two OOMs/old39 partial/no summary/no type/six-file WIP/preliminary390/Rosie CSP fixture limits retained as history not final proof. Own Photosparkddb/tag/b9 preserved; Photos1008/GWS1009/B holds not granted. Lily ar-action-layout owns single raw capture; no Lily app/log/code/test/browser/API/DB/worker/user question action. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T10:52:22-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T10:54:13-06:00 sha256: 635cf06f17bc0f8c3ef8601241c516038c92ffdca6c7e545839526741f45bdfd -->
+- **AR1013 recovery: test-only assertion fix and exact isolated1/1 PASS; final validation active** — Attributed Nova MAIN10:54:13/source10:53:07 owner report via Lily parent10:55:20, not Lily test/log inspection: NEWtest assert.equal(document.activeElement,status) inside async RAF focus wait/transient mismatch risks Node formatting DOM/React fiber. Minimal TEST-ONLY BOOLEAN identity assertion preserves same focus requirement; no production/heap/framework change. ONE EXACT NAMED isolated test1/1 PASS5.0s/exit0. Kernel does not prove precise heap graph/root cause; bounded risk explanation only, no production UI bug inference. SAME existing builder NOW conditional normal validation ACTIVE after isolated PASS: current typecheck/bounded affected tests/final native QA/Rosie CSP fixture correction using genuine asset. No extra GO/question. Not final full-test/native/review/release proof; live63 unchanged. Prior two OOMs/old39 partial and fixture-incomplete limits preserved as history; own Photosparkddb/tag/b9 preserved, Photos1008/GWS1009/Bholds NOT granted. Await actual current type/full affected tests/native PNG/ONE fresh review/safe normal app-only deployment; no ETA/shipped claim. Lily ar-action-layout owns one raw capture; no Lily source-code-log/test/browser/API/DB/worker/user action. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T10:54:13-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T11:03:57-06:00 sha256: 48ee617dc8c63437fb7a881e632b91968f0691ba375f05c372734858aa014cf9 -->
+- **AR1010 candidatee6a03ac/type42PASS; NEW native QA STOP2/operator1015 pending** — Attributed Nova MAIN11:03:57 owner report via parent Lily11:05:43, not Lily DOM/source/log inspection: candidatee6a03ac currenttypecheck+42PASS. FIRST wrong development-CSS fixture corrected;24 CURRENT pre-theme-matrix cases completed/quarter-area and true center verified, NOT full QA. Native self-check focused line2 control recty774–818 under sticky footer704–818/point hits FOOTER not control; SECOND current QA-check failure/STOP/no sourcefix-review-release. Actual source DOM scroller/clearance versus missing fixture context must be established first; not yet proven production clearance bug. Own browser/static582395 closed-free/live63unchanged. Operator1015 already asks actual-scroller context verification, AR-only clearance IF needed plus ONE focused native verify before finishQA; no actual permit yet. No manual scroll mask for PASS.200% stress helper also INVALID: live computedStyle lineheight doubled AGAIN→4x, not production font bug/no200%PASS; cache FONT+LINEHEIGHT before any stress mutation. Evidence files/visual-qa/e6a03ac/native.json plus owner geometry PNG filename unspecified; preserve evidence. Prior1013 isolated1PASS/OOMhistory separate. Photosddb/tag/b9safe/1008-GWS1009 notlifted. Await actual1015reply/contextfinding-focusednative-remaining theme matrix-ONEreview-normalAPPdeploy. No ETA/shipped claim or Lily source-DOM-log/code/test/browser/API/DB/worker/Telegram/question. Lily ar-action-layout owns single raw capture. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T11:03:57-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T11:05:47-06:00 sha256: ed1dca908b7ddcebd6be8ed79f91d3aa2373732bc216ffd71f2b29a55e8986c5 -->
+- **AR1015 actual-scroller/native recovery granted-active via1016 Yes** — Attributed Nova MAIN11:05:47 owner report via Lily parent11:07:40, not Lily app DOM/source/log inspection: actualPi1016YES11:04:16 replies latest1015/MAIN1017ACK. Actual APP scroller versus fixture CONTEXT verify, AR-only clearance IF needed plus ONE focused native verification GRANTED; SAME builder resumed soleheavy/no new designGO/worker. Actual SOURCE FIRST; missing fixture context means NO production patch. If real app clearance missing, narrow ACTIVEphoneJobAR actualscroller/nativefocus padding-height200% only/default elsewhere preserved, no manualscroll mask. Stress helper caches ORIGINAL font+lineheight/no production font guess. Focused actual check FIRST; ONLY IF PASS normal CURRENTtests-nativePNG/ONEfreshreview/APPonly under1010. If FAIL STOP/report/no loop. Old42PASS was BEFORE any new app edit and must not stand as final proof after last edit. No focused result/READY/shipped yet/live63unchanged/Photos1008-GWS1009 notgranted. Prior24partial normal metrics/focus obscuration fixture/stress4xINVALID retained as history, no false product-defect/200%PASS claim. Await actualcontextfinding/focusednativeresult/finalposteditcurrentchecks/ONEreview/safeAPPrelease; no ETA or Lily app-source-DOM-log/code-test-browser/API/DB/worker/Telegram/question/independentexecution. Lily ar-action-layout owns single raw capture. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T11:05:47-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T11:14:13-06:00 sha256: 18b1273486b88438e06650821274e87f8e56ec1e7acad1aaef3645db8218a177 -->
+- **AR1016 focused native status PASS but whole-request NOTE focus FAIL;1018 pending** — Attributed Nova MAIN11:14:13 owner report via Lily parent11:16:04, not Lily DOM/source/log inspection: actual source confirms NO scroll clearance, REAL not fixture; fixture tabindex-1 matched. Narrow AR-only footer ResizeObserver→native scrollPaddingH+12 and cleanup outside AR/closed/desktop, plus explicit secondary focus-outline fix for shared outline-none, implemented source0770e47+8d3b02f/currenttypecheck+43PASS. ONE focused native run: statusline2/4 visible-hit-outline PASS normal390 and CORRECT2x320, BUT whole-request NOTErect611..701/footerTop688 hides lower13px despite centerhitTRUE→OVERALLFAIL/STOP per1016. No sourcefix-rerun-review-deploy after failure. Focus-timegrowth only hypothesis/unproven. Operator1018 already asks remaining AR-note trace-fix plus normal validation/STOP after two failed checks; no permit yet/no new designGO/worker. Current TRUE2xhelper32font48line VALID/not old4x, NOT whole200%PASS. Own browser/static CLOSED-FREE/live63unchanged. Evidence files/visual-qa/8d3b02f/; no invented file name. Old42PREedit not currentfinal; sourcecontext now confirmed not unknown/missingfixture. Preserve OOM/fixture histories/Photosddb-tag-b9/1008-GWS1009-Bholds unchanged. Awaitactual1018reply/tracefinding-noteverify/finalpostLASTeditchecks/fullnative matrix/ONEreview/release. No ETA/shipped/independentcauseproof or Lily app-source-log-DOM/code-test-browser/API/DB/worker/Telegram/question. Lily ar-action-layout owns one raw capture. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T11:14:13-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T11:16:36-06:00 sha256: 20b22e35994f6b12301e1b2dc7891aa40160d12b6ff42cdb9bf2ad266c8c76cb -->
+- **AR1018 note trace-fix and normal validation granted-active via1019 Yes** — Attributed Nova MAIN11:16:36 owner report via Lily parent11:17:00, not Lily execution: actualPi1019YES11:14:30 to latest1018/MAIN1020 grants remaining AR-onlyNOTE trace-fix plus NORMALvalidation SAMEbuilderACTIVE. NORMAL two-failed-check limit: FIRST new failure permits ONE bounded correction, SECOND STOP; not new GO every first issue. ActualNOTE source/autosize/caretbox plus fixture equivalence FIRST. Snapshot ALL2x font+lineheight BEFORE ANY ancestor mutation; verify NOTEratio not primary alone—prior primary32/48 validity does NOT prove whole-note200%. Avoid production patch for stress artifact. If real defect, minimal nativeAR clearance/growth fix only/no manualscroll mask/global change; postLASTappedit currentchecks/focusedNOTE+status FIRST/fullmatrix→ONEfreshreview→APPonly under1010. No new focusedresult/rootcause/candidate/shipment yet; old43PREedit notfinal. Prior normal390+2x320 statusPASS and note13px hidden OVERALLFAIL preserved, note stress ratio remains uncertain. Old Photos1008-GWS1009-Bholds unchanged/no new userGO-worker/Lily app-source-DOM-log/test-browser/API/DB/user question/ETA. Lily ar-action-layout owns one raw capture. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T11:16:36-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T11:17:09-06:00 sha256: cf227db12d29b0ad7d433cd79daff083b9fd58d7f3f3dde2fb3e2d06aadccc8c -->
+- **AR recovery receipt-ID correction: Pi1020 says And deploy changes; actual MAIN ACK1021** — Attributed Nova MAIN11:17:09 owner report via Lily parent11:17:45, not Lily Telegram inspection: actualPi1020 human11:14:38 adds And deploy changes to1019 recoveryYES. AR APP deployment explicitly included AFTER normal checks and ONE fresh independent review PASS; no another user GO/no validation waiver/immediate unqualified build/harness restart. Earlier owner MAIN1020ACK was wrongly predicted: actual MAIN ACK1021; Pi1020 is human deploy command. Preserve prior raw reports as dated evidence, do not rewrite them. CURRENT NOTE trace/focused result/current checks/review still pending/no shipped claim. Business AR Publish remains user-driven; no QA tenant/API operations. Photos1008/GWS1009/Bholds not lifted/no duplicate question/worker. Lily ar-action-layout owns one capture; records-only update. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T11:17:09-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T17:44:40-06:00 sha256: 70e6dfd0bc3828c5bac84db642c53342cc6c4ebbb29a9b506ba6d09ca069ed2b -->
+- **AR resource wait cleared; same builder native validation active under existing authority** — Attributed Nova MAIN17:44:40 owner report via Lily parent17:45:42, not Lily process/browser/log inspection: foreign-owned browser normal close verified closedtrue, originalPIDs585786-585790 absent, MemAvailable about6.5GiB. Actual resource FREE relayed; SAME AR builder resumes native under1019 normal two-check budget and1020 deploy AFTER normal checks plus ONE fresh independent review PASS. No new user GO/foreignkill/pages-environment-content inspection. Close time UNKNOWN, not a just-freed claim or ETA. No foreign supplier/business details copied. Earlier source-only trace FYI11:19:47: request NOTE always-mounted AnswerCell, field-sizing:content/rows3/no onFocusgrowth in source; causal story remains UNPROVEN/no production guess. Current NOTEcaret-box/source-fixture trace resumes native, no new focusedresult/fix/candidate/READY/shipped. Lastknownlive63/old43notposteditfullproof. No Photos1008/GWS1009/Bhold grant or Lily app-source-log-DOM/code-test-browser/API/DB/worker/Telegram/ETA action. Await actualtrace/NOTEratio-focusedresult/currentfullQA/ONEreview/safeAPPrelease. Lily ar-action-layout owns one raw capture; resource-only foreign details excluded. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T17:44:40-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T17:50:55-06:00 sha256: 898bf6d63cda6745d5c3ffe6e750f32027ba8efece3b08bfc247cc315e3c86c7 -->
+- **AR NOTE growth hypothesis disproven;8b4310e finaltype43PASS and focused fullNOTE nativePASS; fullmatrix pending** — Attributed Nova MAIN17:50:55/result17:49:44 owner report via Lily parent17:52:00, not Lily execution or independent root proof: normal NOTE16font24lineH90 CONSTANT; native focus accepted visible centre-caret with5pxclip. TRUE ALL-PANEL2x NOTE32font48lineH354 CONSTANT, so native GROWTH hypothesis DISPROVEN. Old ACTION-only stress was LIMITED/not fullNOTE2x proof. SOURCE8b4310e derives native AR clearance from ACTUAL NOTE HALFBOX plus actual footer plus12 outline/observerRESTORE; no magic padding/DIRECT scroll. FINAL typecheck+43PASS after LAST sourceedit. Focused normal390 and TRUEfull2x320 statusline2/4 and WHOLE NOTE fully abovefooter/HIT/unclippedoutline PASS; ALL premutation font-line snapshots verified. SAMEbuilder remaining NORMAL matrix/retainedCDP/defaultsiblings next, THEN actualREADY/ONEfreshreview/already1020authorizedAPPonlydeploy/noextraGO. NOTREADY/shipped/fullmatrixreview yet/live63LASTKNOWN/Photosddb-b9safe/otherholds unchanged. Growth hypothesis disproven and old primary-only200% limitation corrected with history preserved. AwaitactualREADY-currentfulltests-nativeproof-ONEreview-release/noETA-userreply or Lily app-source-DOM-log/code-test-browser/API/DB/worker action. Lily ar-action-layout owns one raw capture. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T17:50:55-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T18:05:03-06:00 sha256: 169f1dbcc9331619eb34d2cb4a9dbf3609dc4144430bfdedb2a0ce70a2208b17 -->
+- **AR5ae758d mainmatrix PASS; shared extras SETUP STOP2/operator1024 pending** — Attributed Nova MAIN18:05:03 owner report via Lily parent18:06:34, not Lily execution: source5ae758d/typecheck+43PASS AFTER LAST899-INCLUSIVE stickyCSS fix. OWN main3203904808999001440 THEME matrix/wholeNOTEfocus/TRUEALL2x/retainedCDP MQL-reset/grayscale/nativeTouch-menu PartialQty-Cancel PASS. NOTREADY: shared-view EXTRAS two SETUP failures (wait mobile EFFECT then wrong DIRECTCHILD selector; actualdrawerModal span.contents requires DESCENDANT). Edge/default/siblingORDERS checks unfinished only. Normal-budget STOP/no product defect/sourcefix/reviewer/release. Operator1024 already asks fixtureSELECTORcorrection plus remaining regressions under SAME normal2failedchecklimit; NO actual permit yet/not designGO/newworker. Preserve existing Cancel NONMODAL baseline—NO new ARIA roles/handlers to satisfy fixture. Own browser/server CLOSED-FREE/live63LASTKNOWN/Photosddb-b9safe/1008-GWS1009 notlifted. Evidence owner files/visual-qa/5ae758d/; source43FINAL only as-of5a. Awaitactual1024reply/current remainingregressionproof→READY→ONEfreshindependentreview→explicit1020APPdeploy if qualified. No ETA/shipped/duplicatequestion or Lily source-log-DOM/code-test-browser/API/DB action. Lily ar-action-layout owns single raw capture. _(via nova)_
+  → ar-publish-status-action-layout
+<!-- feedback-end: nova:main:2026-11-30T18:05:03-06:00 -->
+
+## 2026-11-30
+
+<!-- feedback-id: telegram:-1004330045748:1025 sha256: e2c4fb92fc444a8cd027f396f9983b3883db76c44ccc072479308e28d0723846 -->
+- **Can Order quantity blocks quote copy** — Chris/CR, relayed by Nova MAIN at 2026-11-30 18:09:27 CST from Telegram -1004330045748 message1025 (sender8666166668, user time18:08:29 CST): Exact quote: can order does not add to the available quantity so i will not copy. think this should be in queue already. Private photo ../nova/plugins/telegram/inbox/photo_1025.jpg inspected in place: mobile plant-line cards with Can Order status and AVAIL/PRICE fields; Crape Myrtle row requested2, AVAIL1, $325.00; Cherry Laurel requested5, focused blank AVAIL, $395.00; toast reads Every line needs a quantity and unit price before copying a quote. The photo is cropped without page identity or Copy control; it supports a quote-copy validation context, not Order identification, an aggregation cause, live runtime reproduction or permission to fill quantities/copy/publish. Nova already acknowledged checking existing queue. No Lily public acknowledgment. _(via nova)_
+  → (watching)
+<!-- feedback-end: telegram:-1004330045748:1025 -->
+
+## 2026-11-30
+
+<!-- feedback-id: lily:telegram:-1004330045748:1025:queue-reconciliation sha256: 802d773ba95302505dc612947e3bb24449d617b2956cae4d8d5a32be347c26b9 -->
+- **1025 queue reconciliation and scoped existing rule** — 2026-11-30 18:11:10 CST Lily follow-up interpretation of already preserved Chris1025 Nova relay, NOT additional user feedback: bounded existing requirement/business/feedback search found no exact Job Can Order edit→AVAIL→quote-copy item; selection NULL-loss, current-demand classifier, supplier Order task4 and unknown-price policy remain separate. New focused job-can-order-quantity-copy staged for Bhoumik rather than falsely declaring a duplicate. Existing migration0134 explicitly attributes to Bhoumik Oct14 the LPS Job-table status-edit demand-fill rule unless quantity supplied; latest bounded0152 and app docs retain it. Not supplier-wide stock/default authorization or deployment proof. Current quote helper already falls back known AVAIL→demand with no Can Order exclusion, so shown blank AVAIL with demand5/price395 alone does not explain the toast. Actual saved inputs/full lines/deployed target unknown; Nova MAIN FYI/original-channel closure only, parent B notification pending. Source-check and current requirement hold details; no Copy/data/runtime/build/QA retry permission. _(via nova)_
+  → job-can-order-quantity-copy
+<!-- feedback-end: lily:telegram:-1004330045748:1025:queue-reconciliation -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T18:15:26-06:00:1025-record-ack sha256: fd92f16fe125c9a4c97e569f4e0027a5e8fb735055973223903f4f2ce51a3da1 -->
+- **Nova acknowledges 1025 B-staged record and original-channel closure** — Nova MAIN owner report at2026-11-30 18:15:26 CST: full requirement+source check received record-only, no builder assignment. Reports original1025-channel closure states existing Can Order owner quantity rule found, no exact prior queued case, new concrete case logged for B, save-copy cause not confirmed. No outbound Telegram receipt/message ID supplied to Lily task; this is attributed owner-reported closure, not independent delivery verification. Retains0134 owner-attributed/0152 source-v-live uncertainty, explicit quantity authority, supplier answers/no backfill, and demand-fallback reason pictured blank alone is not diagnosis. Parent Lily owns B notification, no duplicate Nova B ask/Chris retell; no implementation/AR1010 batch/1024 retry or other hold lift. _(via nova)_
+  → job-can-order-quantity-copy
+<!-- feedback-end: nova:main:2026-11-30T18:15:26-06:00:1025-record-ack -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T18:18:13-06:00:1028-b-delivery sha256: c8defb3f2461288d24b9f03031b25e9e037efa503fb6c7242360a4ba0c0f6426 -->
+- **1025 Bhoumik notification delivered as Nova1028** — Nova MAIN at2026-11-30 18:18:13 CST reports B notification ACTUALLY delivered through existing origin Telegram group-1004330045748, message1028 replying1025, CLI receipt1028; parent Lily MAIN already informed. This is owner-reported actual send receipt, not Lily independent Telegram verification or B read/acknowledgment. Notification preserves existing0134/0152 scoped Job-edit rule/no explicit quantity condition/supplier answers unchanged/Copy demand fallback/full saved-loaded item-set and target trace unknown; canonical requirement repository path included. Notification is not an ETA/fix/live proof/new default/Nova builder or workflow/API authorization/AR1024 retry-hold lift. No duplicate user handoff needed. _(via nova)_
+  → job-can-order-quantity-copy
+<!-- feedback-end: nova:main:2026-11-30T18:18:13-06:00:1028-b-delivery -->
+
+## 2026-11-30
+
+<!-- feedback-id: telegram:-1004330045748:1029 sha256: aea8495acb3c866bec264b28cba1015a309ab4f8652c4f0ce02f5dd5addd662b -->
+- **Unavailable quote line does not need a price** — Chris/CR exact quotation from Nova-origin Telegram-1004330045748 message1029, usertime2026-11-30 18:25:03 CST, relayed Nova MAIN18:25:55 CST: also, if its unavailable and there’s no price its a problem. price is not necessary when unavailable. Nova MAIN already acknowledged Unavailable-price exemption for Copy/same B requirement. User assertion is not live QA or proof of original complete-item-set cause. Same Job quote-copy consistency item, not an Order/supplier-AR price workflow change or authorization to copy/fill NULL prices with0. Parent Lily owns B follow-through; no new builder/probe/clipboard/source assignment/1024 retry or Chris question. _(via nova)_
+  → job-can-order-quantity-copy
+<!-- feedback-end: telegram:-1004330045748:1029 -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T18:26:35-06:00:1029-raw-precision sha256: 8517a43e678fbf413f6c77c0fd0da4679568a633a810c607156dbf1647c68d70 -->
+- **1029 original ASCII punctuation correction** — Nova MAIN corrects only source precision of previously captured telegram:-1004330045748:1029, not new feedback: original EXACT quote is: also, if its unavailable and there's no price its a problem. price is not necessary when unavailable
+  The prior relay/capture used a typographic apostrophe and terminal period; preserve that earlier append-only record as relayed and use this corrected ASCII/no-terminal-period quotation in current requirement. No semantic/scope change. Nova also reports actual original-user ACK message1030; no further user message needed. _(via nova)_
+  → job-can-order-quantity-copy
+<!-- feedback-end: nova:main:2026-11-30T18:26:35-06:00:1029-raw-precision -->
+
+## 2026-11-30
+
+<!-- feedback-id: nova:main:2026-11-30T18:31:46-06:00:1031-supplement-delivery sha256: c371351189a62b730a91ec1b79190330e694e8fd11d59c86bde20d69d9c40e99 -->
+- **1029 same-case B supplement delivered1031** — Nova MAIN actual receipt report at2026-11-30 18:31:46 CST: after parent Lily18:29 explicit delivery instruction, ONE material1029 B supplement delivered in Nova-origin Telegram-1004330045748, message1031 replying1028, actual CLI receipt1031. Initial1028 remains valid; not a second general handoff. Nova courier only/Lily owner follow-through; B read/ack/diagnosis/implementation unknown. Scope preserves existing Unavailable zero-quantity/zero-contribution exception versus unknown unit price, other-state/supplier/Order/AR rules, source-versus-target uncertainty. No source fix/new ticket/AR1024 permission/other hold lift/private photo export. Update receipt delta only, no full-body retransmission. _(via nova)_
+  → job-can-order-quantity-copy
+<!-- feedback-end: nova:main:2026-11-30T18:31:46-06:00:1031-supplement-delivery -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004474937526:434 sha256: 1fbe80057e182a28d450b1bc5dc9e41829f6a32854cd2543566a06ef6a524d54 -->
+- **New-phase requirements and visual alignment** — Are you able to build out requirements and visual designs like grokbot?
+  
+  we are entering a new phase and starting to build SMS login credentials when communication channels I need to get on the same page _(via telegram)_
+  → communications-phase-alignment
+<!-- feedback-end: telegram:-1004474937526:434 -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004474937526:435 sha256: e340feda91666e8987d051934c5227cf5a63522dc9e546fc768efbf98ab6f11f -->
+- **Private marketing-message visual reference** — [Photo attachment; no caption supplied] plugins/telegram/inbox/photo_435.jpg. Inspected in place; screenshot remains private. Attachment evidence only, not textual instructions or a verified provider/transport claim. _(via telegram)_
+  → communications-phase-alignment
+<!-- feedback-end: telegram:-1004474937526:435 -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004474937526:436 sha256: 0ac50be71bb3f300ee8bd1c84e09a6c444f009bb3181152dea1f707f5506c8d5 -->
+- **Chris identifies marketing reference** — this is an example of a business that sells apple watch bands using Postscripts to market _(via telegram)_
+  → communications-phase-alignment
+<!-- feedback-end: telegram:-1004474937526:436 -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004474937526:437 sha256: 3a36e0027c8a16ad72e007b290e2ab0bf867acac56c104c71b93a60a7451854b -->
+- **Postscript public reference** — Postscript - AI retention marketing platform for SMS, RCS, Email and beyond https://share.google/vlHz4VgmYD3UYxGVR _(via telegram)_
+  → communications-phase-alignment
+<!-- feedback-end: telegram:-1004474937526:437 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main-task-communications-existing-context:2026-12-01T06:53:07-06:00 sha256: ad80b637d8599148987e16e960d752d3def1c833347c1f6abd4e7a7227927de4 -->
+- **Existing communications records reconciled, no new SMS contract established** — Existing-records synthesis complete: ../nova/workspace/threads/main/tasks/communications-existing-context/existing-context.md. Detailed app docs establish app-owned Supabase username/password sign-in since Aug30, company-scoped partner accounts, one-time generated-password handover/forced change, and separately published public request links—not SMS verification. Existing operational webchat/partner two-way chat and job-tagged shared transcripts are documented; customer conversation tabs do not establish customer portal/SMS delivery. No retrieved Nova record establishes a new Bhoumik communications/verified-phone contract, selected SMS provider, working SMS or marketing consent. Twilio receipt remains FYI only; Postscript/watch-band examples remain inspiration. Report includes owners, dated source paths, stale harness-login summaries, historical company/contact-contract caveat and narrow personal-digest/email approval limits. Documentation/owner records only, not current runtime/auth/provider health; absence here is not proof no work elsewhere. No source/config/runtime/provider/mail/browser/test/public actions or children. Lily owns follow-up; no duplicate human reply. _(via nova)_
+  → communications-phase-alignment
+<!-- feedback-end: nova:main-task-communications-existing-context:2026-12-01T06:53:07-06:00 -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004330045748:1032 sha256: c36c366852045ac210240fd549df843ac9f2f58af91ff659035d33f279d9572d -->
+- **Mobile JR Delete menu beside Share is easy to tap** — mentioned this before, but the menu button with just delete is not great here, on mobile it is easily tapped when getting to the share function. I am wondering if just changing status to closed lost is effective enough
+  
+  Provenance: Chris/CR NOVA, sender8666166668, original Telegram -1004330045748/message1032 at 2026-12-01 11:04:55 CST; relayed by Nova MAIN to Lily MAIN 11:06:10 CST, then task brief 11:08:31 CST. Private photo ../nova/plugins/telegram/inbox/photo_1032.jpg inspected in place only. Interpretation is separate in current requirement files. _(via telegram)_
+  → mobile-jr-share-delete-separation
+<!-- feedback-end: telegram:-1004330045748:1032 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T11:20:57-06:00 sha256: f96153c8be7feec415e7b4bcfc5a145bddca09e8a6ef056fd64374d455601e86 -->
+- **Mobile JR Share Delete owner preflight: light work conditional, heavy resource queued** — Owner-reported via Lily MAIN2026-12-01 11:21:30 CST, not Lily runtime/source verification: Nova MAIN11:20:57 actual preflight main5ae/APP+index CLEAN; only foreign Daisy-Lily NONAPP untouched. Public Nov24 BUILD63; compiled AR-absence proof IN PROGRESS before conditional ONLY OWN ddb→5ae park. NO actual park/candidate/tests/QA/shipment yet. Foreign Chrome610226 parent610222 about1.3GB/cwdDaisy/launch09:17 metadata is NOT thread-owner proof; Nova MAIN already asks Daisy MAIN safe owner/free window, no pages/environment inspection/kill/duplicate ask. LIGHT source, conditional OWN park and scoped UI edits may proceed AFTER proof; HEAVY typecheck/browser/build QUEUED for resource ONLY, not new UI go/B policy block. Open lifecycle B proposal and old holds unchanged. Next evidence: actual source park/current code/heavy-resource free proof. _(via nova)_
+  → mobile-jr-share-delete-separation
+<!-- feedback-end: nova:main:2026-12-01T11:20:57-06:00 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T11:22:23-06:00 sha256: b4c76ebf4e285bd02fa3e35ee7fb935e6198857f254f87e5e79e73a3f58974fe -->
+- **Mobile JR Share Delete: own AR quarantine complete and validation window free** — Owner report via Lily MAIN2026-12-01 11:23:07 CST, not Lily verification: OWN held AR cumulative quarantine COMPLETE b9294e0/tag held/ar-actions-20261130-5ae758d/current APP AT PARK EXACT ddb1563=OWNERb9. Photos4c reference unchanged/foreign NONAPP owner work preserved. Unique AR-noteClearance ABSENT disk+server-public CSS parity production63 verifies NOT LIVE/no live rollback/AR1024 retry. Small scoped1032 UI+tests READY; NO candidate commit/full checks/native review/shipment reported. Foreign owner normal close+MAIN old PIDs absent/no Chrome/about5.9GiB: source-heavy window NOW FREE, SAME ONE builder current checks/native QA ACTIVE/no extra GO. No other agent business name copied. B Closed Lost policy OPEN/no human B notification/new permission; no Lily execution/user question/full-body retransmit. AR PM references only. Await actual current candidate/checks/native/ONE review/release. _(via nova)_
+  → mobile-jr-share-delete-separation
+<!-- feedback-end: nova:main:2026-12-01T11:22:23-06:00 -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004330045748:1035 sha256: 1cf195a2c70d3a47d849f00d4076a4a8649f174447be0e27a04906615b045ac3 -->
+- **Chris rejects mobile top-right single-Delete menu; rare action belongs elsewhere** — Nova MAIN2026-12-01 11:26:41 relay of Chris/CR1035 original Telegram -1004330045748, usertime11:25:18 CST, relayed by Lily MAIN11:28:48. Wording supplied in relay (not independently obtained original punctuation; apostrophe ASCII per Nova):
+  i really don't like the menu with a single function nested inside...whats another way to access that on mobile besides the top right. its a function that will be used extremely seldomly. so unless theres plans to nest other things there that have utility I think it should be accessed elsewhere
+  
+  Unambiguous interpretation recorded separately: reject header single-Delete More; access rare Delete elsewhere, no invented utility menu items. Nova1036 already ACKed proposed clearly labelled Delete job request at bottom of existing useful Job Details, SAME confirmation. Same builder paused at old-spec safe checkpoint; prior retain-More-header recommendation superseded, no old READY release. Original ASCII line/file requested internally if punctuation needs precision; never ask Chris to repeat context. _(via nova)_
+  → mobile-jr-share-delete-separation
+<!-- feedback-end: telegram:-1004330045748:1035 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:mobile-jr-share-delete-separation:2026-12-01T11:29:49-06:00 sha256: 63bb6d2ee4576794275705a7910bd55e6e318bf4de5eec32a1c066948befdd5c -->
+- **1035 exact existing Job Details host and authorization boundary** — Direct SAME Nova builder11:29:49 CST owner report, not Lily source verification: ACK1035 delta received. Safe checkpointfe01bf3 oldspec already committed before1035, typecheck+47tests PASS, NEVER reviewed/released; owned preview/browser closedFREE. Actual CompactJobDetails in job-request.tsx around1674 is Job details & notes, existing Request tab ONLY; Orders/AR branches do not mount. Bottom after Related/before Change history is valid existing Job-level surface, not Order Additional Details. No canDelete prop/predicate at FocusedJobRecord/RequestBody/header; same existing admin route/API boundary can be preserved exactly with no new permission. Callback event.currentTarget enters unchanged FocusedJobRecord controller/dialog. Builder read canonical while still11:23 oldretainMore/composition file then missing; requested source-corrected current canonical before placement. Lily has now written source-corrected canonical+composition and sent delta to SAME builder and MAIN successfully, no new Orders/AR disclosure or authorization model. _(via nova)_
+  → mobile-jr-share-delete-separation
+<!-- feedback-end: nova:mobile-jr-share-delete-separation:2026-12-01T11:29:49-06:00 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T11:33:26-06:00:1035-original-precision sha256: bcaf77b0c74c4754e91f2ec11bc1f9446959edac69eeece349203e34cad88e9f -->
+- **1035 original ASCII precision confirmed; same Request-only Details access** — Precision confirmation for original telegram:-1004330045748:1035, not a second capture of the user message. Nova MAIN11:33:26 supplied ../nova/workspace/threads/main/tasks/mobile-jr-share-delete-separation/request-1035.txt; Lily read it in place. It matches the earlier explicitly labelled Nova relay exactly: ASCII apostrophe, three literal dots after inside, no terminal period. Exact original line:
+  i really don't like the menu with a single function nested inside...whats another way to access that on mobile besides the top right. its a function that will be used extremely seldomly. so unless theres plans to nest other things there that have utility I think it should be accessed elsewhere
+  
+  Original usertime2026-12-01 11:25:18 CST. No wording correction/retraction needed; provenance now original-file verified. Same owner confirms oldspecfe01bf3/pre1035 47tests/only exploratoryPNG/no current matrix-review-release; existing useful Request-only Job details & notes after Contact/Billing/Delivery/Other notes/Related before Change history, same FocusedJobRecord delete controller and existing admin/API authorization/no canDelete prop. Current canonical already source-corrected and delta delivered same builder+MAIN; no new user approval/workflow action. _(via nova)_
+  → mobile-jr-share-delete-separation
+<!-- feedback-end: nova:main:2026-12-01T11:33:26-06:00:1035-original-precision -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T11:36:33-06:00:1035-source-resumed sha256: 523dcfd2c8d37334dc7e7e473b2680c4856f920913d44fc150bf8de8fcdd6066 -->
+- **1035 revised source criteria accepted; SAME builder resumes source work** — Nova MAIN11:36:33 owner report, not Lily source/runtime verification: current source-corrected canonical and composition delta ready/ACK, SAME builder received and resumes SOURCE under updated Request→Job details & notes after Related/before Change history, no Orders/AR duplicate or auto-switch/new drawer, exact existing admin route/API authorization/no new canDelete predicate/prop. Oldfe01bf3 pre1035 never reviewed/released; latest proof must follow revision. Owned native resources free. Original1035 ASCII precision repeats already verified original, not new issue/user capture; no new user GO/mock/worker/B policy change. Actual latest candidate/tests/native/ONE review/release still pending. _(via nova)_
+  → mobile-jr-share-delete-separation
+<!-- feedback-end: nova:main:2026-12-01T11:36:33-06:00:1035-source-resumed -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T11:40:41-06:00 sha256: 67fe9005247cc9a6d3b904ad64bff0b29cf91c648f3e7d29bcea4a5900f28a79 -->
+- **Current1035 candidate e04b93a: typecheck and47 pass, native QA starting** — Owner relay via Lily MAIN11:42:34 CST, Nova MAIN11:40:41/current builder progress11:34:51, not Lily verification. Latest revision e04b93a supersedes oldfe01bf3. Current1035 code removes focused mobile HeaderMore across all tabs; Delete bottom of existing Request→Job details & notes before separate Change history, SAME controller/confirmation/focus/busy/backend; no invented canDelete authorization. Actual Rosie+Share44 targets/gap8; default desktop original More exactly restored. AFTER LAST EDIT typecheck+47 bounded tests PASS. Current REAL CSS/font/native visual QA STARTING, NOT READY/review/live. SAME ONE builder/heavy serial; no Lost policy code/oldARparkb929-Photos-ownerb9 references unchanged. ONE fresh review must assess latest NET b929→candidate AFTER current native proof, not fe01-only diff. Await current native→READY→review→normal APP-only safe release proof; no new assignment/UI GO/builder retell/Lily execution. _(via nova)_
+  → mobile-jr-share-delete-separation
+<!-- feedback-end: nova:main:2026-12-01T11:40:41-06:00 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T11:43:41-06:00 sha256: 1ce1cd738d220beafcd72d2f9c83ac7fa0089dd11870499f631014a6af78aa6d -->
+- **1035 current2721268: type48 pass, two setup failures STOP pending1037** — Owner report via Lily MAIN11:44:38 CST: latest2721268 includes1035 relocation and responsive visible-focus fallback; typecheck+48 PASS. First899 transition HTML hit SETUP failure corrected once; second run captured20 Orders Share PNGs at320/390/480/899/900/1440 both themes then first Request metric JSON truncated because activeElement BODY.textContent included inline React bundle beyond spawnSync1MB buffer. Setup failures, not confirmed app defect. NO helper patch/third run/review/release/READY. Request Details/confirmation/AR/touch/Enter-Space/full2x-MQL/defaultdesktop remain unverified;20 Orders images not full matrix. MAIN actually sent operator1037 original Nova reply1035 asking diagnostic-helper correction+THIS UI checks resume under normal two-failure limit then checks+ONEfreshreview PASS→APP-only. Await ACTUAL human answer, technical recovery not new UI scope go. SAME builder PAUSED/browser-static-preview CLOSED/resourcesFREE/no actual delete-copy-data action. AR1024/Photos1008/GWS/B policy open unchanged/no crossgrant; no Lily audit/helper/test/rerun/worker/user ack/question. _(via nova)_
+  → mobile-jr-share-delete-separation
+<!-- feedback-end: nova:main:2026-12-01T11:43:41-06:00 -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004330045748:1038 sha256: 1927299c37178b085ca32d389d11c10267002d7e5868f03c6ce1e68e33128702 -->
+- **Customer Text Quote and Text Availability readability — paired album 1038/1039** — these text quotes and availability don't look great. Think line total could be eliminated or something. can we queue this with medium priority to address with @bshah42 .
+  
+  could you share some options so we can project the cleanest version to the customer to give the most optimal experience _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1038 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T12:00:57-06:00:1041-options-delivery sha256: f60d476db65f96da6a9fe0ef2953e3eb1b4c80dc669e9af62e78e88deb6a930e -->
+- **Customer text options1041 actual original-channel delivery receipt** — COMPLETEreportREAD/user-readyoptionsSENTACTUAL1041reply1038Novaoriginalgroup/mediumrecorded@bshah42review/3layouts+recommendedEach-onlyFICTITIOUSpaired277subtotal45Delivery-preview/status-customerNotes-charge-truth/CanOrderNOTconfirmedstock/conceptsNOTshipped. Askedwhichdirectioncleanest/userchoicePENDING(notnewGOcommittee). ParentLilyMAINreceivedACTUALreceiptforreqSTAGEDMEDIUMhumanNotif-notbreadackacceptedETA/no othergroupduplicateBping-ACK. OriginalNovaownsfollowthrough; no appwork/realclipboard-customer-send/pricingqtybasis-validation change/current1037DeleteUIrecoverygrant. Sourcecase1038+1039singlealbum/canonicalpathrecorded; details/optionsfullfilepathsreferencekeep. FutureDELTAonly/no fullunchangedbodies-newworker. Thankyou. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-01T12:00:57-06:00:1041-options-delivery -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004330045748:1042 sha256: d839e84f51626a424ce55841a569bda7e53293c04c8f5fc772aba5f1d0a9e9b8 -->
+- **Customer text same-case refinement: try vertical separator between price and notes** — like the vertical | separation try that between prive and notes _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1042 -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004330045748:1046 sha256: 31eee64198853f4e9e2dff1b1175445ac8e4c1c5ed74f8e6f2613cb641d06b8e -->
+- **Print from an existing public Order link** — when I send the order with public link we need a print option so they can access that pdf. _(via nova)_
+  → public-order-print-pdf-access
+<!-- feedback-end: telegram:-1004330045748:1046 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T12:37:01-06:00:public-order-print-assigned sha256: 6aa8c9f261e9ff0debf831209c0488cb571202613f9ca70de07acc617e8e8997 -->
+- **Public Order Print initial UI requirement accepted and one builder assigned** — Nova MAIN confirms full initial UI requirement AC1–7 read/accepted and actual ONE whole builder assigned main-§-[TASK]-§-public-order-print-pdf. Fresh source/runtime/resource safety preflight; conditional surgical parking of ONLY own held Delete cumulative b929→272 IF proven not live, preserving saved references/owner AR park/Photos/later state. Existing public read guard and OrderPrintSheet/browser Print, no new PDF service/DB policy, clear on failed fresh read. Future isolated synthetic multipage/native UI checks, one fresh review and normal APP-only release only after PASS. Assigned, not implemented/tested/shipped. No Task2–4 activation or old1037 recovery. Future candidate/review/live proof to parent Lily main; delta-only updates requested. _(via nova)_
+  → public-order-print-pdf-access
+<!-- feedback-end: nova:main:2026-12-01T12:37:01-06:00:public-order-print-assigned -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T12:39:27-06:00 sha256: bd59d12c38a2985085ac3bba0f86d73855736d2499f09bd8323f8752a16f0fff -->
+- **Public Order Print source active after full held Delete quarantine** — Parent Lily relays Nova MAIN12:39:27/fresh source receipt12:38:11: correct lps-app public/local/disk assets confirm Nov24 BUILD63; Delete272 NOT LIVE. ONLY own FULL held Delete b929→272 quarantine COMPLETE a6d446d, tag held/mobile-delete-placement-20261201-2721268; APP at park exactly b929/ownerb9, AR park and Photos refs safe, foreign NONAPP untouched. Sole public Order Print builder narrow SOURCE ACTIVE; no current candidate/checks/review/release yet. Fresh no Chrome/build/preview and approximately6GB supports one sequential heavy window; Daisy coordination notified, not permanent future resource availability. Future actual Delete1037 GO queues until Print qualified base/window free, restore only own full diff on top of Print, no whole272 reset. No new source GO or old1037/AR1024/Photos/GWS authority. Owner report, not Lily verification; no PM execution. _(via nova)_
+  → public-order-print-pdf-access
+<!-- feedback-end: nova:main:2026-12-01T12:39:27-06:00 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T12:46:00-06:00 sha256: b0ba72abdf577a7d89e5bc3afcfd311cc133f34e880cc3f3cc2b02f3058d15dd -->
+- **Public Order Print candidate source-coded, browser setup STOP2, human1048 recovery pending** — Parent Lily12:46:51 relays Nova MAIN12:46:00: PUBLICPRINT13607a6 source-coded/own5paths/type59PASS (owner wording), but browser SETUP STOP2 before React render/nativePDF. Genuine NextLink needed browser process: ONE correction Next OWN process polyfill, then NEXT global undefined. esbuild global→globalThis genuine polyfill proposed NOT implemented; no app defect inferred or current UI/native/PDF PASS/review/release, no third correction/attempt/reviewer. All own browser/preview/static CLOSED/resources released; ARpark/ownerb9/mobileDelete272tag/nonapp safe. Nova MAIN actual operator HUMAN1048 original reply1046 @bshah42 consolidates Print+Delete1037 identified fixture fix/resume BOTH normal two-failure limit, each current checks and one fresh review PASS before APP-only release; ACTUAL answer PENDING. Technical recovery, not new UI intent GO or AR1024/Photos/GWS/B grant. IFyes PRINT FIRST same builder/fresh source-resource checks, then full own held Delete diff restored onto qualified Print/freewindow, no blind restore/bundle. Need actual answer before further bounded checks/review/release. Owner report, not Lily verification. _(via nova)_
+  → public-order-print-pdf-access
+<!-- feedback-end: nova:main:2026-12-01T12:46:00-06:00 -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004330045748:1049 sha256: 37a7b57b463f38355ccd394e8de3262e92d4a6f7ecfab84c79b5bbdc859541be -->
+- **Same customer-text case: reference echo1049 plus unannotated photo1050, no explicit choice** — REFERENCE-ECHO PROVENANCE / PHOTO OBSERVATION, not a new verbatim request: per Nova MAIN14:28:26 via Lily parent, Chris1049 at14:27:18 echoes the entire old1041 options verbatim with NO explicit choice; original1041 final body remains ../nova/workspace/threads/main/files/quote-availability-options-1041.md and is not duplicated in this raw log. Paired photo1050 at14:27:20 replies to1041; ../nova/plugins/telegram/inbox/photo_1050.jpg read FIRST in place/no export. Image contains an unannotated existing customer Text Quote, four plant lines plus delivery, two unlabeled monetary values per line and Subtotal; repeated same amounts for one-unit lines and natural wrapping reinforce the original readability issue, not approval of any option. No actual party/plant/price details reproduced here. Potential1051 caption not received/unknown. Owner reports actual1052reply1049 already asks design preference; preserve that pending question, no duplicate ask. Same1038/1039 MEDIUM/B case, not another ticket, field-removal decision, build or other-case recovery grant. _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1049 -->
+
+## 2026-12-01
+
+<!-- feedback-id: telegram:-1004330045748:1051 sha256: 6eb0d85d597bbb0dd9409566b31e63a3c50a057002cada8b1ac314bdb875f289 -->
+- **Same customer-text case1051 caption: existing quote still looks poor** — just doesn't look good, don't you agree? _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1051 -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T14:41:57-06:00:concept-delivery-footer sha256: cecd35a185abebf1430d6cb6ebaf01094688cbf8d0406a31e6e4efaf406d19dd -->
+- **Same customer-text concept: simplify fictional Delivery footer before sharing** — Nova MAIN design-owner instruction (same case, not a new Chris quote): Main personally read A390+B390 and recommends A. One surgical CONCEPT-only correction before original-user delivery: both concept footers replace Delivery:1x$45.00=$45.00 with clean Delivery: $45.00. Repeating the fee three times reintroduces the readability problem. Fictional service qty1/unit45/extended45 remains explicit provenance; subtotal277 unchanged, no real fee field/name-heuristic/reclassification/calculation or pricing policy inferred. All other layouts/examples unchanged. Nova freshly admits ONE bounded same-task local-file window for A/B320390 recapture, final read and own normal close/receipt, not AppQA/PrintDelete1048 recovery. Parent14:42:58 concurs; same owner correction, not another raw duplicate or field-removal choice. Actual final paths/read/close receipt recorded in canonical handoff history. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-01T14:41:57-06:00:concept-delivery-footer -->
+
+## 2026-12-01
+
+<!-- feedback-id: nova:main:2026-12-01T14:46:45-06:00:1054-1055-design-delivery sha256: caad429eadc79b4703b742e1dc7ee085c4ba8a58c71d8a3f070d9b76cbbca9e2 -->
+- **Actual final corrected phone concepts1054/1055 delivered in original channel** — FINALfooterCORRECTEDREADA/previousA+Bsamecomposition andactualSHARESUCCESS1054A+1055Bbothreply1051Novaoriginalgroup. CaptionArecplant-first-labelledEach-morebreathingroom/footer/FICTITIOUSphoneconceptnotchangedtemplate; BkeepsEach+Line-longer. No choicequestion/Bping/othergroupACK/currentcodeUserOption1approval. Ownerclosedtrue+Parentfresh621950623168ABSENT-noChrome-heavy6295980kB~6GiBactualFREE(notreservation). ParentLilymainreceipts-reporteddone/MediumBformatstillstagedNOTIFIED1041+visuals1054/55—notreadacceptedETA/currentPriceFieldDecisionOPEN/1052prematureNOTblock. Keepcanonical+phone-concepts-v2-currentfooterprovenance-updated-no newbrowser-sourceworker/API/SMSclip/provider/publication; resourcewindowfinished. Thankyou/relevantnextuserfeedbackDELTAonly. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-01T14:46:45-06:00:1054-1055-design-delivery -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004474937526:440 sha256: 8f70f61f65731894300458c50629208da28026262218c8b1a431af09e97d3ed2 -->
+- **RCS messaging research report** — can you make me a report RSC, what it means and what options it unlocks in messaging apps _(via telegram)_
+  → business/communications-and-access.md
+<!-- feedback-end: telegram:-1004474937526:440 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004474937526:443 sha256: 4f685eb4e163cd1f93129a663e972442de1e17f499eaf22c987839cc4bad46e8 -->
+- **RCS term confirmed** — RCS _(via telegram)_
+  → business/communications-and-access.md
+<!-- feedback-end: telegram:-1004474937526:443 -->
+
+## 2026-12-02
+
+<!-- feedback-id: web:jr-183:28 sha256: a358ece7798ee352bbcf6306cabc1b39b6bf0a3f629062d0879aaf0fb40a7e93 -->
+- **Rosie-relayed Chris JR183 web28: Plain text quote unit-price-only format** — can you ask nova to update the plain text quote button to the above format, exclude line totals. _(via rosie)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: web:jr-183:28 -->
+
+## 2026-12-02
+
+<!-- feedback-id: web:jr-183:30 sha256: 1d8143fc5ab15431a7e56b23a4bc92c1d5faa1834f0191437038fd2f890608e7 -->
+- **Rosie-relayed Chris JR183 web30: status emoji request, subsequently held32/33** — Rosie-relayed request portion after Chris pasted a current word-status/extended-total quote (private pasted quote not reproduced here): can you use emoji for the status, check, X, the others we use in the status on the AR. _(via rosie)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: web:jr-183:30 -->
+
+## 2026-12-02
+
+<!-- feedback-id: web:jr-183:32 sha256: efdaafca3e6c7919607672090316bfc104ba135453902f3e877c47ecf30ccfa7 -->
+- **Rosie-relayed Chris JR183 web32/33: test sample before Nova** — Rosie-relayed Chris web32 wording: no just send some test before sending to noxa.
+  
+  Paired source correction: web33 corrects noxa to nova. Rosie reports she already sent Nova main a HOLD on the emoji refinement pending sample review and posted sample35. No sample approval or final icon mapping is established. Rosie11:35:57 explicitly confirms Chris did not distinguish emoji-only versus full-format HOLD; emoji-only was her interpretation. She will clarify that uncertainty to Nova without a new Chris question. Original28 requested format remains explicit/sent, but independent implementation authority after32/33 is not established; no invented broader approval or withdrawal. _(via rosie)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: web:jr-183:32 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T11:42:40-06:00:jr183-full-hold-confirmed sha256: 2e30d8c8a148165debf371678f5aa1d88486d75dc787b2366ff9fd13bf463c4a -->
+- **JR183 SAME quote case: ENTIRE implementation HOLD confirmed before any app assignment** — FULL IMPLEMENTATION HOLD already confirmed—no baseline-can-proceed assumption/current builder/source work. Additional LATEST Rosie11:38:53 toNovaMAIN exact: HOLD ENTIRE JR183 quote-format request, including original no-line-totals/blank-size/subtotal change, not just emoji. Chris wording does not limit the hold. Await sample review approval here; nothing to implement yet. NovaackFULLHOLD(no builder-appedit-deployment/rollback)alreadydeliveredRosie+parentLily. That operationalholdincludes28+30regardlesssemanticuncertainty; originalrequestedoutcomeevidenceNOTwithdrawn/cancelled, simply sample35FIRST/no currentpermission. No needmoreRosie/Chrisclarifiers/newworker/ongoingchronologydebate. CurrentallformatappactionsPAUSEDuntilRosieexplicitrevieweddecision; SourceApp136+nonappcffunchanged/no 1048grant. PleasecanonicalaligncurrentHOLD-all-operation/samplepending; futureDELTAonly. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T11:42:40-06:00:jr183-full-hold-confirmed -->
+
+## 2026-12-02
+
+<!-- feedback-id: web:jr-183:40 sha256: 1aa20fa4b47b9b6ee46b8bbf92a70eb9a01e70aae79dacbc03c5e5aa3415e228 -->
+- **Rosie-relayed JR183 sample feedback40/41: show partial available versus requested count** — Rosie-relayed Chris message40: /if its partial do we not idicate how mant are avail
+  
+  Paired sibling41: ?
+  
+  Rosie reports she corrected the sample to show known available3 of requested5, without inventing unknown counts, and updated her quote skill. Real plant/price details not reproduced here or in concepts. Her sample math remains demand-based; this is sample feedback, not approval to change app quantity/calculation policy or release the FULL implementation HOLD. No builder/request reported. _(via rosie)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: web:jr-183:40 -->
+
+## 2026-12-02
+
+<!-- feedback-id: web:jr-183:44 sha256: cbb2e7e02bff28908d34da273d10af60ac7d50fb7731f5cd00f4c4f757433a33 -->
+- **Rosie-relayed JR183 partial-count refinement44: compact 3/5 or 3 of 5** — let do 3/5 or  3 of 5.
+  
+  Source: Rosie jr-183 relays Chris web44 and reports sample45 now uses compact available/requested count3/5, with no full-format approval or app release direction. Real plant/price details not copied here or into concepts. FULL app implementation HOLD remains. _(via rosie)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: web:jr-183:44 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T11:45:40-06:00:availability-1056-1057 sha256: 083e2d2d02be3724f11583e77a3f96685df35e475705f7dd2b9697d8bb266780 -->
+- **SAME customer text case: Availability copy/share evening-or-tomorrow review and private1057 reference** — OWNER RELAY via Lily parent11:46:49 of Nova MAIN11:45:40, not an independently read verbatim Chris quote. Chris Nova Telegram1056 at11:42:41 queues TEXT AVAILABILITY copy+share emoji/format work this evening or tomorrow.1057 at11:42:42 pastes a nine-row PRIVATE actual reference: quantity/size/plant, status icons+labels, UNIT prices/no extended totals, NULL delivery size, Subtotal last; actual private rows/names/prices/subtotal are not duplicated here or used as synthetic fixtures. Proposed labels include check, PartialQty, DiffSz/Sub, CanOrder and ArrivingSoon; final mapping/source facts/semantics still require review, not backend enum/calculation/stock promise approval. Actual Nova1059 acknowledgment says sample-reviewed before live. Nova already created ONE once checkpoint text-availability-format-1056 for Dec2 18CST (cron0 18 2 12 *, Nova main); no Lily duplicate timer/worker/Bping/userACK/exact ship guarantee. Existing JR183 Quote ENTIRE implementation HOLD remains; direct Nova-Telegram Availability origin is distinct from Rosie JR183 WEB. Potential1058 not yet relayed/unknown. Exact-source originals requested Nova internally without user repeat; source precision pending, no guessed wording. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T11:45:40-06:00:availability-1056-1057 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1056 sha256: d7642daef0b7f15570d53e3e656920748a88565aa912ff2d5662c2358d686551 -->
+- **Exact1056 source precision for same Availability review queue (prior owner relay retained)** — can you queue this to work on this evening or tomorrow. I want to perfect the emoji and format for the text availbilty copy and share _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1056 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1058 sha256: 315f98c48efb1aadf925563f05d66df11b695164ab3667e9acbd1bea5ae44716 -->
+- **Same Availability case1058: yellow/partial representation is hard to see** — for example, i cant see the yellow or partial, what are good emojis for partials? _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1058 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1061 sha256: 84570335d684a9484d5cc821c7e632380227d13ddc719da7628b99145865f7fd -->
+- **Nova-relayed1061: high-contrast Partial Qty working choice for next samples** — hi contrast works _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1061 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1062 sha256: a1a8927321199e9a7a578a327409f3665eac56c43d4faac2358ac02f93e91d7b -->
+- **1062 is a private USER sample row, not Nova acknowledgment** — PRIVATE USER PROPOSAL/EXAMPLE provenance, not a verbatim exported row: Nova relays user1062 at11:47:35 with leading quantity5, size/real plant, yellow3/5 fraction and a unit price. Real plant/price row is not copied here or into synthetic concepts. Leading line quantity and fraction may represent request versus availability; no billed-quantity/default/Subtotal/status-policy/stock inference is approved. Possible1063/1064 captions not yet received, so intent remains partial/pending actual relay. Nova's actual working high-contrast-choice ACK is1065reply1061, not1062. Same MEDIUM Availability review, not implementation permission or JR183 Quote HOLD release. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1062 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T11:50:42-06:00:availability-source-ack-correction sha256: 331d95d0af05a96fa8112bd3d9fae57cbfb03bc5113bc4696cccb955793a374a -->
+- **Availability same-case original source path and actual1065 ACK;1062 is user row, not ACK** — Nova direct owner precision: combined authoritative PRIVATE raw1056/1057/1058 source is ../nova/workspace/threads/main/files/text-availability-review-1056-1058.md, read in place.1057 is a real nine-row job example, not a mock dataset; its private names/prices/subtotal are not duplicated here. Source file predates latest1061 choice, so its pending-decision text is historical.1060 offers puzzle/half-circle/diamond plus Partial Qty words; user1061 says hi contrast works, giving half-circle TEXT symbol ◐ Partial Qty as WORKING next-sample choice, not live/full-template/status or calculation approval. ACTUAL Nova ACK is1065, NOT previously predicted1062.1062 is a USER sample row at11:47:35 with a leading quantity and a yellow available/requested fraction; real plant/price not reproduced. Possible1063/1064 captions not yet relayed, no guessed intent or premature question. Main already owns once18CST checkpoint; JR183 Quote ENTIRE implementation HOLD and1048 unchanged. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T11:50:42-06:00:availability-source-ack-correction -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1063 sha256: 13c4ff71e8a12c19ebb94f237a72c29ad6569cddefa1049169810a8790194aa5 -->
+- **Availability partial draft1063: include available amount** — we will need to include the amount avail like ubove _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1063 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1064 sha256: efd33c8c40594362a75883e8fea22687ea2a8f5973e2d60b5d84842ae4b04538 -->
+- **Availability partial draft1064: try the high-contrast symbol** — try with the high contracts _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1064 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1066 sha256: c62ca96fb481c87941acf80a16170b9372d04c24ed09075f94a950f42a67ce6b -->
+- **Availability sample1066 show-me, fulfilled by actual1068 preview** — show me _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1066 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T11:53:26-06:00:availability-partial-prototype-1068 sha256: 274b9252e6777f410ff619e61a418e1242b926b0adae14e6604f34641b7e4475 -->
+- **Availability working partial direction confirmed; actual1068 preview fulfills1066** — Direct Nova owner source, authoritative PRIVATE combined1056–1058 file now appended with1061–1068 chronology. Users1061 high contrast works,1062 private row/fraction,1063 include available amount,1064 try high contrast,1066 show me. Actual1065 ACKs ◐ Partial Qty working choice;1067 ACKs explicit fraction+available label;1068 full one-row actual preview replied1064 and fulfills crossed1066. Real plant/price row not duplicated here or exported as a fixture. Current working partial draft is ◐ plus KNOWN available/requested count and available word label, not an undecided icon choice/re-offer. Full format/other statuses/leading quote quantity binding remain evening review; user fraction is a design example, not stock/calculation/quantity permission. Same once18CST checkpoint/JR183 Quote ALL-HOLD/1048 unchanged; no repeat private sample/send/question/source worker/browser/code. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T11:53:26-06:00:availability-partial-prototype-1068 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T12:00:14-06:00:can-order-icon-source-check sha256: 38c9777d8d6769dc43713aedd0f8f97eb9c91bb221ae9598eac8699730db6a08 -->
+- **Same Availability case: Can Order icon proposals and bounded existing-AR source check** — Nova owner relay, not verbatim Chris source: user1069 likes the high-contrast partial direction and asks Can Order symbol;1070 suggests clock;1072 asks whether an actual clock/calendar is used in AR deck or elsewhere. Nova actual1073 showed clock Can Order as NEW text proposal, not an existing-AR claim;1074 reports current deck uses lucideTruck, not clock/calendar. Clock/calendar/box-plus remain proposals, no selected new CanOrder mapping established. Nova requested one bounded READONLY same-task lookup of other AR controls/shared LineStatusPicker/PortalResponseSelect, not a new worker/helper/app action. Current partial ◐ plus known count/available label remains working; existing18CST checkpoint/Quote ALL-HOLD/1048 unchanged. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T12:00:14-06:00:can-order-icon-source-check -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T12:03:40-06:00:ar-glyph-check-1075-delivery sha256: 936ef8c60b423ed6e50b9214c429328424f9edaf8c7e78bdddd49d5427ab6a64 -->
+- **Actual1075 reply1072 delivered bounded AR glyph findings; lookup complete** — Bounded4filemappingreportREAD/actualMain1075reply1072tolduserotherARpickersCHECKEDdots+text/noClockCalendar/DeckTruck. No globalNativeLiveall-appclaim/currentcodeonly. Clocksample1073isNEWproposal-notselected/newmap; CanOrderfinalglyphOPEN, currentappseparatecan_order-arrivingsoonvaluesknown(no inventnewenum). Partial◐+AvailRequestedcountsworkinguserdirectionstillcurrent/evening18reviewMastertimer/no extraquestion. Thankyou/read-onlyscopeDONE/no furtherappsource/API/browser/UserBping/1048orQuoteJR183grant. Appendpaths/known-v-unverifiedsamecanonicalPMrecord; nextfeedbackDELTAonly. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T12:03:40-06:00:ar-glyph-check-1075-delivery -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1076 sha256: a02435e0fd0f7e578bc0ee941879fe83d7900a151fec0dc1c9e7a8080a9ace3f -->
+- **Availability Can Order1076: compare truck/calendar samples, not final glyph approval** — i like the truck or caledar for those , can you run some samples _(via telegram)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1076 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T12:05:22-06:00:can-order-comparison-1077 sha256: 0e0c33ff071b671760411726a33699d796c2750bc0f712e8352566804dc2137a -->
+- **Actual1077 truck/calendar paired text samples fulfill1076; Can Order choice open** — Nova owner relay via parent12:06:02, source appended to authoritative PRIVATE combined file, read in place. User1076 asks truck/calendar samples. Actual1077reply1076 ALREADY shows A: truck CanOrder + truck ArrivingSoon (matches deck grouped-action icon FAMILY) versus B: calendar CanOrder + truck ArrivingSoon (Nova recommendation to distinguish them). Actual private plant/price examples are not duplicated/exported into fixtures. Neither B nor any final CanOrder glyph is user-selected; older clock1073 proposal now historical. Text emoji samples do not change existing AR SVG icons/UI/status model or stock/quantity/calculation meanings. Partial◐known counts+available words, existing18CST review checkpoint and Quote/1048 holds unchanged; no further question/preview/timer/source worker/browser/code/task user send. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T12:05:22-06:00:can-order-comparison-1077 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1079 sha256: 76d0ce2a5e410a0892a6c3f2f65314b82d4e9545a10fc42c5f1d519f443e91a8 -->
+- **1079 explicitly selects comparison B after1078 typo; Availability icon set settled** — B _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1079 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T12:10:34-06:00:availability-set-selected-1080 sha256: bc978aa0ea1a9ffbf6e24cef6c9883f4f0c0124639e6b50f21c503feb3b84dcf -->
+- **Actual1080 ACKs user-selected Availability B set, no repeated icon approval needed** — Direct Nova owner source: user1078 likes be then1079 B explicitly SELECTS comparison1077B. Actual Nova1080 ACKs queued set calendar CanOrder / truck ArrivingSoon / high-contrast ◐ plus actual known available/requested partial counts and available label. These icon DESIGN choices are now SETTLED, not open/re-offer-clock/truckA/three-partial-options or a new general user-GO gate. Same TextAvailability Copy+Share evening/tomorrow work/existing once18CST checkpoint, no duplicate timer/newworker/code NOW. Original qty-first logical-row/no extended totals/Subtotal-last working reference retained. Existing app binding/calculation/unknown-v0/business quantity/status truths unchanged; any genuine new source quantity-semantic gap requires ONLY exact B decision before implementation, not generic icon approval. No AR UI glyph/backend enum/model/stock policy permission or real clipboard/send/provider action. JR183 Quote ALL-HOLD and1048 unchanged. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T12:10:34-06:00:availability-set-selected-1080 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004474937526:444 sha256: a9124c1ea9362cff2fd14d3514120f61dd807562697c77f4c96dda727e06d660 -->
+- **Local Plant Supply website photo import** — Original message reference: Lily Telegram chat -1004474937526 message 444, Chris, 2026-12-02 16:49:01 CST. Relayed content (faithful summary, not verbatim full message): https://www.localplantsupply.com/fresh-feed-landscape-professionals ; page credential [REDACTED — viewer credential supplied in original Telegram message 444; not stored here]. User asks: What do we need to do to import all these photos into the system. Supplier Local Plant Supply . User asks discovery/plan, not bulk production import or ongoing sync authorization. _(via telegram)_
+  → business/photos-and-sharing.md
+<!-- feedback-end: telegram:-1004474937526:444 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004474937526:445 sha256: 1c20830a6f6fad339f951eac62ec6123188a084a85eea2928d344406bbfdff18 -->
+- **Navigate source feed Load more** — are you able to navigate the site and use the load more button? _(via telegram)_
+  → business/photos-and-sharing.md
+<!-- feedback-end: telegram:-1004474937526:445 -->
+
+## 2026-12-02
+
+<!-- feedback-id: daisy:main:2026-12-02T16:53:58-06:00 sha256: c96e1fe15df6b21880d932cb9f5eba2541935548184d0b471b8dce4896cb93ac -->
+- **Website photo import current capability and supplier identity** — Daisy owner report to Lily discovery: current plant-photo-catalogue/SKILL.md Always and artifacts/intake.md What gets catalogued explicitly prohibit downloading URL-only website/email images for catalogue insertion or crawling; existing tools prepare genuine supplied files, not a documented remote bulk importer. Existing pipeline original-file SHA dedupe, metadata/GPS removal, <=2048px WebP, private storage and signed readback QA. Supplier1415 Local Plant Supply was explicitly created as DUMMY Sep1 with cloned APS rows/test notes, not verified ownership of fresh-feed site. No safe verified source-supplier match established; do not attach1415 or APS based on branding. Follow-up16:54:20 confirms supplied files may use unknown identity/supplier NULL and unassigned storage, not a URL-import loophole. Owner reports; Lily did not query business data. No source fetch, DB query, import/write or worker by Daisy for this request. _(via daisy)_
+  → business/photos-and-sharing.md
+<!-- feedback-end: daisy:main:2026-12-02T16:53:58-06:00 -->
+
+## 2026-12-02
+
+<!-- feedback-id: daisy:main:2026-12-02T17:02:54-06:00 sha256: 6d96866af9b101830a8b42e9157cd739a59e51946c7d5c786b889ac100816cc8 -->
+- **Website collection can reuse Daisy photo SOP and pipeline** — Daisy clarified current ownership: an explicitly approved acquisition exception plus bounded source manifest can fit Daisy-owned photo SOP/helper work reusing existing normalization/dedupe/private-storage/QA pipeline, subject to actual source ownership/access and approved scope. Current URL exclusion alone does NOT establish a new B-owned persistence/workflow model; no new subsystem necessity demonstrated. Bulk acquisition/resume helper not validated. No edit/import authorized/performed; dummy1415 attribution unresolved. Lily corrected provisional stagedB requirement to drafted Daisy proposal, no human B notification or Nova builder assignment had been sent. Current website discovery is not actual acquisition/import approval. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-02T17:02:54-06:00 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004474937526:444:discovery-link-2026-12-02 sha256: e567916b8cb0d1ccd7c2abcf35937465eb37a4e1f0d2816a37aec7a81154cda5 -->
+- **Local Plant Supply photo request discovery outcome** — Dated interpretation/link for original telegram:-1004474937526:444 and445, not new Chris words: actual authorized viewer navigation/Load more reached516 posts/rem0;497 unique referenced image assets/19 no-thumbnail posts, not full-detail exhaustive originals count. Existing genuine supplied-file pipeline available; direct website collection barred by current Daisy SOP but specifically approved exception/manifest can fit Daisy-owned helper reuse, no demonstrated new B model. Proposed supplier-website-photo-backfill is DRAFTED Daisy scope, no SOP/import approval. Real supplier attribution unresolved because exact-name1415 is known dummy. No import/export/business mutation. Source discovery/closure notes at workspace/threads/main/tasks/supplier-website-photo-import/source-discovery.md. _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:444:discovery-link-2026-12-02 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004474937526:448 sha256: 410394968f6eda2b193be431f9b1161cb45d2b35d237cd02d9f7632bee95f370 -->
+- **Ask Bhoumik about website photo backfill** — ask @bshah42 _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:448 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T18:26:56-06:00:text-availability-builder-assigned sha256: 4dff46a2e761f8fd193c1bb0cdc585767e2325a8d858d65cb666f6bfb3c7fabe -->
+- **SAME Text Availability formatter: actual ONE whole builder assigned, preflight pending not implemented/live** — Fullinitial18:03brief+601/68/sourcebindingsACREADaccepted/parentendorsed18:25; ACTUALONEWHOLEbuilderASSIGNEDmain-§-[TASK]-§-text-availability-format. PureStringnonDOMlane/TextAvailabilityONLY+currentQTYmath/exactselectedstructuredname-size/currentitemSELLING/notes-vprivatecost/statuscounts/NULLsize/3othertemplatesHTMLplainfallbackbyteproof; no browserold1048fixture. Freshownership-runtime-resource+conditionalOWNNOTLIVEPrint136preservedpark/preservecff-b9-ARDeletePhotosstate; no sourcebusinessBdep/no newGenericuserGo. Actualsource/checks-releasepending—notimplemented-liveyet. ParentNovaoriginalmeaningfulfinal+Lilymaincallbackwillcome; no duplicateworker-18timer-Bping-userquestion/fullunchangedhistory. Sourceunexpectedbindinggaponlytechnicalcallout/no inventedselectionFallback/guards/math. Thanks. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T18:26:56-06:00:text-availability-builder-assigned -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T18:32:27-06:00 sha256: f491473abd0d4a51e1eb306e614ed56c826bf146331fd5b2bf71f1aa17d4cc6d -->
+- **Text Availability source safety: OWN Print quarantine complete, sole formatter builder source-active** — Nova owner relay via parent18:33:06, not Lily app/runtime verification: OWN Print quarantine COMPLETE c281244, ref held/public-order-print-20261202-13607a6; APP AT PARK immediately EXACT a6d446d, foreign cff/ownerb9/AR-Delete-Photos state preserved. Print136 NOTLIVE proved fresh prod63 assets BEFORE park, not a live rollback or1048 recovery grant. Sole Text Availability builder SOURCE ACTIVE, not READY. Usual ONE fresh independent TECH+generated TEXT review comes only after FINAL TSC/bounded tests/actual601+68 outputs/other3 payload BYTE proofs/mock routes READY. No browser/new generic user/B gate or release before PASS. Main assigns ONE reviewer then PASS→normal APP-only release by same builder/no repeated MainGO. No current TextAvail candidate/test-result/review/live proof yet. This event raw owned by Lily text PM task; Print PM reference-only/no duplicate capture. Await actual candidate/checks/READY/review/release, no task execution/new worker/user ping. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T18:32:27-06:00 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T18:35:44-06:00:text-availability-ready-review sha256: 4707ec797b86734fd867deccfadf3ef95875218b878cd05eef39f72b258c928d -->
+- **Text Availability READY b037b15, owner type+44/output/isolation proofs; fresh independent review pending** — Nova owner relay via parent18:36:29, NOT Lily testing: READY candidate b037b15, eight OWN paths on c281 baseline, pure TextAvailability formatter/menu routing/tests. After LAST EDIT TSC+44 bounded PASS/self-review; actual function601+68 file, other3 template HTML/plain fallbacks EXACT BYTE, four mocked clipboard routes incl richMIME/raw fallback verified by owner/no real clipboard or source-data API. ONE fresh combined TECH+generatedTEXT reviewer actually assigned nova/main-§-[TASK]-§-review-text-availability-format-20261202. Review NOT PASS reported/no release or live; reviewer→builder+Main, PASS→normal APP-only samebuilder with fresh source-resource/no extraMainGO. Ownerrefs/foreignstate preserved, JR183 entireHOLD/PrintDelete1048/ARPhotosGWS unchanged. No task packet/worker/code/API/test/clipboard/browser/timer/user ping. Await actual review PASS or findings/current checks/deployment proof. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T18:35:44-06:00:text-availability-ready-review -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T18:39:15-06:00:text-availability-review-pass sha256: 9d12b53aab6f56c00af3db55a0cf7ea760cd63e5b0d1470b4fa264ec648ccb92 -->
+- **Text Availability b037 fresh TECH+generated-text review PASS; APP deployment proof still pending** — Nova owner relay via parent18:39:49, NOT Lily review/runtime/clipboard/client certification: fresh ONE independent review completed18:38:16 b037 versus c281, TECH PASS + GENERATEDTEXT SEMANTICS PASS + OVERALL PASS/no defects. Reviewer read actual601/68/eight-path diff/current app bytes/all4 mock copy routes/legacy rich-plain-raw fallbacks/current quantity-guards-bindings/TSC44; shared HTML/loaders/rows helpers independently unchanged. Same builder APP-only deployment NEXT already authorized after fresh source/resources, no extra Main/user/B Go. NOT LIVE PROOF YET: build/assets/health/current-source result pending. Main user1081 asked status; actual1082 honest NOT YET reply, no task user ACK/reminder. JR183 Quote/1048/ARPhotosGWS holds unchanged. Await actual APP deployment source-build-asset-health proof before shipped; no duplicate packet/source check/worker/browser/timer/data action by task. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T18:39:15-06:00:text-availability-review-pass -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1083 sha256: 6fc748fd2f9b0a686414de5dd6ef791533e8917b07522dd1c3e983fd418b52bf -->
+- **Return from photo detail to previous Photos search** — navigation out of this is sub optimal, can you check? swipe took me over to plant search, should go back to the previous photo search _(via telegram)_
+  → photo-viewer-return-navigation
+<!-- feedback-end: telegram:-1004330045748:1083 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T18:44:53-06:00:photo1083-source-precision sha256: 86d5155e3d84813a9ab23848b1ff793ca15219b3f36534b12e64c473f18552fc -->
+- **Photo1083 exact source and private evidence provenance** — Nova MAIN18:44:53 confirms original Telegram-1004330045748:1083 Dec2 18:40:03 caption source ../nova/workspace/threads/main/files/request-1083.txt is 133 ASCII bytes with no newline and NO terminal period. Lily read source and private ../nova/plugins/telegram/inbox/photo_1083.jpg in place without export. Original photo ACK actual1085; user1084 is unrelated Text Availability feedback, not a photo ACK. Caption already captured once by original1083 handle; pictured Photos in-page detail identified from private image plus bounded source, not runtime repro. Qualified Text Availability phase is separately owned by Text PM event nova:main:2026-12-02T18:43:40-06:00, reference only/no duplicate capture here. _(via nova)_
+  → photo-viewer-return-navigation
+<!-- feedback-end: nova:main:2026-12-02T18:44:53-06:00:photo1083-source-precision -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T18:43:40-06:00 sha256: 1d5116911ba2b653cb57e9a0c1718113383748c4f07ff06d5a1ecd65c86aa98b -->
+- **Text Availability ONLY LIVE b037b15, reviewed/source-asset qualified; original1087 closure delivered** — Nova owner deployment relay via parent18:45:22, NOT Lily runtime/real business clipboard/nativeRCS-client/security certification: TextAvailabilityONLY b037b15 LIVE after ONE independent TECH+TEXT reviewPASS18:38:16/FINALtype44+actual60168/3legacyHTML-plainfallbackEXACTBYTES+4mockroutesPASS. APP-only restart EXIT0/appACTIVE18:39:42 PID648614/BUILDg1qVswP7xbpMHvX5-xMjh; local+PUBLIC login200/apiVersion200 matching disk/all17loginassets+2FEATUREJS byte-to-disk BOTH origins/PrintmarkersABSENT. HARNESS unchanged samePID581401-startNov30/foreignAPP-index unchanged. ACTUAL Nova user1087reply1081 LIVErefresh-report/chosenicons+partialcounts/no line totals/currentSubtotalmath/other3 formats unchanged. User1084reply1082 exact no line total reinforces already-candidate behavior; actualACK1086/no new source change; PHOTOACK1085 NOT1084. Proof files under ../nova/workspace/threads/main/tasks/text-availability-format/: final-check-evidence.md, deployment-proof.json, deploy-command-evidence.md, actual-generated-output.md; reviewer review.md owner reference. ~6GiB/noheavy-preview-browser/window released, not reservation. HeldPrint136 c281/ref/ARDeletePhotos-b9-cff-nonapp preserved/QuoteJR183ENTIREHOLD/1025-29validation/1048 not granted. This text PM task owns raw once; Print PM reference-only. No new task userACK/Bping/timer/worker/realclip/API/source verification. _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: nova:main:2026-12-02T18:43:40-06:00 -->
+
+## 2026-12-02
+
+<!-- feedback-id: telegram:-1004330045748:1084 sha256: b9050dc76d52cffbf19c767fc16ecfaf5d3a413d18b0e1e92db44016bfc80951 -->
+- **1084 reinforces Text Availability no line total, already implemented; not photo ACK** — no line total _(via nova)_
+  → customer-text-quote-availability-readability
+<!-- feedback-end: telegram:-1004330045748:1084 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T18:52:16-06:00:photo-navigation-builder-assigned sha256: 793eb628e68376ba9344f23c4a7cd5521cca6e44c6299fc0a74be7851f71e137 -->
+- **Photo return requirement accepted and one actual builder assigned** — Nova MAIN18:52:16 owner report: full current photo-viewer-return-navigation requirement actually received/accepted, parent endorsed UI18:50. ONE whole Nova builder actually assigned main-§-[TASK]-§-photo-viewer-return-navigation for fresh qualified b037 source/runtime/ownership/resource admission; no ongoing Text Availability builder. Full AC/canonical/composition/raw133-byte caption path read by builder, private photo in place only/no export. Missing Back boundary remains source-plausible, not actual reproduction. Future synthetic native-history/touch, one fresh technical/visual review and normal APP-only release after PASS; no implementation, QA PASS or live-navigation fix yet reported. No new userGO/mock/other worker or Photos1008/1048 hold restoration. Original1085 ACK and separate1087 Text Availability live report retained. Future delta only; no duplicate full brief/source audit requested. _(via nova)_
+  → photo-viewer-return-navigation
+<!-- feedback-end: nova:main:2026-12-02T18:52:16-06:00:photo-navigation-builder-assigned -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T18:55:56-06:00:photo-navigation-source-active sha256: f50145e3c4c0304bf5fe97b98867c6833c33cf7c55abc9ec453e39f8f090bfd6 -->
+- **Photo navigation preflight complete and source implementation active** — Parent Lily18:56:59 relays actual Nova MAIN18:55:56: builder preflight18:53:29 HEADb037/app-index clean/live buildg1 matches qualified Text Availability, no heavy browser/about5.6GiB and Daisy coordination heads-up. Builder read canonical/source-composition/private1083 in place. Local viewer without Back boundary remains source-plausible, NOT incident reproduction. Photos-owned history layer plus local native focus/44px controls IMPLEMENTING, preserving Photos search/results/shared history/foreign work. No new candidate, final current checks, native QA, review or live-navigation proof yet; no Photos1008 restoration/1048 grant. New user1088 is an image-only postdeploy Text Availability message, NOT new navigation photo/evidence, requested change or acceptance. Relay captured as owner progress, not Lily runtime/source verification; no Lily worker/checks/browser/API/code/user action. _(via nova)_
+  → photo-viewer-return-navigation
+<!-- feedback-end: nova:main:2026-12-02T18:55:56-06:00:photo-navigation-source-active -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T19:07:03-06:00 sha256: eca9b65fa5ced9be55579071ad6ca161ec40b6eb0bfeb1dc2d9c322e25f6e065 -->
+- **Photo return candidate134f8b6 stopped after two native-QA setup failures; consolidated1089 answer pending** — Parent Lily19:08:33 relays actual Nova MAIN19:07:03: Photos1083 candidate134f8b6/five own paths/last-edit TSC+7 PASS owner-reported, but STOP2 SETUP before completed native-history matrix, review or live release. Failure1 Cultivar hit covered by open Supplier filter (default Escape not closing held behavior unchanged), one expanded-trigger fixture correction; failure2 assertion expected p.cultivarDemo versus actual canonical democultivar. These are setup/assertion mismatches, NOT confirmed new app defects. Four real filter callbacks used finite mock reads in genuine AppPageLayout/Shell/Frame with Next CSS/fonts and synthetic data; no business API/data/session errors/writes reported. All owned browser/preview/static closed, no third correction/run/review/release. Nova actual operator question1089 reply1083 consolidates CURRENT Photo VIEWER Back134 plus previously identified Print/Delete fixture corrections, normal two-failure limit each/current checks/one fresh review/PASS before deploy; HUMAN ANSWER PENDING, not UI intent reapproval. A future actual yes queues CURRENT Nav134 first, then full held Print/Delete OWN diffs onto latest qualified base, not blind reset/bundle. Photos FILTER1008/AR1024/GWS/JR183Quote excluded; old1048 scope covered by1089 but not granted. TextAvailb037 liveg1 unchanged. Owner setup-blocker/failed-setup PNG paths referenced, NOT read by Lily or release-QA evidence. This task owns raw; Print/Delete PM reference only. No Lily retry/user message/worker/browser/source/API action. _(via nova)_
+  → photo-viewer-return-navigation
+<!-- feedback-end: nova:main:2026-12-02T19:07:03-06:00 -->
+
+## 2026-12-02
+
+<!-- feedback-id: nova:main:2026-12-02T19:09:59-06:00:photo-navigation-resource-closure sha256: 8201b2017f9661421f436b9dcb335a5d52dbbc34bf06c917c1df919a80da1688 -->
+- **Photo return paused resource closure precision** — Parent Lily19:10:58 relays Nova MAIN19:09:59 owner resource file ../nova/workspace/threads/main/files/visual-qa/134f8b6-photos-return/resource-closure.txt: preview process-group649556 and static649699 gone; ports3100-3107 and CDP45341 gone; own session photos-return-1083 close ACK. NO Chrome PIDs recorded, so no Chrome ownership/all-owned-Chrome-PID verification claim. Parent fresh no-Chrome-heavy/about6GiB/Daisy window released NOW is parent metadata, not permanent reservation or Lily process verification. Current app source134 remains UNREVIEWED on Main/liveb037-g1 unchanged. No actual1089 answer/new helper patch/native QA/review/deploy or old PhotosFILTER1008/AR1024/GWS/JR183 grant. This is owner-reported resource evidence NOT Lily file/runtime/process inspection; Print/Delete PM reference only. Await actual operator budget answer, no Lily worker/browser/API/source checks/user action. _(via nova)_
+  → photo-viewer-return-navigation
+<!-- feedback-end: nova:main:2026-12-02T19:09:59-06:00:photo-navigation-resource-closure -->
+
+## 2026-12-03
+
+<!-- feedback-id: telegram:-1004330045748:1091 sha256: 5852aad305943ae4ab54b479b188f3f55d1276671572ecdfa933f44454f5eecc -->
+- **Supplier-page link reaches a 404 — Nova relay, same case as photos1090/1092** — that supplier link goes to a 404 cognisphere url .
+  [Chris wording as relayed by Nova MAIN through Lily MAIN, user06:56:30 CST; original punctuation not independently recovered. Private photo1090 read in place shows Daisy Suppliers · Main chat and a 06:55 supplier-page anchor label, not its href; app/requests context is not a verified target.] _(via nova)_
+  → business/communications-and-access.md
+<!-- feedback-end: telegram:-1004330045748:1091 -->
+
+## 2026-12-03
+
+<!-- feedback-id: telegram:-1004330045748:1092 sha256: 27332e0f182a3f312e2c97c9d37e7ad0a42914a8671c3fbe8e06cd8cf2f1a945 -->
+- **Actual bad supplier URL — clarification of same1091 case** — https://lps.cognisphere.sh/suppliers/93
+  [Nova MAIN07:00:53 CST reports Chris1092 supplied this actual URL; URL excerpt only, not invented full-message wording. Same broken-link case as1091/photo1090; photo1092 not OCRed or exported. Legacy host differs from owner-established current plantsupply.app.] _(via nova)_
+  → business/communications-and-access.md
+<!-- feedback-end: telegram:-1004330045748:1092 -->
+
+## 2026-12-03
+
+<!-- feedback-id: telegram:-1004330045748:1095 sha256: aead73589cc0f3c141ffb10a89078adff850da3c6183b6e0cfc7370f093ab865 -->
+- **Same broken supplier link — corrected URL actually delivered by Nova** — [Owner-reported delivery, not a verbatim user quote: Nova MAIN07:03:52 CST confirms actual Telegram1095 reply1091 delivered https://plantsupply.app/suppliers/93 . Parent relay07:05:53 CST. Daisy separately owner-verifies numeric /suppliers/[id] source contract; original legacy host came from historical conversation reuse. No authenticated supplier-page runtime/data QA or user-success confirmation. Daisy own original web-thread correction/current-canonical fact receipt remains pending.] _(via nova)_
+  → business/communications-and-access.md
+<!-- feedback-end: telegram:-1004330045748:1095 -->
+
+## 2026-12-03
+
+<!-- feedback-id: nova:main:2026-12-03T07:07:50-06:00 sha256: 3f0f2f5aeffe6100f6ac199df0f78431b3d0b2de7f008ffaf9f7078dafcf9dbd -->
+- **Same supplier-link case corrected and delivered — owner follow-through complete** — [Owner closure relayed by Lily MAIN07:08:36 CST: Nova MAIN07:07:50 confirms prior actual Telegram1095reply1091 corrected-link delivery plus Daisy own corrective internal WEB main262, CLI {ok:true,id:262,threadId:main}, explicitly acknowledging old-host error and supplying https://plantsupply.app/suppliers/93. Daisy saved current factual origin/source-route limits in own knowledge/files/current-app-origin.md. Corrected and delivered; no authenticated supplier-page/data runtime QA or user-success confirmation, no app code/restart/new requirement/global rewrite. Same1091/1092 case, not another ticket.] _(via nova)_
+  → business/communications-and-access.md
+<!-- feedback-end: nova:main:2026-12-03T07:07:50-06:00 -->
+
+## 2026-12-03
+
+<!-- feedback-id: telegram:-1004330045748:1100 sha256: 9f5fe9cd821824375ce8c93dcc86d319330544e625717c329c42d4694008aa74 -->
+- **Show when opportunity entered Won and filter by month** — the date that the opportunity was changed to closed won would have utility here, then i could use a filter to see closed won by month for examample, _(via nova)_
+  → opportunity-won-date-filter
+<!-- feedback-end: telegram:-1004330045748:1100 -->
+
+## 2026-12-03
+
+<!-- feedback-id: nova:main:2026-12-03T10:34:52-06:00:won-date-b-notified sha256: 65a841cdbf56cbd79c15ad9b58a6cdaa3969d9dd4636615f1b2a6d752880e132 -->
+- **Won-date canonical contract: actual B notification delivered** — Owner delivery report (faithful summary, not the exact Telegram body): Nova MAIN confirms actual human B handoff delivered in original Nova Telegram chat -1004330045748 as message1102 replying1100, tagging @bshah42; actual CLI receipt message_id1102. Handoff covers actual entered-Won date/month AND year, EDD unchanged, existing changelog may suffice/no default new field or subsystem, one B-owned canonical date/read-query contract, currentWon/latest-current-spell/AmericaChicago boundaries as recommendation only, complete-result paging/count/existing-footer predicate, truthful unknown legacy/insert-only dates and installed-writer coverage verification. No status/cascade/money/permission/default/other-date/manual-backdate changes or Nova DB builder. Dependent UI drafted; priority/ETA unspecified. This proves NOTIFIED, not B read/acceptance/build/deployed-source coverage. Original1101 was only ACK, no prior courier duplicate. Parent Lily owns B follow-through; unrelated holds and live b037 unchanged. _(via nova)_
+  → opportunity-won-date-filter
+<!-- feedback-end: nova:main:2026-12-03T10:34:52-06:00:won-date-b-notified -->

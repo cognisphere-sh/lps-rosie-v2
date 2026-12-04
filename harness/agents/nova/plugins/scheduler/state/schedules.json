@@ -45,6 +45,14 @@
       "threadId": "main",
       "onetime": true,
       "paused": true
+    },
+    {
+      "name": "text-availability-format-1056",
+      "cron": "0 18 2 12 *",
+      "text": "Chris NovaTelegram1056 requested evening Dec2 or tomorrow Dec3 work on perfecting TEXT AVAILABILITY emoji/format/copy-share consistency. At this one-time evening checkpoint, read latest main notes/newer user decisions first and coordinate SAME existing customer-text-quote-availability-readability MEDIUM B case with Lily. DESIGN/sample review before live template changes; use existing AR status conventions and preserve qty/unit-price/unknown-v-zero/customer notes/calculation/availability truth. Do not assume this authorizes JR183 quote-format sample35 (ALL HOLD until Rosie reviewed approval), Print+Delete1048 fixture recovery, AR1024/Photos1008/GWS or other code/data/send/publish. If already completed/deferred by newer instructions, do not duplicate work. No routine human reminder ping; quietly coordinate next appropriate sample/review work, preserving original channels. This is Main internal work scheduling, not a customer send or promise of a specific ship time.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
     }
   ]
 }

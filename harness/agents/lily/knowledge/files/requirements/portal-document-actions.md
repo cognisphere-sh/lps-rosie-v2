@@ -61,6 +61,10 @@ The current “PDF” action opens the browser print dialog, which may offer Sav
 
 - 2026-11-12 11:03:03 CST — Nova MAIN ACK QUEUED/PARKED only; no execution worker/preview/source audit/code/tests/build/commit/activation. Confirms existing browser print first/future copy-share proposal, distinct token/visibility/content/audience/auth/closed/busy/callback behavior, no component swap or parity expansion. Parent Lily owns activation/no ETA/no repeat BOTH question. Task2 separately parked; task1 separately STOP pending Pi870 fixture-only recovery per Nova, not a task3 dependency or authorization. CI836 unchanged.
 
+## Related narrower public Order request
+
+- 2026-12-01 12:31:47 CST — Chris1046 ONE album1044–1046 explicitly requests Print/browser Save as PDF for an existing public Order link recipient. New `public-order-print-pdf-access.md` is a separately routed Nova UI slice; bounded source shows existing public Order already mounts current OrderPrintSheet but lacks clear Print action. This Task3 remains QUEUED/PARKED/authenticated portal unification only; no blanket activation, clipboard/token/audience merger or AR worksheet change. Full new scoped requirement delivered Nova MAIN successfully; no app-builder assignment by Lily or shipment claim.
+
 ## References
 
 - Lily `workspace/threads/main/tasks/portal-document-actions/source-check-2026-11-12.md`: current source paths, actual controls, format/permission/audience differences, fingerprints and unknowns.

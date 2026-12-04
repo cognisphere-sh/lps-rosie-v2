@@ -1,5 +1,13 @@
 # quote-generation — changelog
 
+## 4.6.1 — 2026-12-02
+
+- Chris JR-183 message 44 prefers compact Partial Qty counts: `3/5` or `3 of 5`, rather than `3 available of 5`.
+
+## 4.6.0 — 2026-12-02
+
+- Chris JR-183 messages 40–41: Partial Qty quote rows must indicate how many are available. Show saved available/requested counts; unknown remains explicit, and requested-quantity math is unchanged.
+
 ## 4.5.0 — 2026-11-05
 
 - Chris in JR-134 finalized and approved the plain-text list: right-aligned quantities, ` x `, compact lowercase gallon sizes and ` - ` before plant names (e.g. `36 x 3g - Giant Leopard Plant`). Replaces the earlier list preference.

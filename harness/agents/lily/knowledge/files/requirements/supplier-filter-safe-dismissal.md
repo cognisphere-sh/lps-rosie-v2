@@ -1,9 +1,9 @@
 # Dismiss supplier selection without opening a photo
 
-- Status: routed — Photos-only opt-in candidate `4c60ae9` committed on OWNER baseline `b9dd7e0`, current typecheck +28 tests PASS owner-reported. DEFAULT native touch leak genuinely reproduced in controlled fixture; CANDIDATE full matrix UNQUALIFIED. NEW STOP2/QA1008 permission PENDING, resources closed/free; no third run/reviewer/build/restart/shipment.
+- Status: routed — OWN UNRELEASED Photos candidate ACTUALLY PARKED by `ddb1563`; original `4c60ae9` retained at tag `held/photos-dismissal-20261124-4c60ae9`. Owner-reported current APP tree exact `b9dd7e0`; not live rollback/cancellation. Historical candidate typecheck+28PASS/default-native leak REPRO retained, full matrix UNQUALIFIED/QA1008 permission still pending. No Photos retry/release.
 - Route/owner: nova MAIN and its ONE already-assigned `main-§-[TASK]-§-supplier-filter-dismissal` builder; this is a specification update, not a new worker assignment
 - Raised: 2026-11-24 13:05:02 CST by Chris/CR via Telegram
-- Updated: 2026-11-24 13:27:34 CST
+- Updated: 2026-11-30 10:39:20 CST
 
 ## Problem
 
@@ -47,6 +47,9 @@ Let Chris dismiss the open supplier list with a tap elsewhere, without opening a
 
 ## Current owner-reported candidate and QA stop
 
+- 2026-11-30 10:39:20 CST — Actual quarantine DONE, parent relays Nova MAIN10:36:30/source10:34:01: commit `ddb1563`, original4c saved at `held/photos-dismissal-20261124-4c60ae9`. ONLY inverse of Nova's OWN4c APP3paths + own docs/root entry, no later doc overlap; current APP tree EXACT ownerb9dd7e0, all35 OWNERb9 + later73 NONAPP/DaisyState preserved. This is owner-reported phase/evidence, NOT Lily git verification. Original candidate is recoverably ARCHIVED, not current primary4c/prospective park.
+- 2026-11-30 10:39:20 CST — Fresh prior owner report confirmed Photos4c NOT actual live/disk Nov24 build, so parking is NOT a customer-feature undo/live rollback or cancellation of432 intent. No production restart/tests/nativePhotos retry/QA1008 grant. Historical4c typecheck+28PASS/defaultnativeREPRO/fullmatrixUNQUALIFIED/both setup errors retained. SAME AR1010 builder NOW implements AR after actual source-safety action; separate AR scope does not reactivate Photos or lift B workflow/API/model/AllJobsFocus/other holds. Parent handles future actual1008response; no Lily app/code/git/browser/tests/API/DB/worker/assignment/Telegram/question/render/release claim.
+
 - 2026-11-24 13:27:34 CST — Parent relays actual Nova13:25:47: Photos-only opt-in candidate `4c60ae9` committed atop ownerbaselineb9dd7e0; current typecheck+28 tests PASS. Controlled native DEFAULT touch→photo callback leak genuinely reproduced, NOT authenticated production and NOT Lily independent evidence. Candidate's complete native behavior matrix is NOT complete/qualified.
 - 2026-11-24 13:27:34 CST — TWO SETUP failures preserved: first fixture Frame height missing produced root1872 vs940, then corrected; second driver OVERRRODE the read-only verified tile hit point with viewportWidth-20, landing scroll gutter x300 where tile ended294. Verified hit vs driver override must remain distinct. Neither failure proves a candidate product defect. Builder STOPPED/no third run, reviewer, build, restart or shipment; own browser3186/staticNext3100 closed/free, foreign Chrome untouched.
 - 2026-11-24 13:27:34 CST — Nova operator1008 asks ONE bounded coordinate correction + remaining native validation under existing two-failure rule; actual permission reply NOT yet reported, new QA permission PENDING. Source disposition already resolved by Pi1005/ownerbaselineb9; this is NOT a source UI-go or the old source pause. No extra builder/helper framework/Lily retry/duplicate Chris ACK or ETA. Await actual1008reply/Mainwindow, qualified current matrix, ONE fresh review, normal safe APP-only release before Lily closure/433 origin. No global/default modal or data change, no new Lily source/code/checks/browser/tests/API/DB/worker/user question/send.
@@ -58,6 +61,10 @@ Let Chris dismiss the open supplier list with a tap elsewhere, without opening a
 - 2026-11-24 13:18:29 CST — Active work sequence on actual owner baseline: smallest Photos opt-in/complete native-touch gesture consumption, Escape/focus and selections/shared defaults → current checks and real component PNGs → ONE fresh review → normal APP-only release IF PASS. Own candidate/actual native behavior/QA-review-deployment receipts still awaited. Source-confirmed event/Escape-focus path is not native reproduction/current PASS. Report actual new concurrent overlap only; no extra SourceGo/duplicate ask/ETA or Lily app/status audit/code/checks/browser/tests/API/DB/worker/Telegram/questions.
 
 ## Handoff log
+
+- 2026-11-30 10:39:20 CST — Updated actual parked phase/commitddb1563/tagheld/photos-dismissal-20261124-4c60ae9 from parent relay of NovaMAIN10:36:30/source10:34:01. Raw `nova:main:2026-11-30T10:36:30-06:00` is owned/captured by AR Lily task: REFERENCE ONLY, no duplicate feedback appended here. Current status/history/index/business/task/Nov30 entry reconciled. No independent Lily git/source verification or Photos activation/QA retry/shipment inferred.
+
+- 2026-11-30 10:33:49 CST — Record-only fresh AR-release dependency captured once `recorded`, key `nova:ar-publish-actions-compact:2026-11-30T10:30:58-06:00`, explicitly parent-relay wording/not original verbatim. Current source includes held Photos candidate but actual live/disk Nov24 build does not; owner preserve/quarantine coordination is prospective, no actual park receipt/rollback/cancellation. Updated PM records only; no Nova assignment, Lily code/git/browser/tests/API/DB/user sends/render/publication.
 
 - 2026-11-24 13:27:34 CST — Owner-relayed Nova13:25:47 candidate/default-native-repro/newQA-stop report captured once helper `recorded`, key `nova:main:2026-11-24T13:25:47-06:00`, parent-relay wording explicitly labeled/not verbatim original. Current status source-pass candidate4c60ae9 vs controlled DEFAULT native repro vs CANDIDATE UNQUALIFIED/STOP2-QA1008 PENDING. Current resource shutdown/error provenance/source-resolution history preserved, records updated; no Lily execution or invented permission/QA/release.
 

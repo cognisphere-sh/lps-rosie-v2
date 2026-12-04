@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>RCS: what it unlocks for messaging</title>
+<style>
+:root{color-scheme:light dark;--fg:#182b29;--muted:#4c625e;--line:#c8d8d2;--bg:#f7faf8;--card:#fff;--accent:#146346;--tint:#e8f3ed}
+@media(prefers-color-scheme:dark){:root{--fg:#e9f2ed;--muted:#b3c7be;--line:#40574b;--bg:#111c17;--card:#19281f;--accent:#9be1ba;--tint:#203d2c}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:48rem;padding:2rem clamp(1rem,4vw,2rem) max(3rem,env(safe-area-inset-bottom));background:var(--bg);color:var(--fg);font:1rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+h1{font-size:clamp(1.8rem,1.3rem + 2vw,2.6rem);line-height:1.13;margin:.5rem 0 1rem;letter-spacing:-.025em}h2{font-size:1.25rem;line-height:1.3;margin:2rem 0 .7rem}h3{font-size:1.05rem;line-height:1.4;margin:0 0 .4rem}p{margin:.5rem 0 1rem}.eyebrow{font-weight:700;color:var(--accent);letter-spacing:.07em;text-transform:uppercase;font-size:.85rem}.meta,.subtle{font-size:.9rem;color:var(--muted)}.hero{padding:1.25rem;background:var(--tint);border:1px solid var(--line);border-radius:1rem}.hero p:last-child{margin-bottom:0}.hero strong{color:var(--accent)}.steps{display:grid;gap:.8rem;margin:1rem 0}.card{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1rem}.label{font-weight:700;color:var(--accent);font-size:.9rem}ul,ol{padding-left:1.3rem}li{margin:.4rem 0}details{border-top:1px solid var(--line);padding:.25rem 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:2.75rem;padding:.7rem 0;font-weight:700;line-height:1.4}details .body{padding:.2rem 0 .8rem}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.sources{list-style:none;padding:0}.sources a{display:block;min-height:2.75rem;padding:.65rem 0}.sources li{border-top:1px solid var(--line);margin:0}.closing{border-left:.25rem solid var(--accent);padding-left:1rem;margin:1.6rem 0}footer{font-size:.9rem;color:var(--muted);margin-top:2rem}img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">Messaging · Research brief</div>
+<h1>RCS: richer messages.<br>Not a whole new app.</h1>
+<p class="meta">Prepared for Chris · Checked December 2, 2026</p>
+<p class="subtle">I’ve treated “RSC” as RCS—Rich Communication Services—given our messaging discussion.</p>
+</header>
+<main>
+<section class="hero" aria-label="The short version">
+<h2 style="margin-top:0">The short version</h2>
+<p><strong>For people:</strong> better photos/video, typing indicators, group chat and delivery/read receipts in supported Messages apps.</p>
+<p><strong>For businesses:</strong> a separate business-messaging setup can add recognizable branding, rich cards and reply/action buttons.</p>
+<p><strong>For LPS:</strong> copying text into an RCS chat still sends essentially plain text. RCS alone will not fix a crowded quote.</p>
+</section>
+<section>
+<h2>What RCS actually means</h2>
+<p>RCS upgrades phone-number messaging beyond SMS/MMS using Wi-Fi or mobile data. It can work in compatible default Messages apps, including Google Messages and Apple Messages where supported. It is not a universal plugin: WhatsApp, iMessage and Telegram remain separate systems. An iPhone’s Messages app can use different transports; a green bubble alone does not identify RCS or encryption.</p>
+<p>Think of two layers: <strong>phone-level RCS</strong> improves everyday texting; <strong>RCS Business Messaging (RBM, also called RCS for Business)</strong> connects an approved business sender to recipients through a provider/platform. Turning RCS on on Chris’s phone does not create that business integration.</p>
+</section>
+<section>
+<h2>Three realistic LPS possibilities</h2>
+<p class="subtle">Concepts only—not implemented features or approved outbound workflows. All example labels below are synthetic.</p>
+<div class="steps">
+<article class="card"><div class="label">01 · Quote / availability</div><h3>Make each item easier to scan</h3><p>A business card could group a plant image, name, size and clearly labelled price, with “Ask a question.” It still needs a readable text fallback and decisions about price detail. Existing quantities, statuses and customer-facing notes must stay truthful; a card must not turn “Can Order” into confirmed stock.</p></article>
+<article class="card"><div class="label">02 · Supplier replies</div><h3>Reduce repetitive typing</h3><p>Suggested replies such as “Checking” or “Need to discuss” could speed responses. Someone still must connect each reply to the correct request and review its meaning. A button tap or read receipt is not stock confirmation, quote acceptance or authority to change an Order.</p></article>
+<article class="card"><div class="label">03 · Order-page link</div><h3>Put the next step within reach</h3><p>An “Open order page” action could lead to the appropriate existing, access-guarded page. The message does not replace login or link-access checks. This is a safer starting concept than assuming universal native PDF delivery; it makes no claim that new Print/PDF controls are deployed.</p></article>
+</div>
+</section>
+<h2>What to know before choosing a service</h2>
+<details>
+<summary>Capabilities: cards, buttons and conversations</summary>
+<div class="body">
+<p>Depending on the business agent, provider, network and client, RBM can offer a verified business identity, images/video, rich cards or carousels, suggested replies, and actions to open a website, call or show a map. Two-way flows and delivery/read events can support service and analytics.</p>
+<p>SMS already carries web links; some apps generate link previews, and MMS already supports media. Those are not proof of RCS. Business rich cards offer more controlled presentation and actions—not arbitrary HTML/CSS, custom fonts or an unlimited app interface. File delivery depends on the API, MIME type and client. Google documents PDF support, but currently restricts <em>PDFs inside rich cards</em> to Google Messages in India. Do not generalize that into universal iPhone or worldwide PDF-card support.</p>
+</div>
+</details>
+<details>
+<summary>Reach: Android, iPhone and fallback</summary>
+<div class="body">
+<p>Support varies by app/version, device, carrier, country, plan, settings and data connection. Apple requires iOS 18 or later plus a supporting carrier for basic RCS. Android users also need a compatible, connected setup; recipients’ receipt settings affect what senders see.</p>
+<p>Consumer RCS availability does not establish business rich-card reach. Check the intended business sender’s launch coverage and recipients’ feature capabilities, especially on iPhone. Unsupported features can fail rather than silently simplify.</p>
+<p>Plan and configure SMS/MMS or another fallback with the provider, including timing and duplicate prevention. Google explicitly leaves fallback to the sender’s infrastructure. Keep essential text and links usable without cards; never rely on a preview to convey the only important fact.</p>
+</div>
+</details>
+<details>
+<summary>Trust: encryption is not one universal promise</summary>
+<div class="body">
+<p>GSMA’s March 2025 Universal Profile 3.0 added interoperable end-to-end encryption specifications; a specification is not a completed rollout. Apple now documents encrypted RCS <em>beta</em> from iOS 26.5 with supporting carriers and participants, identified by an “Encrypted” lock indicator. Consumer app protections depend on the actual conversation.</p>
+<p>Business messaging is different: Google documents encryption between the business and Google, and Google and the device, with Google processing messages. That is not end-to-end secrecy from the platform. “Verified business” identifies the sender; it does not guarantee safe links, recipient authority or universal encryption.</p>
+<p>RCS may carry a login code, but does not itself supply an approved login/OTP design, account linking or marketing consent. Access/security, operational messages and marketing remain separate decisions.</p>
+</div>
+</details>
+<details>
+<summary>Evaluation checklist: benefits versus commitments</summary>
+<div class="body">
+<ul>
+<li><strong>Reach:</strong> Which recipient countries, carriers, Android/iPhone versions and exact features are supported?</li>
+<li><strong>Setup:</strong> What business verification, agent approval and network launch steps are required?</li>
+<li><strong>Experience:</strong> What do text fallback, failures, replies, opt-outs and human handoff look like?</li>
+<li><strong>Permissions:</strong> Establish appropriate opt-in, unsubscribe/suppression and applicable legal/carrier-policy handling for each purpose.</li>
+<li><strong>Cost:</strong> Compare provider fees, billing model, fallback charges and coverage—not an assumed universal RCS price.</li>
+</ul>
+<p>Postscript is marketing inspiration, not a selected provider or campaign permission. LPS audience reach, provider fit, costs and approved integration/consent contracts remain unknown.</p>
+</div>
+</details>
+<div class="closing"><strong>Bottom line:</strong> RCS can make messaging more visual and interactive. Keep improving plain-text readability now; evaluate verified business messaging separately if cards, guided replies or action buttons solve a clear business need. This report is discovery—not a recommendation to build or buy now.</div>
+<details>
+<summary>Sources, dates and evidence limits</summary>
+<div class="body">
+<p>Official public documentation fetched and read December 2, 2026. Apple’s cited page is dated May 22, 2026; GSMA’s specification announcement is March 14, 2025. Google pages are living documentation. Rollouts can change; no LPS phone/carrier, native RCS chat, provider account or live app was tested.</p>
+<ul class="sources">
+<li><a href="https://support.apple.com/en-gb/104972">Apple · iMessage, RCS and SMS/MMS; iPhone and encryption requirements</a></li>
+<li><a href="https://support.google.com/messages/answer/7189714?hl=en">Google Messages · RCS setup, receipts and resend settings</a></li>
+<li><a href="https://developers.google.com/business-communications/rcs-business-messaging/">Google · RCS for Business identity and analytics overview</a></li>
+<li><a href="https://developers.google.com/business-communications/rcs-business-messaging/guides/build/messages/send">Google · Business message features, PDF limits, actions and fallback</a></li>
+<li><a href="https://developers.google.com/business-communications/rcs-business-messaging/guides/get-started/how-it-works">Google · Business conversations and encryption model</a></li>
+<li><a href="https://www.gsma.com/newsroom/article/rcs-encryption-a-leap-towards-secure-and-interoperable-messaging/">GSMA · Universal Profile 3.0 encryption specification announcement</a></li>
+</ul>
+</div>
+</details>
+</main>
+<footer>Prepared by Lily · Public-facts research with synthetic examples · Private report; sharing does not authorize a send, integration or campaign.</footer>
+</body>
+</html>
