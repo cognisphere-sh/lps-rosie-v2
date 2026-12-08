@@ -106,6 +106,12 @@ the four shared ones.
   (minimal `hello` interval plugin).
 - **create-skill** — authors or updates a versioned agent skill, and
   migrates a procedure out of a prompt file or `knowledge/` into one.
+- [**verify-provider-admin-notice**](../../harness/agents/nova/skills/agent/verify-provider-admin-notice/SKILL.md)
+  — bounded read-only notice verification: sanitized mail-owner evidence,
+  receiver-authentication limits, official-source corroboration, safe deployment
+  mapping and minimal owner decisions. Includes a generic sanitized report
+  template and optional once-only internal follow-up; no account-change authority
+  or restart required.
 - [**repair-local-python-cli-wrappers**](../../harness/agents/nova/skills/agent/repair-local-python-cli-wrappers/SKILL.md)
   — bounded stale-interpreter diagnosis and local Python CLI dispatch repair,
   preserving selection, arguments and fallbacks; includes offline verification,

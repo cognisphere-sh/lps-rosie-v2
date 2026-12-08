@@ -15,6 +15,10 @@ here).
 > was started, so they are coarser than what follows. `git log` remains the
 > complete record.
 
+## 2026-12-08
+
+- **Provider-notice verification procedural memory.** Added Nova's `verify-provider-admin-notice` skill and sanitized report template, capturing read-only authentication/source checks, safe applicability mapping and minimal owner follow-up from completed reviews. No new provider investigation, account/configuration change, app change or restart.
+
 ## 2026-12-03
 
 - **Public Terms of Service and Privacy Policy for Twilio 10DLC A2P.** New signed-out pages `/terms` and `/privacy` for Local Plant Supply LLC cover consent to texts from its Twilio numbers: customer job updates, supplier requests, account codes and separately-consented marketing, with frequency, rates, STOP/HELP, carrier liability and the no-sharing statement for mobile opt-in data. A test guards those disclosures and the two exact public paths in `proxy.ts`. No opt-in capture or sending behavior changes.
