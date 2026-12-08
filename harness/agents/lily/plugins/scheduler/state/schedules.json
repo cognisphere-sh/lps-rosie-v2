@@ -32,6 +32,14 @@
       "threadId": "main",
       "onetime": true,
       "paused": true
+    },
+    {
+      "name": "supplier-photo-import-followup-20261208",
+      "cron": "30 8 8 12 *",
+      "text": "Internal PM follow-through for Local Plant Supply Fresh Feed photo import, case Lily444-451. Check CURRENT same task notes and any actual Bhoumik decision plus Daisy implementing-owner/verified supplier/batch reconciliation/completion receipts. Read latest source before action; Dec7 owner checks had inspection only/no approval-import proof. User450 status and parent451 review request are NOT execution authority. Do not repeat a finished import or add another timer automatically; if completed record closure only. No routine Telegram reminder/B ping, no browser/crawl/download/import/DB mutation from this event. Route only an actually authorized scoped handoff to owning Daisy if decision exists; otherwise identify the precise remaining blocker for a meaningful parent follow-through decision. Preserve existing SOP, private data/access and unrelated app/QA holds.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
     }
   ]
 }

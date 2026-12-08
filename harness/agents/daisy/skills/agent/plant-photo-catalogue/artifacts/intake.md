@@ -10,7 +10,7 @@ the same `search_plant_photos` RPC as you.
 - **Files someone handed us** (email attachment, Telegram photo, a file from
   Chris) → catalogue them.
 - **A photo that only exists at a URL** (supplier website, link in an email) →
-  never download it. If it shows an offering you are ingesting, write the URL
+  never download it, except the explicitly authorized [one-time LPS feed backfill](lps-feed-backfill.md). Otherwise, if it shows an offering you are ingesting, write the URL
   to that row's `inventory.image_url` (one per row, the one that shows the
   offering). Otherwise list the URL in your report. No `plant_photos` row, no
   URL in `notes`, no crawling the site.

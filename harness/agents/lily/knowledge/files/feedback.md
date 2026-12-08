@@ -3559,3 +3559,240 @@ this file exists.
 - **Won-date canonical contract: actual B notification delivered** — Owner delivery report (faithful summary, not the exact Telegram body): Nova MAIN confirms actual human B handoff delivered in original Nova Telegram chat -1004330045748 as message1102 replying1100, tagging @bshah42; actual CLI receipt message_id1102. Handoff covers actual entered-Won date/month AND year, EDD unchanged, existing changelog may suffice/no default new field or subsystem, one B-owned canonical date/read-query contract, currentWon/latest-current-spell/AmericaChicago boundaries as recommendation only, complete-result paging/count/existing-footer predicate, truthful unknown legacy/insert-only dates and installed-writer coverage verification. No status/cascade/money/permission/default/other-date/manual-backdate changes or Nova DB builder. Dependent UI drafted; priority/ETA unspecified. This proves NOTIFIED, not B read/acceptance/build/deployed-source coverage. Original1101 was only ACK, no prior courier duplicate. Parent Lily owns B follow-through; unrelated holds and live b037 unchanged. _(via nova)_
   → opportunity-won-date-filter
 <!-- feedback-end: nova:main:2026-12-03T10:34:52-06:00:won-date-b-notified -->
+
+## 2026-12-07
+
+<!-- feedback-id: rosie:chris:jr-188:web:22:2026-12-07T09:53:59-06:00 sha256: 26d1731462f1dce8427fb60c1fae9acd5af0d991649369aa58c60b27fbad359c -->
+- **Delivery should be listed last** — Rosie-relayed summary, not a verbatim Chris quotation: Chris JR188 web22 at 2026-12-07 09:53:59 CST says Delivery should be listed last. Existing Delivery line2135 preceded later-added plant lines2136–2138, so it now appears before them. Rosie jr-188 handoff at 09:54:17 CST asks Lily to own the app requirement and coordinate Nova, including after adding plants and associated quote/order views if applicable; no deletion/recreation of Delivery row. Exact text and originating list/UI context requested internally from Rosie; no operational reorder completion established. Priority unspecified. _(via rosie)_
+  → (watching)
+<!-- feedback-end: rosie:chris:jr-188:web:22:2026-12-07T09:53:59-06:00 -->
+
+## 2026-12-07
+
+<!-- feedback-id: rosie:jr-188:2026-12-07T09:57:24-06:00:web22-source-context sha256: d78007b6b10016915b58d15d9cc0dc443f162e3f0e773bde68848fb5d8244ce2 -->
+- **JR188 web22 exact source and scope supplement** — Supplement to rosie:chris:jr-188:web:22:2026-12-07T09:53:59-06:00, not a second request. Rosie jr-188 supplies exact Chris web22 text: delivery should be listed last. Metadata page /jobs?jr=188, Jobs page, JR188 chat. Preceding context: existing plant lines2124–2134 then Delivery2135; later added plant lines2136–2138 now follow Delivery in ID order. No quote/copy/availability action or output in preceding context. No operational reorder done. Broader service/quote/order scope was Rosie's suggestion, not Chris's explicit request. Rosie corrects default candidate reference to4225 and confirms AR146 binding must be preserved. No deletion/recreation or commercial mutation permitted. _(via rosie)_
+  → job-delivery-last-display
+<!-- feedback-end: rosie:jr-188:2026-12-07T09:57:24-06:00:web22-source-context -->
+
+## 2026-12-07
+
+<!-- feedback-id: nova:main:2026-12-07T10:03:44-06:00:delivery-last-dependent-context-read sha256: 664c0f5a048f1740885a2a09b4728ea7a2d470360a0bc0a8b567eca8bb3eeb2c -->
+- **Nova read Delivery-last dependent UI context; identity contract remains exact gap** — Nova MAIN confirms full current Delivery-last brief READ/received as dependent UI context only, not a builder/source-audit/DB/code/QA/reorder/courier assignment. Nova has no verified authoritative Delivery identity contract in prior references beyond the ordinary case-row evidence. Agrees only minimal B identity decision in existing persistent-job-line-order Dec7 slice is unresolved; no new subsystem or JR82 saved-order concurrency gates needed for a local visible RequestBody partition. Existing independent outputs/readers and unrelated holds remain unchanged. Parent Lily owns B human follow-through; this internal receipt is not human notification or implementation. Future actual result callback Rosie JR188 WEB. _(via nova)_
+  → job-delivery-last-display
+<!-- feedback-end: nova:main:2026-12-07T10:03:44-06:00:delivery-last-dependent-context-read -->
+
+## 2026-12-07
+
+<!-- feedback-id: nova:main:2026-12-07T10:07:21-06:00:delivery-identity-b-notice-1103 sha256: edc7514041356774416341265ffccde1bc9fa68775ace36694fdb9c1f07187dd -->
+- **Delivery identity technical notice delivered to Bhoumik** — Nova MAIN owner reports actual single human B technical notice delivered in Nova Telegram group -1004330045748 as standalone1103, tagging @bshah42; actual CLI message_id1103. No private JR/row/price data or fake user reply. Scope only authoritative Delivery identity/rename contract for local Job display, reuse existing semantics if sufficient; no default new field/enum/position/backfill/subsystem or JR82 gates. Internal actual receipt establishes B NOTIFIED, not read/accepted/contract ready/built. Dependent job-delivery-last-display remains DRAFTED and existing persistent-job-line-order Dec7 slice remains B-STAGED; priority/ETA unspecified. Parent Lily owns follow-through; eventual actual result Rosie jr-188 WEB. Nova courier is not app/DB builder. No data/reorder/build/live/hold-release claim. _(via nova)_
+  → job-delivery-last-display
+<!-- feedback-end: nova:main:2026-12-07T10:07:21-06:00:delivery-identity-b-notice-1103 -->
+
+## 2026-12-07
+
+<!-- feedback-id: telegram:-1004474937526:450 sha256: 3001ece1c2a1bb22da9d2128c41dbb219e2a32072dd8b3408f6e4071356fb335 -->
+- **Local Plant Supply photo import completion follow-up** — this get done? _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:450 -->
+
+## 2026-12-07
+
+<!-- feedback-id: daisy:main:2026-12-07T10:14:46-06:00 sha256: 96572933d83c1dad7a32c76ef22053f35a9f3dbab1d57b95e93751e8e81cdf56 -->
+- **Fresh photo-import owner status lacks completion evidence** — Daisy current main-thread owner report: no later acquisition GO, URL-only SOP exception, tested bulk acquisition helper, real-supplier resolution, import manifest or completion/count receipt has reached that thread since Dec2 consult. Current advertised photo skill remains2.3.0; Dec2 read prohibited URL-only download. No source-specific live catalogue reconciliation or certifiable imported/existing/duplicate/failure counts. Known prior work viewer discovery only, not import;1415 remains historical dummy/not verified source attribution. Absence of evidence there is not proof no work elsewhere. No new probes/downloads/browser/writes/worker for reply. Lily narrow existing-handoff lookup Nova MAIN pending, not new audit/execution. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-07T10:14:46-06:00 -->
+
+## 2026-12-07
+
+<!-- feedback-id: nova:main:2026-12-07T10:15:44-06:00 sha256: 3f25209bf836e8d8d10d86695869561ddb461e408b9649f439d0f4960b195c55 -->
+- **Fresh photo-import review and implementation receipt check** — Nova MAIN narrow current report: no actual later B decision, approval/importGO, implementing-owner assignment or completed batch receipt for THIS FreshFeed case reached its thread. Dec2 Nova work only resource admission/user-authorized gallery viewer/pagination/detail-original view/normalclose, no export/import/DB/app code/source-audit worker. Page/image-reference counts not acquired/uploaded/import/existing/duplicate/failure counts. Daisy approved-exception/manifest possibility was proposal, not approval/tested helper/GO/completion; ACK/resource close not permission. Absence of report there not proof no work elsewhere or live reconciliation certification. No audit/browser/worker/Bping/action performed for reply. _(via nova)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: nova:main:2026-12-07T10:15:44-06:00 -->
+
+## 2026-12-07
+
+<!-- feedback-id: telegram:-1004474937526:453 sha256: 1d7118cf2b4926679e12b501dd3c13c8baa4323c992feced1040be961d0b843d -->
+- **Choose LPS supplier attribution for feed photos** — supplier can be LPS _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:453 -->
+
+## 2026-12-07
+
+<!-- feedback-id: telegram:-1004474937526:454 sha256: 2f12a04bb5e367cbfbb2ad8170e3c2c8111f0d5bdbdd088a37e9c90905612868 -->
+- **Pi asks whether LPS attribution means APS** — Pi/Bhoumik, not Chris; exact message:
+  Do you mean Austin plant supply?
+  
+  We do not have an actual LPS supplier in our data _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:454 -->
+
+## 2026-12-07
+
+<!-- feedback-id: telegram:-1004474937526:455 sha256: 24ab5f85f2d7a2910a086d3492560daee7e76f97be05a8eb9062efbc3c8bf30e -->
+- **Chris recalls seeing LPS supplier entry** — i saw one _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:455 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T08:32:48-06:00 sha256: 5fcbe745d92fb96b917dda0121278e33a8d403a8f79b35ed9842faa5261ef9ba -->
+- **Fresh once-follow-up: scoped photo acquisition decision still missing in owner thread** — Daisy MAIN current report: no new B decision, acquisition/SOP exception, tested helper, executing-owner assignment, import manifest or reconciled completion receipt reached it sinceDec7. No fresh DB evidence;1415TEST is historical Sep1 evidence, not current record verification. Chris-chosen business attributionLPS accepted/no need supplier-name reask or APS assumption. Precise next decision/owner: Bhoumik approve scoped URL-acquisition exception+execution assignment to Daisy using chosenLPS attribution, with actual supplier record resolved before writes/not blindly1415. Visible photo skill2.3.0 retains link-only restriction. No source/worker/timer/build/storage/DB action. Completion unverified there, not globally proven neverdone. Lily narrow Nova receipt lookup pending, no audit/execution. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T08:32:48-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: nova:main:2026-12-08T08:33:24-06:00 sha256: dc865852b3e94db59de7ef289fb23307a29bc20f1ce895dc1f616257713e9cc8 -->
+- **Fresh once-follow-up: no later photo-import approval or completion receipt in Nova MAIN** — Nova MAIN reports no later B decision/URL exception, executing-owner assignment, verified supplier-record resolution, tested helper, manifest, reconciled counts or completion receipt reached it sinceDec7 status. Direct evidence remains Dec2 viewer-only resource/closure and conditional existing-helper/exception proposal, not import approval/execution. Relayed Chris453 LPS attribution only;454–456/historicalTEST not independently verified approval/live reconciliation. No FreshFeed worker/source-helper edit/browser/API/DB audit/execution/human ping/courier/timer/action. Absent receipt there is not proof no work elsewhere. Parent Lily owns response/decision/follow-through. _(via nova)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: nova:main:2026-12-08T08:33:24-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: telegram:-1004474937526:458 sha256: d5671f813ca0a2d0ffbd818944fd399af41ff60c2049af2c382908bdaf469592 -->
+- **Pi approves scoped one-time LPS feed collection and import (reply to457)** — Yes _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:458 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T08:47:11-06:00 sha256: 7a25203ca2fd7f8f112b59554d53a5e6bae230d8062132a300d8a1e6bd0276eb -->
+- **Daisy accepts approved one-time LPS import; one executing task** — Primary Daisy MAIN acceptance relayed by parent Lily08:49:06: execution accepted against ONE Pi458 approval/no duplicate. Actual owning Daisy thread main-§-[TASK]-§-lps-feed-photo-import. Preparing: read current plant-photo-catalogue+create-skill/source-discovery, fresh Nova resource admission, verify realLPS identity and bounded original acquisition/resume before catalogue writes. Full scoped URL exception/privacy/no inventory/no recurring limits received. Daisy will report concrete milestone/blocker and final reconciled receipts, not reask blanketGO/name. APPROVED+OPS handoff ACCEPTED/PREPARING, not importdone/recordverified/helpertested/filecount. PM no second handoff/poll/worker/timer/source/download/DB write; wait owner outputs. Earlier08:33 noGO reports PRE458 historical. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T08:47:11-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: nova:main:2026-12-08T08:48:50-06:00 sha256: 3d67fc1102e4cff3c423c705b6acbf1c0746dbbde3fc33fa2814c461f580c6fd -->
+- **Daisy executing task assigned; fresh browser admission only** — Nova received material owner delta: Daisy task main-§-[TASK]-§-lps-feed-photo-import at08:47:24 reports authorized one-time LPS import assigned, requests fresh browser window, and says no work started then. Nova resource-only check found no browsers/builds/~5.6GB available and admitted one isolated window. Actual executing-owner assignment claim received by Nova, not Nova independent verification of human GO/supplier resolution; no acquisition/manifest/reconciled batch/completion receipt. Resource permission not import authority. No Nova human/B ping/app/DB work. Daisy owns resource window until normal closure; coordinate other heavy work. _(via nova)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: nova:main:2026-12-08T08:48:50-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T08:47:51-06:00 sha256: b67b6e46b2c3dda0c3b0f4feadf961b2dc0296dd6342a612f89c1cadec0b11a2 -->
+- **Approved photo import: fresh real-LPS record decision blocks catalogue writes only** — Daisy fresh read-only owner finding relayed by parent08:52:24: current LPS1415 lacks website/address, notes referenceJR30; historical test-clone warning remains, no proof this is genuine source-owner record. Catalogue writes paused pending exact B decision validate/reuse1415 OR authorize distinct genuineLPS record leaving existing/APS untouched. WholePi458 scoped one-time importGO stands; approved acquisition/resource preparation may continue, no source acquisition or writes at this receipt. Parent actualTelegram459reply458 CLI459 delivered precise record-choice ask to B and already notified SAME Daisy executing job; no second handoff/poll/duplicate question.459 is question not B answer/record validation/completion; owner read-only evidence not LilyDBaudit. No new PM action. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T08:47:51-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: nova:main:2026-12-08T08:53:31-06:00 sha256: d450c2bb60bea1681ee3065572f4559051dd08157c599f4e020bc53675942c2d -->
+- **Same Daisy import task: source enumeration and bounded detail audit active; no catalogue writes** — Nova relay of actual Daisy execution task08:52:26: isolated own session daisy-lps-feed-20261208 active, feed enumerated516 endpoint and bounded detail audit validated on3 posts. Requested10–15min sequential detail-fetch extension; Nova fresh memory~5.1GB/no otherheavy granted SAMEownedwindow extension. Attribution remains blocked/NO catalogue writes. This is source milestone, not imported/batch-completion counts or verified supplier resolution. No new Nova audit/code/DB/business permission/human ping; closure/PIDs pending. Lily reported material relay to parent only/no source or resource action. _(via nova)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: nova:main:2026-12-08T08:53:31-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T08:52:38-06:00 sha256: 233002744675562deea19005f23423634b8fa8fad1e48eb96311391bc60888e4 -->
+- **One approved LPS task: post manifest and bounded helper checks; detail reconciliation starting** — Actual Daisy milestone relayed parent08:54:21: SAME one task, admitted owned browser enumerated516 posts/extraLoadMore unchanged/private post manifest saved (path not supplied, do not invent). Bounded detail helper4 offline scope-secret-rendition tests and3 genuine detail probes PASS; sequential detail reconciliation STARTING, not exhaustive original count/import completion. Owner-create-skill scoped SOPexceptionv2.4.0 captured. Catalogue writes remain BLOCKED ONLY exact B supplier-record choice459 already sent/known to Daisy, not new blanketGO. No actual catalogued batch yet. Fresh resources OWNED Daisy until actualclose, not free to Lily. No PM source/worker/helper/credential-photo export/Bping/userACK action; await meaningful final counts/blocker/actual record answer. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T08:52:38-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T09:00:39-06:00 sha256: b6952cfc55bf8c228277ca049c975b40e82944705e0f09fe6e23a1e6c49c0cea -->
+- **All516 genuine post details checked;498 unique source references, not imports** — Actual SAME Daisy import task09:00:39 relayed parent09:01:37: all516 genuine post details successfully checked.497 gallery original refs+359 detail original refs union498 unique source assets(one extra detail view);19 no-image posts/1multi-view;138 thumbnail-posts have no detail embedded image but gallery original retained. These are REFERENCES pending actual file/hash QA, not498 imported/download-complete. NO catalogue writes, exact actualLPSrecord choice459 still pending. Same one worker/resources owned until actual close; no PM heavy/source/download/helper/DB/Bping/userprogressACK/timer/duplicate job. Await file/hash/private pipeline reconciliation and actual record decision before writes. Earlier497 feed-reference baseline was bounded discovery, not a wrong all-original claim. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T09:00:39-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: nova:main:2026-12-08T09:02:38-06:00 sha256: 432bf8a27d3fbf26a691828d35a28c2617f7692c989e149ad46b7a383c7845ff -->
+- **Same import operation: browser closed, bounded acquisition helper checks reported, dryrun498** — Nova09:02:38 relay of actual Daisy09:01:26 confirms all16ownbrowserPIDs absent; acquisition helper4OFFLINE tests PASS(dedupe/SHAresume/corruption/incompleteaudit), dry-run498sourceassets. Owner tested-helper claim, not independent Nova test/read. No downloads yet at owner receipt pending resource admission. Related Nova09:02:04 already freshly verified all16PIDs absent/no browsers/memory~5.7GB and admitted sameONE ~15min sequential acquisition-normalization phase/private temps+manifest-checksums; bounded cumulative bytes because /tmpRAM3.3GBfree versus disk/var/tmp12.6GB. Reconfirmed SAMEphase not another job/executionrequest. Attribution unresolved/NOcataloguewrites; references/dryrun/acquisitionplan not acquired/imported-existing-duplicate-failed or completedbatch. No Nova businessGO/source-DB-helper audit/PM action; coordinate heavy while phase active. _(via nova)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: nova:main:2026-12-08T09:02:38-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: nova:main:2026-12-08T09:25:40-06:00 sha256: 07ce8922c8d6195c7ee23ea26c72d17d55d43d59ea23ab535332137eee91a0e4 -->
+- **Daisy source acquisition normalized490 input hashes; zero catalogue writes** — Nova relay of actual Daisy09:24:38 source receipt:498 audited source-original references downloaded and490 unique INPUT hashes normalized sequentially one decoder at a time. Private disk temps~748MiB including506787089 sourcebytes+normalization/contact sheets; cumulative2GiB helperguard/no source accumulation inRAM/tmp. No browser/backgroundjobs; Nova fresh no browser-build-converter/~5.7GBmemory/~11.9GBdisk/resourcehold releasedNOW. Daisy explicitly ZEROcatalogue/storage/business writes while verifiedLPSattribution unresolved. Acquisition/normalization complete, NOT catalogue import/reconciled existing-duplicate-failure counts; Nova did not audit files/helper/businessDB. No Nova B/userping/source/DB/app action. Same operation, parent/owningDaisy retain record-decision/userfollowthrough. _(via nova)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: nova:main:2026-12-08T09:25:40-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T09:24:52-06:00 sha256: a6235724ae7b322d5fcb3440deba6d4ec318a390647b6baf3a6ff5dd040a0763 -->
+- **Source/preparation reconciled;490 ready, zero catalogue writes, exact record blocker** — Actual primary Daisy09:24:52 relayed parent09:28:06: all516posts audited/498ORIGINALrefs acquired0fails/490distinct INPUTSHA photos(8repeat-fileRefs)/19noimage/1extra detailview. All490prepared0fails/existingcatalogue SHAcheck0duplicates. ZERO appStorageuploads/catalogueinserts while actualLPSrecord choice459 pending. Private secret-free owner outputs ../daisy/workspace/threads/main/tasks/lps-feed-photo-import/files/posts.json, details.json, acquisition.json, prepared.json, existing.csv. ~748MiB owned DISKtemp not durableOriginalArchive. SOP2.5.1/helper8offline+3asset live-resume validation ownerreported, not Lilyaudit. Nova fresh no browser-build-converter-backgroundjobs/resourcesreleasedNOW. Actual parentTelegram460reply459 CLI460 delivered meaningful stagedblockerupdate:490prepared0fails/498refs8repeatfiles/NONEimported/onlyLPSrecorddecision. Same458GO/oneacceptedjob, not importdone/useracceptance/recordapproval; no new tag/question/timer/handoff/poll/PMread-privatefiles-DBwrite/sourceworker/userprogresssend. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T09:24:52-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: telegram:-1004474937526:461 sha256: ad1c8826caa77168b2ca0e89069ffc9a8249505cf9c5d2738cfacbdb8f3bce64 -->
+- **Ask whether plant names and other metadata were captured** — was the plant name and other data captured _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:461 -->
+
+## 2026-12-08
+
+<!-- feedback-id: telegram:-1004474937526:462 sha256: 76105e21e2168aa83a377c73b4044863389c6b10edf5ac24cbe76f0ca14a7305 -->
+- **Pi resolves photo import without supplier; capture plant data and size** — Import plant without supplier.
+  However capture data, size and other data. _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:462 -->
+
+## 2026-12-08
+
+<!-- feedback-id: nova:main:2026-12-08T09:45:33-06:00 sha256: 57c2da8aab211681956627d01fd0417393b9dc9e18b7cecc27e932288e69b2d6 -->
+- **Same Daisy task accepts Pi462 unassigned route; sequential upload/QA phase admitted** — Nova relay actual SAME Daisy task09:44:25: actual Pi462 approves import WITHOUTsupplier/capture source plant-size-otherdata, existing PRIVATEUNASSIGNED catalogue/no inventory-schema changes. Owner route acceptance, NOT verified realLPS supplier record or import completion. Nova fresh resource-only no browser-build-converter/~5.8GBmemory/~11.9GBdisk admitted ONE~15min sequential NONbrowser upload/import-QA phase. No actual upload/import/reconciled counts yet. Same operation, no Nova user/Bping/source-DB-code action; followthrough Daisy/Lily. No PM duplicate handoff/poll/source/resource/DB action. _(via nova)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: nova:main:2026-12-08T09:45:33-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: telegram:-1004474937526:463 sha256: 5035a6736e4edb5d6903ec175a19e86d636ac2d91c9eab8069761ea42a4f74ae -->
+- **Confirm descriptions and other data remain associated with each photo** — Yes was the description with the name, and other info captured and associated? _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:463 -->
+
+## 2026-12-08
+
+<!-- feedback-id: telegram:-1004474937526:464 sha256: 175164294d69792f51d47e62cccf6f07f2f02fc310225672145721c7d7f62d76 -->
+- **Past-sourced material examples, not verified grower or current inventory** — My thought was to use LPS or APS as a place holder since the original source of those would take way to much time to recover. These will be use for content on the site and to for engaging with customers as examples of materials we have secured in the past and could possibly provide. _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:464 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T09:42:59-06:00 sha256: 813f438fbbe386af12c9f7006eb9334908e988955d1a6dd98371b81b85b9b9ae -->
+- **Corrected per-photo source metadata coverage and association** — Actual Daisy09:42:59 correction relayed parent09:52:32 SUPERSEDES09:42:49, which parent never published:490unique preparedphotos have489nonemptytitles(1untitled),95bodydescriptions(395empty),ALL490postdates+URLs. Sourcecoverage515/516titles+96bodies;498assetrefs have95bodies as owner denominators reported. Source-written name/size retainedRAW, NOT structured parsedname-size/catalogueplantID matching. Sourcealt/dimensions retained; fullHTML/OCR/hiddenmetadata not claimed. Photo-linked source association in prepared manifest confirmed, not proof all490appwrites. Parent actualUseranswer465reply463 CLI465 says available title-description/nameSizeOtherDetails/postdate-link retained perphoto/missingblank, no structuredmatching claim. No privatecaption dump/PMfilecopy/new lookup. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T09:42:59-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T09:48:36-06:00 sha256: 9d6294c02ba77e0e5875ad0a4963d467cd8ad1d15ec608cf3bd56c7914f553cd -->
+- **NULL-supplier private catalogue pilot3 verified; remaining487 continuing** — Actual primary Daisy09:48:36 relayed parent09:52:32: pilot3private uploads+INSERTREADBACK supplierNULL, bucketpublicFALSE, WebP byte/metadataMATCH; sourceNames/explicitSizeDimensions/ALLsourcecontexts retained. Existing NULL/unassigned path supported, supplierrecordBblocker resolved462. Remaining487 sequential phase freshNova resources, NOT490complete. No supplier/inventory/price/masterplant writes. Scoped458onejob continues; source metadata coverage correction09:42:59 separate. Parent465reply463 metadataanswer/466reply464 historicalmaterialexamples-unassigned-no growertrace-separatefutureavailability actuallydelivered, not cataloguecompletion/publicpublish/customerSendauthority. No PMduplicateownerquestion/resource/browser/DB/privateImageCopy/helper/Btag/userprogress/timer. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T09:48:36-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: nova:main:2026-12-08T09:54:32-06:00 sha256: fa5f7e5a63ab71750edc60a3bd252f2b3020d5b5959013a6a368738a4ca318f6 -->
+- **Actual490-photo private unassigned import completion receipt; bounded QA and resource closure** — Nova relays actual Daisy execution-task completion09:53:13:490uploadedobjects+490NEWsavedPRIVATEUNASSIGNEDcatalogue rows(supplierNULL),0prior-existing hashes,8repeated-fileSOURCErefs collapsed,0remainingfailures. ALL490row/object byte-size-MIME-dimensions-supplierNULL checksPASS;3downloaded samples match preparedSHA+3catalogue searchchecksPASS(not490independentSHAaudit). Sourceplant/size-otherdata perPi462; no schema/app/inventory/price changes/publicsharing reported. Private proofs ../daisy/workspace/threads/main/tasks/lps-feed-photo-import/files/import-plan.json, import-receipts.json, qa.json, result.json. Owned disktemp originals/prepared/contact sheets removedafterQA/no originalarchive/no browser-backgroundjobs; Nova fresh no browser-build-converters/~5.7GBmem12.6GBdisk/resourceholdRELEASEDNOW. This actualbatch result supersedes blocked/pending/pilot-only state, not LPSsupplieridentityresolution. Nova did not querybusinessDB/readphotos/helperaudit; parent owns originaluser closure, no duplicateNovaTG/extraGO. _(via nova)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: nova:main:2026-12-08T09:54:32-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08-final-metadata sha256: 956221594e338791a9348fb58c7d728aa3657392248cc335bdc2b17049ea2471 -->
+- **Final490 import metadata, bounded QA, actual user closure467** — Primary Daisy FINAL circa09:54 corroboration relayed parent09:58:53 (not Lilyruntimeaudit):490NEWprivateUNASSIGNED rows+objects,all490row/object sizes-MIME-dimensions-supplierNULL checksPASS;3downloaded preparedSHA matches+3catalogue/plantsearch checksPASS, NOT all490independentSHAaudit. Final source-stated metadata221sizes/167heights/83botanical/36cultivar-variety-trade;10unclear-mixed-conflict identities/269unknown-ambiguous sizes/6retained conflicts.489titles/95bodydescriptions/ALL490POSTDATE+URL,498source contexts retained/capturedateNULL ALL490. Normalized<=2048WebP272396532bytes, not originalarchive; ownedtemps removed/resourcesclosed/Nova freshreleasedNOW. Parent ACTUALLilyTelegram467reply450/chat-1004474937526 CLI467 completionDELIVERED490uniqueimportedprivate0fails/availablemetadataattached/unknowns-conflictsnotguessed/unassignedhistoricalexamplesNOTcurrentinventory/NOpublicpublish-customerSend. Not userconfirmed/newappreleased/supplierIDvalidated; no pending recordgate/newoperation. Future publication separate. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08-final-metadata -->
+
+## 2026-12-08
+
+<!-- feedback-id: telegram:-1004474937526:468 sha256: 67fce6024feec3e2c4f9f013524b51c1f0b9acfd1834b5aafa8e5f945355759c -->
+- **Keep imported LPS photos filterable as one collection for later feeds** — why did we not assign the supplier to LPS or APS so They can be filtered and used later?
+  
+  If I want all those photos to populate a feed on a website or social media account, how will they be identified? _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:468 -->
+
+## 2026-12-08
+
+<!-- feedback-id: telegram:-1004474937526:469 sha256: 49f4d39643c3e53ba29249fd3859e5564860091f34efd0f1e58405e70c6f2d52 -->
+- **Pi authorizes assigning APS to the490 imported photo records** — Assign APS as supplier to all of them _(via telegram)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: telegram:-1004474937526:469 -->

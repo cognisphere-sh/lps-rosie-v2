@@ -60,6 +60,10 @@ No B dependency identified for the narrow formatter lane: existing candidate arr
 
 Rosie's demand-based SAMPLE is NOT the current app quantity contract. If someone later requires demand5 to be quoted/billed instead of existing availability3, that would change this fixture subtotal601→681; minimal choices would be keep current policy or approve that specific quantity/calculation change with B. Do not silently do it or block today's pure formatter on a generic business approval. Other actual source/data-semantic gaps need exact current/proposed evidence, not another chosen-icon question.
 
+## Related Dec7 Delivery placement (not a format change)
+
+- 2026-12-07 09:59:08 CST — Chris JR188web22 Delivery-last is source-confirmed internal Job item list/table/cards feedback, NOT a preceding quote/copy/availability output. `job-delivery-last-display.md` is dependent Nova UI; exact authoritative Delivery identity is staged in `persistent-job-line-order.md`. A local RequestBody display partition can leave this requirement's passed-list order and all four copied formats untouched. This new explicit Job-list exception does not reopen b037 format/price/quantity choices, broadly reorder historical output, or release JR183 entire Quote HOLD. Broader service/quote/Order scope was Rosie suggestion only. No new TextAvailability action or shipment claimed.
+
 ## Out of scope / ownership safety
 
 - No Task app-builder/source-code worker assignment, app edit/test/build/runtime/resource claim. Nova MAIN alone coordinates ONE builder after fresh actual source/runtime/owner/resource preflight.

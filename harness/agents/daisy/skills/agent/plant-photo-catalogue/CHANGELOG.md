@@ -1,5 +1,21 @@
 # plant-photo-catalogue — changelog
 
+## 2.6.0 — 2026-12-08
+
+Pi/Bhoumik Telegram462: “Import plant without supplier. However capture data, size and other data.” Replace the case's real-supplier blocker with NULL/unassigned import, preserving unambiguous source metadata and all repeated/conflicting contexts, no1415/APS/new supplier or inventory linkage gate.
+
+## 2.5.1 — 2026-12-08
+
+Nova's fresh resource admission notes RAM-backed /tmp: correct acquisition safety with a cumulative 2GiB owned-directory budget in addition to the 50MiB per-asset limit. Use private disk-temp for this case; no parallel decoders.
+
+## 2.5.0 — 2026-12-08
+
+Same authorized one-time case: add scoped sequential detail-manifest and bounded dry-run-first acquisition helpers, offline scope/secret/rendition/resume tests, and union genuine gallery originals with detail images so featured-image-only posts are not lost. No database/storage writes in these helpers.
+
+## 2.4.0 — 2026-12-08
+
+Bhoumik/Pi Telegram 458 YES to Lily 457 (parent main authorized handoff): add the narrow one-time LPS fresh-feed collection/import exception, private-only processing, verified real LPS attribution before writes, bounded tested acquisition/resume, post-date provenance and reconciled QA. General URL-only prohibition remains unchanged outside this named exception. No acquisition helper yet validated or bulk import claimed.
+
 ## 2.3.0 — 2026-10-30
 
 The Photos page now catalogues each photo itself on upload (prepared, deduped,
