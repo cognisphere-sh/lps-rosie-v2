@@ -17,6 +17,8 @@ here).
 
 ## 2026-12-08
 
+- **JR page AR Share menu: Copy HTML, Copy AR, Copy Quick AR, Print; Quick AR notes editable.** The AR card's Share menu (`CopyAvailabilityMenu`) drops **Copy link**; **Copy text** is renamed **Copy AR**, and **Copy Quick AR** now copies the same `qty × size name` lines followed by the Quick AR link instead of the bare link (`availabilityShareContent` returns `quickText`). The Public/Private switch is unchanged, and Copy Quick AR still shows only while the AR is public. On Quick AR, the supplier's per-line **Note** is now editable in the List view and on every card (pending too), as on the full AR form. The supplier portal's own Share menu and the admin drawer's share panel are unchanged.
+
 - **Provider-notice verification procedural memory.** Added Nova's `verify-provider-admin-notice` skill and sanitized report template, capturing read-only authentication/source checks, safe applicability mapping and minimal owner follow-up from completed reviews. No new provider investigation, account/configuration change, app change or restart.
 
 ## 2026-12-03

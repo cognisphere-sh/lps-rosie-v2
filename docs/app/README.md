@@ -3348,7 +3348,8 @@ database update so another supplier's request cannot be published or revoked.
 someone on the ground can answer availability fast. Its link is the short public
 link plus `/quick` (`quickLinkUrl` in `lib/public-link.ts`). It is as public as
 the request: it uses the same token, is revoked with it, and needs no login.
-Both Share menus copy it. `proxy.ts` rewrites `/<code>/quick` to
+Both Share menus copy it; the JR page's AR card menu copies the lines first,
+then the Quick AR link (*Copy Quick AR*, 2026-12-08). `proxy.ts` rewrites `/<code>/quick` to
 `/public/link/<code>?quick=1`, and that page **renders** `QuickAvailability`
 (`components/workspace/quick-availability.tsx`) in place instead of
 redirecting, so the address bar keeps the short link. (An order code ignores
@@ -3376,8 +3377,8 @@ form's is kept per browser (`useARView`, `localStorage` `lps.ar.view`, default
 List). Quick AR keeps none: it always opens on Cards. Quick AR is that
 same view with `quick`: **no price anywhere** (no Price cell, total, subtotal or
 counts strip with money), the line's Avail read-only (the answer pop-ups still
-take it) and its note read-only in List, editable on an answered card in Cards,
-no request note and no print sheet. **Quick AR completes** (submits) from the
+take it), its note editable in List and on every card in Cards as in the full
+form (2026-12-08), no request note and no print sheet. **Quick AR completes** (submits) from the
 deck's closing card and from the **Complete** bar under its List (2026-11-24).
 The full form completes from its List, which is the only place for the request
 note.
@@ -3422,10 +3423,11 @@ with one card design. Only the answer panel differs:
   is never truncated: it grows a row at a time (scrolling inside past about four
   rows).
   Then the answer panel, in the same place in both:
-  - Quick AR: **nothing while the line is pending.** Once it has a status,
-    **Avail qty** as plain text, not a field, and an editable **Note** saved on
-    blur (2026-11-24). A substitute has no field of its own: it is in the note,
-    as in List. **No price** anywhere.
+  - Quick AR: an editable **Note** saved on blur on every card, pending or
+    answered, as in the full form (2026-12-08; before, a pending card had no
+    panel). Once the line has a status, **Avail qty** above it as plain text,
+    not a field. A substitute has no field of its own: it is in the note, as
+    in List. **No price** anywhere.
   - Full form (`pricing`): editable **Avail qty** and **Unit price** beside the
     **Line total**, then **Note**, each saved on blur. Editing them never moves
     the card.

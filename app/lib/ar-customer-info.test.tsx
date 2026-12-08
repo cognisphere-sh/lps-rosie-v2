@@ -246,18 +246,15 @@ test('the AR card carries status and its Share menu; Public/Private sets the lin
   await user.keyboard(' ')
   await waitFor(() => assert.equal(publicLink().getAttribute('aria-checked'), 'true'))
   assert.deepEqual(writes().map(call => call.body), [{ isPublic: true }])
-  fireEvent.click(view.getByRole('menuitem', { name: 'Copy text' }))
+  // No Copy link (2026-12-08): Copy AR and Copy Quick AR are the lines, then the link.
+  assert.deepEqual(view.getAllByRole('menuitem').map(item => item.textContent), ['Copy HTML', 'Copy AR', 'Copy Quick AR', 'Print'])
+  fireEvent.click(view.getByRole('menuitem', { name: 'Copy AR' }))
   await waitFor(() => assert.equal(copied.length, 1))
   assert.match(copied[0], /\nhttp:\/\/localhost\/5g1cdmqk3V$/)
   open()
-  fireEvent.click(view.getByRole('menuitem', { name: 'Copy link' }))
-  await waitFor(() => assert.equal(copied.length, 2))
-  assert.equal(copied[1], 'http://localhost/5g1cdmqk3V')
-  // A public request's menu also copies its Quick AR link (2026-11-24).
-  open()
   fireEvent.click(view.getByRole('menuitem', { name: 'Copy Quick AR' }))
-  await waitFor(() => assert.equal(copied.length, 3))
-  assert.equal(copied[2], 'http://localhost/5g1cdmqk3V/quick')
+  await waitFor(() => assert.equal(copied.length, 2))
+  assert.equal(copied[1], copied[0].replace(/\/5g1cdmqk3V$/, '/5g1cdmqk3V/quick'))
   let printed = 0
   window.print = () => { printed += 1 }
   open()
@@ -271,7 +268,7 @@ test('the AR card carries status and its Share menu; Public/Private sets the lin
   assert.deepEqual(writes().map(call => call.body), [{ isPublic: true }, { isPublic: false }])
   // Private again: no Quick AR item, and the link is the portal's.
   assert.equal(view.queryByRole('menuitem', { name: 'Copy Quick AR' }), null)
-  fireEvent.click(view.getByRole('menuitem', { name: 'Copy link' }))
-  await waitFor(() => assert.equal(copied.length, 4))
-  assert.equal(copied[3], 'http://localhost/partner/7/requests/84')
+  fireEvent.click(view.getByRole('menuitem', { name: 'Copy AR' }))
+  await waitFor(() => assert.equal(copied.length, 3))
+  assert.match(copied[2], /\nhttp:\/\/localhost\/partner\/7\/requests\/84$/)
 })

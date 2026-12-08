@@ -95,8 +95,8 @@ export function AvailabilityRequestView({ request, loading, error, saving, onPat
   /** Phones: List or Cards — the page's header holds the switch (2026-11-24). */
   view?: ARView
   /**
-   * Quick AR (2026-11-23): statuses only — no price anywhere, the qty
-   * read-only outside the answer pop-ups, no request note. Complete is on the
+   * Quick AR (2026-11-23): statuses and line notes only — no price anywhere,
+   * the qty read-only outside the answer pop-ups, no request note. Complete is on the
    * deck's closing card and under the List (2026-11-24).
    */
   quick?: boolean

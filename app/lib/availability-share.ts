@@ -2,7 +2,7 @@ import { arLineTotal, arResponseLabel, arResponseTone, arShownStatus, arSubtotal
 import { money, num } from './format'
 import { TONE_COLORS } from './job-request-html-quote'
 import { requestRef } from './job-requests'
-import { publicLinkUrl } from './public-link'
+import { publicLinkUrl, quickLinkUrl } from './public-link'
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!)
 
@@ -19,8 +19,9 @@ function answer(item: ARItem): string {
  * A copied availability request (2026-10-26), in the Copy order's shape: the
  * job's name linked to the request — the short public link for a Public copy, the
  * supplier's portal page for a Private one — then the print sheet's columns
- * and the subtotal. The text copy is only the lines and the link. No customer
- * details: those follow the Share Customer Info switch.
+ * and the subtotal. The text copy is only the lines and the link; a public
+ * request's Quick AR text is the same lines with the Quick AR link
+ * (2026-12-08). No customer details: those follow the Share Customer Info switch.
  */
 export function availabilityShareContent(ar: ARDetail, origin: string, visibility: 'public' | 'private') {
   if (visibility === 'public' && !ar.publicToken) throw new Error('A public availability link is required')
@@ -51,5 +52,6 @@ export function availabilityShareContent(ar: ARDetail, origin: string, visibilit
     url,
     html: `<div style="max-width:960px;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#202e26"><h1 style="margin:0 0 4px;font-size:26px"><a href="${escapeHtml(url)}" style="color:#226345;text-decoration:underline">${escapeHtml(name)}</a></h1><p style="margin:0 0 16px;color:#506057">${escapeHtml(ref)}</p><table aria-label="Availability lines" style="width:auto;max-width:100%;border-collapse:collapse;font-size:13px"><thead><tr>${headings.map((heading) => `<th style="${cell};background:#eaf1ec;font-weight:600">${heading}</th>`).join('')}</tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="${headings.length}" style="${cell};text-align:right;background:#eaf1ec"><strong style="font-size:20px">Subtotal: ${escapeHtml(subtotal)}</strong></td></tr></tfoot></table>${note ? `<p style="margin:16px 0 0;white-space:pre-wrap"><strong>Note:</strong> ${escapeHtml(note)}</p>` : ''}</div>`,
     text: [...lines, '', url].join('\n'),
+    quickText: visibility === 'public' ? [...lines, '', quickLinkUrl(ar.publicToken!, origin)].join('\n') : null,
   }
 }

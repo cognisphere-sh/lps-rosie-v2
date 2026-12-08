@@ -7,12 +7,11 @@ import { CopyButton } from '@/components/workspace/copy-button'
 
 import { availabilityShareContent } from '@/lib/availability-share'
 import { availabilityRecordName, type ARDetail } from '@/lib/availability'
-import { quickLinkUrl } from '@/lib/public-link'
 import { errorCopy } from '@/lib/error-copy'
 import { cn } from '@/lib/utils'
 import { useToast } from '@/components/workspace/frame'
 
-const FORMATS = [{ label: 'Copy HTML', kind: 'html' }, { label: 'Copy text', kind: 'text' }, { label: 'Copy link', kind: 'link' }] as const
+const FORMATS = [{ label: 'Copy HTML', kind: 'html' }, { label: 'Copy AR', kind: 'text' }, { label: 'Copy Quick AR', kind: 'quick' }] as const
 const menuItem = 'flex min-h-8 w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] text-foreground outline-none hover:bg-muted focus-visible:bg-muted disabled:opacity-60'
 
 /**
@@ -22,7 +21,8 @@ const menuItem = 'flex min-h-8 w-full cursor-pointer items-center gap-2 rounded-
  * is set; Copy link copies just that link. Print prints the AR's sheet.
  * Since 2026-11-24 its trigger is a Share icon (as the job's and order's), and
  * a public request adds Copy Quick AR: the short link's `/quick`, one card per
- * line on a phone for statuses only.
+ * line on a phone for statuses only. Since 2026-12-08 there is no Copy link:
+ * Copy AR (was Copy text) and Copy Quick AR both copy the lines, then the link.
  */
 export function CopyAvailabilityMenu({ ar, onPublicToken, onPrint }: {
   ar: ARDetail; onPublicToken: (token: string | null) => void; onPrint: () => void
@@ -98,27 +98,13 @@ export function CopyAvailabilityMenu({ ar, onPublicToken, onPrint }: {
     }
   }
 
-  async function copyQuick() {
-    if (!token) return
-    setBusy('Copy Quick AR')
-    try {
-      await navigator.clipboard.writeText(quickLinkUrl(token, window.location.origin))
-      setCopied(true)
-      setOpen(false)
-      toast('Quick AR link copied')
-    } catch (error) {
-      toast(errorCopy(error, 'Could not copy the Quick AR link'), 'error')
-    } finally {
-      setBusy(null)
-    }
-  }
-
   async function copy(format: (typeof FORMATS)[number]) {
     setBusy(format.label)
     try {
       const content = availabilityShareContent(ar, window.location.origin, token ? 'public' : 'private')
-      if (format.kind === 'link') {
-        await navigator.clipboard.writeText(content.url)
+      if (format.kind === 'quick') {
+        if (!content.quickText) return
+        await navigator.clipboard.writeText(content.quickText)
       } else if (format.kind === 'text') {
         await navigator.clipboard.writeText(content.text)
       } else if (navigator.clipboard?.write && typeof ClipboardItem !== 'undefined') {
@@ -131,7 +117,7 @@ export function CopyAvailabilityMenu({ ar, onPublicToken, onPrint }: {
       }
       setCopied(true)
       setOpen(false)
-      toast(format.kind === 'link' ? `${token ? 'Public' : 'Private'} link copied`
+      toast(format.kind === 'quick' ? 'Quick AR copied'
         : `${token ? 'Public' : 'Private'} availability copied${format.kind === 'text' ? ' as text' : ''}`)
     } catch (error) {
       toast(errorCopy(error, 'Could not copy availability'), 'error')
@@ -171,16 +157,13 @@ export function CopyAvailabilityMenu({ ar, onPublicToken, onPrint }: {
       <p id={`${menuId}-visibility`} className="m-0 px-2 pb-1 pt-1.5 text-[11px] leading-4 text-muted-foreground">
         {draft ? 'Publish this draft before sharing it.' : token ? 'Anyone with the link can view and answer.' : closed ? 'Closed requests cannot be made public.' : 'Links to the supplier portal.'}
       </p>
-      {FORMATS.map((format) => <button key={format.label} type="button" role="menuitem" disabled={busy != null}
+      {/* Quick AR needs the public link, so it shows only while the request is public. */}
+      {FORMATS.filter((format) => format.kind !== 'quick' || token).map((format) => <button key={format.label} type="button" role="menuitem" disabled={busy != null}
+        title={format.kind === 'quick' ? 'One card per line on a phone, to set statuses fast. No prices or Submit.' : undefined}
         onClick={() => void copy(format)} className={menuItem}>
         {busy === format.label && <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />}
         {busy === format.label ? 'Copying…' : format.label}
       </button>)}
-      {token && <button type="button" role="menuitem" disabled={busy != null} onClick={() => void copyQuick()} className={menuItem}
-        title="One card per line on a phone, to set statuses fast. No prices or Submit.">
-        {busy === 'Copy Quick AR' && <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />}
-        {busy === 'Copy Quick AR' ? 'Copying…' : 'Copy Quick AR'}
-      </button>}
       <button type="button" role="menuitem" disabled={busy != null} onClick={() => { setOpen(false); onPrint() }}
         className={menuItem}>Print</button>
     </div>, document.body)}

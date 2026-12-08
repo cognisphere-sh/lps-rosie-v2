@@ -274,27 +274,26 @@ const panelField = cn(panelBox, 'border-input bg-background font-normal outline-
 const noteField = cn(panelField, 'h-auto min-h-11 max-h-28 resize-none py-2 [field-sizing:content] [overflow-wrap:anywhere]')
 
 /** The answer panel's frame, shared by both cards: a row of figures, then the note. */
-function Panel({ figures, note }: { figures: ReactNode; note?: ReactNode }) {
+function Panel({ figures, note }: { figures?: ReactNode; note?: ReactNode }) {
   return (
     <div className="flex flex-none flex-col gap-2 border-t border-border pt-3">
-      <div className="grid grid-cols-3 gap-2">{figures}</div>
+      {figures && <div className="grid grid-cols-3 gap-2">{figures}</div>}
       {note}
     </div>
   )
 }
 
 /**
- * Quick AR: nothing while the line is pending; once it has a status, the
- * available qty as plain read-only text, and the note as an editable field
- * saved on blur (2026-11-24). A substitute has no field of its own: it is in
- * the note, as in List. No price.
+ * Quick AR: the note as an editable field saved on blur, on every card as in
+ * the full form (2026-12-08; it was only on answered cards); once the line has
+ * a status, the available qty above it as plain read-only text. A substitute
+ * has no field of its own: it is in the note, as in List. No price.
  */
 function AnswerDetails({ item, status, editable, onSave }: { item: ARItem; status: string | null; editable: boolean; onSave: (changes: Record<string, string>) => void }) {
-  if (status == null) return null
   const shown = 'min-w-0 py-1 text-[16px] font-semibold normal-case tracking-normal text-foreground'
   return (
     <Panel
-      figures={<>
+      figures={status != null && <>
         <div className={panelLabel}>Avail qty<span className={cn(shown, 'tabular-nums')}>{num(item.availableQuantity) || '—'}</span></div>
       </>}
       note={<label className={panelLabel}>Note

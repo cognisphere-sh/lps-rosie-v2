@@ -1235,7 +1235,7 @@ export function ARLineTable<T extends ARItem>({
   drawerModal?: boolean
   /** Supplier shared detail only: center desktop Status; other callers keep their drawing. */
   centerStatus?: boolean
-  /** Quick AR's list (phone cards only): the status alone is answered here — no price, the qty and note read-only. */
+  /** Quick AR's list (phone cards only): the status and note are answered here — no price, the qty read-only (note editable since 2026-12-08). */
   quick?: boolean
   /**
    * One extra column in front of Need. Both parts go together — the header
@@ -1357,10 +1357,10 @@ export function ARLineTable<T extends ARItem>({
                   { key: 'status', label: 'Status', node: statusCell },
                 ]}
               >
-                {((editable && !quick) || item.noteFromSupplier) && (
+                {(editable || item.noteFromSupplier) && (
                   <div className="flex min-w-0 items-start gap-2 px-0.5">
                     <span className="flex-none pt-1 text-[11px] font-bold uppercase leading-4 tracking-[.05em] text-muted-foreground">Note</span>
-                    {editable && !quick ? note('note_from_supplier', item.noteFromSupplier, 'supplier reply', 'Substitute, ETA, conditions…', onPatch)
+                    {editable ? note('note_from_supplier', item.noteFromSupplier, 'supplier reply', 'Substitute, ETA, conditions…', onPatch)
                       : <p className="m-0 min-w-0 flex-1 whitespace-pre-wrap px-1.5 py-0.5 text-[11px] italic text-muted-foreground">{item.noteFromSupplier}</p>}
                   </div>
                 )}

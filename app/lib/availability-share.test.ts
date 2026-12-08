@@ -23,6 +23,8 @@ test('availability copy links public or portal, carries the print columns and no
   assert.equal(privateCopy.text, ['10 × 3 gal Abelia', '4 × 5 gal Boxwood', '', 'https://example.com/partner/7/requests/84'].join('\n'))
   assert.equal(publicCopy.text.split('\n').at(-1), 'https://example.com/5g1cdmqk3V')
   assert.equal(publicCopy.url, 'https://example.com/5g1cdmqk3V')
+  assert.equal(publicCopy.quickText, ['10 × 3 gal Abelia', '4 × 5 gal Boxwood', '', 'https://example.com/5g1cdmqk3V/quick'].join('\n'))
+  assert.equal(privateCopy.quickText, null)
   assert.equal(privateCopy.url, 'https://example.com/partner/7/requests/84')
   assert.throws(() => availabilityShareContent({ ...ar, publicToken: null }, 'https://example.com', 'public'))
 })

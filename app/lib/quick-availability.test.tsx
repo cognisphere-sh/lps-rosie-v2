@@ -62,8 +62,9 @@ test('Quick AR: one card per line, answers through the full form\'s pop-ups, hol
     assert.match(view.getByRole('region', { name: 'Job details' }).textContent!, /^New/)
     assert.match(view.getByRole('status').textContent!, /1 of 3 answered/)
     assert.equal(view.queryByRole('button', { name: /^Complete/ }), null, 'No Submit')
-    assert.equal(view.queryByRole('textbox'), null, 'No price field, and a pending card has no Note')
-    assert.doesNotMatch(card.textContent!, /Avail qty|Note/, 'A pending card hides Avail qty and Note')
+    // A pending card has the Note field, as the full form's (2026-12-08), but no Avail qty or price field.
+    assert.deepEqual(within(card).getAllByRole('textbox').map((box) => box.getAttribute('placeholder')), ['Substitute, ETA, conditions…'])
+    assert.doesNotMatch(card.textContent!, /Avail qty/, 'A pending card hides Avail qty')
     assert.doesNotMatch(view.container.textContent!, /\$|Price/, 'No price anywhere')
     assert.deepEqual(Array.from(view.getByRole('group', { name: 'Status' }).querySelectorAll('button')).map((button) => button.getAttribute('aria-label')),
       ['Unavailable', 'Can Order/Arriving Soon', 'Partial Qty', 'Diff Sz/Sub', 'Available'], 'Five answers, no Pending')
