@@ -142,6 +142,10 @@ class EmailFormatTests(unittest.TestCase):
                       'https://example.org/participant', 'New synthetic project tie.', '000-000-0000']:
             self.assertIn(value, email)
         self.assertNotIn('Published business email', email)
+        self.assertIn('Firm contacts: 1', email)
+        self.assertIn('Firms to know', email)
+        self.assertIn('Project roles are verified only where evidence is shown.', email)
+        self.assertNotIn('not a confirmed role in the projects above', email)
 
     def test_changed_optional_contact_or_update_rejected(self):
         plain = self.plain()

@@ -1,5 +1,9 @@
 # austin-landscape-digest — changelog
 
+## 1.5.3
+
+- Corrected Potential Leads copy that blanket-denied project roles even when a card contained verified participant evidence. Neutral firm labels and evidence-qualified role wording now accommodate both prospects and verified design-firm participants without implying an office team or buying authority. Strengthened the existing offline optional-evidence regression; no canonical plain, transport, envelope, guard, timer, approval or reporting behavior changed. No restart or test email.
+
 ## 1.5.2
 
 - Clarified the two internal reporting hops: Daisy sends the actively requested outcome non-silently to Nova's worker for timely reconciliation; that worker sends routine preparation/clear-acceptance FYI silently to Main. A result callback is not another send invocation. No provider/transport/guard, timer, approval or human-status behavior changed; no underlying delayed-delivery cause is inferred.
