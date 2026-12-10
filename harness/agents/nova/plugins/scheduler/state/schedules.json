@@ -1,1 +1,66 @@
-{"schedules":[{"name":"discuss-request-order-detail-pages-2026-09-01","cron":"0 9 1 9 *","text":"Reminder for Chris: discuss with Bhoumik on the next call giving Requests and Orders their own unique detail pages, especially to use mobile screen space better. Send this reminder to the Telegram group.","threadId":"main","onetime":true,"paused":true},{"name":"nova-t2d-headroom-followup-oct3-1345","cron":"45 13 3 10 *","text":"Coordinate TYPE-t2d headroom HOLD: originalONE330b/3a1d/ca6/f6 grant NOT consumed, no controller invoked18:29. Strict3GiB admission missedby72652KiB; no thresholdwaiver. Daisy asked onlyreleasegenuinelyownedidle browser ifsafe. Consider ONE new explicit preflight/admission opportunity withinunchanged16:30–23:30UTC/currentexactsource/guards afterretainedHOLD report; no automaticlaunch/retry/resample/oldpermissionreset. Check currenttask status before any instruction; runtimeownerqualify-type-t2d. Preserve all namespace/evidence/unknownprocesses.","threadId":"main","onetime":true,"paused":true},{"name":"nova-oauth-identity-followup-nov6","cron":"0 9 6 11 *","text":"Coordination follow-up only: review workspace/threads/main/notes.md OAuth entries and any Bhoumik response. Nov11 MCP agentic-client classification / Nov12 permanence is separate from Nov3 inactive-client deletion warning (roughly Dec3, exact deadline unknown). Need private owner client-ID mapping before any technical conclusion/action. If unresolved, send one concise proportionate operator reminder; no OAuth usage/refresh/login/consent/config/delete/restore or credential inspection authorized. Do not resume CI836/logo release/native holds.","threadId":"main","onetime":true,"paused":true},{"name":"austin-landscape-prepare","cron":"0 7 * * 1,3,5","text":"Follow the austin-landscape-digest skill at skills/agent/austin-landscape-digest/SKILL.md. Action PREPARE: current America/Chicago M/W/F issue before 8am. Read selected Daisy-owner readiness/config and issue history first; research only bounded public sources, rank up to ten worthwhile distinct articles/material updates, and separate verified public-business firm leads. Stage only a complete current-date issue. Do not email during preparation. No supplier/customer/job/CRM actions or global mail changes. Respect existing accepted/claimed/uncertain issue state and report a real blocker to Nova main/web.","threadId":"main-§-[TASK]-§-austin-news-digest","paused":false},{"name":"austin-landscape-send","cron":"0 8 * * 1,3,5","text":"Follow the austin-landscape-digest skill at skills/agent/austin-landscape-digest/SKILL.md. Action SEND: today only, M/W/F 8am America/Chicago. Check issue history and ready state; hand off the approved current issue to Daisy austin-news-digest-relay, From chris.r@localplantsupply.com to chris@localplantsupply.com, no CC/BCC. Only Daisy executes the fixed-envelope owner-guarded relay; Nova never calls foreign mail credentials. No previous-date or incomplete issue, automatic uncertain retry, test mail, supplier/customer/job/CRM actions or global mail changes. Accepted API send is not receipt; report actual result/blocker to Nova main/web.","threadId":"main-§-[TASK]-§-austin-news-digest","paused":false},{"name":"nova-ui-morning-followup-2026-11-17","cron":"0 9 17 11 *","text":"Chris Telegram898 Nov16 requested working on the paused UI fixes in the morning. Follow up in main this morning about the two screenshot-tooling recoveries (AR145 used-font check; JR160 b27 verified-field locator). This is a check-in, NOT automatic permission for a third capture, reviewer, deployment, or data changes. Both implementation scopes are already approved but their two-failure tooling stops need actual human direction; current source b27 is unreviewed, AR145 parked3f/tag intact. Coordinate JR160 first then header on fresh base if resuming. Keep mail automation unaffected. Read current main handoff/notes before any action; do not repeat prior sends or resume from stale directives.","threadId":"main","onetime":true,"paused":true},{"name":"text-availability-format-1056","cron":"0 18 2 12 *","text":"Chris NovaTelegram1056 requested evening Dec2 or tomorrow Dec3 work on perfecting TEXT AVAILABILITY emoji/format/copy-share consistency. At this one-time evening checkpoint, read latest main notes/newer user decisions first and coordinate SAME existing customer-text-quote-availability-readability MEDIUM B case with Lily. DESIGN/sample review before live template changes; use existing AR status conventions and preserve qty/unit-price/unknown-v-zero/customer notes/calculation/availability truth. Do not assume this authorizes JR183 quote-format sample35 (ALL HOLD until Rosie reviewed approval), Print+Delete1048 fixture recovery, AR1024/Photos1008/GWS or other code/data/send/publish. If already completed/deferred by newer instructions, do not duplicate work. No routine human reminder ping; quietly coordinate next appropriate sample/review work, preserving original channels. This is Main internal work scheduling, not a customer send or promise of a specific ship time.","threadId":"main","onetime":true,"paused":true},{"name":"essential-contacts-followup-20261208","cron":"0 15 8 12 *","text":"Internal Essential Contacts follow-up: read latest main notes and operator replies first. Verified advisory asks Technical/Security review before/by Dec9 for x-summit-406719, actual operator question 1104 asked whether ours and who owns review. If owner/project resolved or not ours, do not duplicate work or ping. If still unassigned, at most one short plain operator follow-up before the date; no outage/missing-contact/shutdown/cutoff-time assumptions. No IAM/contact/role/config/auth/provider/console/API changes authorized; existing access owner must review local+inherited coverage before separately authorizing any changes. This is different from elliptical project1009 and does not affect app recovery1089 or mail/digest cadence.","threadId":"main","onetime":true}]}
+{
+  "schedules": [
+    {
+      "name": "discuss-request-order-detail-pages-2026-09-01",
+      "cron": "0 9 1 9 *",
+      "text": "Reminder for Chris: discuss with Bhoumik on the next call giving Requests and Orders their own unique detail pages, especially to use mobile screen space better. Send this reminder to the Telegram group.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
+    },
+    {
+      "name": "nova-t2d-headroom-followup-oct3-1345",
+      "cron": "45 13 3 10 *",
+      "text": "Coordinate TYPE-t2d headroom HOLD: originalONE330b/3a1d/ca6/f6 grant NOT consumed, no controller invoked18:29. Strict3GiB admission missedby72652KiB; no thresholdwaiver. Daisy asked onlyreleasegenuinelyownedidle browser ifsafe. Consider ONE new explicit preflight/admission opportunity withinunchanged16:30–23:30UTC/currentexactsource/guards afterretainedHOLD report; no automaticlaunch/retry/resample/oldpermissionreset. Check currenttask status before any instruction; runtimeownerqualify-type-t2d. Preserve all namespace/evidence/unknownprocesses.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
+    },
+    {
+      "name": "nova-oauth-identity-followup-nov6",
+      "cron": "0 9 6 11 *",
+      "text": "Coordination follow-up only: review workspace/threads/main/notes.md OAuth entries and any Bhoumik response. Nov11 MCP agentic-client classification / Nov12 permanence is separate from Nov3 inactive-client deletion warning (roughly Dec3, exact deadline unknown). Need private owner client-ID mapping before any technical conclusion/action. If unresolved, send one concise proportionate operator reminder; no OAuth usage/refresh/login/consent/config/delete/restore or credential inspection authorized. Do not resume CI836/logo release/native holds.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
+    },
+    {
+      "name": "austin-landscape-prepare",
+      "cron": "0 7 * * 1,3,5",
+      "text": "Follow the austin-landscape-digest skill at skills/agent/austin-landscape-digest/SKILL.md. Action PREPARE: current America/Chicago M/W/F issue before 8am. Read selected Daisy-owner readiness/config and issue history first; research only bounded public sources, rank up to ten worthwhile distinct articles/material updates, and separate verified public-business firm leads. Stage only a complete current-date issue. Do not email during preparation. No supplier/customer/job/CRM actions or global mail changes. Respect existing accepted/claimed/uncertain issue state and report a real blocker to Nova main/web.",
+      "threadId": "main-§-[TASK]-§-austin-news-digest",
+      "paused": false
+    },
+    {
+      "name": "austin-landscape-send",
+      "cron": "0 8 * * 1,3,5",
+      "text": "Follow the austin-landscape-digest skill at skills/agent/austin-landscape-digest/SKILL.md. Action SEND: today only, M/W/F 8am America/Chicago. Check issue history and ready state; hand off the approved current issue to Daisy austin-news-digest-relay, From chris.r@localplantsupply.com to chris@localplantsupply.com, no CC/BCC. Only Daisy executes the fixed-envelope owner-guarded relay; Nova never calls foreign mail credentials. No previous-date or incomplete issue, automatic uncertain retry, test mail, supplier/customer/job/CRM actions or global mail changes. Accepted API send is not receipt; report actual result/blocker to Nova main/web.",
+      "threadId": "main-§-[TASK]-§-austin-news-digest",
+      "paused": false
+    },
+    {
+      "name": "nova-ui-morning-followup-2026-11-17",
+      "cron": "0 9 17 11 *",
+      "text": "Chris Telegram898 Nov16 requested working on the paused UI fixes in the morning. Follow up in main this morning about the two screenshot-tooling recoveries (AR145 used-font check; JR160 b27 verified-field locator). This is a check-in, NOT automatic permission for a third capture, reviewer, deployment, or data changes. Both implementation scopes are already approved but their two-failure tooling stops need actual human direction; current source b27 is unreviewed, AR145 parked3f/tag intact. Coordinate JR160 first then header on fresh base if resuming. Keep mail automation unaffected. Read current main handoff/notes before any action; do not repeat prior sends or resume from stale directives.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
+    },
+    {
+      "name": "text-availability-format-1056",
+      "cron": "0 18 2 12 *",
+      "text": "Chris NovaTelegram1056 requested evening Dec2 or tomorrow Dec3 work on perfecting TEXT AVAILABILITY emoji/format/copy-share consistency. At this one-time evening checkpoint, read latest main notes/newer user decisions first and coordinate SAME existing customer-text-quote-availability-readability MEDIUM B case with Lily. DESIGN/sample review before live template changes; use existing AR status conventions and preserve qty/unit-price/unknown-v-zero/customer notes/calculation/availability truth. Do not assume this authorizes JR183 quote-format sample35 (ALL HOLD until Rosie reviewed approval), Print+Delete1048 fixture recovery, AR1024/Photos1008/GWS or other code/data/send/publish. If already completed/deferred by newer instructions, do not duplicate work. No routine human reminder ping; quietly coordinate next appropriate sample/review work, preserving original channels. This is Main internal work scheduling, not a customer send or promise of a specific ship time.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
+    },
+    {
+      "name": "essential-contacts-followup-20261208",
+      "cron": "0 15 8 12 *",
+      "text": "Internal Essential Contacts follow-up: read latest main notes and operator replies first. Verified advisory asks Technical/Security review before/by Dec9 for x-summit-406719, actual operator question 1104 asked whether ours and who owns review. If owner/project resolved or not ours, do not duplicate work or ping. If still unassigned, at most one short plain operator follow-up before the date; no outage/missing-contact/shutdown/cutoff-time assumptions. No IAM/contact/role/config/auth/provider/console/API changes authorized; existing access owner must review local+inherited coverage before separately authorizing any changes. This is different from elliptical project1009 and does not affect app recovery1089 or mail/digest cadence.",
+      "threadId": "main",
+      "onetime": true,
+      "paused": true
+    }
+  ]
+}

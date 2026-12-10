@@ -1,5 +1,9 @@
 # feedback-loop — changelog
 
+## 1.3.0
+
+- 2026-12-08 — Chris's explicit grouping/reuse correction (`telegram:-1004474937526:468`, context464) exposed a field-role gap: source attribution had been handled without retaining discoverable collection use. Add one Understanding guard to distinguish origin/company/grouping/access, preserve stated retrieval/reuse under unknown/unassigned technical choices, and check existing metadata/filters before new verification/model work. Preserve association/access/publication authority. Requirements already asks for the problem and checkable outcomes, so no duplicate checklist or photo-specific/global URL rule.
+
 ## 1.2.0
 
 - Apply or route explicit procedural feedback without repeat approval; keep inferred SOP/skill changes proposed until Chris approves, preserving ownership and harness base prompts.

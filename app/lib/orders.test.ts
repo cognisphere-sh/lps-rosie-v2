@@ -680,6 +680,45 @@ test('partner order sharing checks supplier access, ownership, closure and stand
   assert.equal(writes.length, 1)
 })
 
+test('a public order link acts as the supplier page: token-scoped status, line and Rosie writes, no sharing changes (2026-12-08)', async () => {
+  let live = true
+  const writes: unknown[][] = []
+  const events: { type: string }[] = []
+  const order = { id: 1, supplierId: 7, status: 'new', noteFromSupplier: null, items: [{ id: 11 }] }
+  const queries = {
+    publicOrder: async (token: string) => live && token === 'tok' ? order : null,
+    updatePartnerOrder: async (...args: unknown[]) => { writes.push(['order', ...args]) },
+    updatePartnerOrderItem: async (...args: unknown[]) => { writes.push(['item', ...args]) },
+    supplierOrderEventContext: async (id: number, supplierId: number) => ({ orderId: id, supplierId, supplierName: 'S', threadId: 'jr-1' }),
+  }
+  const mocks = { '@/lib/order-queries': queries, '@/lib/orders': { parsePartnerOrderUpdate, parseOrderItemUpdate, positiveId, ORDER_ITEM_STATUSES: ['pending', 'available', 'unavailable'] },
+    '@/lib/notify-supplier-events': { notifySupplierEvent: async (event: { type: string }) => { events.push(event) } } }
+  const { PATCH } = load('../app/api/public/orders/[token]/route.ts', mocks)
+  const { PATCH: PATCH_ITEM } = load('../app/api/public/orders/[token]/items/[itemId]/route.ts', mocks)
+  const { POST: NOTIFY } = load('../app/api/public/orders/[token]/status-notification/route.ts', mocks)
+  const req = (body: unknown) => new Request('https://lps.example', { method: 'POST', body: JSON.stringify(body) })
+  const ctx = (token = 'tok', itemId = '11') => ({ params: Promise.resolve({ token, itemId }) })
+
+  assert.equal((await PATCH(req({ status: 'processing' }), ctx('other'))).status, 404, 'an unknown or revoked token writes nothing')
+  assert.equal((await PATCH(req({ isPublic: false }), ctx())).status, 403, 'the link cannot revoke or rotate itself')
+  assert.equal((await PATCH(req({ changeLog: 'x' }), ctx())).status, 403, 'the change log stays LPS\'s')
+  assert.equal((await PATCH(req({ status: 'processing' }), ctx())).status, 200)
+  assert.deepEqual(writes, [['order', 1, 7, { status: 'processing' }]], 'scoped to the token\'s order and supplier')
+  assert.deepEqual(events.map((event) => event.type), ['order_updated'])
+
+  assert.equal((await PATCH_ITEM(req({ status: 'available' }), ctx('tok', '12'))).status, 404, 'only lines on this order')
+  assert.equal((await PATCH_ITEM(req({ status: 'available', noteFromSupplier: ' ETA May ' }), ctx())).status, 200)
+  assert.deepEqual(writes[1], ['item', 1, 7, 11, 'available', 'ETA May'])
+
+  assert.equal((await NOTIFY(req({ changes: [{ itemId: 12, status: 'available', note: '' }] }), ctx())).status, 400)
+  assert.equal((await NOTIFY(req({ changes: [{ itemId: 11, status: 'available', note: '' }] }), ctx())).status, 200)
+  assert.deepEqual(events.map((event) => event.type), ['order_updated', 'order_status_saved'])
+
+  live = false
+  assert.equal((await PATCH_ITEM(req({ status: 'available' }), ctx())).status, 404, 'a closed order (no live link) writes nothing')
+  assert.equal(writes.length, 2)
+})
+
 test('a new order\'s additional details start as fields of the job\'s customer, address and contact, with no change log (0151)', () => {
   assert.deepEqual(orderDetailsTemplate({ customer: { name: 'Gardens Co', contacts: [{ name: 'Jane Doe', email: 'jane@example.com', phone: ' 555-0100 ', designation: null }] }, shippingAddress: '123 Garden St, Austin, TX' }), [
     { field: 'Customer', value: 'Gardens Co' }, { field: 'Delivery address', value: '123 Garden St, Austin, TX' },

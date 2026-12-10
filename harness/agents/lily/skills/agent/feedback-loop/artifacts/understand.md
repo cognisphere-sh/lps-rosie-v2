@@ -17,6 +17,13 @@ Update the picture whenever an input changes it — including when Chris
 contradicts something you had written down. **Record where a fact came from**
 (date, or the log handle), so a stale belief can be traced and corrected.
 
+When a technical choice omits or repurposes a business field, check its role:
+factual origin, company association, retrieval/grouping, or access. Preserve the
+user's stated retrieval/reuse outcome even if a field becomes unknown or
+unassigned. Check existing metadata and filters before adding verification work
+or a new model; carry that outcome into acceptance criteria or the owning-agent
+handoff. Do not silently change authorized association, access or publication scope.
+
 Read before you write: the app (`../../../app/`), `../../../docs/app/`,
 `../../../docs/harness/` and `../../../docs/supabase-schema.md` tell you how
 things currently work. Understanding the business means knowing both what

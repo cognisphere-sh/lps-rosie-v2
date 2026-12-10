@@ -39,6 +39,9 @@ const PARTNER_PREFIXES = ['/partner', '/api/partner']
 // the gate. Only `/public/`: the sibling `/a/<agent>/private/...` stays behind
 // it, and the harness serves an artifact here only while it is flagged public.
 const PUBLIC_AVAILABILITY = /^\/(?:api\/)?public\/(?:availability|orders)\/[0-9a-f-]{36}$/i
+// A public order link acts as the supplier's order page (2026-12-08), so its
+// plant-status and Rosie-update writes are exempt too: the token scopes them.
+const PUBLIC_ORDER_WRITES = /^\/api\/public\/orders\/[0-9a-f-]{36}\/(?:items\/\d+|status-notification)$/i
 
 // A short public link `/<10-character code>` (migration 0158) is rewritten,
 // for everyone and before the gate, to the page that resolves it. A rewrite,
@@ -81,7 +84,7 @@ export default async function proxy(req: NextRequest) {
     return NextResponse.rewrite(url)
   }
 
-  if (under(pathname, PUBLIC_PREFIXES) || PUBLIC_PAGES.has(pathname) || pathname.startsWith(PUBLIC_DOCS) || PUBLIC_ARTIFACT.test(pathname) || PUBLIC_AVAILABILITY.test(pathname)) {
+  if (under(pathname, PUBLIC_PREFIXES) || PUBLIC_PAGES.has(pathname) || pathname.startsWith(PUBLIC_DOCS) || PUBLIC_ARTIFACT.test(pathname) || PUBLIC_AVAILABILITY.test(pathname) || PUBLIC_ORDER_WRITES.test(pathname)) {
     return NextResponse.next()
   }
 

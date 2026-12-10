@@ -1,5 +1,9 @@
 # plant-photo-catalogue — changelog
 
+## 2.7.0 — 2026-12-08
+
+Chris464/468 historical-reference/retrieval purpose and Pi469 “Assign APS as supplier to all of them,” relayed by Daisy main: supersede the narrow case's obsolete NULL-only instruction with approved legitimate APS grouping-placeholder semantics, distinct from unknown original grower. Add stable existing-tag plus exact-manifest-ID retrieval, preservation/concurrency/idempotency, global exact-membership and unchanged-private-metadata QA; distinguish DB/filter-contract checks from authenticated API/pagination checks. No new data action, URL permission, model or publication authority.
+
 ## 2.6.0 — 2026-12-08
 
 Pi/Bhoumik Telegram462: “Import plant without supplier. However capture data, size and other data.” Replace the case's real-supplier blocker with NULL/unassigned import, preserving unambiguous source metadata and all repeated/conflicting contexts, no1415/APS/new supplier or inventory linkage gate.

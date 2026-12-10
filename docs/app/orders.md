@@ -157,8 +157,11 @@ header's right edge (`LineColumnHeader` in `table-parts.tsx`; no drag-to-reorder
 here). Widths persist per browser as the `orderItems` layout (`ORDER_ITEM_COLS`
 in `lib/columns.ts`), and Note takes any spare width. Every value keeps to one
 line and clips with an ellipsis: Size and LPS's note under the plant no longer
-wrap, and a note opens in full while it is edited. The supplier's own order
-table is unchanged.
+wrap, and a note opens in full while it is edited. The supplier's own desktop
+order table (portal and public link) resizes too (2026-12-08), with the AR
+table's handle: drag a header's right edge. Widths persist per browser under
+`lps.order.columns.v1` (`SUPPLIER_LINE_COLUMNS` in `orders.tsx`, minimum 56px);
+Note takes the spare width until it is sized by hand.
 On phones (below 900px), supplier portal order lines use aligned columns:
 **Qty · Size · Name · Price**, with fixed quantity, size and price widths and a
 name that wraps in the remaining width (2026-11-03). Each line's **Status & note**
@@ -208,14 +211,26 @@ ordinary partner order lists omit the sharing token. Revoking access or closing
 an order invalidates its public link. Publishing again after revocation generates
 a new UUID; previous links stay invalid.
 
-`/public/orders/[token]` is a read-only supplier-facing order view, accessible
-without signing in. The link the app copies is the short `https://$DOMAIN/<code>`,
+`/public/orders/[token]` is the supplier's order page without the portal
+around it (2026-12-08), accessible without signing in: the same header with
+**Share** (the link's own token, so it never publishes or rotates anything),
+the same `OrderCard` with Acknowledge Received / Mark as Ready / Mark as
+Completed, plant status changes and the **Save N status changes** bar, and the
+supplier's per-plant notes — but no nav rail, APS chat, bell or Back. The
+link's token is the capability: `OrderCard`'s `apiPath` points its writes at
+`PATCH /api/public/orders/[token]` (status, `noteFromSupplier`; `isPublic`,
+`additionalDetails` and `changeLog` are refused with 403),
+`PATCH /api/public/orders/[token]/items/[itemId]` (a line's status and note) and
+`POST /api/public/orders/[token]/status-notification` (the one Rosie update),
+which resolve the order through `publicOrder` and then call the same
+supplier-scoped RPCs and Rosie events as the portal routes. A revoked link or a
+closed order answers 404, so it writes nothing. `proxy.ts` exempts those two
+sub-paths (`PUBLIC_ORDER_WRITES`) as well as the token path itself. The link the app copies is the short `https://$DOMAIN/<code>`,
 which redirects there ([Short public links](README.md#short-public-links)). `/api/public/orders/[token]` returns uncached supplier data:
 plants, quantities, prices, statuses, supplier notes, schedules and the
 Additional details already visible in the supplier portal. It excludes the
 availability request link and the sharing token.
-The page refreshes every 30 seconds and on focus; unavailable links clear the view.
-No public write endpoints exist.
+The page refreshes every 30 seconds, on focus and after each write; unavailable links clear the view.
 
 Admin `PATCH /api/orders/[orderId]` accepts `{ isPublic: boolean }` as a standalone
 operation. Migration `0114_public_orders.sql` adds the nullable unique token and

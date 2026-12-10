@@ -3796,3 +3796,24 @@ this file exists.
 - **Pi authorizes assigning APS to the490 imported photo records** — Assign APS as supplier to all of them _(via telegram)_
   → supplier-website-photo-backfill
 <!-- feedback-end: telegram:-1004474937526:469 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T10:09:56-06:00 sha256: c0d961ef3e474a8f483a9a17ec3c68a552f855eecc85d71f4f17cb1c388ef510 -->
+- **APS assignment complete490; tag applying, actual user470 scoped update delivered** — Primary Daisy task10:09:56 relayed parent10:16:43: SAME490receiptIDs now fresh-verified AustinPlantSupply supplierID1/austinplantsupply.com/AustinTX, not1415/no newcompany. NULLpilot3→487/all490APSreadback/0unexpectedNULL; ALLother savedfields same asimportplan and490privateobjects paths-byte-MIME unchanged/bucketpublicFALSE/no source-caption-notes-capturedate changes. Adminproxy/partnerdenial/not supplierACL/grants unchanged bounded check, not fullsecurityaudit. Private supplier-reassignment-before.json, supplier-reassignment-qa.json,result.json under knownownerfiles; oldNULLproof historical retained, no newheavy-browser. Parent ACTUAL470reply468 CLI470 delivered owningPMmiss/no blameB/all490NOWAPS/ALSOadding lps-feed-20261208 exactbatchtag/futureAPSmayincludeotherphotos/no autopublish—notclaimtagalreadyexists. Owner tagACK10:10:54 APPLYING exact490/preservealltags-metadataAPS1/globalexactmembership QA promised, tagONLYpending. No newGo-model/handoff/poll/PMsource-browser-DBwrite/userprogress/timer. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T10:09:56-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T10:11:59-06:00 sha256: a1e58419b0b13b1c1c8202546648a9f056892fcbe708fc1ebfdbd2c36d5b9573 -->
+- **APS+exact batch tag grouping fulfilled; actual closure471 delivered** — Primary Daisy task10:11:20+10:11:59 actualGLOBAL DBtagset lps-feed-20261208 EXACT490knownreceiptIDs/0missing-outside/alloldtags preserved(empty)/ALL490APS1/source-storagePath-inputSHA unchanged/490objectsbyte-MIME PASS/privatebucketFALSE. CurrentlegitAPS1 austinplantsupply.com/AustinTX, not grower recovery. Private supplier-reassignment-before/qa.json, collection-tag-before/qa.json,result.json under existingownerfiles. NOauthenticated HTTP API-total-pagination/nativebrowser/authprobe: actual GLOBALDBmembership+current staticp.tag routecontract sufficient normalmetadata QA, not new pendingUIrelease/securitycert. Parent ACTUALUSER471reply468 CLI471 DELIVERED supplierAustinPlantSupply/tag ALL490/PhotosAlltagsONLYthattag-clearothersearchfilters/fullbatch/futurefeedselectorNOTautopublish.470 earlier ownPMmiss+APSdone/tagthenpending accuratelyhistorical; latest469APS+tag supersedes462NULLcurrentstate.490import+groupingCLOSED-FULFILLED not userconfirmed/publicfeedshipped; no newpoll/job/timer/DBwrite/source/browser/ownerrequest. Procedure review independent of data closure. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T10:11:59-06:00 -->
+
+## 2026-12-08
+
+<!-- feedback-id: daisy:main:2026-12-08T10:21:37-06:00 sha256: 55d42021b41bb7ded5bb27b58689bdfd678839d0aedfdae1c9b66fdcc7f2c891 -->
+- **Owner photo SOP grouping lesson captured; data unchanged and already closed** — Primary owning Daisy10:21:37 relayed parent10:23:27: plant-photo-catalogue SKILL.md+CHANGELOG.md+artifacts/lps-feed-backfill.md updated under its ownership, replacing obsolete NULL-only case with actual469APS approvedGROUPING distinct from unknown originalGrower. Existing stabletag+manifestID retrieval/sourceTagsDatesUnknownsPrivate preservation/concurrent-idempotency/globalexactmembership QA, DB-contract evidence separate from actualHTTPpagination; no growertrace/newmodel/tagframework/globalURL/publicscope.8offlinehelperchecksPASS;4PREEXISTINGunrelated checker errors nonePhoto, notwholehealthcert/privatefixturesNO. All490data unchanged/allAPS1+tag490 alreadyDONE/471closure recorded. No duplicate owner request/probe/mutation/newtimer; Lily own feedback-loop narrow guard review independent of data closure, not a hold. _(via daisy)_
+  → supplier-website-photo-backfill
+<!-- feedback-end: daisy:main:2026-12-08T10:21:37-06:00 -->

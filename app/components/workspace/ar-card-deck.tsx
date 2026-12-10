@@ -221,7 +221,7 @@ export function ARCardDeck({ items, editable, onPatch, pricing = false, displayT
             {submit ? <div className="flex w-full max-w-xs flex-col gap-2">
               {submit}
               <button type="button" onClick={() => go(Math.max(0, firstPending))}
-                className="min-h-12 cursor-pointer rounded-xl border border-border bg-card px-5 text-[16px] font-semibold transition-[background-color,scale] duration-100 ease-lps hover:bg-muted active:scale-[.97]">Make changes</button>
+                className="min-h-12 cursor-pointer rounded-xl border border-border bg-card px-5 text-[16px] font-semibold transition-[background-color,scale] duration-100 ease-lps hover:bg-muted active:scale-[.97]">Review Pending</button>
             </div> : firstPending >= 0 && <button type="button" onClick={() => go(firstPending)}
               className="min-h-12 cursor-pointer rounded-xl bg-primary px-5 text-[16px] font-semibold text-primary-foreground transition-[opacity,scale] duration-100 ease-lps hover:opacity-90 active:scale-[.97]">Go to the first pending line</button>}
           </section>

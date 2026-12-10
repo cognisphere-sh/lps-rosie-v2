@@ -1,9 +1,9 @@
 ---
 name: feedback-loop
-description: Capture feedback and turn supported needs into improvements. Includes retry-safe capture, procedural feedback, requirements, routing and closure. Use for Chris feedback, teammate handoffs or requirement review. (v1.2.0)
+description: Capture feedback and turn supported needs into improvements. Includes retry-safe capture, role-aware understanding, procedural feedback, requirements, routing and closure. Use for Chris feedback, teammate handoffs or requirement review. (v1.3.0)
 metadata:
   author: lps
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Feedback loop

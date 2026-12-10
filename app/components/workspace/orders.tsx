@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowDown, ArrowUp, ChevronDown, Layers, LayoutGrid, List, Plus, Trash2 } from 'lucide-react'
-import { Fragment, useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
 import { SummaryStrip } from './partner-summary-strip'
@@ -260,6 +260,19 @@ function OrderItemStatus({ status, onChange, portal = false, pill = false, actio
   return <span className={cn('inline-flex min-h-7 items-center rounded-full border border-current px-2.5 text-[12px] font-medium transition-colors duration-150 ease-lps', itemColors[status] ?? 'text-muted-foreground')}>{ORDER_ITEM_STATUS_LABELS[status] ?? status}</span>
 }
 
+/** The supplier's order table (portal and public link): each column's label and default width; Note takes the rest. */
+const SUPPLIER_LINE_COLUMNS: [string, number | null][] = [['Order', 100], ['Qty', 68], ['Size', 90], ['Plant', 220], ['Status', 156], ['Note', null], ['Unit price', 98], ['Line total', 112]]
+const SUPPLIER_LINE_WIDTHS_KEY = 'lps.order.columns.v1'
+const SUPPLIER_LINE_MIN_WIDTH = 56
+function readSupplierLineWidths(): Record<string, number> {
+  try {
+    const saved: unknown = JSON.parse(window.localStorage.getItem(SUPPLIER_LINE_WIDTHS_KEY) ?? 'null')
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {}
+    return Object.fromEntries(Object.entries(saved).filter((entry): entry is [string, number] =>
+      SUPPLIER_LINE_COLUMNS.some(([label]) => label === entry[0]) && typeof entry[1] === 'number' && Number.isFinite(entry[1]) && entry[1] >= SUPPLIER_LINE_MIN_WIDTH))
+  } catch { return {} }
+}
+
 function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDelete, onNoteChange, onEdit }: { onEdit?: OrderItemEditor; lines: OrderLine[]; supplierId?: number; showOrder?: boolean; onStatusChange?: (item: OrderItem, status: string) => void; onDelete?: (item: OrderItem) => void; onNoteChange?: (item: OrderItem, note: string) => void }) {
   const toast = useToast()
   const orderTable = useTableConfig('orderItems')
@@ -272,6 +285,25 @@ function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDe
     media.addEventListener('change', update)
     return () => media.removeEventListener('change', update)
   }, [])
+  const [supplierWidths, setSupplierWidths] = useState<Record<string, number>>({})
+  useEffect(() => { setSupplierWidths(readSupplierLineWidths()) }, [])
+  const resizeSupplierColumn = (event: ReactMouseEvent<HTMLDivElement>, label: string) => {
+    event.preventDefault()
+    const startX = event.clientX
+    const startWidth = event.currentTarget.parentElement?.getBoundingClientRect().width ?? 0
+    let latest: Record<string, number> = {}
+    const move = (next: MouseEvent) => setSupplierWidths((current) => {
+      latest = { ...current, [label]: Math.max(SUPPLIER_LINE_MIN_WIDTH, Math.round(startWidth + next.clientX - startX)) }
+      return latest
+    })
+    const stop = () => {
+      document.removeEventListener('mousemove', move)
+      document.removeEventListener('mouseup', stop)
+      try { if (Object.keys(latest).length) window.localStorage.setItem(SUPPLIER_LINE_WIDTHS_KEY, JSON.stringify(latest)) } catch { /* Private mode. */ }
+    }
+    document.addEventListener('mousemove', move)
+    document.addEventListener('mouseup', stop)
+  }
   const source = (order: Order) => supplierId != null && showOrder
     ? <Link href={`/partner/${supplierId}/orders/${order.id}`} className="font-semibold text-primary underline underline-offset-2">{orderRecordName(order)}</Link> : null
 
@@ -339,14 +371,20 @@ function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDe
     </div>
   }
 
-  if (supplierId != null) return <div className="min-w-0" aria-label="Order plants">
-    <div className="w-full min-w-0 max-w-full overflow-x-auto rounded-xl border border-border bg-card"><table className="w-full min-w-[920px] table-fixed border-collapse text-left text-[13px] [&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th:first-child]:pl-[19px] [&_th:last-child]:pr-4">
-      <colgroup>
-        {showOrder && <col style={{ width: 100 }} />}
-        <col style={{ width: 68 }} /><col style={{ width: 90 }} /><col style={{ width: 220 }} />
-        <col style={{ width: 156 }} /><col /><col style={{ width: 98 }} /><col style={{ width: 112 }} />
-      </colgroup>
-      <thead className="border-b border-border text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground"><tr>{showOrder && <th className="px-1 pt-4 pb-3.5">Order</th>}{['Qty', 'Size', 'Plant', 'Status', 'Note', 'Unit price', 'Line total'].map((label) => <th key={label} className={cn('px-1 pt-4 pb-3.5', ['Qty', 'Status'].includes(label) && 'text-center', ['Unit price', 'Line total'].includes(label) && 'text-right')}>{label}</th>)}</tr></thead>
+  if (supplierId != null) {
+    const shownColumns = SUPPLIER_LINE_COLUMNS.filter(([label]) => showOrder || label !== 'Order')
+    const widthOf = (label: string, fallback: number | null) => supplierWidths[label] ?? fallback
+    // Note takes what is left until it is sized by hand; it never shrinks below 200px.
+    const minWidth = shownColumns.reduce((sum, [label, fallback]) => sum + (widthOf(label, fallback) ?? 200), 0) + 32
+    return <div className="min-w-0" aria-label="Order plants">
+    <div className="w-full min-w-0 max-w-full overflow-x-auto rounded-xl border border-border bg-card"><table className="w-full table-fixed border-collapse text-left text-[13px] [&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th:first-child]:pl-[19px] [&_th:last-child]:pr-4" style={{ minWidth: Math.max(920, minWidth) }}>
+      <colgroup>{shownColumns.map(([label, fallback]) => <col key={label} style={widthOf(label, fallback) == null ? undefined : { width: widthOf(label, fallback)! }} />)}</colgroup>
+      <thead className="border-b border-border text-[11px] font-bold uppercase tracking-[.05em] text-muted-foreground"><tr>{shownColumns.map(([label]) => <th key={label} className={cn('relative px-1 pt-4 pb-3.5', ['Qty', 'Status'].includes(label) && 'text-center', ['Unit price', 'Line total'].includes(label) && 'text-right')}>
+        {label}
+        {/* The AR table's handle (2026-12-08): drag a column's right edge; the width stays in this browser. */}
+        <div role="separator" aria-label={`Resize ${label}`} aria-orientation="vertical" onMouseDown={(event) => resizeSupplierColumn(event, label)}
+          className="absolute right-0 top-0 h-full w-1.5 cursor-col-resize select-none hover:bg-lps-edge" />
+      </th>)}</tr></thead>
       <tbody>{lines.map(({ order, item }) => <tr key={`${order.id}:${item.id}`} className="h-[72px] border-b border-lps-hair align-middle last:border-b-0 [&>td:first-child]:border-l-[3px] [&>td:first-child]:border-l-[var(--order-line-accent)]" style={{ ...orderLineStyle(item.status), borderLeft: undefined }}>
         {showOrder && <td className="px-1 py-3.5">{source(order)}</td>}
         <td className="px-1 py-3.5 text-center font-semibold tabular-nums text-foreground">{num(item.quantity) || '—'}</td>
@@ -359,6 +397,7 @@ function OrderLines({ lines, supplierId, showOrder = false, onStatusChange, onDe
       </tr>)}</tbody>
     </table></div>
   </div>
+  }
   // Chris's table is the job page's AR table (2026-10-21): the AR drawer's
   // focused-job drawing — no head-row fill, roomy rows with the tone bar and
   // tint, values that read as text and turn into a field when clicked, our
@@ -538,7 +577,9 @@ const CELEBRATIONS = {
 }
 
 /** Admin and supplier views share the same guarded lifecycle controls. */
-export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged }: { order: Order; supplierId?: number; canEdit?: boolean; onChanged?: () => void | Promise<void> }) {
+export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged, apiPath }: { order: Order; supplierId?: number; canEdit?: boolean; onChanged?: () => void | Promise<void>
+  /** The supplier's write endpoint for this order: the portal's by default, `/api/public/orders/:token` on the public link. */
+  apiPath?: string }) {
   // Optimistic: in-flight writes are overlaid on the saved order and each is
   // dropped once its write (and the refetch after it) settles — success shows
   // the refetched value, failure the old one.
@@ -569,6 +610,7 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
   const [error, setError] = useState<string | null>(null)
   const closed = order.closed === true || order.status === 'closed_won' || order.status === 'closed_lost'
   const editable = canEdit && !closed
+  const supplierApi = apiPath ?? `/api/partner/${supplierId}/orders/${order.id}`
   // The supplier's phone tabs and countdown (2026-11-23) read the staged statuses as shown.
   const shownItems = order.items.map((item) => stagedStatuses[item.id] ? { ...item, status: stagedStatuses[item.id].status } : item)
   const supplierPhone = isMobile && supplierId != null
@@ -580,7 +622,7 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
     setBusy(true); setError(null)
     setPendingFields(body)
     try {
-      const url = supplierId != null ? `/api/partner/${supplierId}/orders/${order.id}` : `/api/orders/${order.id}`
+      const url = supplierId != null ? supplierApi : `/api/orders/${order.id}`
       const res = await fetch(url, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       const result = await res.json() as { error?: string }
       if (!res.ok) throw new Error(result.error ?? 'Could not update order')
@@ -606,7 +648,7 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
     overlayItem(item.id, { status, ...(note !== undefined ? { noteFromSupplier: note.trim() || null } : {}) })
     try {
       const url = supplierId != null
-        ? `/api/partner/${supplierId}/orders/${order.id}/items/${item.id}`
+        ? `${supplierApi}/items/${item.id}`
         : `/api/orders/${order.id}/items/${item.id}`
       const res = await fetch(url, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ status, ...(note !== undefined ? { noteFromSupplier: note } : {}) }) })
       const body = await res.json() as { error?: string }
@@ -624,7 +666,7 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
     setBusy(true); setError(null)
     overlayItem(item.id, { noteFromSupplier: note.trim() || null })
     try {
-      const res = await fetch(`/api/partner/${supplierId}/orders/${order.id}/items/${item.id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ status, noteFromSupplier: note }) })
+      const res = await fetch(`${supplierApi}/items/${item.id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ status, noteFromSupplier: note }) })
       const body = await res.json() as { error?: string }
       if (!res.ok) throw new Error(body.error ?? 'Could not save note')
       await onChanged?.()
@@ -678,7 +720,7 @@ export function OrderCard({ order: saved, supplierId, canEdit = false, onChanged
           return
         }
       }
-      const url = supplierId != null ? `/api/partner/${supplierId}/orders/${order.id}/status-notification` : null
+      const url = supplierId != null ? `${supplierApi}/status-notification` : null
       if (url) {
         const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ changes: changes.map(({ item, status, note }) => ({ itemId: item.id, status, note: note ?? '' })) }) })
         const body = await res.json() as { error?: string }; if (!res.ok) throw new Error(body.error ?? 'Could not notify Rosie')
